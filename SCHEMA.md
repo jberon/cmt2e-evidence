@@ -33,7 +33,8 @@ Identity and family: `record_id` (`<source_id>-<n>`), `source_id`, `family_id`,
 `individual_label`, `proband`, `relationship`, `consanguinity`.
 
 Genetics: `variant_id` (foreign key to `variants.csv`), `second_variant_id` for a
-compound heterozygote, `zygosity`, `inheritance_reported`, `segregation_confirmed`,
+compound heterozygote, `other_genetic_findings` for reported variants in other genes that the paper treats as
+relevant for this person, `zygosity`, `inheritance_reported`, `segregation_confirmed`,
 `variant_classification_reported` (the paper's own ACMG class, if given, verbatim).
 `classification_normalised` (derived, added 2026-12-22): that verbatim value mapped to one of
 pathogenic / likely pathogenic / pathogenic or likely pathogenic / uncertain significance /
@@ -123,7 +124,7 @@ now carries them, and a row is identified by all of them together:
 | Field | Notes |
 | --- | --- |
 | `record_id` | the individual |
-| `nerve` | median, ulnar, peroneal, tibial, sural, radial, facial … as the paper names it. `upper limb (unspecified)`, `lower limb (unspecified)` or `unspecified` where it names none |
+| `nerve` | median, ulnar, peroneal, tibial, sural, radial, facial … as the paper names it. `upper limb (unspecified)`, `lower limb (unspecified)` or `unspecified` where it names none, `all nerves` or `all sensory nerves` where it says that |
 | `side` | left \| right \| NR. Required wherever the paper prints both sides, even if the row for one side is the only one with a value |
 | `measure` | motor nerve conduction velocity \| sensory nerve conduction velocity \| CMAP \| SNAP \| distal latency \| F-wave latency \| nerve conduction velocity (motor or sensory not stated) \| response (type not stated) \| other, written out |
 | `stimulation_site` | wrist, elbow, knee, fibular head, ankle … where the paper gives one; else NR. Never inside `measure` |
@@ -135,6 +136,16 @@ now carries them, and a row is identified by all of them together:
 | `quote` | exact substring |
 
 One printed cell is one row. A cell the paper leaves blank or marks `-` produces no row.
+
+## phenotypes.csv and analysis.csv (added in version 0.12.0)
+
+Both are worked out from the other files by script and are never edited by hand.
+
+- `phenotypes.csv`: one row per person per HPO term, with `status` (`present`, `absent` or `conflicting`) and the wording it
+  came from. To change a term, edit `phenotype_map.csv`.
+- `analysis.csv`: one row per person. To change a group, edit `analysis_groups.csv`. A range or a phrase becomes the youngest
+  and oldest age it allows, never a midpoint.
+- Every column is explained in `data/datapackage.json` and in the column guide of the Excel file.
 
 ## models_and_therapies.csv (added 2026-12-23)
 

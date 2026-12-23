@@ -142,5 +142,14 @@ check('classification_normalised uses only the controlled vocabulary',
       sorted({i['classification_normalised'] for i in ind} - ALLOWED))
 
 print()
+# 12 the tables worked out from the others are up to date
+import importlib.util
+def tool(name):
+    spec = importlib.util.spec_from_file_location(name, os.path.join(os.path.dirname(D.rstrip(os.sep)), name + '.py'))
+    module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module); return module
+for table in ('phenotypes', 'analysis'):
+    check(f'data/{table}.csv matches what make_{table}.py builds from the other files',
+          [] if rd(table + '.csv') == tool('make_' + table).build() else [f'run make_{table}.py'])
+
 print('RESULT:', ('all checks pass' + (' (quote check incomplete, see SKIP above)' if skipped else '')) if not fails else f'{len(fails)} check(s) failed')
 sys.exit(1 if fails else 0)

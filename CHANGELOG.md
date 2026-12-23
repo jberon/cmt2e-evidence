@@ -1,5 +1,30 @@
 # Changes
 
+## 0.12.0 (2026-12-22)
+
+**New**
+
+- `docs/index.html`: a page for browsing the people reported with each gene change.
+- `cmt2e-evidence.xlsx`: every table in one Excel file, with a guide to all the columns.
+- `data/analysis.csv`: one row per person, with grouped values ready for analysis.
+- `data/phenotypes.csv`: signs and symptoms as Human Phenotype Ontology terms, with the full map in `phenotype_map.csv`.
+- `other_genetic_findings` in `individuals.csv`, and an explanation of every column in `datapackage.json`.
+
+**Checked**
+
+- The other 27 papers with patients were read a third time by a stronger model that was not shown the dataset, and every cell of
+  the largest patient table (PMC8830812, 38 people) was compared by script. With that, all 159 people have a check beyond the
+  first two readings. No printed number had been copied wrongly.
+
+**Fixed**
+
+- Four nerve results in PMC4227917 were missing and are added.
+- Five results that papers give for all nerves, all sensory nerves or distal muscles were stored as results for the legs.
+- Three values meant something else in the paper: an age at diagnosis stored as age at examination (PMC10345048), the start of one
+  episode stored as the onset of the disease (PMC8926773), and a hearing loss described in mice (PMC4262589).
+- Smaller changes and new notes are listed in `accuracy/third-reading.csv`.
+- 66 papers, 159 people, 40 variants, 1,133 nerve findings, 104 severity scores.
+
 ## 0.11.0 (2026-12-22)
 
 - **Two new pages for readers, made from the same data.** [PHENOTYPES.md](PHENOTYPES.md) shows what each variant

@@ -53,8 +53,7 @@ person. One, PMC4545408, describes two people who carry a rare NEFL variant (p.A
 but whose disease the authors attribute to another gene. They are named in `data/sources.csv` and are
 not counted as NEFL cases.
 
-Eight of the hardest papers (33 people) were then read a third time by a stronger model (Claude Fable),
-which saw the instructions and the papers but not the dataset. What it found is in
+35 papers (84 people) were then read a third time by a stronger model (Claude Fable), which saw the instructions and the papers but not the dataset. What it found is in
 [accuracy/README.md](accuracy/README.md).
 
 ## 4. Settling differences
@@ -64,8 +63,8 @@ differently, it kept the wording that appears in the paper. Every settled differ
 pilot is in [`accuracy/adjudication-log.csv`](accuracy/adjudication-log.csv), except choices of
 quote. Harder cases were judged by a stronger model (Claude Opus).
 
-Of 1,129 nerve findings, 1,078 were recorded by both of the first two readings and 7 by one of them.
-The other 44 come from the third reading and were each checked against the paper by Claude Opus. The
+Of 1,133 nerve findings, 1,078 were recorded by both of the first two readings and 7 by one of them.
+The other 48 come from the third reading and were each checked against the paper by Claude Opus. The
 `agreement` column says which is which.
 
 ## 5. Variants
@@ -83,7 +82,14 @@ marked as possible repeats that cannot be settled from what is printed, so the t
 152 and 159. The first seven of the twelve judgements were made twice, separately, with the same
 result; number 6 was then settled by a supplementary table. The other five were made once.
 
-## 7. Checks
+## 7. Files worked out from the others
+
+`data/phenotypes.csv` applies `phenotype_map.csv`, which lists every wording of a sign or symptom and the Human Phenotype
+Ontology term it was given (release 2026-12-09). `data/analysis.csv` groups wording with `analysis_groups.csv`. Claude
+Opus made both lists. Neither file adds a reading of a paper. The Excel file, the web page and the summary pages are made
+from the same data by script.
+
+## 8. Checks
 
 `check.py` runs the release checks: links between tables, allowed values, numbers, counts, unique
 keys, repeated findings, results stored as a bare `NR`, and every quote against its paper's text. All passed for this version,

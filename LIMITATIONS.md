@@ -3,15 +3,14 @@
 Read this before using any number in it.
 
 1. **No person has checked any row.** AI read the papers, AI settled the differences, and the
-   accuracy tests used AI readings or scripts. `verified` is `no` on all 160 rows.
+   checks that followed used AI readings or scripts. `verified` is `no` on all 160 rows.
 
 2. **Readings that agree can still be wrong.** All of them used the same family of models, so a mistake
-   one tends to make, another may make too. 46 of the 159 people were compared with a separate
-   reference, and 33 others were read a third time by a stronger model. The other 80 have no check
-   beyond the first two readings. See [accuracy/README.md](accuracy/README.md).
-   Both kinds of check have found mistakes that two readings shared: 14 "no response" results stored
-   as if nothing was reported, and 40 nerve results left out of one paper's supplementary table.
-   Expect more in the papers that were not checked again.
+   one tends to make, another may make too. Every person has now had one more check: 84 were read a
+   third time by a stronger model, and 75 were compared with a separate AI reading or a scripted copy of
+   the printed tables. See [accuracy/README.md](accuracy/README.md). These checks found mistakes that two
+   readings shared: "no response" results stored as if nothing was reported, nerve results left out, and
+   results for all nerves stored as results for the legs. A person would probably find more.
 
 3. **It is not every published case.** 47 of the 113 papers that passed screening are not in it.
    28 are behind a subscription and 15 were left out for rights reasons (see 12). The missing papers
@@ -30,13 +29,13 @@ Read this before using any number in it.
    | Field | Filled |
    |---|---:|
    | sex | 78% |
-   | age at examination | 68% |
-   | neuropathy type | 58% |
+   | age at examination | 67% |
+   | neuropathy type | 59% |
    | inheritance | 64% |
    | age at onset, as a number | 62% |
    | zygosity | 49% |
    | central nervous system involvement | 39% |
-   | hearing loss | 28% |
+   | hearing loss | 27% |
    | walking ability | 19% |
    | ancestry | 16% |
 
@@ -52,7 +51,7 @@ Read this before using any number in it.
    supplement of PMC8830812 are not here. In PMC5580821 some "greater than" and "less than" signs may have been
    lost from the CMAP values. Check those against the paper.
 
-8. **Values are as printed.** Nothing is converted. "Childhood" stays a word, and units stay as the
+8. **Values are as printed**, except in `analysis.csv` and `phenotypes.csv` (see 13). In the other files nothing is converted. "Childhood" stays a word, and units stay as the
    paper gives them. `features` is free text built from two readings, so it can say the same thing
    twice; do not count words in it.
 
@@ -80,3 +79,8 @@ Read this before using any number in it.
     several of the largest families. Each is listed with the reason in
     [`screening/not-included.csv`](screening/not-included.csv). Their absence says nothing about their
     quality: read them too.
+
+13. **`analysis.csv` and `phenotypes.csv` involve choices.** They group wording and give symptoms standard names, so some
+    detail is lost. An AI made the choices, and they are open to correction in `analysis_groups.csv` and
+    `phenotype_map.csv`. 332 of the 948 wordings have no HPO term, because they are normal results, test details or too vague to
+    code. A sign with no row was not reported, which is not the same as absent.

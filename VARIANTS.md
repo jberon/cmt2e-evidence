@@ -17,8 +17,8 @@ do not edit by hand.
 | c.280C>T | p.L94F | rod (codon 94) | 5 | 2 | 1 | Uncertain significance | — | — |
 | c.935T>C | p.L312P | rod (codon 312) | 5 | 4 | 4 | Uncertain significance | — | — |
 | c.1099C>T | p.R367\* | rod (codon 367) | 4 | 1 | 0 | Pathogenic/Likely pathogenic | — | — |
-| c.1261C>T | p.R421\* | tail (codon 421) | 4 | 0 | 0 | Pathogenic | — | — |
-| (not given) | p.Tyr18\* | NR | 4 | 4 | 4 | Pathogenic (for the corrected spelling) | — | — |
+| c.1261C>T | p.R421\* | tail (codon 421) | 4 | 1 | 0 | Pathogenic | — | — |
+| (not given) | p.Tyr18\* | head (codon 18) | 4 | 4 | 4 | Pathogenic (for the corrected spelling) | — | — |
 | c.65C>G | p.P22R | head (codon 22) | 4 | 4 | 4 | listed, no class given | — | — |
 | c.289C>A | p.L97I | rod (codon 97) | 3 | 3 | 3 | Uncertain significance | — | — |
 | c.296A>C | p.D99A | rod (codon 99) | 3 | 0 | 0 | not in ClinVar | — | — |

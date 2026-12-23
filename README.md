@@ -16,6 +16,9 @@ find and read those papers one by one.
 - the short sentence or table row in the paper behind each person and each nerve result, so anyone can check it
 - which gene changes have published treatment research aimed at them, and which have none
 
+**The easiest way in: [download everything as one Excel file](cmt2e-evidence.xlsx).** Or save
+[this page](docs/index.html) and open it in a browser to look people up by gene change.
+
 The aim is to save CMT2E researchers time and to show where the gaps are. It is not complete yet, and it
 contains only what is already published: no names and no private medical records. It uses only papers that are
 openly licensed or that may be read by software, and it never includes the papers themselves.
@@ -26,7 +29,7 @@ An open, checkable record of published people with a variant in NEFL (CMT2E, als
 and CMTDIG). One row per person, one row per nerve finding, one row per variant, with a short quote from
 the paper behind every person and every nerve finding.
 
-> **Status: v0.11.0, a pre-release.** The papers were read by AI. **No person has
+> **Status: v0.12.0, a pre-release.** The papers were read by AI. **No person has
 > checked any row against its paper yet** (`verified` is `no` on every row). If you use a value,
 > open the paper and check it. Corrections are very welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -51,17 +54,22 @@ here, so the number of distinct people is between 152 and 159.
 
 | If you | Open |
 |---|---|
+| have one gene change in mind | [`docs/index.html`](docs/index.html), a page to save and open in a browser: everyone reported with it, and the words in the paper behind each person |
 | develop or test a treatment, or plan a study | [PHENOTYPES.md](PHENOTYPES.md): age at onset, nerve results, hearing and severity for each of the 17 variants with three or more people |
 | classify variants | [CURATION.md](CURATION.md): the variants with published patients that ClinVar calls uncertain or does not list, with links to the papers |
 | want to know what has been published on one variant | [VARIANTS.md](VARIANTS.md): all 40 on one page |
-| want to run your own analysis | [the files](#the-files) below |
+| work in Excel | [cmt2e-evidence.xlsx](cmt2e-evidence.xlsx): every table in one file, with a guide to the columns |
+| want to run your own analysis | [`data/analysis.csv`](data/analysis.csv): one row per person, with the wording of different papers grouped so it can be compared |
+| want to combine this with other data | [`data/phenotypes.csv`](data/phenotypes.csv): signs and symptoms as standard Human Phenotype Ontology (HPO) terms |
 
 ## The files
 
 | File | Rows | One row is |
 |---|---:|---|
+| [`data/analysis.csv`](data/analysis.csv) | 160 | one person, with grouped values. Worked out from the other files |
+| [`data/phenotypes.csv`](data/phenotypes.csv) | 1,286 | one sign or symptom for one person, as an HPO term: 109 terms, 126 people |
 | [`data/individuals.csv`](data/individuals.csv) | 160 | one person as one paper reports them (159 people after one confirmed repeat) |
-| [`data/electrophysiology.csv`](data/electrophysiology.csv) | 1,129 | one nerve finding for one person |
+| [`data/electrophysiology.csv`](data/electrophysiology.csv) | 1,133 | one nerve finding for one person |
 | [`data/scores.csv`](data/scores.csv) | 104 | one severity score for one person |
 | [`data/variants.csv`](data/variants.csv) | 40 | one variant, on NM_006158.5, linked to ClinVar and dbSNP |
 | [`data/sources.csv`](data/sources.csv) | 66 | one paper, and how much of it was read |
@@ -75,10 +83,10 @@ They are plain CSV files that open in Excel. `NR` always means "the paper does n
 
 | Question | Answer |
 |---|---|
-| Who read the papers? | An AI model. The 41 papers that report individual people were read twice, in separate readings with the same instructions. Eight of them were read a third time by a stronger model that was not shown the results |
+| Who read the papers? | An AI model. The 41 papers that report individual people were read twice, in separate readings with the same instructions. 35 of them were then read a third time by a stronger model that was not shown the results |
 | Did the two readings agree? | They found the same people and variants, and no number differed where both recorded one. Differences in wording were settled by written rules |
 | Is that the same as being right? | No. All readings used the same family of models, so they can share a mistake |
-| Was accuracy measured? | Partly, on 46 of the 159 people, against separate AI readings and scripted parses of the printed tables. No number, variant or clinical grade was found wrong in those 46. A separate third reading of 33 more people found no wrong printed number, but it did find 44 missing nerve results and some coding mistakes, now fixed. See [accuracy/README.md](accuracy/README.md) |
+| Was it checked again? | Yes, by AI or script, for all 159 people. 84 had the third reading. The other 75 were compared with a separate AI reading or with a scripted copy of the printed tables. No printed number was found to have been copied wrongly. The checks did find 48 missing nerve results and some values given the wrong meaning or label, now fixed. See [accuracy/README.md](accuracy/README.md) |
 | Has a person checked it? | Not yet |
 | Does it cover every published case? | No. 47 of the 113 papers that passed screening are not in it. [Each is listed with the reason](screening/not-included.csv) |
 
@@ -103,11 +111,15 @@ If you hold the rights to a paper and see a problem, please open an issue and it
 python3 check.py
 ```
 
-This needs only Python 3. The papers' texts are not redistributed here, so the check that compares
+`build.sh` rebuilds every file that is worked out from the others and then runs the same checks. The Excel file needs
+`openpyxl`; nothing else needs more than Python 3.
+
+The papers' texts are not redistributed here, so the check that compares
 each quote with its paper is skipped unless you add your own copies to a `papers/` folder.
 
 ## Licence and citation
 
 [CC BY 4.0](LICENSE). Please cite it using [CITATION.cff](CITATION.cff), and cite the original
-papers too: they are the evidence. Quotes remain under each paper's own terms, listed in
+papers too: they are the evidence. Signs and symptoms use the
+[Human Phenotype Ontology](https://hpo.jax.org), release 2026-12-09. Quotes remain under each paper's own terms, listed in
 `data/sources.csv`.

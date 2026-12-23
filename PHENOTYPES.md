@@ -11,7 +11,7 @@ No person has checked these values yet.
 |---|---:|---:|---|---|---|---|---|---|---|
 | p.T88P (c.262A>C) | 23 † | 2 | 50 (20–70, n=21) | axonal 1 | — | — | — | — | — |
 | p.E396K (c.1186G>A) | 17 | 5 | 9.5 (2–40, n=14) | intermediate 8, axonal 4, demyelinating 3 | 39.5 (19.2–49, n=14) | 12 of 14 | 6 of 14 | 7 yes, 0 no | 20 (7–29, n=12) |
-| p.N98S (c.293A>G) | 16 † | 13 | 2 (1–2, n=5) | demyelinating 7, axonal 1 | 29 (25–34, n=7) | 3 of 3 | 1 of 2 | 12 yes, 1 no | 19 (7–31, n=2) |
+| p.N98S (c.293A>G) | 16 † | 13 | 2 (1–2, n=5) | demyelinating 7, axonal 1 | 29 (25–34, n=7) | 3 of 3 | 1 of 2 | 11 yes, 1 no | 19 (7–31, n=2) |
 | p.I384F (c.1150A>T) | 12 | 1 | 13.5 (8–35, n=12) | intermediate 12 | 37.6 (34.1–45.7, n=10) | 2 of 10 | 3 of 10 | 2 yes, 0 no | 19 (7–34, n=11) |
 | p.P440L (c.1319C>T) | 8 | 6 | 47.5 (35–60, n=2) | axonal 4, demyelinating 1 | 39.8 (38.7–40.9, n=2) | 0 of 2 | 0 of 2 | 1 yes, 0 no | 3 (n=1) |
 | p.P8R (c.23C>G) | 7 | 4 | 10 (10–10, n=2) | axonal 2, mixed 1 | 39.5 (38.2–40.8, n=2) | 2 of 2 | 2 of 2 | 1 yes, 0 no | 14.5 (13–16, n=2) |

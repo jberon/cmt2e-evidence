@@ -2,8 +2,8 @@
  "profile": "tabular-data-package",
  "name": "nefl-published-case-evidence",
  "title": "Published NEFL (CMT2E) case evidence, per variant and per reported individual",
- "description": "159 published people with a reported NEFL variant, from 41 of the 66 papers included, extracted by AI in two separate readings with a quote behind each person and nerve finding. No row has been checked by a person. Not a registry. Not medical advice. Values are as printed and never converted.",
- "version": "0.11.0",
+ "description": "159 published people with a reported NEFL variant, from 41 of the 66 papers included, extracted by AI in two separate readings and checked a third time by AI or script, with a quote behind each person and nerve finding. No row has been checked by a person. Not a registry. Not medical advice. Values are as printed and never converted.",
+ "version": "0.12.0",
  "created": "2026-12-22",
  "licenses": [
   {
@@ -23,87 +23,221 @@
  "reference_transcript": "NM_006158.5 (MANE Select); protein NP_006149.2",
  "resources": [
   {
-   "path": "data/sources.csv",
-   "name": "sources",
+   "path": "data/analysis.csv",
+   "name": "analysis",
+   "description": "One row is one person, with values grouped so that papers can be compared. Worked out from the other files",
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 55502,
-   "hash": "sha256:7ef93ba18afbd7ebc169127df6250d89f04238680f62ee4f8892456953b78d21",
-   "rowCount": 66,
+   "hash": "sha256:788a0df8bf07c9660b8eac5d114b476dd44b07a42d2db4986b13ed9cc7b8f63b",
+   "bytes": 49633,
+   "rowCount": 160,
    "schema": {
     "fields": [
      {
+      "name": "record_id",
+      "type": "string",
+      "description": "The person: the same key as in individuals.csv"
+     },
+     {
       "name": "source_id",
-      "type": "string"
+      "type": "string",
+      "description": "The paper: its PubMed Central ID, or its PubMed ID where it has none. Links to sources.csv"
      },
      {
-      "name": "pmcid",
-      "type": "string"
+      "name": "count_this_person",
+      "type": "string",
+      "description": "no for the row that repeats a person already here. Keep only yes to count people once"
      },
      {
-      "name": "pmid",
-      "type": "string"
+      "name": "possible_repeat",
+      "type": "string",
+      "description": "yes where the person may also appear in another row"
      },
      {
-      "name": "doi",
-      "type": "string"
+      "name": "family",
+      "type": "string",
+      "description": "Paper and family label together. NR where the paper gives no label"
      },
      {
-      "name": "year",
-      "type": "string"
+      "name": "variant_id",
+      "type": "string",
+      "description": "The NEFL variant. Links to variants.csv"
      },
      {
-      "name": "journal",
-      "type": "string"
+      "name": "protein_change",
+      "type": "string",
+      "description": "Protein change"
      },
      {
-      "name": "first_author",
-      "type": "string"
+      "name": "dna_change",
+      "type": "string",
+      "description": "DNA change on NM_006158.5, or as printed where it could not be matched"
      },
      {
-      "name": "title",
-      "type": "string"
+      "name": "clinvar_class",
+      "type": "string",
+      "description": "ClinVar's classification, read on 2026-12-23"
      },
      {
-      "name": "design",
-      "type": "string"
+      "name": "protein_region",
+      "type": "string",
+      "description": "head, rod or tail"
      },
      {
-      "name": "individuals_reported",
-      "type": "string"
+      "name": "zygosity",
+      "type": "string",
+      "description": "heterozygous, homozygous or NR"
      },
      {
-      "name": "individuals_extracted",
-      "type": "string"
+      "name": "other_genetic_findings",
+      "type": "string",
+      "description": "Reported variants in other genes"
      },
      {
-      "name": "cohort_only_data",
-      "type": "string"
+      "name": "inheritance_group",
+      "type": "string",
+      "description": "dominant, recessive, de novo, isolated case, and so on. The wording behind each group is in analysis_groups.csv"
      },
      {
-      "name": "full_text_source",
-      "type": "string"
+      "name": "affected",
+      "type": "string",
+      "description": "no for carriers the paper calls asymptomatic or healthy"
      },
      {
-      "name": "supplement",
-      "type": "string"
+      "name": "sex",
+      "type": "string",
+      "description": "male, female or NR"
      },
      {
-      "name": "license",
-      "type": "string"
+      "name": "onset_group",
+      "type": "string",
+      "description": "Age at onset in bands: under 2, 2 to 9, 10 to 19, 20 or over, or childhood without an age"
      },
      {
-      "name": "screening_decision",
-      "type": "string"
+      "name": "onset_min_years",
+      "type": "string",
+      "description": "Youngest age at onset the printed wording allows"
      },
      {
-      "name": "notes",
-      "type": "string"
+      "name": "onset_max_years",
+      "type": "string",
+      "description": "Oldest age at onset the printed wording allows"
      },
      {
-      "name": "cohort_country",
-      "type": "string"
+      "name": "age_at_exam_years",
+      "type": "string",
+      "description": "Age when examined"
+     },
+     {
+      "name": "years_from_onset_to_exam",
+      "type": "string",
+      "description": "Age when examined minus age at onset, where both are numbers"
+     },
+     {
+      "name": "neuropathy_group",
+      "type": "string",
+      "description": "axonal, demyelinating, intermediate or mixed"
+     },
+     {
+      "name": "median_motor_velocity_m_s",
+      "type": "string",
+      "description": "Median nerve motor velocity in m/s, first nerve study only. The mean where several numbers are printed, for example left and right"
+     },
+     {
+      "name": "median_cmap_mv",
+      "type": "string",
+      "description": "Median nerve motor amplitude (CMAP) in mV, first nerve study only. The mean where several numbers are printed, for example left and right"
+     },
+     {
+      "name": "ulnar_motor_velocity_m_s",
+      "type": "string",
+      "description": "Ulnar nerve motor velocity in m/s, first nerve study only. The mean where several numbers are printed, for example left and right"
+     },
+     {
+      "name": "ulnar_cmap_mv",
+      "type": "string",
+      "description": "Ulnar nerve motor amplitude (CMAP) in mV, first nerve study only. The mean where several numbers are printed, for example left and right"
+     },
+     {
+      "name": "peroneal_cmap_mv",
+      "type": "string",
+      "description": "Peroneal nerve motor amplitude (CMAP) in mV, first nerve study only. The mean where several numbers are printed, for example left and right"
+     },
+     {
+      "name": "sural_snap_uv",
+      "type": "string",
+      "description": "Sural nerve sensory amplitude (SNAP) in \u00b5V, first nerve study only. The mean where several numbers are printed, for example left and right"
+     },
+     {
+      "name": "cmtns",
+      "type": "string",
+      "description": "CMT Neuropathy Score, version 2 where both are given"
+     },
+     {
+      "name": "cmtns_version",
+      "type": "string",
+      "description": "Which version of the score"
+     },
+     {
+      "name": "fds",
+      "type": "string",
+      "description": "Functional Disability Scale"
+     },
+     {
+      "name": "hearing_loss",
+      "type": "string",
+      "description": "Hearing loss: yes, no, conflicting, or NR where the paper does not say"
+     },
+     {
+      "name": "pes_cavus",
+      "type": "string",
+      "description": "High-arched feet: yes, no, conflicting, or NR where the paper does not say"
+     },
+     {
+      "name": "scoliosis",
+      "type": "string",
+      "description": "Curved spine: yes, no, conflicting, or NR where the paper does not say"
+     },
+     {
+      "name": "tremor",
+      "type": "string",
+      "description": "Tremor: yes, no, conflicting, or NR where the paper does not say"
+     },
+     {
+      "name": "ataxia",
+      "type": "string",
+      "description": "Ataxia: yes, no, conflicting, or NR where the paper does not say"
+     },
+     {
+      "name": "pyramidal_signs",
+      "type": "string",
+      "description": "Upper motor neuron signs, such as spasticity or a Babinski sign: yes, no, conflicting, or NR where the paper does not say"
+     },
+     {
+      "name": "cerebellar_atrophy",
+      "type": "string",
+      "description": "Cerebellar atrophy on imaging: yes, no, conflicting, or NR where the paper does not say"
+     },
+     {
+      "name": "cognitive_or_learning_problem",
+      "type": "string",
+      "description": "Cognitive or learning problem: yes, no, conflicting, or NR where the paper does not say"
+     },
+     {
+      "name": "motor_delay",
+      "type": "string",
+      "description": "Late motor milestones: yes, no, conflicting, or NR where the paper does not say"
+     },
+     {
+      "name": "loss_of_ambulation",
+      "type": "string",
+      "description": "Loss of walking: yes, no, conflicting, or NR where the paper does not say"
+     },
+     {
+      "name": "facial_weakness",
+      "type": "string",
+      "description": "Facial weakness: yes, no, conflicting, or NR where the paper does not say"
      }
     ]
    }
@@ -111,162 +245,249 @@
   {
    "path": "data/individuals.csv",
    "name": "individuals",
+   "description": "One row is one person as one paper reports them",
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 209168,
-   "hash": "sha256:bb6dda50a371a679847463830f4509b7fa483604805b09807bbb488c514111a8",
+   "bytes": 211359,
+   "hash": "sha256:6563a267094b815e350c9dcf45c6b208b341bf7c6a3fad66799014a8f1fd4051",
    "rowCount": 160,
    "schema": {
     "fields": [
      {
       "name": "record_id",
-      "type": "string"
+      "type": "string",
+      "description": "The person: the paper ID plus a number"
      },
      {
       "name": "source_id",
-      "type": "string"
+      "type": "string",
+      "description": "The paper: its PubMed Central ID, or its PubMed ID where it has none. Links to sources.csv"
      },
      {
       "name": "family_id",
-      "type": "string"
+      "type": "string",
+      "description": "The paper's own family label"
      },
      {
       "name": "individual_label",
-      "type": "string"
+      "type": "string",
+      "description": "The paper's own label for the person"
      },
      {
       "name": "proband",
-      "type": "string"
+      "type": "string",
+      "description": "Whether the person was the first in the family to be studied: yes, no or NR"
      },
      {
       "name": "relationship",
-      "type": "string"
+      "type": "string",
+      "description": "Relationship to another person in the paper"
      },
      {
       "name": "consanguinity",
-      "type": "string"
+      "type": "string",
+      "description": "Whether the parents are related, as printed"
      },
      {
       "name": "variant_id",
-      "type": "string"
+      "type": "string",
+      "description": "The NEFL variant. Links to variants.csv"
      },
      {
       "name": "second_variant_id",
-      "type": "string"
+      "type": "string",
+      "description": "A second NEFL variant in the same person"
+     },
+     {
+      "name": "other_genetic_findings",
+      "type": "string",
+      "description": "Reported variants in other genes that the paper treats as relevant for this person"
      },
      {
       "name": "zygosity",
-      "type": "string"
+      "type": "string",
+      "description": "heterozygous, homozygous or NR. Filled only where the paper says so"
      },
      {
       "name": "inheritance_reported",
-      "type": "string"
+      "type": "string",
+      "description": "Inheritance as stated for this person or family"
      },
      {
       "name": "segregation_confirmed",
-      "type": "string"
+      "type": "string",
+      "description": "Whether relatives were tested and the variant followed the disease: yes, no or NR"
      },
      {
       "name": "segregation_method",
-      "type": "string"
+      "type": "string",
+      "description": "How relatives were tested"
      },
      {
       "name": "variant_classification_reported",
-      "type": "string"
+      "type": "string",
+      "description": "The paper's own classification of the variant, as printed"
      },
      {
       "name": "classification_normalised",
       "type": "string",
-      "description": "The reported classification mapped to one of six values (pathogenic, likely pathogenic, pathogenic or likely pathogenic, uncertain significance, other scale, NR) by classification_map.csv, which names every verbatim spelling and why it maps where it does. Derived, not reported: filter on this, quote the verbatim column."
+      "description": "That classification grouped into six values, using classification_map.csv"
      },
      {
       "name": "sex",
-      "type": "string"
+      "type": "string",
+      "description": "male, female or NR"
      },
      {
       "name": "country",
-      "type": "string"
+      "type": "string",
+      "description": "Country, where the paper gives it for this person"
      },
      {
       "name": "ancestry",
-      "type": "string"
+      "type": "string",
+      "description": "Ancestry, as printed"
      },
      {
       "name": "age_at_onset_years",
-      "type": "string"
+      "type": "string",
+      "description": "Age when the disease began, where a number is printed"
      },
      {
       "name": "onset_text",
-      "type": "string"
+      "type": "string",
+      "description": "Age when the disease began, where only words or a range are printed"
      },
      {
       "name": "age_at_exam_years",
-      "type": "string"
+      "type": "string",
+      "description": "Age when examined"
      },
      {
       "name": "age_at_last_followup_years",
-      "type": "string"
+      "type": "string",
+      "description": "Age at the last follow-up"
      },
      {
       "name": "first_symptom",
-      "type": "string"
+      "type": "string",
+      "description": "First symptom, as printed"
      },
      {
       "name": "phenotype_reported",
-      "type": "string"
+      "type": "string",
+      "description": "The paper's own name for the disease or picture"
      },
      {
       "name": "neuropathy_type_reported",
-      "type": "string"
+      "type": "string",
+      "description": "Axonal, demyelinating or intermediate, as the paper calls it"
      },
      {
       "name": "ambulation",
-      "type": "string"
+      "type": "string",
+      "description": "Walking ability, as printed"
      },
      {
       "name": "features",
-      "type": "string"
+      "type": "string",
+      "description": "Other findings, separated by semicolons. For counting, use phenotypes.csv"
      },
      {
       "name": "cns_involvement",
-      "type": "string"
+      "type": "string",
+      "description": "Findings that involve the brain or spinal cord"
      },
      {
       "name": "hearing_loss",
-      "type": "string"
+      "type": "string",
+      "description": "Hearing, as printed"
      },
      {
       "name": "deceased_age",
-      "type": "string"
+      "type": "string",
+      "description": "Age at death"
      },
      {
       "name": "notes",
-      "type": "string"
+      "type": "string",
+      "description": "Doubts, contradictions in the paper, and anything else needed to read the row"
      },
      {
       "name": "quote",
-      "type": "string"
+      "type": "string",
+      "description": "Words copied from the paper, so the passage can be found"
      },
      {
       "name": "agreement",
-      "type": "string"
+      "type": "string",
+      "description": "Whether the first two readings matched on the whole row or a difference was settled"
      },
      {
       "name": "adjudication",
-      "type": "string"
+      "type": "string",
+      "description": "How each difference was settled. \"Pass A\" and \"pass B\" are the first two readings"
      },
      {
       "name": "verified",
-      "type": "string"
+      "type": "string",
+      "description": "Whether a person has checked the row against the paper"
      },
      {
       "name": "duplicate_of",
-      "type": "string"
+      "type": "string",
+      "description": "The same person in another paper, or a possible repeat"
      },
      {
       "name": "core_fields_agreement",
-      "type": "string"
+      "type": "string",
+      "description": "The same as agreement, for the main columns only"
+     }
+    ]
+   }
+  },
+  {
+   "path": "data/phenotypes.csv",
+   "name": "phenotypes",
+   "description": "One row is one sign or symptom for one person, as a Human Phenotype Ontology (HPO) term",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "hash": "sha256:4d8cbee02597525c842e1f7dbcdb4e8778595cdb997c814031a39df73a762962",
+   "bytes": 132985,
+   "rowCount": 1286,
+   "schema": {
+    "fields": [
+     {
+      "name": "record_id",
+      "type": "string",
+      "description": "The person: the paper ID plus a number. Links to individuals.csv"
+     },
+     {
+      "name": "hpo_id",
+      "type": "string",
+      "description": "HPO term"
+     },
+     {
+      "name": "hpo_label",
+      "type": "string",
+      "description": "Name of the HPO term, release 2026-12-09"
+     },
+     {
+      "name": "status",
+      "type": "string",
+      "description": "present, absent, or conflicting where one paper says both"
+     },
+     {
+      "name": "field",
+      "type": "string",
+      "description": "Column of individuals.csv the wording came from"
+     },
+     {
+      "name": "wording",
+      "type": "string",
+      "description": "The dataset's wording for the finding"
      }
     ]
    }
@@ -274,61 +495,74 @@
   {
    "path": "data/electrophysiology.csv",
    "name": "electrophysiology",
+   "description": "One row is one nerve finding for one person",
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 234218,
-   "hash": "sha256:4f4264a896e8779cd50794da6125f757b98556bf4f65491ddf103b424b5a9c66",
-   "rowCount": 1129,
+   "bytes": 235659,
+   "hash": "sha256:c5929af799cb1315fd373adb0c8412486d23ea620bc2403cb478d28d749fe751",
+   "rowCount": 1133,
    "schema": {
     "fields": [
      {
       "name": "record_id",
-      "type": "string"
+      "type": "string",
+      "description": "The person: the paper ID plus a number. Links to individuals.csv"
      },
      {
       "name": "nerve",
-      "type": "string"
+      "type": "string",
+      "description": "The nerve, or the group of nerves the paper gives the result for"
      },
      {
       "name": "side",
-      "type": "string"
+      "type": "string",
+      "description": "left, right or NR"
      },
      {
       "name": "measure",
-      "type": "string"
+      "type": "string",
+      "description": "What was measured"
      },
      {
       "name": "stimulation_site",
-      "type": "string"
+      "type": "string",
+      "description": "Where the nerve was stimulated"
      },
      {
       "name": "segment",
-      "type": "string"
+      "type": "string",
+      "description": "The stretch of nerve measured"
      },
      {
       "name": "value",
-      "type": "string"
+      "type": "string",
+      "description": "The number as printed, or the word the paper uses"
      },
      {
       "name": "unit",
-      "type": "string"
+      "type": "string",
+      "description": "m/s, mV, \u00b5V or ms"
      },
      {
       "name": "age_at_study_years",
-      "type": "string"
+      "type": "string",
+      "description": "Age at this nerve study"
      },
      {
       "name": "study_number",
-      "type": "string"
+      "type": "string",
+      "description": "1 for the first study of the person, 2 for the next, and so on"
      },
      {
       "name": "quote",
-      "type": "string"
+      "type": "string",
+      "description": "Words copied from the paper, so the passage can be found"
      },
      {
       "name": "agreement",
-      "type": "string"
+      "type": "string",
+      "description": "Whether both of the first two readings recorded it, or it came from the third"
      }
     ]
    }
@@ -336,6 +570,7 @@
   {
    "path": "data/scores.csv",
    "name": "scores",
+   "description": "One row is one severity score for one person",
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
@@ -346,23 +581,28 @@
     "fields": [
      {
       "name": "record_id",
-      "type": "string"
+      "type": "string",
+      "description": "The person: the paper ID plus a number. Links to individuals.csv"
      },
      {
       "name": "scale",
-      "type": "string"
+      "type": "string",
+      "description": "Short name of the scale"
      },
      {
       "name": "scale_as_printed",
-      "type": "string"
+      "type": "string",
+      "description": "The paper's own name for the scale"
      },
      {
       "name": "value",
-      "type": "string"
+      "type": "string",
+      "description": "The score. Higher is worse"
      },
      {
       "name": "quote",
-      "type": "string"
+      "type": "string",
+      "description": "Words copied from the paper, so the passage can be found"
      }
     ]
    }
@@ -370,89 +610,214 @@
   {
    "path": "data/variants.csv",
    "name": "variants",
+   "description": "One row is one variant, on transcript NM_006158.5",
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 36925,
-   "hash": "sha256:b684114d67bdf32c3e5ecb6e6aeac6be28c4310e6a721bd926b628affb9b8a8a",
+   "bytes": 36946,
+   "hash": "sha256:abe4e510e5cd0a84168b9b9ba16f598c561cc06a0a6ad083c51c70b58819b3a1",
    "rowCount": 40,
    "schema": {
     "fields": [
      {
       "name": "variant_id",
-      "type": "string"
+      "type": "string",
+      "description": "The variant: NEFL plus the DNA change, or the protein change where the DNA change is not known"
      },
      {
       "name": "cdna_as_printed",
-      "type": "string"
+      "type": "string",
+      "description": "DNA change as printed"
      },
      {
       "name": "protein_as_printed",
-      "type": "string"
+      "type": "string",
+      "description": "Protein change as printed"
      },
      {
       "name": "cdna_normalised",
-      "type": "string"
+      "type": "string",
+      "description": "DNA change on NM_006158.5"
      },
      {
       "name": "protein_normalised",
-      "type": "string"
+      "type": "string",
+      "description": "Protein change on NP_006149.2"
      },
      {
       "name": "normalisation_note",
-      "type": "string"
+      "type": "string",
+      "description": "How the normalised change was worked out"
      },
      {
       "name": "consistent",
-      "type": "string"
+      "type": "string",
+      "description": "Whether the printed DNA and protein changes agree"
      },
      {
       "name": "domain",
-      "type": "string"
+      "type": "string",
+      "description": "Region of the protein (head, rod or tail) and codon"
      },
      {
       "name": "genomic_grch38",
-      "type": "string"
+      "type": "string",
+      "description": "Position on genome build GRCh38, from ClinVar"
      },
      {
       "name": "spdi",
-      "type": "string"
+      "type": "string",
+      "description": "The change in SPDI notation, from ClinVar"
      },
      {
       "name": "clinvar_submissions",
-      "type": "string"
+      "type": "string",
+      "description": "Number of submissions in ClinVar"
      },
      {
       "name": "clinvar_ids",
-      "type": "string"
+      "type": "string",
+      "description": "ClinVar record and ClinVar's classification, read on 2026-12-23"
      },
      {
       "name": "lovd",
-      "type": "string"
+      "type": "string",
+      "description": "LOVD link. Not collected yet"
      },
      {
       "name": "gnomad_af",
-      "type": "string"
+      "type": "string",
+      "description": "Population frequency, only where ClinVar shows one"
      },
      {
       "name": "dbsnp",
-      "type": "string"
+      "type": "string",
+      "description": "dbSNP ID"
      },
      {
       "name": "individuals_count",
-      "type": "string"
+      "type": "string",
+      "description": "Rows in individuals.csv that carry it"
      },
      {
       "name": "has_mouse_model",
-      "type": "string"
+      "type": "string",
+      "description": "Published mouse model of this variant"
      },
      {
       "name": "targeted_by",
-      "type": "string"
+      "type": "string",
+      "description": "Published treatment work aimed at this variant"
      },
      {
       "name": "haplotype_coverage_note",
-      "type": "string"
+      "type": "string",
+      "description": "Whether published editing of common nearby variants could cover it"
+     }
+    ]
+   }
+  },
+  {
+   "path": "data/sources.csv",
+   "name": "sources",
+   "description": "One row is one paper, and how much of it was read",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "bytes": 55388,
+   "hash": "sha256:4c99950a940db6e4c60ec7cc271bf44055b171b2842b2ad901b9e3eb19e576fc",
+   "rowCount": 66,
+   "schema": {
+    "fields": [
+     {
+      "name": "source_id",
+      "type": "string",
+      "description": "The paper: its PubMed Central ID, or its PubMed ID where it has none. Links to sources.csv"
+     },
+     {
+      "name": "pmcid",
+      "type": "string",
+      "description": "PubMed Central ID"
+     },
+     {
+      "name": "pmid",
+      "type": "string",
+      "description": "PubMed ID"
+     },
+     {
+      "name": "doi",
+      "type": "string",
+      "description": "DOI"
+     },
+     {
+      "name": "year",
+      "type": "string",
+      "description": "Year of publication"
+     },
+     {
+      "name": "journal",
+      "type": "string",
+      "description": "Journal"
+     },
+     {
+      "name": "first_author",
+      "type": "string",
+      "description": "First author"
+     },
+     {
+      "name": "title",
+      "type": "string",
+      "description": "Title of the paper"
+     },
+     {
+      "name": "design",
+      "type": "string",
+      "description": "Kind of study"
+     },
+     {
+      "name": "individuals_reported",
+      "type": "string",
+      "description": "How many NEFL carriers the paper reports itself"
+     },
+     {
+      "name": "individuals_extracted",
+      "type": "string",
+      "description": "How many of them are in individuals.csv"
+     },
+     {
+      "name": "cohort_only_data",
+      "type": "string",
+      "description": "Results given only for the group, never for one person"
+     },
+     {
+      "name": "full_text_source",
+      "type": "string",
+      "description": "Where the full text came from"
+     },
+     {
+      "name": "supplement",
+      "type": "string",
+      "description": "What was done with the supplementary files"
+     },
+     {
+      "name": "license",
+      "type": "string",
+      "description": "The licence, or the text-mining notice, that allows its use here"
+     },
+     {
+      "name": "screening_decision",
+      "type": "string",
+      "description": "The decision when titles and abstracts were screened"
+     },
+     {
+      "name": "notes",
+      "type": "string",
+      "description": "Anything else a reader needs, including mistakes found in the paper"
+     },
+     {
+      "name": "cohort_country",
+      "type": "string",
+      "description": "Country of the group studied, where the paper gives it only for the group"
      }
     ]
    }
@@ -460,6 +825,7 @@
   {
    "path": "data/models_and_therapies.csv",
    "name": "models_and_therapies",
+   "description": "One row is one published model or treatment approach",
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
@@ -470,59 +836,73 @@
     "fields": [
      {
       "name": "therapy_id",
-      "type": "string"
+      "type": "string",
+      "description": "Key: PubMed ID, variant and approach"
      },
      {
       "name": "variant_id",
-      "type": "string"
+      "type": "string",
+      "description": "The NEFL variant, or NR where the approach is not aimed at one variant"
      },
      {
       "name": "variant_as_printed",
-      "type": "string"
+      "type": "string",
+      "description": "Variant as printed. Mouse numbering can be one higher"
      },
      {
       "name": "approach",
-      "type": "string"
+      "type": "string",
+      "description": "What was done"
      },
      {
       "name": "model_system",
-      "type": "string"
+      "type": "string",
+      "description": "Animal or cell model used"
      },
      {
       "name": "status",
-      "type": "string"
+      "type": "string",
+      "description": "Stage of the work"
      },
      {
       "name": "pmid",
-      "type": "string"
+      "type": "string",
+      "description": "PubMed ID"
      },
      {
       "name": "pmcid",
-      "type": "string"
+      "type": "string",
+      "description": "PubMed Central ID"
      },
      {
       "name": "year",
-      "type": "string"
+      "type": "string",
+      "description": "Year of publication"
      },
      {
       "name": "journal",
-      "type": "string"
+      "type": "string",
+      "description": "Journal"
      },
      {
       "name": "title",
-      "type": "string"
+      "type": "string",
+      "description": "Title of the paper"
      },
      {
       "name": "evidence_source",
-      "type": "string"
+      "type": "string",
+      "description": "Whether the full paper or only its abstract was read"
      },
      {
       "name": "quote",
-      "type": "string"
+      "type": "string",
+      "description": "Words copied from the paper, so the passage can be found"
      },
      {
       "name": "quote_verified",
-      "type": "string"
+      "type": "string",
+      "description": "Whether the quote was matched to its source by script"
      }
     ]
    }
@@ -530,6 +910,7 @@
   {
    "path": "data/duplicates.csv",
    "name": "duplicates",
+   "description": "One row is one judgement on whether two papers describe the same person",
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
@@ -540,35 +921,43 @@
     "fields": [
      {
       "name": "pair",
-      "type": "string"
+      "type": "string",
+      "description": "Number of the comparison"
      },
      {
       "name": "description",
-      "type": "string"
+      "type": "string",
+      "description": "The papers and variant compared"
      },
      {
       "name": "verdict",
-      "type": "string"
+      "type": "string",
+      "description": "same person, different people, or cannot tell"
      },
      {
       "name": "confidence",
-      "type": "string"
+      "type": "string",
+      "description": "How sure the judgement is"
      },
      {
       "name": "agreement",
-      "type": "string"
+      "type": "string",
+      "description": "Whether the judgement was made twice"
      },
      {
       "name": "record_ids",
-      "type": "string"
+      "type": "string",
+      "description": "The rows compared"
      },
      {
       "name": "evidence",
-      "type": "string"
+      "type": "string",
+      "description": "What the papers say"
      },
      {
       "name": "what_would_settle_it",
-      "type": "string"
+      "type": "string",
+      "description": "What information would decide it"
      }
     ]
    }
