@@ -345,7 +345,11 @@ nav summary::after { content: ""; display: inline-block; width: 7px; height: 7px
   .hero .film { grid-area: film; align-self: center; }
   .hero .looking { grid-area: looking; }
 }
-@media (max-width: 999px) { .film { margin-top: 26px; } }
+@media (max-width: 999px) {
+  .film { margin-top: 26px; }
+  .home > .caution { display: block; }
+  .home main > .caution { display: none; }
+}
 @media (max-width: 760px) {
   .hero > .wide { padding-block: 28px 30px; }
   .hero .intro { margin-top: 14px; }
@@ -353,6 +357,7 @@ nav summary::after { content: ""; display: inline-block; width: 7px; height: 7px
   .film-start { order: -1; margin: 0 0 20px; width: 100%; justify-content: center; }
   .nerve { max-width: 290px; }
   .numbers { grid-template-columns: 1fr 1fr; justify-content: stretch; padding-top: 24px; }
+  .numbers li:first-child { grid-column: 1 / -1; }
   .numbers strong { font-size: 38px; }
 }
 @media print { .film { display: none; } .hero { background: none; color: inherit; } .hero a { color: inherit; } }
