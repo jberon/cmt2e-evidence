@@ -127,7 +127,7 @@ def pieces():
 
 # What the data cannot give: the searches, the readings, and what earlier versions said. These come from the records kept while the work was done.
 TOLD = {
-    'README.md': ['Together they describe more than 80 people.'],
+    'README.md': ['Together they describe more than 80 people.', '© 2026 Joshua Beron'],
     'LIMITATIONS.md': ['a wrong detail in 20 of 64 patient groups', 'Together they describe more than 80 people', '(see 13)', '(see 14)'],
     'METHODS.md': [
         'Claude Sonnet 5.6 made', 'Claude Opus, mostly version 5.6,', 'Claude Fable 5.2 made', 'A second, blind screen of 62 records chosen at random made the same decision on all 62.', 'So on 23 December, scripts looked', '2,270 full texts from a wider search of Europe PMC, with 3,480 records', 'the supplementary files of 502 papers that name NEFL',
