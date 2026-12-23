@@ -37,7 +37,8 @@ As a third test, a script looked inside everything of 2026. By 23 December, Euro
 NEFL. Only 46 were on a list here. The script went through the other 1,476, of which 1,412 could be read in full, and found nobody who had been missed.
 
 The largest files and the scanned ones came last: 169 supplementary files of more than 25 MB, and 157 PDF files that are only pictures. A character reader took
-the words out of 138 of those. The other 19 are forms of the journals, such as statements of competing interests. Nobody was found in any of them.
+the words out of 139 of those. Of the other 18, one is a chart and 17 are forms of the journals, such as statements of competing interests. Nobody was
+found in any of them.
 
 The second search turned up 54 papers. [`screening/second-search.csv`](screening/second-search.csv) says how each was found and what became of
 it: 24 are used, 12 belong here but could not be used, 1 gave a frequency, and 17 had nothing to add.
