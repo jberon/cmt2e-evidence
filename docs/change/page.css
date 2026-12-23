@@ -281,7 +281,7 @@ nav summary::after { content: ""; display: inline-block; width: 7px; height: 7px
   nav { order: 3; flex-basis: 100%; }
 }
 
-/* The top of the home page: what it is and the search on the left, the nerve and the video on the right. */
+/* The top of the home page: what it is and the search on the left, the video on the right. */
 .home main { max-width: none; padding: 0 0 64px; }
 .home > .caution { display: none; }
 .hero { background: var(--stain); color: #fff; }
@@ -308,24 +308,20 @@ nav summary::after { content: ""; display: inline-block; width: 7px; height: 7px
 .why-built p { margin: 0 0 12px; font-size: 16px; }
 .why-built .signed { font-weight: 600; }
 
-/* The video: the nerve stands in its place until someone starts it. */
-.film-first { display: grid; justify-items: center; }
-.nerve { width: 100%; max-width: 372px; text-align: center; }
-.nerve svg { display: block; width: 100%; height: auto; }
-.nerve circle { fill: #e6effa; }
-.nerve ellipse { fill: #fff; stroke: var(--deep); transition: stroke .12s; }
-.nerve ellipse:hover { stroke: #e8386a; }
-.nerve p { margin: 8px 0 0; font-size: 15px; max-width: none; }
-.film-start { min-height: 48px; padding: 8px 22px 8px 18px; gap: 12px; margin-top: 14px; border: 0; border-radius: 999px; background: #fff; color: var(--deep); font-size: 17px; font-weight: 650; }
-.film-start::before { content: ""; width: 14px; height: 18px; background: var(--stain); clip-path: polygon(0 0, 100% 50%, 0 100%); }
-.film video { display: block; width: 100%; height: auto; border-radius: 10px; background: var(--deep); }
-.film-notes { font-size: 15.5px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; align-items: baseline; }
+/* The video: a picture from it until someone starts it. */
+.film-start { position: relative; display: block; width: 100%; padding: 0; overflow: hidden; border: 0; border-radius: 12px; box-shadow: 0 12px 40px rgba(8, 28, 62, .35); }
+.film-start img { display: block; width: 100%; height: auto; }
+.film-start span { position: absolute; left: 3.2%; bottom: 6%; display: flex; align-items: center; gap: 11px; padding: 11px 20px 11px 17px; border-radius: 999px; background: var(--stain); color: #fff; font-size: 17px; font-weight: 650; line-height: 1.3; }
+.film-start span::before { content: ""; width: 14px; height: 17px; background: #fff; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.film-start:hover span { background: var(--deep); }
+.film video { display: block; width: 100%; height: auto; border-radius: 12px; background: var(--deep); }
+.film-notes { font-size: 15.5px; display: flex; flex-wrap: wrap; gap: 0 18px; align-items: baseline; }
 .film-notes > * { margin: 8px 0 0; }
 .film:not(.open) .film-version { display: none; }
 .film-notes details[open] { flex-basis: 100%; }
 .film-notes details p { margin: 6px 0 0; }
 @media (min-width: 1000px) {
-  .hero > .wide { grid-template: "said film" auto "looking film" 1fr / minmax(0, 1fr) minmax(380px, 40%); }
+  .hero > .wide { grid-template: "said film" auto "looking film" 1fr / minmax(0, 1fr) minmax(400px, 46%); }
   .hero .film { grid-area: film; align-self: center; }
   .hero .looking { grid-area: looking; }
 }
@@ -338,8 +334,7 @@ nav summary::after { content: ""; display: inline-block; width: 7px; height: 7px
   .hero > .wide { padding-block: 28px 30px; }
   .hero .intro { margin-top: 14px; }
   .hero .big-find { margin-top: 20px; }
-  .film-start { order: -1; margin: 0 0 20px; width: 100%; justify-content: center; }
-  .nerve { max-width: 290px; }
+  .film-start span { padding: 8px 15px 8px 13px; font-size: 15.5px; }
   .numbers { grid-template-columns: 1fr 1fr; justify-content: stretch; padding-top: 24px; }
   .numbers li:first-child { grid-column: 1 / -1; }
   .numbers strong { font-size: 38px; }

@@ -387,7 +387,7 @@ const whyBuilt = () => make('section', { cls: 'why-built', id: 'why', tabindex: 
   make('p', {}, link(D.julia, 'Donate to Team Julia')),
   make('p', { cls: 'soft small' }, 'This is an independent project. Questions or corrections? ', link(MAIL, 'Email me'), ', but please don’t include patient details.'));
 
-// The video about the project, in docs/video/. Nothing of it loads before someone asks for it. Until then the nerve stands there, which nerve.py draws. The captions are part of the picture, so it needs no
+// The video about the project, in docs/video/. Nothing of it but the small first picture loads before someone asks for it. The captions are part of the picture, so it needs no
 // caption track: a track in the page has kept a video from starting on iPhones. The film shows the numbers of one version, so FILMED stays as it is until there is a new film.
 const FILMED = '0.21.0', SPOKEN = [
   'CMT2E is a rare inherited nerve disease. Over time, it weakens the feet, legs and hands.',
@@ -406,8 +406,7 @@ function film() {
     box.classList.add('open'); box.firstChild.replaceWith(video); video.focus();
     video.play()?.catch(() => {}); // if the browser says no, the controls are there
   };
-  const nerve = document.getElementById('figure-nerve').content.cloneNode(true);
-  box.append(make('div', { cls: 'film-first' }, make('div', { cls: 'nerve' }, nerve, make('p', {}, 'Each ring is one person')), make('button', { type: 'button', cls: 'film-start', on: { click: play } }, 'Watch the one-minute video')),
+  box.append(make('button', { type: 'button', cls: 'film-start', 'aria-label': 'Watch the one-minute video', on: { click: play } }, make('img', { src: 'video/first-picture.jpg', alt: '', width: 960, height: 540 }), make('span', {}, 'One-minute video')),
     make('div', { cls: 'film-notes' }, make('p', { cls: 'film-version' }, `The numbers are those of version ${FILMED}.`), make('details', {}, make('summary', {}, 'Read it instead'), SPOKEN.map(words => make('p', {}, words)))));
   return box;
 }

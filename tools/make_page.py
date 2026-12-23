@@ -8,7 +8,6 @@ from common import DOI, JULIA, QUOTES, ROOT, SEARCHED_ON, by_people, coding, cou
 from make_questions import asked
 from make_figures import FIGURES, NARROW, STYLE, cells
 from make_summaries import CLINVAR_READ, KINDS_OF_PICTURE, NERVES, PAGE, PAGES, PROGRAMS, PUBMED, REPO_ONLY, SIGNS, WALK_HEADS, WARNING, about_people, clinvar, judged, nerve_profile, people_here, predicted, rare, review, severity, shown_in, walk_words
-from nerve import nerve
 from make_trees import FIGURES as TREES, names as tree_names, parents, person, trees
 
 REPO = 'https://github.com/jberon/cmt2e-evidence'
@@ -286,8 +285,6 @@ def build():
     font = lambda name: base64.b64encode(part('fonts/' + name, 'rb')).decode()
     views = ''.join(f'<template id="view-{route}">\n{to_html(PAGES[name]())}\n</template>\n' for name, (route, _) in ROUTES.items())
     figures = ''.join(f'<template id="figure-{name}">{draw(page=True)}</template>\n' for name, draw in (FIGURES | TREES).items()) + ''.join(f'<template id="figure-{name}-narrow">{draw(page=True, narrow=True)}</template>\n' for name, draw in NARROW.items())
-    names = papers()
-    figures += f'<template id="figure-nerve">{nerve([(p["id"], p["change"] + ", " + names[p["paper"]]["name"]) for p in people() if p["counted"]])}</template>\n'
     style = part('style.css').replace('__LATIN__', font('atkinson-latin.woff2')).replace('__LATIN_EXT__', font('atkinson-latin-ext.woff2')) + STYLE.replace('system-ui,', 'inherit,system-ui,')
     script = lambda what: json.dumps(what, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     page = part('page.html')
