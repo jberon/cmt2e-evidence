@@ -8,7 +8,8 @@ Read this before you use any number in it.
 2. **Readings that agree can still be wrong.** They all come from models of one company, so a mistake that one tends to make,
    another may make too. The later checks found mistakes that two readings had shared: nerve results left out, "no response" stored
    as if nothing was reported, results for all nerves stored as results for the legs, and a wrong detail in 20 of 64 patient
-   groups. A person would probably find more. [accuracy/README.md](accuracy/README.md) says what was found.
+   groups. The last check, of 4,110 sentences, found 22 wrong, most of them about groups or in notes. A person would probably find more.
+   [accuracy/README.md](accuracy/README.md) says what was found.
 
 3. **It is only part of what has been published, and thin on the older papers.** A 2017 review counted 320 people published up
    to July 2016, in 67 families if each person without affected relatives counts as one. This dataset has 43 people of those
@@ -76,13 +77,13 @@ Read this before you use any number in it.
     from their full texts was then removed, except how many people each one describes.
 
 14. **`analysis.csv` and `phenotypes.csv` involve choices.** They group the papers' wording and give signs standard names, so some
-    detail is lost. An AI made the choices, and they can be corrected in [`tools/maps/`](tools/maps/). 348 of the 1,007 wordings have
+    detail is lost. An AI made the choices, and they can be corrected in [`tools/maps/`](tools/maps/). 199 of the 804 wordings have
     no standard name, because they are normal results, details of a test, or too vague. A sign with no row was not reported, which is
     not the same as absent.
 
 15. **The groups of patients that were tested cannot simply be compared.** They differ in who was sent for testing and in which genes were
-    ruled out first, and some include the same people. A share can be worked out only where `kind_of_count` is `screened`, both
-    numbers are given, and both count the same thing, for example families. Where commoner causes were ruled out first, the share is
+    ruled out first, and some include the same people. A share can be worked out only where `kind_of_count` starts with `screened`,
+    both numbers are given, and both count the same thing, for example families. Where commoner causes were ruled out first, the share is
     higher than among everyone with CMT.
 
 16. **The laboratory studies are a list, not a judgement.** 55 of the 78 entries were read from the abstract alone. Only published work

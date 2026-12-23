@@ -33,8 +33,8 @@
     },
     {
       "type": {
-        "id": "HP:0001284",
-        "label": "Areflexia"
+        "id": "HP:0008997",
+        "label": "Proximal upper limb muscle weakness"
       },
       "evidence": [
         {
@@ -44,15 +44,15 @@
           },
           "reference": {
             "id": "PMID:41906391",
-            "description": "reflexes UL/LL A/A (absent)"
+            "description": "MRC (R/L): arm abduction 4−/4−, arm flexion 4−/4−, wrist extension 2/2, FDI and APB 0/0, hip flexion 4+/4+, knee extension 4+/4, foot dorsiflexion 0/0, foot plantarflexion 0/0"
           }
         }
       ]
     },
     {
       "type": {
-        "id": "HP:0002495",
-        "label": "Impaired vibratory sensation"
+        "id": "HP:0008959",
+        "label": "Distal upper limb muscle weakness"
       },
       "evidence": [
         {
@@ -62,15 +62,15 @@
           },
           "reference": {
             "id": "PMID:41906391",
-            "description": "vibration UL/LL ↓, Wrists/↓, Knees"
+            "description": "MRC (R/L): arm abduction 4−/4−, arm flexion 4−/4−, wrist extension 2/2, FDI and APB 0/0, hip flexion 4+/4+, knee extension 4+/4, foot dorsiflexion 0/0, foot plantarflexion 0/0"
           }
         }
       ]
     },
     {
       "type": {
-        "id": "HP:0003701",
-        "label": "Proximal muscle weakness"
+        "id": "HP:0030237",
+        "label": "Hand muscle weakness"
       },
       "evidence": [
         {
@@ -80,15 +80,15 @@
           },
           "reference": {
             "id": "PMID:41906391",
-            "description": "proximal and distal muscle weakness"
+            "description": "MRC (R/L): arm abduction 4−/4−, arm flexion 4−/4−, wrist extension 2/2, FDI and APB 0/0, hip flexion 4+/4+, knee extension 4+/4, foot dorsiflexion 0/0, foot plantarflexion 0/0"
           }
         }
       ]
     },
     {
       "type": {
-        "id": "HP:0002460",
-        "label": "Distal muscle weakness"
+        "id": "HP:0008994",
+        "label": "Proximal lower limb muscle weakness"
       },
       "evidence": [
         {
@@ -98,7 +98,7 @@
           },
           "reference": {
             "id": "PMID:41906391",
-            "description": "proximal and distal muscle weakness"
+            "description": "MRC (R/L): arm abduction 4−/4−, arm flexion 4−/4−, wrist extension 2/2, FDI and APB 0/0, hip flexion 4+/4+, knee extension 4+/4, foot dorsiflexion 0/0, foot plantarflexion 0/0"
           }
         }
       ]
@@ -116,15 +116,15 @@
           },
           "reference": {
             "id": "PMID:41906391",
-            "description": "bilateral foot drop"
+            "description": "MRC (R/L): arm abduction 4−/4−, arm flexion 4−/4−, wrist extension 2/2, FDI and APB 0/0, hip flexion 4+/4+, knee extension 4+/4, foot dorsiflexion 0/0, foot plantarflexion 0/0"
           }
         }
       ]
     },
     {
       "type": {
-        "id": "HP:0008944",
-        "label": "Distal lower limb amyotrophy"
+        "id": "HP:0009053",
+        "label": "Distal lower limb muscle weakness"
       },
       "evidence": [
         {
@@ -134,7 +134,25 @@
           },
           "reference": {
             "id": "PMID:41906391",
-            "description": "muscle atrophy in lower limbs from thighs distally and upper limbs from forearms distally"
+            "description": "MRC (R/L): arm abduction 4−/4−, arm flexion 4−/4−, wrist extension 2/2, FDI and APB 0/0, hip flexion 4+/4+, knee extension 4+/4, foot dorsiflexion 0/0, foot plantarflexion 0/0"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0001284",
+        "label": "Areflexia"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "reflexes UL/LL A/A (absent)"
           }
         }
       ]
@@ -159,8 +177,8 @@
     },
     {
       "type": {
-        "id": "HP:0030237",
-        "label": "Hand muscle weakness"
+        "id": "HP:0008948",
+        "label": "Proximal upper limb amyotrophy"
       },
       "evidence": [
         {
@@ -170,7 +188,7 @@
           },
           "reference": {
             "id": "PMID:41906391",
-            "description": "FDI and APB (R/L): 0/0"
+            "description": "deltoid wasting with asymmetric scapular winging"
           }
         }
       ]
@@ -249,6 +267,78 @@
     },
     {
       "type": {
+        "id": "HP:0008944",
+        "label": "Distal lower limb amyotrophy"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "muscle atrophy of lower limbs from thighs distally and upper limbs from forearms distally, with deltoid wasting"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0008956",
+        "label": "Proximal lower limb amyotrophy"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "muscle atrophy of lower limbs from thighs distally and upper limbs from forearms distally, with deltoid wasting"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0007149",
+        "label": "Distal upper limb amyotrophy"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "muscle atrophy of lower limbs from thighs distally and upper limbs from forearms distally, with deltoid wasting"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0002495",
+        "label": "Impaired vibratory sensation"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "vibration sense decreased up to knees and wrists"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0001328",
         "label": "Specific learning disability"
       },
@@ -298,7 +388,7 @@
           },
           "reference": {
             "id": "PMID:41906391",
-            "description": "pain or temperature UL/LL Normal/Normal"
+            "description": "Pain or temperature in UL/LL: Normal/Normal"
           }
         }
       ]
@@ -422,7 +512,7 @@
   ],
   "metaData": {
     "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.15.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC13033916-5 (read by AI; no person has checked it)",
+    "createdBy": "CMT2E evidence 0.16.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC13033916-5 (read by AI; no person has checked it)",
     "resources": [
       {
         "id": "hp",

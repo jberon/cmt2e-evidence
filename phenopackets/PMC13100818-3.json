@@ -51,8 +51,8 @@
     },
     {
       "type": {
-        "id": "HP:0001760",
-        "label": "Abnormal foot morphology"
+        "id": "HP:0010862",
+        "label": "Delayed fine motor development"
       },
       "excluded": true,
       "evidence": [
@@ -63,26 +63,7 @@
           },
           "reference": {
             "id": "PMID:42017539",
-            "description": "no muscle atrophy or foot deformities"
-          }
-        }
-      ]
-    },
-    {
-      "type": {
-        "id": "HP:0003202",
-        "label": "Skeletal muscle atrophy"
-      },
-      "excluded": true,
-      "evidence": [
-        {
-          "evidenceCode": {
-            "id": "ECO:0007539",
-            "label": "author statement supported from referenced clinical study used in automatic assertion"
-          },
-          "reference": {
-            "id": "PMID:42017539",
-            "description": "no muscle atrophy or foot deformities"
+            "description": "fine motor development within normal limits"
           }
         }
       ]
@@ -140,6 +121,63 @@
           "reference": {
             "id": "PMID:42017539",
             "description": "muscle strength, pinprick sensibility and vibration perception within normal limits"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0003236",
+        "label": "Elevated circulating creatine kinase activity"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:42017539",
+            "description": "serum CK 133 U/L"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0001760",
+        "label": "Abnormal foot morphology"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:42017539",
+            "description": "no overt muscle atrophy or foot deformities"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0003202",
+        "label": "Skeletal muscle atrophy"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:42017539",
+            "description": "no overt muscle atrophy or foot deformities"
           }
         }
       ]
@@ -287,7 +325,7 @@
   ],
   "metaData": {
     "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.15.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC13100818-3 (read by AI; no person has checked it)",
+    "createdBy": "CMT2E evidence 0.16.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC13100818-3 (read by AI; no person has checked it)",
     "resources": [
       {
         "id": "hp",

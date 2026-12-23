@@ -112,7 +112,10 @@ check('sex, zygosity, proband, affected and verified use the fixed words', [(r['
 FAM = {'de_novo': {'yes', 'assumed', 'from a mosaic parent', 'NR'}, 'segregation': {'yes', 'affected relatives carry it', 'no', 'unclear', 'not tested', 'NR'},
        'shared_ancestor': {'likely', 'no', 'NR'}}
 check('families.csv uses the fixed words', [(r['family_key'], f, r[f]) for r in families for f, allowed in FAM.items() if r[f] not in allowed])
-check('cohorts.csv uses the fixed words', [(r['cohort_id'], r['kind_of_count']) for r in cohorts if r['kind_of_count'] not in {'screened', 'partly screened', 'solved only', 'chosen for NEFL', 'not given'}])
+check('cohorts.csv uses the fixed words', [(r['cohort_id'], r['kind_of_count']) for r in cohorts if r['kind_of_count'] not in {'screened', 'screened unless solved', 'partly screened', 'solved only', 'chosen for NEFL', 'not given'}])
+named = collections.defaultdict(str)
+for c in cohorts: named[c['source_id']] += ' ' + c['nefl_variants']
+check('a paper that has a tested group names there every change that its people carry', [(p['record_id'], p['protein_change']) for p in data('analysis') if p['source_id'] in named and p['protein_change'] != 'NR' and not re.search(r'(?<!\w)' + re.escape(p['protein_change']) + r'(?!\d)', named[p['source_id']])])
 WALK = {'how they walk': {'without an aid', 'with braces', 'with an aid', 'aid not stated', 'wheelchair or bed'}, 'first steps': {'at the age given', 'late, no age given', 'never walked'}, 'braces': {'yes'}, 'foot or ankle surgery': {'yes', 'no'},
         'an aid since': {'support on one side', 'support on both sides', 'electric scooter'}, 'a wheelchair since': {'wheelchair', 'can no longer walk'}}
 check('walking.csv uses the fixed words, with one row at most for each person and fact', [(r['record_id'], r['fact'], r['value']) for r in walking if r['value'] not in WALK.get(r['fact'], ())] + [k for k, n in collections.Counter((r['record_id'], r['fact']) for r in walking).items() if n > 1])
@@ -215,6 +218,15 @@ check('hpo_broader.csv has every sign, and disease_map.csv every name that a pap
     {(p['source_id'], p['phenotype_reported']) for p in people} - {(p['source_id'], p['phenotype_reported']) for p in people for m in read('tools', 'maps', 'disease_map.csv') if m['phenotype_reported'] == p['phenotype_reported'] and m['source_id'] in ('any', p['source_id'])}))
 # In PMC5580821-4 the sense of position is normal and the sense of vibration is not. HPO counts both as proprioception.
 check('nobody lacks a sign and has a more exact form of it', [(who, i) for who, s in signs.items() if who != 'PMC5580821-4' for i in s['absent'] & {b for j in s['present'] for b in broader[j]}])
+# A grade below full strength is weakness, so the person has the term for it. The three plus signs of one scale mean that weakness reaches the upper arm or thigh.
+WEAK = {'arm': 'upper', 'leg': 'lower'}
+UPPER = {'arm abduction', 'arm flexion', 'proximal muscles', 'hip flexion', 'knee extension'}
+label = {r['hpo_id']: r['hpo_label'] for r in read('tools', 'maps', 'hpo_broader.csv')}
+has = {who: {label.get(b, b) for i in s['present'] for b in (i, *broader[i])} for who, s in signs.items()}
+def weak(s):
+    ends = ('Distal', 'Proximal') if s['grade'] == '+++' else ('Proximal',) if s['part'] in UPPER else ('Distal',)
+    return {f'{end} {limb}muscle weakness' for end in ends for limb in (f"{WEAK[s['limb']]} limb ", '')} | ({'Shoulder girdle muscle weakness'} if 'Proximal' in ends and s['limb'] == 'arm' else set())
+check('a muscle grade below full strength comes with the sign for weakness of that part', [(s['record_id'], s['limb'], s['part'], s['grade']) for s in strength if s['grade'] not in ('5', '-') and s['part'] != 'all other muscles' and not weak(s) & has.get(s['record_id'], set())])
 packets, zipped = make_phenopackets.build(), zipfile.ZipFile(os.path.join(ROOT, 'docs', 'phenopackets.zip'))
 for name, held in (('phenopackets/', {os.path.basename(p): open(p, encoding='utf-8').read() for p in glob.glob(os.path.join(ROOT, 'phenopackets', '*.json'))}), ('docs/phenopackets.zip', {os.path.basename(n): zipped.read(n).decode() for n in zipped.namelist()})):
     check(f'{name} is what make_phenopackets.py builds', sorted(n for n in packets.keys() | held.keys() if packets.get(n) != held.get(n)))

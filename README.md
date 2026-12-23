@@ -16,7 +16,7 @@ Or **[download everything as one Excel file](cmt2e-evidence.xlsx)**.
 
 ![Every published person here, by gene change and the age when it began](summaries/figures/people-by-change.svg)
 
-> **Status: version 0.15.0, a pre-release.** AI read the papers. **No person has checked any row against its paper yet**, and
+> **Status: version 0.16.0, a pre-release.** AI read the papers. **No person has checked any row against its paper yet**, and
 > no clinician or geneticist has reviewed the whole. Open the paper before you rely on a value. Corrections are very
 > welcome: [how to report one](CONTRIBUTING.md).
 >
@@ -55,8 +55,8 @@ Around those people:
 - **Much of what a trial would need has hardly been published.** Eight people were examined more than once with results, nine
   had a measured MRI, and three have a printed blood neurofilament value. No study was found that follows a group over time.
 - **NEFL changes are rare among people tested for CMT.** Six countries have a tested group of 150 people or more. In the
-  largest group from each, 1.0% to 2.8% had an NEFL change. Five of those six ruled out commoner causes first, which makes the
-  share look higher. The largest group with nothing ruled out, in Taiwan, had 8 of 427 (1.9%).
+  largest group from each, 1.0% to 2.8% had an NEFL change. Five of those six had left out people with a
+  commoner cause, which makes the share look higher. The largest group that still counts them, in Taiwan, had 8 of 427 (1.9%).
 
 ## Where to start
 
@@ -80,6 +80,7 @@ Around those people:
 |---|---|
 | Who read the papers? | AI models. Every paper with people in it was read twice, separately. Then 93 of the 168 people were read a third time by a stronger model that was not shown the results, and the other 75 were compared with a separate reading or with a copy of the printed tables made by script |
 | Did the readings agree? | They found the same people and the same changes, and no number differed where both had one. They missed some results and gave some the wrong label. Those that were found are fixed, and [listed](accuracy/README.md) |
+| Was the dataset then compared with the papers? | Yes, by AI. A stronger model compared 4,110 sentences made from it with the papers. It called 22 wrong, none of them about a person's gene change, age, signs or test results, and they are corrected. To test it, 175 mistakes had been hidden in the list. It caught 167. [The details](accuracy/README.md) |
 | Is that the same as being right? | No. All the readers are models from one company, so they can share a mistake |
 | Has a person checked it? | Not yet |
 | Can I check it myself? | Yes, and you need no medical knowledge for it. [The checking page](https://jberon.github.io/cmt2e-evidence/#/check) shows one card at a time, opens the paper at the right words, and asks whether the two say the same. There is also [a check by script](#check-it-yourself) |
@@ -134,7 +135,7 @@ python3 tools/check.py
 ```
 
 The first command downloads the papers from the open data of PubMed Central into a folder called `papers/`. It takes a few minutes. The
-second compares 2,112 of the 2,175 quotes with them, letter by letter, and runs every other check. The other 63 quotes come from four papers that
+second compares 2,114 of the 2,177 quotes with them, letter by letter, and runs every other check. The other 63 quotes come from four papers that
 are not in PubMed Central. They are skipped, and the script says where to find those papers.
 
 `sh tools/build.sh` rebuilds every file that is worked out from the others and then runs the same checks. You need Python 3, the package

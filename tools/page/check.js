@@ -20,6 +20,9 @@ function personCard(p) {
   add('gene change', c && `The NEFL change is ${p.change}${same.length ? `, which is the same as ${same.join(' and ')}` : ''}.${dna.also ? ` Older names for it: ${dna.also}.` : ''}`);
   add('age', began(p) && (num(began(p)) !== null ? `The disease began at age ${began(p)}.` : `When the disease began, in the paper’s words: ${began(p)}.`));
   add('age', r.age_at_exam_years && `Age when examined: ${r.age_at_exam_years}.`);
+  add('age', r.age_at_last_followup_years && `Age when last seen: ${r.age_at_last_followup_years}.`);
+  add('age', r.deceased_age && `Age at death: ${r.deceased_age}.`);
+  add('sign', r.first_symptom && `First sign: ${r.first_symptom}.`);
   add('person', a.sex && `This person is ${a.sex}.`);
   add('person', { heterozygous: 'One of the two copies of the gene is changed (heterozygous).', homozygous: 'Both copies of the gene are changed (homozygous).' }[r.zygosity]);
   add('person', r.affected === 'no' && 'This person has no signs of the disease.');
@@ -34,12 +37,13 @@ function personCard(p) {
   for (const [scale, value, visit, k] of D.scores[p.id] || []) add('walking or score', `Score on the ${scale}${visit ? ` (${visit})` : ''}: ${value}.`, from('scores', k));
   for (const [, age, nerve, side, measure, site, segment, value, unit, k] of D.nerves[p.id] || []) {
     const what = { 'motor nerve conduction velocity': 'motor speed (MNCV)', 'sensory nerve conduction velocity': 'sensory speed (SNCV)', CMAP: 'motor response (CMAP)', SNAP: 'sensory response (SNAP)' }[measure] || measure.replace(/^other[:,] /, '');
-    add('nerve test', `${cap([side, nerve].filter(Boolean).join(' '))} nerve, ${what}${[site, segment].filter(Boolean).map(x => ', ' + x).join('')}${age ? `, at age ${age}` : ''}: ${SILENT.test(value) ? 'no response' : value + (unit ? ' ' + unit : '')}.`, from('nerves', k));
+    add('nerve test', `${cap([side, nerve].filter(Boolean).join(' '))} nerve, ${what}${[site, segment].filter(Boolean).map(x => ', ' + x).join('')}${age ? `, at age ${age}` : ''}: ${SILENT.test(value) ? 'no response' : value + (unit && num(value) !== null ? ' ' + unit : '')}.`, from('nerves', k));
   }
   for (const [limb, part, side, grade, , , k] of D.strength[p.id] || []) add('muscle strength', `Strength of the ${limb}, ${part}${side ? `, ${side}` : ''}: ${grade}.`, from('strength', k));
   for (const [site, tissue, , found, , k] of D.biopsies[p.id] || []) add('biopsy or blood', `Biopsy, ${[site, tissue].filter(Boolean).join(' ')}: ${found}.`, from('biopsies', k));
   for (const [test, value, unit, , raised, k] of D.blood[p.id] || []) add('biopsy or blood', `Blood, ${test}: ${[value, unit].filter(Boolean).join(' ') || (raised === 'yes' ? 'raised' : 'normal')}.`, from('blood', k));
-  const silent = [!a.sex && 'this person’s sex', !began(p) && 'the age when the disease began', !r.age_at_exam_years && 'the age when examined', !D.nerves[p.id] && 'nerve test results', !D.walking[p.id] && !r.ambulation && 'any word on walking', !r.hearing_loss && 'any word on hearing'].filter(Boolean);
+  const seen = r.age_at_last_followup_years || r.deceased_age || ['nerves', 'scores', 'walking', 'strength', 'biopsies', 'blood', 'images'].some(t => (D[t] || {})[p.id]); // an age may stand beside any of these
+  const silent = [!a.sex && 'this person’s sex', !began(p) && 'the age when the disease began', !r.age_at_exam_years && !seen && 'the age when examined', !D.nerves[p.id] && 'numbers from nerve tests', !D.walking[p.id] && !r.ambulation && 'any word on walking', !r.hearing_loss && 'any word on hearing'].filter(Boolean);
   if (silent.length) facts.push({ kind: 'something missing', words: `The paper does not give ${silent.length > 1 ? silent.slice(0, -1).join(', ') + ' or ' + silent.at(-1) : silent[0]}.` });
   return { title: `${c ? p.change : 'A person'} in ${source.name}`, about: r.individual_label ? `The paper calls this person “${r.individual_label}”.` : 'The paper gives this person no name or number.', open: 'Open the paper at this person', source, quote: r.quote, at: spots(p.id, 'person'), facts, more: ['person', p.id] };
 }
@@ -53,15 +57,15 @@ function groupCard(g) {
   add(g.country && `Where the people come from: ${g.country}.${g.country_from === 'authors\' addresses' ? ' The paper does not say so. This is where its authors work.' : ''}`);
   add(g.condition && `What they were tested for: ${g.condition}.`);
   add(g.who_was_tested && `Who they were: ${g.who_was_tested}.`);
-  add(g.ruled_out_first && (g.ruled_out_first.startsWith('nothing') ? `Nothing${g.ruled_out_first.slice(7).replace(/^:/, ' was ruled out before this test:') || ' was ruled out before this test'}.` : `Ruled out before this test: ${g.ruled_out_first}.`));
-  add({ screened: 'Everyone counted here was tested for NEFL.', 'solved only': 'Only people with a known genetic cause are counted.', 'chosen for NEFL': 'These people were picked because they have an NEFL change.' }[g.kind_of_count]);
+  add(g.ruled_out_first && (g.ruled_out_first.startsWith('nothing') ? `Nobody was left out of the count for having another cause${g.ruled_out_first.slice(7)}.` : `Ruled out before this test: ${g.ruled_out_first}.`));
+  add({ screened: 'Everyone counted here was tested for NEFL.', 'screened unless solved': 'Everyone counted here was tested for NEFL, except people in whom another cause was found first.', 'solved only': 'Only people with a known genetic cause are counted.', 'chosen for NEFL': 'These people were picked because they have an NEFL change.' }[g.kind_of_count]);
   return { title: `People tested in ${source.name}`, about: 'A group of patients who were tested, and how many of them had an NEFL change.', open: 'Open the paper at this group', source, quote: [g.quote_tested, g.quote_nefl].filter(Boolean).join(' … '), at: [g.tested_place || g.nefl_place], facts, more: ['groups'] };
 }
 
 function studyCard(m) {
-  const facts = [], add = (words, at) => words && facts.push({ kind: 'laboratory study', words, at }), [, review, table] = (m.variant_named_in || '').match(/^(PMC\d+), (Table \d+)/) || [];
+  const facts = [], add = (words, at) => words && facts.push({ kind: 'laboratory study', words, at }), [, review, table] = (m.variant_named_in || '').match(/^(PMC\d+)(?:, (Table \d+))?: /) || [];
   add(m.change !== 'NR' ? `The study is about the NEFL change ${m.change}${!review && m.variant_as_printed && m.variant_as_printed !== m.change ? `, which the paper prints as ${m.variant_as_printed}` : ''}.` : `The study is not about one change that people carry. It used: ${m.variant_as_printed}.`,
-    review && [[`${table} of the review ${review}, because the abstract does not name the change`, `https://pmc.ncbi.nlm.nih.gov/articles/${review}/`]]);
+    review && [[`${table ? `${table} of the review` : 'The full text of'} ${review}, because the abstract does not name the change`, `https://pmc.ncbi.nlm.nih.gov/articles/${review}/`]]);
   add(`What was studied: ${m.model}.`);
   add(`Kind of study: ${m.study_kind}.`);
   add(m.intervention_tested === 'none' ? 'Nothing was tested to undo the effect of the change.' : `What was tested to undo the effect of the change: ${m.intervention_tested}.`);

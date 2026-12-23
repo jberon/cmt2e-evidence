@@ -11,10 +11,10 @@ from common import counted, data, diseases, number, plain, read, write
 
 # A sign counts as present if any of its terms is present, and as absent only if a term is absent and none is present.
 SIGNS = {
-    'hearing_loss': ('Hearing impairment', 'Sensorineural hearing impairment', 'Bilateral sensorineural hearing impairment'),
+    'hearing_loss': ('Hearing impairment', 'Sensorineural hearing impairment', 'Bilateral sensorineural hearing impairment', 'High-frequency sensorineural hearing impairment'),
     'pes_cavus': ('Pes cavus',),
     'scoliosis': ('Scoliosis', 'Kyphoscoliosis'),
-    'tremor': ('Tremor', 'Hand tremor', 'Head tremor'),
+    'tremor': ('Tremor', 'Hand tremor', 'Head tremor', 'Vocal tremor'),
     'ataxia': ('Ataxia', 'Gait ataxia', 'Limb ataxia', 'Sensory ataxia', 'Truncal ataxia'),
     'romberg_sign': ('Positive Romberg sign',),
     'pyramidal_signs': ('Babinski sign', 'Lower limb spasticity', 'Upper motor neuron dysfunction', 'Abnormal pyramidal sign'),
@@ -22,7 +22,14 @@ SIGNS = {
     'motor_delay': ('Motor delay', 'Delayed gross motor development', 'Delayed ability to walk', 'Inability to walk'),
     'loss_of_ambulation': ('Loss of ambulation', 'Inability to walk'),
     'facial_weakness': ('Weakness of facial musculature',),
+    'vibration_sense_reduced': ('Impaired vibratory sensation',),
 }
+# Tendon reflexes in the legs: absent, reduced and brisk. What is said of the knee or ankle itself counts first, then of the legs, then of the whole body.
+REFLEXES = {
+    'knee_reflexes': ('Absent patellar reflexes', 'Decreased patellar reflex', 'Hyperactive patellar reflex'),
+    'ankle_reflexes': ('Absent Achilles reflex', 'Decreased Achilles reflex', 'Hyperactive Achilles reflex'),
+}
+ELSEWHERE = ('Areflexia of lower limbs', 'Hyporeflexia of lower limbs', 'Lower limb hyperreflexia'), ('Areflexia', 'Hyporeflexia', 'Hyperreflexia')
 # What a paper says of the cerebellum, of the kind of ataxia and of scans of the brain. The standard terms do not keep these
 # apart, so maps/central_signs.csv says what each wording means. A wording that this finds and the map does not have stops the script.
 CENTRAL = re.compile(r'cerebell|brain|neuro-?imaging|white matter|small vessel|(sensory|sensitive|peripheral) ataxia|atax.*neuropathy', re.I)
@@ -70,6 +77,15 @@ def nerve_result(results):
     if all(e['value'] == 'normal' for e in results): return 'normal'
     numbers = [number(e['value_number']) for e in results]
     return plain(statistics.mean(numbers)) if None not in numbers else 'in words or a range'
+
+
+def reflex(here, signs):
+    """absent, reduced, brisk or normal. Where the two sides differ, the weaker one decides."""
+    for terms in (here, *ELSEWHERE):
+        for term, word in zip(terms, ('absent', 'reduced', 'brisk')):
+            if 'present' in signs(term): return word
+        if all('absent' in signs(term) for term in terms[:2]): return 'normal'
+    return 'NR'
 
 
 def build():
@@ -156,6 +172,7 @@ def build():
         for sign, terms in SIGNS.items():
             seen = {s for t in terms for s in signs[i, t]}
             row[sign] = 'yes' if 'present' in seen else 'conflicting' if 'conflicting' in seen else 'no' if 'absent' in seen else 'NR'
+        for column, terms in REFLEXES.items(): row[column] = reflex(terms, lambda term: signs[i, term])
         scan = told(i, 'brain_mri')
         rows.append(row | {'sensory_ataxia': told(i, 'sensory_ataxia'), 'cerebellar_signs': told(i, 'cerebellar_signs'), 'brain_mri': scan,
                            'cerebellar_atrophy': 'NR' if scan in ('NR', 'not done') else 'yes' if 'cerebellar atrophy' in scan else 'no'})

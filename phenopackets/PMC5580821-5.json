@@ -15,8 +15,62 @@
   "phenotypicFeatures": [
     {
       "type": {
+        "id": "HP:0009130",
+        "label": "Hand muscle atrophy"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:28501821",
+            "description": "muscle atrophy UL hands, LL distal"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0008944",
+        "label": "Distal lower limb amyotrophy"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:28501821",
+            "description": "muscle atrophy UL hands, LL distal"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0030237",
         "label": "Hand muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:28501821",
+            "description": "muscle weakness UL hands 4–5"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0008959",
+        "label": "Distal upper limb muscle weakness"
       },
       "evidence": [
         {
@@ -177,8 +231,8 @@
     },
     {
       "type": {
-        "id": "HP:0009130",
-        "label": "Hand muscle atrophy"
+        "id": "HP:0012645",
+        "label": "Enlarged peripheral nerve"
       },
       "evidence": [
         {
@@ -188,25 +242,7 @@
           },
           "reference": {
             "id": "PMID:28501821",
-            "description": "hand muscle atrophy"
-          }
-        }
-      ]
-    },
-    {
-      "type": {
-        "id": "HP:0008944",
-        "label": "Distal lower limb amyotrophy"
-      },
-      "evidence": [
-        {
-          "evidenceCode": {
-            "id": "ECO:0007539",
-            "label": "author statement supported from referenced clinical study used in automatic assertion"
-          },
-          "reference": {
-            "id": "PMID:28501821",
-            "description": "distal lower limb atrophy"
+            "description": "thickened ulnar nerves"
           }
         }
       ]
@@ -300,7 +336,7 @@
           },
           "reference": {
             "id": "PMID:28501821",
-            "description": "brain MRI normal"
+            "description": "brain and spinal cord MRI normal"
           }
         }
       ]
@@ -410,7 +446,7 @@
   ],
   "metaData": {
     "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.15.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC5580821-5 (read by AI; no person has checked it)",
+    "createdBy": "CMT2E evidence 0.16.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC5580821-5 (read by AI; no person has checked it)",
     "resources": [
       {
         "id": "hp",

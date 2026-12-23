@@ -177,6 +177,42 @@
     },
     {
       "type": {
+        "id": "HP:0003552",
+        "label": "Muscle stiffness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:38578900",
+            "description": "muscle cramps and stiffness"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0003546",
+        "label": "Exercise intolerance"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:38578900",
+            "description": "reduced endurance"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0001288",
         "label": "Gait disturbance"
       },
@@ -195,8 +231,8 @@
     },
     {
       "type": {
-        "id": "HP:0001270",
-        "label": "Motor delay"
+        "id": "HP:0006844",
+        "label": "Absent patellar reflexes"
       },
       "excluded": true,
       "evidence": [
@@ -207,7 +243,45 @@
           },
           "reference": {
             "id": "PMID:38578900",
-            "description": "motor milestones achieved in time"
+            "description": "normal patellar tendon reflex"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0011808",
+        "label": "Decreased patellar reflex"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:38578900",
+            "description": "normal patellar tendon reflex"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0007083",
+        "label": "Hyperactive patellar reflex"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:38578900",
+            "description": "normal patellar tendon reflex"
           }
         }
       ]
@@ -227,6 +301,25 @@
           "reference": {
             "id": "PMID:38578900",
             "description": "brain and spine MRI normal"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0001270",
+        "label": "Motor delay"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:38578900",
+            "description": "motor milestones achieved in time"
           }
         }
       ]
@@ -327,7 +420,7 @@
   ],
   "metaData": {
     "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.15.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC11091643-1 (read by AI; no person has checked it)",
+    "createdBy": "CMT2E evidence 0.16.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC11091643-1 (read by AI; no person has checked it)",
     "resources": [
       {
         "id": "hp",

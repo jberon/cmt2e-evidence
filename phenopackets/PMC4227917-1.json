@@ -15,24 +15,6 @@
   "phenotypicFeatures": [
     {
       "type": {
-        "id": "HP:0001270",
-        "label": "Motor delay"
-      },
-      "evidence": [
-        {
-          "evidenceCode": {
-            "id": "ECO:0007539",
-            "label": "author statement supported from referenced clinical study used in automatic assertion"
-          },
-          "reference": {
-            "id": "PMID:25264603",
-            "description": "mild delay in motor milestones"
-          }
-        }
-      ]
-    },
-    {
-      "type": {
         "id": "HP:0000508",
         "label": "Ptosis"
       },
@@ -105,8 +87,44 @@
     },
     {
       "type": {
-        "id": "HP:0001371",
-        "label": "Flexion contracture"
+        "id": "HP:0009053",
+        "label": "Distal lower limb muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:25264603",
+            "description": "footdrop in early childhood"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0034671",
+        "label": "Knee contracture"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:25264603",
+            "description": "contractures of knees and ankles"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0034677",
+        "label": "Ankle contracture"
       },
       "evidence": [
         {
@@ -159,6 +177,42 @@
     },
     {
       "type": {
+        "id": "HP:0002795",
+        "label": "Abnormal respiratory system physiology"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:25264603",
+            "description": "respiratory status affected, nighttime bilevel positive airway pressure late in life"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0001765",
+        "label": "Hammertoe"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:25264603",
+            "description": "hammertoe surgery"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0003798",
         "label": "Nemaline bodies"
       },
@@ -195,8 +249,44 @@
     },
     {
       "type": {
+        "id": "HP:0003547",
+        "label": "Shoulder girdle muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:25264603",
+            "description": "facial and body muscle weakness especially shoulders and distal lower extremities"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0009046",
         "label": "Difficulty running"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:25264603",
+            "description": "mild delayed motor milestones, slow runner, delayed speech"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0001270",
+        "label": "Motor delay"
       },
       "evidence": [
         {
@@ -268,6 +358,25 @@
     },
     {
       "type": {
+        "id": "HP:0012046",
+        "label": "Areflexia of upper limbs"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:25264603",
+            "description": "deep tendon reflexes present in upper limbs and absent in lower limbs"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0003236",
         "label": "Elevated circulating creatine kinase activity"
       },
@@ -281,6 +390,44 @@
           "reference": {
             "id": "PMID:25264603",
             "description": "serum creatine kinase within normal limits"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0008872",
+        "label": "Feeding difficulties in infancy"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:25264603",
+            "description": "hypotonia since early infancy without feeding or respiratory difficulties"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0002803",
+        "label": "Congenital contracture"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:25264603",
+            "description": "no contractures at birth, developed over time"
           }
         }
       ]
@@ -367,7 +514,7 @@
   ],
   "metaData": {
     "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.15.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC4227917-1 (read by AI; no person has checked it)",
+    "createdBy": "CMT2E evidence 0.16.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC4227917-1 (read by AI; no person has checked it)",
     "resources": [
       {
         "id": "hp",

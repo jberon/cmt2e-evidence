@@ -220,13 +220,13 @@ def interval(k, n):
 
 
 def screened():
-    """Groups of patients with CMT where everyone counted was tested for NEFL, so the share means something. Largest first."""
+    """Groups of patients with CMT where everyone counted was tested for NEFL or had another cause found first, so the share means something. Largest first."""
     paper = {s['source_id']: f"{s['first_author']} {s['year']}" for s in data('sources')} | {r['id']: f"{r['first_author']} {r['year']}" for r in read('screening', 'not-included.csv')}
-    rows = [c | {'paper': paper[c['source_id']]} for c in data('cohorts') if c['kind_of_count'] == 'screened' and c['condition'].startswith('CMT') and number(c['n_nefl']) is not None and number(c['n_tested']) is not None and c['n_nefl_unit'] == c['n_tested_unit']]
+    rows = [c | {'paper': paper[c['source_id']]} for c in data('cohorts') if c['kind_of_count'].startswith('screened') and c['condition'].startswith('CMT') and number(c['n_nefl']) is not None and number(c['n_tested']) is not None and c['n_nefl_unit'] == c['n_tested_unit']]
     return sorted(rows, key=lambda c: -int(c['n_tested']))
 
 
-RULED_OUT = {'nothing': 'Tested without ruling out other causes first', 'commoner causes': 'Tested after commoner causes were ruled out', 'not said': 'Not said whether other causes were ruled out first'}
+RULED_OUT = {'nothing': 'People with a commoner cause are in the count', 'commoner causes': 'Commoner causes were ruled out before counting', 'not said': 'Not said whether commoner causes were ruled out'}
 
 
 def ruled_out(c):

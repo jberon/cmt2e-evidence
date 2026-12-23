@@ -51,8 +51,8 @@
     },
     {
       "type": {
-        "id": "HP:0001765",
-        "label": "Hammertoe"
+        "id": "HP:0034397",
+        "label": "Claw toe deformity"
       },
       "evidence": [
         {
@@ -125,6 +125,24 @@
       "type": {
         "id": "HP:0009027",
         "label": "Foot dorsiflexor weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41315541",
+            "description": "bilateral foot drop"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0009053",
+        "label": "Distal lower limb muscle weakness"
       },
       "evidence": [
         {
@@ -289,7 +307,7 @@
   ],
   "metaData": {
     "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.15.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC12663307-1 (read by AI; no person has checked it)",
+    "createdBy": "CMT2E evidence 0.16.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC12663307-1 (read by AI; no person has checked it)",
     "resources": [
       {
         "id": "hp",

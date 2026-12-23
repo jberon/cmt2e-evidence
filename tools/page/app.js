@@ -92,7 +92,7 @@ for (const [id, s] of Object.entries(D.papers)) enter('Paper', s.name, s.title, 
 for (const [pmid, [m]] of group(D.models, m => m.pmid)) enter('Laboratory study', `${m.first_author} ${m.year}`, m.title, `#/models?find=${encodeURIComponent(`${m.first_author} ${m.year}`)}`, [`${m.first_author} ${m.year}`, pmid, m.title], 3);
 for (const [name, n] of COUNTRIES) enter('Country', name, many(n, 'person', 'people'), `#/people?country=${encodeURIComponent(name)}`, [name, ...(OTHER_NAMES[name] || [])], 60 + n);
 for (const [name, n] of Object.entries(D.tested)) enter('Patient group', name, many(n, 'group of patients', 'groups of patients'), `#/groups?find=${encodeURIComponent(name)}`, [name, ...(OTHER_NAMES[name] || [])], 50 + n);
-const ALSO = { hearing_loss: ['deafness'], pes_cavus: ['pes cavus', 'high arched feet'], motor_delay: ['delayed walking', 'delayed milestones'], pyramidal_signs: ['spasticity', 'upper motor neuron signs'], loss_of_ambulation: ['wheelchair'], cognitive_or_learning_problem: ['intellectual disability', 'learning difficulty'], ataxia: ['unsteady gait'], cerebellar_signs: ['cerebellar ataxia', 'cerebellum'], romberg_sign: ['Romberg sign'] };
+const ALSO = { hearing_loss: ['deafness'], pes_cavus: ['pes cavus', 'high arched feet'], motor_delay: ['delayed walking', 'delayed milestones'], pyramidal_signs: ['spasticity', 'upper motor neuron signs'], loss_of_ambulation: ['wheelchair'], cognitive_or_learning_problem: ['intellectual disability', 'learning difficulty'], ataxia: ['unsteady gait'], cerebellar_signs: ['cerebellar ataxia', 'cerebellum'], romberg_sign: ['Romberg sign'], vibration_sense_reduced: ['vibration sense', 'vibratory sensation', 'loss of feeling'] };
 for (const [key, name] of D.mainSigns) { const n = COUNTED.filter(p => hasSign(p, key)).length; enter('Sign', name, `${many(n, 'person', 'people')}, however the paper words it`, `#/people?sign=${key}`, [name, key, ...(ALSO[key] || [])], 100 + n); }
 const DISEASES = listOf(p => [p.analysis.disease].filter(Boolean));
 for (const [name, n] of DISEASES) enter('Disease', name, `the closest standard name for ${many(n, 'person', 'people')}`, `#/people?disease=${encodeURIComponent(name)}`, [name, ...(/spastic/.test(name) ? ['HSP'] : [])], 60 + n);
@@ -108,6 +108,7 @@ const TOPICS = [
   ['Blood tests', 'neurofilament light and creatine kinase', '#/measures', ['neurofilament light in blood', 'NfL', 'serum', 'plasma', 'creatine kinase', 'CK', 'biomarker']],
   ['MRI of the legs', 'muscle fat and nerve size', '#/people?has=imaging', ['muscle MRI', 'fat fraction']], ['MRI of the brain', `what it showed, in ${many(COUNTED.filter(p => p.analysis.brain_mri && p.analysis.brain_mri !== 'not done').length, 'person', 'people')}`, '#/phenotypes', ['brain MRI', 'cerebellar atrophy', 'white matter']],
   ['Walking', 'aids, braces, wheelchair and first steps, by age', '#/measures?at=walking', ['gait', 'ambulation', 'ambulatory', 'wheelchair', 'braces', 'orthoses', 'orthotics', 'ankle foot orthosis', 'AFO', 'walking aid', 'cane', 'crutches', 'walker', 'foot surgery']], ['People with walking described', 'one row each', '#/people?has=walking'],
+  ['Reflexes in the legs', 'knee and ankle: absent, reduced, normal or brisk', '#/phenotypes', ['tendon reflexes', 'knee jerk', 'ankle jerk', 'areflexia', 'hyperreflexia']],
   ['Muscle strength', 'MRC grades', '#/people?has=strength'], ['Biopsy', 'nerve and muscle', '#/people?has=biopsies', ['sural nerve biopsy', 'muscle biopsy', 'onion bulbs']],
   ['Laboratory studies', 'mice, patient cells and the altered protein', '#/models', ['mouse models', 'animal model', 'knock-in mouse', 'iPSC', 'stem cells', 'motor neurons', 'treatment', 'therapy', 'gene editing', 'CRISPR', 'antisense', 'gene therapy']],
   ['How common NEFL changes are', 'among people tested for CMT', '#/groups', ['prevalence', 'frequency', 'epidemiology', 'cohorts', 'yield']],
@@ -455,11 +456,14 @@ function signTables(list) {
   const main = [...D.mainSigns.map(([k, name]) => [name, count(k, v => v === 'yes'), count(k, v => v === 'no')]),
     ...[['distal_arm_weakness', 'Weak hands, by muscle grade'], ['distal_leg_weakness', 'Weak feet or ankles, by muscle grade']].map(([k, name]) => [name, count(k, v => v !== 'none' && v !== 'conflicting'), count(k, v => v === 'none')])]
     .filter(r => r[1] || r[2]).sort((a, b) => b[1] - a[1] || b[2] - a[2]);
+  const reflexes = [['knee_reflexes', 'Knee reflexes'], ['ankle_reflexes', 'Ankle reflexes']].map(([k, name]) => [name, ['absent', 'reduced', 'normal', 'brisk'].map(w => [w, count(k, v => v === w)]).filter(r => r[1])])
+    .filter(r => r[1].length).map(([name, found]) => `${name}: ${found.map(([w, n]) => `${w} in ${n}`).join(', ')}.`);
   const terms = new Map();
   for (const p of list) for (const [id, label, status] of D.signs[p.id] || []) { const t = terms.get(id) || { id, label, present: new Set(), absent: new Set() }; if (t[status]) t[status].add(p.id); terms.set(id, t); }
   const all = [...terms.values()].filter(t => t.present.size || t.absent.size).sort((a, b) => b.present.size - a.present.size || b.absent.size - a.absent.size);
   if (!main.length && !all.length) return null;
   return [main.length ? grid([['Sign', r => r[0]], ['Has it', r => r[1], { n: true }], ['Said not to', r => r[2], { n: true }], ['Paper silent', r => list.length - r[1] - r[2], { n: true }]], main, { bare: true }) : null,
+    reflexes.length ? make('p', {}, reflexes.join(' ')) : null,
     all.length ? make('details', { open: !main.length }, make('summary', {}, `Every sign in standard terms (${all.length}, Human Phenotype Ontology)`), make('p', { cls: 'soft small' }, 'As the papers word them, so one person can stand under a broad term and a narrow one.'),
       grid([['Term', t => t.label], ['Number', t => make('a', { href: `https://hpo.jax.org/browse/term/${t.id}` }, t.id)], ['Has it', t => t.present.size, { n: true }], ['Said not to', t => t.absent.size, { n: true }]], all, { bare: true })) : null];
 }

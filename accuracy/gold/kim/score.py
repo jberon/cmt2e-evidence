@@ -25,7 +25,7 @@ for r in rd(H, 'PMC8830812-table2.csv'):
     for label, column in (('distal weakness of arm', 'arm'), ('distal weakness of leg', 'leg'), ('muscle atrophy', 'atrophy'),
                           ('sensory loss', 'sensory'), ('knee/ankle jerks', 'jerks'), ('pes cavus', 'pes_cavus'), ('other findings:', 'other')):
         held = [x[len(label):].strip() for x in f if x.lower().startswith(label)]
-        cmp(r['patient'], label, r[column], held[0] if held else 'missing')
+        cmp(r['patient'], label, r[column], held[0] if held else '—' if column == 'other' else 'missing')   # a dash there means no other findings, and the data then has no entry
 for r in rd(H, 'PMC8830812-table3.csv'):
     p = people[r['patient']]
     for column in r:

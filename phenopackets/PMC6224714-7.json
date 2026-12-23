@@ -64,6 +64,25 @@
     },
     {
       "type": {
+        "id": "HP:0001284",
+        "label": "Areflexia"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:30373780",
+            "description": "deep tendon reflexes present"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0003474",
         "label": "Somatic sensory dysfunction"
       },
@@ -163,7 +182,7 @@
   ],
   "metaData": {
     "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.15.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC6224714-7 (read by AI; no person has checked it)",
+    "createdBy": "CMT2E evidence 0.16.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC6224714-7 (read by AI; no person has checked it)",
     "resources": [
       {
         "id": "hp",

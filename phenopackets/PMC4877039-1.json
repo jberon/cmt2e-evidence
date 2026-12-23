@@ -120,8 +120,8 @@
     },
     {
       "type": {
-        "id": "HP:0002460",
-        "label": "Distal muscle weakness"
+        "id": "HP:0001765",
+        "label": "Hammertoe"
       },
       "evidence": [
         {
@@ -131,7 +131,7 @@
           },
           "reference": {
             "id": "PMID:27206872",
-            "description": "MRC strength 0–2 distal and 3–4 proximal"
+            "description": "flat feet with hammer toes"
           }
         }
       ]
@@ -174,8 +174,8 @@
     },
     {
       "type": {
-        "id": "HP:0031936",
-        "label": "Delayed ability to walk"
+        "id": "HP:0002460",
+        "label": "Distal muscle weakness"
       },
       "evidence": [
         {
@@ -185,7 +185,25 @@
           },
           "reference": {
             "id": "PMID:27206872",
-            "description": "did not start walking until age 3 years"
+            "description": "muscle strength 0–2 (MRC) distal and 3–4 proximal"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0003701",
+        "label": "Proximal muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:27206872",
+            "description": "muscle strength 0–2 (MRC) distal and 3–4 proximal"
           }
         }
       ]
@@ -222,6 +240,24 @@
           "reference": {
             "id": "PMID:27206872",
             "description": "severe cerebellar and spinal cord atrophy on brain MRI"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0031936",
+        "label": "Delayed ability to walk"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:27206872",
+            "description": "did not start walking until the age of 3 years"
           }
         }
       ]
@@ -354,7 +390,7 @@
   ],
   "metaData": {
     "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.15.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC4877039-1 (read by AI; no person has checked it)",
+    "createdBy": "CMT2E evidence 0.16.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC4877039-1 (read by AI; no person has checked it)",
     "resources": [
       {
         "id": "hp",

@@ -145,7 +145,7 @@ def variants():
 # ---------------------------------------------------------------- PHENOTYPES
 SIGNS = [('pes_cavus', 'High arches'), ('ataxia', 'Ataxia of any kind'), ('hearing_loss', 'Hearing loss'), ('motor_delay', 'Late motor milestones'), ('tremor', 'Tremor'), ('pyramidal_signs', 'Pyramidal signs'), ('scoliosis', 'Scoliosis'),
          ('facial_weakness', 'Facial weakness'), ('cognitive_or_learning_problem', 'Cognitive or learning problem'), ('loss_of_ambulation', 'Can no longer walk, or never could'), ('romberg_sign', 'Positive Romberg test'),
-         ('sensory_ataxia', 'Sensory ataxia'), ('cerebellar_signs', 'Cerebellar signs'), ('cerebellar_atrophy', 'Cerebellar atrophy on MRI')]
+         ('sensory_ataxia', 'Sensory ataxia'), ('cerebellar_signs', 'Cerebellar signs'), ('cerebellar_atrophy', 'Cerebellar atrophy on MRI'), ('vibration_sense_reduced', 'Reduced sense of vibration')]
 NERVES = [('median_motor_velocity_m_s', 'Median nerve, motor speed, m/s'), ('median_cmap_mv', 'Median nerve, motor response, mV'), ('ulnar_motor_velocity_m_s', 'Ulnar nerve, motor speed, m/s'), ('ulnar_cmap_mv', 'Ulnar nerve, motor response, mV'),
           ('peroneal_cmap_mv', 'Peroneal nerve, motor response, mV'), ('sural_snap_uv', 'Sural nerve, sensory response, µV')]
 
@@ -237,7 +237,7 @@ def phenotypes():
     say = {'yes': 'with signs', 'no': 'without signs', 'NR': 'not said whether they have signs'}
     lines = [f"- {star(ps[0]['protein_change'])}, {link(ps[0]['source_id'], ps[0]['paper'])}: " + ', '.join(f'{n} {say[a]}' for a, n in collections.Counter(p['affected'] for p in ps).items()) for ps in cells(one, 'family_key').values()]
     out += ['', 'One changed copy that cuts the protein short, by family. In two of them the carriers are parents of children with two changed copies. The third has muscle weakness from birth, with signs of both muscle and nerve disease.', ''] + lines + ['',
-            '## Signs beyond weakness and numbness', '',
+            '## Signs besides weakness', '',
             f'How many of the {len(people)} people have each sign, how many are said not to, and how many papers are silent. **Silence is not a no.**', '']
     rows = []
     for column, sign in SIGNS:
@@ -250,7 +250,13 @@ def phenotypes():
     out += ['', f'**Ataxia means different things in different papers.** Unsteadiness can come from lost feeling in the feet or from the cerebellum. Of the {len(unsteady)} people with ataxia, '
             f'{sum(p["sensory_ataxia"] == "yes" for p in unsteady)} are said to have the sensory kind and {sum(p["cerebellar_signs"] == "yes" for p in unsteady)} to have cerebellar signs. For {len(open_)} the paper does not say which it is.', '',
             f'A result of a brain MRI is reported for {sum(scans.values())} people: ' + ', '.join(f'{k} in {n}' for k, n in scans.most_common()) + '.', '',
-            'Every sign in standard terms (Human Phenotype Ontology) is in [`data/phenotypes.csv`](../data/phenotypes.csv).', '', '## How the columns are worked out', '',
+            'Every sign in standard terms (Human Phenotype Ontology) is in [`data/phenotypes.csv`](../data/phenotypes.csv).', '', '## Reflexes in the legs', '',
+            'Brisk reflexes point to the pathways in the brain and spinal cord, and lost ones to the nerves.', '']
+    words = ('absent', 'reduced', 'normal', 'brisk'); spastic = ('T88P', 'D99A'); told = [p for p in people if p['knee_reflexes'] != 'NR' or p['ankle_reflexes'] != 'NR']
+    many = lambda ps, column: [sum(p[column] == w for p in ps) or '—' for w in words]
+    out += table(['Change', 'People'] + [f'{joint}: {w}' for joint in ('Knee', 'Ankle') for w in words], [[name, len(ps)] + many(ps, 'knee_reflexes') + many(ps, 'ankle_reflexes') for name, ps in
+                 [(f"[{star(c)}]({PAGE}#/change/{quote(c)})", [p for p in told if p['protein_change'] == c]) for c in spastic] + [('All others', [p for p in told if p['protein_change'] not in spastic])]], ('People',) + tuple(f'{joint}: {w}' for joint in ('Knee', 'Ankle') for w in words))
+    out += ['', '## How the columns are worked out', '',
             '- **Age when it began** uses ages printed as numbers. Ages given in words, such as "infancy" or "second decade", are counted beside them. The chart shows them as bars where they can be put in years.',
             '- **Nerve results** for a person all come from one examination, the one with the most results. Speeds from children under 5 are left out, because nerves are still speeding up at that age.',
             '- **No response** means that every side tested gave none.',
@@ -301,7 +307,7 @@ def curation():
 # ---------------------------------------------------------------- COHORTS
 def largest_groups():
     """The largest group with CMT in each country, because papers from one country often hold some of the same patients; those of them with
-    150 people or more, and the share in each; and the largest group that was tested without ruling anything out first."""
+    150 people or more, and the share in each; and the largest group that still counts people with a commoner cause."""
     first = {}
     for c in screened():
         if c['country'] != 'several countries': first.setdefault(c['country'], c)
@@ -324,19 +330,19 @@ def cohorts():
 
     def share(c):
         """For a group outside the comparison: the share, or what it is at least where not everyone was tested for NEFL."""
-        if c['kind_of_count'] not in ('screened', 'partly screened') or None in (number(c['n_tested']), number(c['n_nefl'])) or c['n_tested_unit'] != c['n_nefl_unit']: return '—'
+        if not c['kind_of_count'].startswith(('screened', 'partly screened')) or None in (number(c['n_tested']), number(c['n_nefl'])) or c['n_tested_unit'] != c['n_nefl_unit']: return '—'
         part = 100 * int(c['n_nefl']) / int(c['n_tested'])
-        if c['kind_of_count'] == 'screened': return f'{part:.1f}%' if part >= .1 or not part else f'{part:.2f}%'
+        if c['kind_of_count'].startswith('screened'): return f'{part:.1f}%' if part >= .1 or not part else f'{part:.2f}%'
         return f'at least {part:.1f}%' if part else '—'
     main, large, shares, open_ = largest_groups()
     more = [c for c in shown if c not in main]
     out = ['# Where people with NEFL changes have been found', '',
            f'{len(C)} groups of patients from {len({c["source_id"] for c in C})} papers: who was tested, how, and how many had an NEFL change. It can help to judge how many people a study could reach, and where.', '',
            WARNING, '', '## How common NEFL changes are among people tested for CMT', '',
-           f'In {len(shown)} groups everyone counted was tested for NEFL, so a share can be worked out. {sum(ruled_out(c) == "commoner causes" for c in shown)} of them first ruled out commoner causes, most often an extra copy of the PMP22 gene. '
+           f'In {len(shown)} groups everyone counted was tested for NEFL, or had another cause found first, so a share can be worked out. {sum(ruled_out(c) == "commoner causes" for c in shown)} of them left out people with a commoner cause, most often an extra copy of the PMP22 gene. '
            'That makes NEFL look more common than it is among everyone with CMT, so the chart keeps the two kinds apart.', '',
-           f'- **Largest group in each country:** in the {len(large)} with 150 people or more, {min(shares):.1f}% to {max(shares):.1f}% had a change that the authors blame for the disease. {sum(ruled_out(c) == "commoner causes" for c in large)} of the {len(large)} had ruled out commoner causes first.',
-           f'- **Largest group with nothing ruled out first:** {where(open_)}, {open_["n_nefl"]} of {int(open_["n_tested"]):,} ({100 * int(open_["n_nefl"]) / int(open_["n_tested"]):.1f}%).', '',
+           f'- **Largest group in each country:** in the {len(large)} with 150 people or more, {min(shares):.1f}% to {max(shares):.1f}% had a change that the authors blame for the disease. {sum(ruled_out(c) == "commoner causes" for c in large)} of the {len(large)} had left out people with a commoner cause.',
+           f'- **Largest group with commoner causes in the count:** {where(open_)}, {open_["n_nefl"]} of {int(open_["n_tested"]):,} ({100 * int(open_["n_nefl"]) / int(open_["n_tested"]):.1f}%).', '',
            '![Share of people tested for CMT who had an NEFL change, by group](figures/share-by-group.svg)', '', f'### The largest group in each country ({len(main)})', '']
     head = ['Where', 'Tested', 'With an NEFL change', 'Share, with 95% range', 'Ruled out first', 'Who was tested', 'Changes named', 'Paper']
     row = lambda c: [where(c), tested(c), found(c), percent(c), dash(c['ruled_out_first']), c['who_was_tested'], changes(c), cite(c)]
@@ -344,8 +350,14 @@ def cohorts():
     twin = lambda c: ', '.join(link(x, papers[x]) for x in c['overlaps_with'].split('; ')) if c['overlaps_with'] != 'NR' else '—'
     out += ['', f'### Other groups ({len(more)})', '', 'Some hold patients who are also in a group above, so do not add these numbers up.', '']
     out += table(head[:-1] + ['Shares patients with', 'Paper'], [row(c)[:-1] + [twin(c), cite(c)] for c in more], ('Tested', 'With an NEFL change'))
+    whole = [g for g in data('group_results') if g['measure'] == 'people with CMT2E in the population']
+    if whole:
+        everyone, some = whole
+        out += ['', '## How common the disease is in a whole population', '',
+                f"One figure was found, from {link(everyone['source_id'], papers[everyone['source_id']])}. Of {int(everyone['people']):,} people examined in the Karachay-Cherkess Republic in Russia, 1 in {everyone['value'].split(':')[1]} had CMT2E. All of them are from one family with "
+                f"{star(everyone['variants'])}, and among the Karachays it is 1 in {some['value'].split(':')[1]}. So this says how common it is there, and not elsewhere."]
     ids = {c['cohort_id'] for c in shown}
-    rest = [('Groups of people with CMT where not everyone was tested for NEFL, or it is not clear', lambda c: c['condition'].startswith('CMT') and c['kind_of_count'] in ('partly screened', 'not given', 'screened'), 'The true share may be higher than the one here, by an unknown amount.'),
+    rest = [('Groups of people with CMT where not everyone was tested for NEFL, or it is not clear', lambda c: c['condition'].startswith('CMT') and c['kind_of_count'].startswith(('partly screened', 'not given', 'screened')), 'The true share may be higher than the one here, by an unknown amount.'),
             ('Groups that only count people with a known genetic cause', lambda c: c['kind_of_count'] == 'solved only', 'These show how NEFL compares with other genes, not how common it is.'),
             ('Groups chosen because they have an NEFL change', lambda c: c['kind_of_count'] == 'chosen for NEFL', 'Everyone in these groups was picked because of an NEFL change, so they say nothing about how common the changes are.'),
             ('Found while testing for something else', lambda c: True, 'NEFL changes turn up in people sent for testing for hearing loss, spastic paraplegia, dystonia, delayed development and other conditions.')]

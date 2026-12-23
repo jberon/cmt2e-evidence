@@ -33,24 +33,6 @@
     },
     {
       "type": {
-        "id": "HP:0002070",
-        "label": "Limb ataxia"
-      },
-      "evidence": [
-        {
-          "evidenceCode": {
-            "id": "ECO:0007539",
-            "label": "author statement supported from referenced clinical study used in automatic assertion"
-          },
-          "reference": {
-            "id": "PMID:32979786",
-            "description": "Limb ataxia +"
-          }
-        }
-      ]
-    },
-    {
-      "type": {
         "id": "HP:0001271",
         "label": "Polyneuropathy"
       },
@@ -159,10 +141,9 @@
     },
     {
       "type": {
-        "id": "HP:0002061",
-        "label": "Lower limb spasticity"
+        "id": "HP:0002070",
+        "label": "Limb ataxia"
       },
-      "excluded": true,
       "evidence": [
         {
           "evidenceCode": {
@@ -171,7 +152,7 @@
           },
           "reference": {
             "id": "PMID:32979786",
-            "description": "LL spasticity –"
+            "description": "Limb ataxia +"
           }
         }
       ]
@@ -197,25 +178,6 @@
     },
     {
       "type": {
-        "id": "HP:0003487",
-        "label": "Babinski sign"
-      },
-      "excluded": true,
-      "evidence": [
-        {
-          "evidenceCode": {
-            "id": "ECO:0007539",
-            "label": "author statement supported from referenced clinical study used in automatic assertion"
-          },
-          "reference": {
-            "id": "PMID:32979786",
-            "description": "Extensor plantar response n"
-          }
-        }
-      ]
-    },
-    {
-      "type": {
         "id": "HP:0000009",
         "label": "Functional abnormality of the bladder"
       },
@@ -229,6 +191,101 @@
           "reference": {
             "id": "PMID:32979786",
             "description": "Urinary sphincter problems –"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0002061",
+        "label": "Lower limb spasticity"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:32979786",
+            "description": "LL spasticity –"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0006844",
+        "label": "Absent patellar reflexes"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:32979786",
+            "description": "PTR n"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0011808",
+        "label": "Decreased patellar reflex"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:32979786",
+            "description": "PTR n"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0007083",
+        "label": "Hyperactive patellar reflex"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:32979786",
+            "description": "PTR n"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0003487",
+        "label": "Babinski sign"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:32979786",
+            "description": "Extensor plantar response n"
           }
         }
       ]
@@ -333,7 +390,7 @@
   ],
   "metaData": {
     "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.15.0, https://jberon.github.io/cmt2e-evidence/#/person/32979786-7 (read by AI; no person has checked it)",
+    "createdBy": "CMT2E evidence 0.16.0, https://jberon.github.io/cmt2e-evidence/#/person/32979786-7 (read by AI; no person has checked it)",
     "resources": [
       {
         "id": "hp",

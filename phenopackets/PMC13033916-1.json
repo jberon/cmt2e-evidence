@@ -33,6 +33,96 @@
     },
     {
       "type": {
+        "id": "HP:0008997",
+        "label": "Proximal upper limb muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "MRC (R/L): arm abduction 3/3, arm flexion 3/3, wrist extension 3/3, FDI and APB 0/0, hip flexion 5/5, knee extension 5/5, foot dorsiflexion 0/0, foot plantarflexion 0/1"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0008959",
+        "label": "Distal upper limb muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "MRC (R/L): arm abduction 3/3, arm flexion 3/3, wrist extension 3/3, FDI and APB 0/0, hip flexion 5/5, knee extension 5/5, foot dorsiflexion 0/0, foot plantarflexion 0/1"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0030237",
+        "label": "Hand muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "MRC (R/L): arm abduction 3/3, arm flexion 3/3, wrist extension 3/3, FDI and APB 0/0, hip flexion 5/5, knee extension 5/5, foot dorsiflexion 0/0, foot plantarflexion 0/1"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0009027",
+        "label": "Foot dorsiflexor weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "MRC (R/L): arm abduction 3/3, arm flexion 3/3, wrist extension 3/3, FDI and APB 0/0, hip flexion 5/5, knee extension 5/5, foot dorsiflexion 0/0, foot plantarflexion 0/1"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0009053",
+        "label": "Distal lower limb muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "MRC (R/L): arm abduction 3/3, arm flexion 3/3, wrist extension 3/3, FDI and APB 0/0, hip flexion 5/5, knee extension 5/5, foot dorsiflexion 0/0, foot plantarflexion 0/1"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0001284",
         "label": "Areflexia"
       },
@@ -51,8 +141,8 @@
     },
     {
       "type": {
-        "id": "HP:0002495",
-        "label": "Impaired vibratory sensation"
+        "id": "HP:0002378",
+        "label": "Hand tremor"
       },
       "evidence": [
         {
@@ -62,15 +152,15 @@
           },
           "reference": {
             "id": "PMID:41906391",
-            "description": "vibration UL/LL ↓, Wrists/↓, Knees"
+            "description": "tremor in both hands and in voice"
           }
         }
       ]
     },
     {
       "type": {
-        "id": "HP:0002378",
-        "label": "Hand tremor"
+        "id": "HP:0012477",
+        "label": "Vocal tremor"
       },
       "evidence": [
         {
@@ -105,8 +195,8 @@
     },
     {
       "type": {
-        "id": "HP:0030237",
-        "label": "Hand muscle weakness"
+        "id": "HP:0008948",
+        "label": "Proximal upper limb amyotrophy"
       },
       "evidence": [
         {
@@ -116,15 +206,15 @@
           },
           "reference": {
             "id": "PMID:41906391",
-            "description": "FDI and APB (R/L): 0/0"
+            "description": "muscle atrophy below the knees and in proximal and distal upper limb muscles"
           }
         }
       ]
     },
     {
       "type": {
-        "id": "HP:0009027",
-        "label": "Foot dorsiflexor weakness"
+        "id": "HP:0007149",
+        "label": "Distal upper limb amyotrophy"
       },
       "evidence": [
         {
@@ -134,7 +224,7 @@
           },
           "reference": {
             "id": "PMID:41906391",
-            "description": "Foot dorsiflexion (R/L): 0/0"
+            "description": "muscle atrophy below the knees and in proximal and distal upper limb muscles"
           }
         }
       ]
@@ -213,8 +303,8 @@
     },
     {
       "type": {
-        "id": "HP:0008997",
-        "label": "Proximal upper limb muscle weakness"
+        "id": "HP:0002495",
+        "label": "Impaired vibratory sensation"
       },
       "evidence": [
         {
@@ -224,15 +314,15 @@
           },
           "reference": {
             "id": "PMID:41906391",
-            "description": "symmetrical proximal (MRC 3/5) and distal (0/5) upper limb weakness"
+            "description": "vibration sense reduced up to wrists and knees"
           }
         }
       ]
     },
     {
       "type": {
-        "id": "HP:0007328",
-        "label": "Impaired pain sensation"
+        "id": "HP:0008994",
+        "label": "Proximal lower limb muscle weakness"
       },
       "excluded": true,
       "evidence": [
@@ -243,7 +333,7 @@
           },
           "reference": {
             "id": "PMID:41906391",
-            "description": "pain or temperature UL/LL Normal/Normal"
+            "description": "MRC (R/L): arm abduction 3/3, arm flexion 3/3, wrist extension 3/3, FDI and APB 0/0, hip flexion 5/5, knee extension 5/5, foot dorsiflexion 0/0, foot plantarflexion 0/1"
           }
         }
       ]
@@ -263,6 +353,25 @@
           "reference": {
             "id": "PMID:41906391",
             "description": "normal neurodevelopmental milestones"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0007328",
+        "label": "Impaired pain sensation"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "Pain or temperature in UL/LL: Normal/Normal"
           }
         }
       ]
@@ -363,7 +472,7 @@
   ],
   "metaData": {
     "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.15.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC13033916-1 (read by AI; no person has checked it)",
+    "createdBy": "CMT2E evidence 0.16.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC13033916-1 (read by AI; no person has checked it)",
     "resources": [
       {
         "id": "hp",

@@ -110,8 +110,8 @@ country, and `country_known_from` says so.
 **How rare a change is.** `gnomad_exomes_af` and `gnomad_genomes_af` are shares of alleles, as dbSNP or the European
 Bioinformatics Institute shows them. `NR` means that no figure was found, which does not prove that nobody carries the change.
 
-**Groups that were tested.** Work out a share from `cohorts.csv` only where `kind_of_count` is `screened`, `n_tested` and `n_nefl` are both
-numbers, and `n_tested_unit` is the same as `n_nefl_unit`. For people tested because of CMT, also keep only the rows whose `condition`
+**Groups that were tested.** Work out a share from `cohorts.csv` only where `kind_of_count` starts with `screened`, `n_tested` and `n_nefl` are
+both numbers, and `n_tested_unit` is the same as `n_nefl_unit`. For people tested because of CMT, also keep only the rows whose `condition`
 starts with CMT. `ruled_out_first` says what had been ruled out before, which makes a share higher. `overlaps_with` names groups that may
 include the same people, so do not add those together.
 

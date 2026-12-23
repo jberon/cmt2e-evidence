@@ -33,6 +33,42 @@
     },
     {
       "type": {
+        "id": "HP:0008954",
+        "label": "Intrinsic hand muscle atrophy"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:42017539",
+            "description": "atrophy of small muscles in hands and feet"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0008944",
+        "label": "Distal lower limb amyotrophy"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:42017539",
+            "description": "atrophy of small muscles in hands and feet"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0009046",
         "label": "Difficulty running"
       },
@@ -69,8 +105,44 @@
     },
     {
       "type": {
+        "id": "HP:0003731",
+        "label": "Quadriceps muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:42017539",
+            "description": "left quadriceps and foot dorsiflexors 3/5, plantar flexors 4/5, right quadriceps, dorsiflexors and plantar flexion 4/5 (MRC)"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0009027",
         "label": "Foot dorsiflexor weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:42017539",
+            "description": "left quadriceps and foot dorsiflexors 3/5, plantar flexors 4/5, right quadriceps, dorsiflexors and plantar flexion 4/5 (MRC)"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0009053",
+        "label": "Distal lower limb muscle weakness"
       },
       "evidence": [
         {
@@ -123,8 +195,8 @@
     },
     {
       "type": {
-        "id": "HP:0008944",
-        "label": "Distal lower limb amyotrophy"
+        "id": "HP:0034397",
+        "label": "Claw toe deformity"
       },
       "evidence": [
         {
@@ -134,7 +206,7 @@
           },
           "reference": {
             "id": "PMID:42017539",
-            "description": "distal lower leg atrophy"
+            "description": "high-arched feet with subtle clawing of toes"
           }
         }
       ]
@@ -195,6 +267,60 @@
     },
     {
       "type": {
+        "id": "HP:0002619",
+        "label": "Varicose veins"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:42017539",
+            "description": "restless legs syndrome, varicose veins, prior appendectomy"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0003236",
+        "label": "Elevated circulating creatine kinase activity"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:42017539",
+            "description": "serum CK 380 U/L"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0002311",
+        "label": "Incoordination"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:42017539",
+            "description": "lifelong progressive motor and coordination difficulties"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0002317",
         "label": "Unsteady gait"
       },
@@ -207,6 +333,42 @@
           "reference": {
             "id": "PMID:42017539",
             "description": "gait instability since childhood"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0006844",
+        "label": "Absent patellar reflexes"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:42017539",
+            "description": "patellar and Achilles reflexes absent on left, patellar diminished and Achilles absent on right"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0011808",
+        "label": "Decreased patellar reflex"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:42017539",
+            "description": "patellar and Achilles reflexes absent on left, patellar diminished and Achilles absent on right"
           }
         }
       ]
@@ -409,7 +571,7 @@
   ],
   "metaData": {
     "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.15.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC13100818-2 (read by AI; no person has checked it)",
+    "createdBy": "CMT2E evidence 0.16.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC13100818-2 (read by AI; no person has checked it)",
     "resources": [
       {
         "id": "hp",

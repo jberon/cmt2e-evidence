@@ -46,8 +46,26 @@
     },
     {
       "type": {
-        "id": "HP:0002460",
-        "label": "Distal muscle weakness"
+        "id": "HP:0008959",
+        "label": "Distal upper limb muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:40494860",
+            "description": "Distal weakness (LE, UE)"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0009053",
+        "label": "Distal lower limb muscle weakness"
       },
       "evidence": [
         {
@@ -198,7 +216,7 @@
   ],
   "metaData": {
     "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.15.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC12811135-3 (read by AI; no person has checked it)",
+    "createdBy": "CMT2E evidence 0.16.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC12811135-3 (read by AI; no person has checked it)",
     "resources": [
       {
         "id": "hp",

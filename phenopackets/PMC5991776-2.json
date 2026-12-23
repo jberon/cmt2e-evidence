@@ -15,8 +15,8 @@
   "phenotypicFeatures": [
     {
       "type": {
-        "id": "HP:0002460",
-        "label": "Distal muscle weakness"
+        "id": "HP:0008959",
+        "label": "Distal upper limb muscle weakness"
       },
       "evidence": [
         {
@@ -33,8 +33,26 @@
     },
     {
       "type": {
-        "id": "HP:0003693",
-        "label": "Distal amyotrophy"
+        "id": "HP:0009053",
+        "label": "Distal lower limb muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:29888333",
+            "description": "slowly progressive neuropathy with distal muscle weakness in upper and lower extremities"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0007210",
+        "label": "Lower limb amyotrophy"
       },
       "evidence": [
         {
@@ -51,8 +69,26 @@
     },
     {
       "type": {
-        "id": "HP:0001760",
-        "label": "Abnormal foot morphology"
+        "id": "HP:0008954",
+        "label": "Intrinsic hand muscle atrophy"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:29888333",
+            "description": "muscle atrophy in legs and intrinsic hand muscles"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0001771",
+        "label": "Achilles tendon contracture"
       },
       "evidence": [
         {
@@ -105,8 +141,8 @@
     },
     {
       "type": {
-        "id": "HP:0009027",
-        "label": "Foot dorsiflexor weakness"
+        "id": "HP:0007010",
+        "label": "Poor fine motor coordination"
       },
       "evidence": [
         {
@@ -116,7 +152,7 @@
           },
           "reference": {
             "id": "PMID:29888333",
-            "description": "ankle plantar and dorsiflexion essentially lost"
+            "description": "grip strength reduced, pinching impossible, fine motor skills decreased"
           }
         }
       ]
@@ -159,6 +195,24 @@
     },
     {
       "type": {
+        "id": "HP:5200038",
+        "label": "Bradylalia"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:29888333",
+            "description": "slow articulation without dysarthria, facial weakness or other bulbar symptoms"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0001270",
         "label": "Motor delay"
       },
@@ -171,6 +225,42 @@
           "reference": {
             "id": "PMID:29888333",
             "description": "investigated for motor and developmental delay in early childhood"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0001263",
+        "label": "Global developmental delay"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:29888333",
+            "description": "investigated for motor and developmental delay in early childhood"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0009027",
+        "label": "Foot dorsiflexor weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:29888333",
+            "description": "ankle plantar and dorsiflexion movements essentially lost"
           }
         }
       ]
@@ -235,6 +325,25 @@
       "type": {
         "id": "HP:0030319",
         "label": "Weakness of facial musculature"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:29888333",
+            "description": "slow articulation without dysarthria, facial weakness or other bulbar symptoms"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0002483",
+        "label": "Bulbar signs"
       },
       "excluded": true,
       "evidence": [
@@ -370,7 +479,7 @@
   ],
   "metaData": {
     "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.15.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC5991776-2 (read by AI; no person has checked it)",
+    "createdBy": "CMT2E evidence 0.16.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC5991776-2 (read by AI; no person has checked it)",
     "resources": [
       {
         "id": "hp",

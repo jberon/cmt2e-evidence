@@ -33,6 +33,24 @@
     },
     {
       "type": {
+        "id": "HP:0001765",
+        "label": "Hammertoe"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:31788662",
+            "description": "hammer toes deformity on the left foot"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0008944",
         "label": "Distal lower limb amyotrophy"
       },
@@ -53,6 +71,24 @@
       "type": {
         "id": "HP:0009027",
         "label": "Foot dorsiflexor weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:31788662",
+            "description": "extensor muscles of the feet weak bilaterally (3-/5 MRC)"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0009053",
+        "label": "Distal lower limb muscle weakness"
       },
       "evidence": [
         {
@@ -199,6 +235,63 @@
     },
     {
       "type": {
+        "id": "HP:0003484",
+        "label": "Upper limb muscle weakness"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:31788662",
+            "description": "no muscle weakness in upper limbs"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0031910",
+        "label": "Abnormal cranial nerve physiology"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:31788662",
+            "description": "cranial nerves unremarkable"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0034052",
+        "label": "Impaired toe-walking ability"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:31788662",
+            "description": "walked with a steppage gait and walking on tiptoes was possible"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0002505",
         "label": "Loss of ambulation"
       },
@@ -297,7 +390,7 @@
   ],
   "metaData": {
     "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.15.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC6859411-2 (read by AI; no person has checked it)",
+    "createdBy": "CMT2E evidence 0.16.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC6859411-2 (read by AI; no person has checked it)",
     "resources": [
       {
         "id": "hp",

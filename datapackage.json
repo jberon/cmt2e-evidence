@@ -3,7 +3,7 @@
  "name": "cmt2e-evidence",
  "title": "CMT2E evidence: published people with NEFL changes",
  "description": "168 published people with a change in the gene NEFL (Charcot-Marie-Tooth disease type 2E, also reported as type 1F and as dominant intermediate G), from 50 papers, with the families, nerve results, strength, scores, scans and signs that the papers give for them, and what is published on each change. Read by AI at least twice, with the words behind each person. No person has checked it yet. Not a registry and not medical advice.",
- "version": "0.15.0",
+ "version": "0.16.0",
  "created": "2026-12-23T00:00:00Z",
  "homepage": "https://jberon.github.io/cmt2e-evidence/",
  "repository": "https://github.com/jberon/cmt2e-evidence",
@@ -41,8 +41,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 88248,
-   "hash": "sha256:f70f0280956cf499eb91912b0eb0baf07e5ada6d06dc349758aeb6b48a18539f",
+   "bytes": 91815,
+   "hash": "sha256:0350a1ce9167e6bc4af29fd105cb9e6dd689a5887a0e1967da2b50a2ef67e785",
    "rowCount": 173,
    "schema": {
     "fields": [
@@ -342,6 +342,21 @@
       "description": "Weak face muscles: yes, no, conflicting, or NR where the paper does not say"
      },
      {
+      "name": "vibration_sense_reduced",
+      "type": "string",
+      "description": "Feels a tuning fork less than normal, most often in the feet: yes, no, conflicting, or NR where the paper does not say"
+     },
+     {
+      "name": "knee_reflexes",
+      "type": "string",
+      "description": "Tendon reflex at the knee: absent, reduced, normal, brisk or NR. The weaker side decides. What a paper says of all reflexes, or of those in the legs, counts where it does not name the knee"
+     },
+     {
+      "name": "ankle_reflexes",
+      "type": "string",
+      "description": "Tendon reflex at the ankle, in the same words"
+     },
+     {
       "name": "sensory_ataxia",
       "type": "string",
       "description": "yes where the paper calls the ataxia sensory or peripheral. NR where it does not say"
@@ -415,8 +430,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 223387,
-   "hash": "sha256:590e7d59b20bc5b114c1d42e19957d25fe9a8d07859fb1475f0db9effe63c66c",
+   "bytes": 211607,
+   "hash": "sha256:3294c98685ae4691f7d03a2b56700fb3279befbe47d8a4fb7799e49f566506ba",
    "rowCount": 173,
    "schema": {
     "fields": [
@@ -652,8 +667,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 23925,
-   "hash": "sha256:bf6ff8d7a515a012f40f0fd52bf4418c431c014df8aa3197644153fec44a63ca",
+   "bytes": 24025,
+   "hash": "sha256:08354b2eb92d91e94c6c92a8a21ac7a49ec75ab48f386be6da13b3cbaff994a5",
    "rowCount": 113,
    "schema": {
     "fields": [
@@ -775,9 +790,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 147076,
-   "hash": "sha256:f8ae9774c6280967de72e99784c172dfba27d64c703e720c1cdd778f36d74635",
-   "rowCount": 1429,
+   "bytes": 189378,
+   "hash": "sha256:8cce9201f890efad3d21d3a0c6b93b904d70f9bec1b55fbd396347bd2980fc7b",
+   "rowCount": 1721,
    "schema": {
     "fields": [
      {
@@ -927,8 +942,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 31735,
-   "hash": "sha256:4852d063097de9ad3b123373ce328b7db8d1998f96cd51682d0300b6bd4fc01c",
+   "bytes": 31741,
+   "hash": "sha256:ec75337dead5e7f113a0457c88ce1bfb086ee888dacb50be820377c87243920a",
    "rowCount": 131,
    "schema": {
     "fields": [
@@ -1015,7 +1030,7 @@
    "mediatype": "text/csv",
    "encoding": "utf-8",
    "bytes": 243389,
-   "hash": "sha256:b10d1fba46fbad3c4365c8ee187fa0bb18ff8d1ab11772368fe0c0622448ae26",
+   "hash": "sha256:09a3290ec43e523726d2e8267157a474dc05d965e790eb240442783464b5c54d",
    "rowCount": 1133,
    "schema": {
     "fields": [
@@ -1072,7 +1087,7 @@
      {
       "name": "age_at_study_years",
       "type": "number",
-      "description": "Age at this nerve study"
+      "description": "Age at this nerve study. Where the paper gives only the years between two studies, the second age is worked out from them"
      },
      {
       "name": "study_number",
@@ -1440,9 +1455,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 18447,
-   "hash": "sha256:846712dfa160e40c0af894632c4708dcab964e667aef4e980e7c6f2976d65eff",
-   "rowCount": 52,
+   "bytes": 19394,
+   "hash": "sha256:4393aaa570457b4c02cb9081e02d70c2cd32a0752b949fffc58c45a382c71cd9",
+   "rowCount": 54,
    "schema": {
     "fields": [
      {
@@ -1860,8 +1875,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 49824,
-   "hash": "sha256:4f0530aa16a7cf4c014d7651d0d17eff7708e4f1c6f2d13f92d1379032efa1b4",
+   "bytes": 49837,
+   "hash": "sha256:325f7b7792ba9f69e7dd35616f87a92479873a0162098379b52504232089165c",
    "rowCount": 285,
    "schema": {
     "fields": [
@@ -2043,8 +2058,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 45952,
-   "hash": "sha256:91729b6305e867924e6d869898b5a9c8aac8ff4f86f92b46d9a10c41f3cb3b03",
+   "bytes": 46125,
+   "hash": "sha256:61cecb295aa829e0602322d14ca2276dd9beadec28bf107d5f56a5a18282f5e8",
    "rowCount": 78,
    "schema": {
     "fields": [
@@ -2136,7 +2151,7 @@
      {
       "name": "variant_named_in",
       "type": "string",
-      "description": "same, or the review that says which changes an abstract leaves unnamed"
+      "description": "same: the text that was read names it. Otherwise the review or the full paper that names it, with its words"
      },
      {
       "name": "notes",
@@ -2169,8 +2184,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 41410,
-   "hash": "sha256:c8d5f736a7763c28676289114173e46345088a109c8b08e07f1b482f7c05c57b",
+   "bytes": 42321,
+   "hash": "sha256:22e88b12bc8ff34b4a13451f1ae08134e91e58f5f8be70376b505956e2073cfa",
    "rowCount": 79,
    "schema": {
     "fields": [
@@ -2237,7 +2252,7 @@
      {
       "name": "kind_of_count",
       "type": "string",
-      "description": "screened: everyone counted was tested for NEFL, in some groups after commoner causes had been ruled out (see ruled_out_first), so a share can be worked out. partly screened: some were not tested for it, or it is not clear. solved only: only people with a known genetic cause are counted. chosen for NEFL: picked because they have a change. not given: the paper does not say how many"
+      "description": "screened: everyone counted was tested for NEFL, in some groups after commoner causes had been ruled out (see ruled_out_first), so a share can be worked out. screened unless solved: everyone was tested for NEFL except people in whom another cause was found first, and those people are in the count, so a share can be worked out here too. partly screened: some were not tested for it, or it is not clear. solved only: only people with a known genetic cause are counted. chosen for NEFL: picked because they have a change. not given: the paper does not say how many"
      },
      {
       "name": "n_tested",
@@ -2311,8 +2326,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 70176,
-   "hash": "sha256:4aaf145480b7461a2a6a8480d491c79a252cba70052ce07361916fb6e6e23961",
+   "bytes": 70163,
+   "hash": "sha256:49db86681576f08737dccfe934276f5eb461302c0a38ea7ce27a3cdaf56fd928",
    "rowCount": 90,
    "schema": {
     "fields": [
@@ -2505,9 +2520,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 173290,
-   "hash": "sha256:749baac9bae940a9dc07121c1335f9ddd887dba6fc095d52e2b85da3358ff170",
-   "rowCount": 689,
+   "bytes": 173862,
+   "hash": "sha256:eb92ce1686a2c4e39cc4e293e0a7caad9aa0ffd1a58d4d699a5f4aa399469b12",
+   "rowCount": 690,
    "schema": {
     "fields": [
      {
@@ -2700,8 +2715,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 19506,
-   "hash": "sha256:03556f3c13b4b6fdfdf6a15883b9f620ec2d099c8d6f866b23264088b3b7205f",
+   "bytes": 19519,
+   "hash": "sha256:e03a8fb986e4dc549a5edd408798a25670477adfa9dbbbc87f60bab7f68963e8",
    "rowCount": 89,
    "schema": {
     "fields": [

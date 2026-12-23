@@ -33,8 +33,44 @@
     },
     {
       "type": {
+        "id": "HP:5200038",
+        "label": "Bradylalia"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:25264603",
+            "description": "mild delay in motor milestones, walked before 2 y, slow speech"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0030319",
         "label": "Weakness of facial musculature"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:25264603",
+            "description": "facial involvement, lazy eyes as child, needed patching"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0000646",
+        "label": "Amblyopia"
       },
       "evidence": [
         {
@@ -69,6 +105,24 @@
     },
     {
       "type": {
+        "id": "HP:0009053",
+        "label": "Distal lower limb muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:25264603",
+            "description": "footdrop in early childhood"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0031189",
         "label": "Wrist drop"
       },
@@ -87,8 +141,80 @@
     },
     {
       "type": {
-        "id": "HP:0001371",
-        "label": "Flexion contracture"
+        "id": "HP:0003547",
+        "label": "Shoulder girdle muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:25264603",
+            "description": "distal leg and shoulder muscles more affected"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0003273",
+        "label": "Hip contracture"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:25264603",
+            "description": "contractures of hips, knees, ankles, elbows"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0034671",
+        "label": "Knee contracture"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:25264603",
+            "description": "contractures of hips, knees, ankles, elbows"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0034677",
+        "label": "Ankle contracture"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:25264603",
+            "description": "contractures of hips, knees, ankles, elbows"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0034391",
+        "label": "Elbow contracture"
       },
       "evidence": [
         {
@@ -123,8 +249,8 @@
     },
     {
       "type": {
-        "id": "HP:0001265",
-        "label": "Hyporeflexia"
+        "id": "HP:0006532",
+        "label": "Recurrent pneumonia"
       },
       "evidence": [
         {
@@ -134,7 +260,7 @@
           },
           "reference": {
             "id": "PMID:25264603",
-            "description": "deep tendon reflexes decreasing"
+            "description": "respiratory status affected, recurrent pneumonia"
           }
         }
       ]
@@ -195,6 +321,24 @@
     },
     {
       "type": {
+        "id": "HP:0001265",
+        "label": "Hyporeflexia"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:25264603",
+            "description": "deep tendon reflexes decreased"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0002505",
         "label": "Loss of ambulation"
       },
@@ -245,6 +389,44 @@
           "reference": {
             "id": "PMID:25264603",
             "description": "serum creatine kinase within normal limits"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0008872",
+        "label": "Feeding difficulties in infancy"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:25264603",
+            "description": "hypotonia since early infancy without feeding or respiratory difficulties"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0002803",
+        "label": "Congenital contracture"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:25264603",
+            "description": "no contractures at birth, developed over time"
           }
         }
       ]
@@ -331,7 +513,7 @@
   ],
   "metaData": {
     "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.15.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC4227917-3 (read by AI; no person has checked it)",
+    "createdBy": "CMT2E evidence 0.16.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC4227917-3 (read by AI; no person has checked it)",
     "resources": [
       {
         "id": "hp",

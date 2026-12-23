@@ -15,6 +15,24 @@
   "phenotypicFeatures": [
     {
       "type": {
+        "id": "HP:0034052",
+        "label": "Impaired toe-walking ability"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:42017539",
+            "description": "difficulty walking on tiptoes"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0003394",
         "label": "Muscle spasm"
       },
@@ -69,8 +87,8 @@
     },
     {
       "type": {
-        "id": "HP:0009027",
-        "label": "Foot dorsiflexor weakness"
+        "id": "HP:0009053",
+        "label": "Distal lower limb muscle weakness"
       },
       "evidence": [
         {
@@ -80,7 +98,61 @@
           },
           "reference": {
             "id": "PMID:42017539",
-            "description": "bilateral foot drop 3−/5 MRC"
+            "description": "toe extensor weakness 4/5"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0006844",
+        "label": "Absent patellar reflexes"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:42017539",
+            "description": "Achilles and patellar reflexes absent"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0003438",
+        "label": "Absent Achilles reflex"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:42017539",
+            "description": "Achilles and patellar reflexes absent"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0012391",
+        "label": "Hyporeflexia of upper limbs"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:42017539",
+            "description": "upper limb reflexes diminished but present"
           }
         }
       ]
@@ -123,8 +195,8 @@
     },
     {
       "type": {
-        "id": "HP:0009130",
-        "label": "Hand muscle atrophy"
+        "id": "HP:0003393",
+        "label": "Thenar muscle atrophy"
       },
       "evidence": [
         {
@@ -135,6 +207,78 @@
           "reference": {
             "id": "PMID:42017539",
             "description": "marked atrophy of lower legs and thenar musculature"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0003236",
+        "label": "Elevated circulating creatine kinase activity"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:42017539",
+            "description": "serum CK 212 U/L"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0002076",
+        "label": "Migraine"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:42017539",
+            "description": "history of migraines, bilateral gonarthrosis and Scheuermann’s disease"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0005086",
+        "label": "Knee osteoarthritis"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:42017539",
+            "description": "history of migraines, bilateral gonarthrosis and Scheuermann’s disease"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0010891",
+        "label": "Morbus Scheuermann"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:42017539",
+            "description": "history of migraines, bilateral gonarthrosis and Scheuermann’s disease"
           }
         }
       ]
@@ -159,8 +303,8 @@
     },
     {
       "type": {
-        "id": "HP:0002522",
-        "label": "Areflexia of lower limbs"
+        "id": "HP:0009027",
+        "label": "Foot dorsiflexor weakness"
       },
       "evidence": [
         {
@@ -170,7 +314,7 @@
           },
           "reference": {
             "id": "PMID:42017539",
-            "description": "lower limb reflexes absent, upper limb reflexes diminished"
+            "description": "severe bilateral foot drop (3−/5 MRC)"
           }
         }
       ]
@@ -208,6 +352,44 @@
           "reference": {
             "id": "PMID:42017539",
             "description": "normal development in infancy and childhood"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0003484",
+        "label": "Upper limb muscle weakness"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:42017539",
+            "description": "upper limb motor function unremarkable"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0011443",
+        "label": "Abnormality of coordination"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:42017539",
+            "description": "Coordination was intact"
           }
         }
       ]
@@ -312,7 +494,7 @@
   ],
   "metaData": {
     "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.15.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC13100818-1 (read by AI; no person has checked it)",
+    "createdBy": "CMT2E evidence 0.16.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC13100818-1 (read by AI; no person has checked it)",
     "resources": [
       {
         "id": "hp",

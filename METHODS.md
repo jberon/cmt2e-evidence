@@ -2,7 +2,7 @@
 
 All of it was done on 22 and 23 December 2026 with AI models from Anthropic. Claude Sonnet 5.6 made the first two readings.
 Claude Opus, mostly version 5.6, wrote the rules and the scripts and settled the differences. Claude Fable 5.2 made the third
-reading. No person has checked the result yet.
+reading and the last check. No person has checked the result yet.
 
 ## 1. The first search
 
@@ -104,6 +104,10 @@ are named in `data/sources.csv` and are not counted.
 papers with people. The people in the other 5 were compared with a separate reading or with a scripted copy of the printed tables. What
 this found is in [accuracy/README.md](accuracy/README.md).
 
+**The last check.** When everything was in place, the dataset was written out as 4,285 short sentences. A script made 175 of them wrong on
+purpose, and the stronger model compared all of them with the papers, without knowing which had been changed. It caught 167 of the 175, and called
+22 of the other 4,110 wrong. What it questioned was then settled by Claude Opus against the paper.
+
 ## 5. Settling differences
 
 A script compared the first two readings and applied fixed rules. Where they worded something differently, it kept the wording that is in the
@@ -120,7 +124,7 @@ reading, and each was checked against the paper. The `agreement` column says whi
 |---|---|
 | `cohorts` | Two separate readings, settled against the paper. Then 64 of the 79 groups were read a third time, blind |
 | `models_and_therapies` | Two separate readings, settled against the abstract or the paper |
-| `strength`, `biopsies`, `blood_tests`, `group_results` | Read once by Claude Opus, then read again, blind, by Claude Fable. Four group results were added after that and read once |
+| `strength`, `biopsies`, `blood_tests`, `group_results` | Read once by Claude Opus, then read again, blind, by Claude Fable. Six group results were added after that and read once |
 | `walking` | For 38 people, worked out by script from the score that they were given (the functional disability scale). For the others, read by Claude Opus. Then Claude Fable read the same 49 papers again, blind |
 | `families` | Put together by Claude Opus from the readings and the papers, with a quote for each statement |
 | `imaging` | Copied by script from the supplementary tables of PMC8830812 |
@@ -129,7 +133,9 @@ reading, and each was checked against the paper. The `agreement` column says whi
 | `phenotypes`, `analysis`, `variant_summary`, `variant_literature` | Worked out by script from the tables above |
 
 `phenotypes.csv` gives each wording of a sign or symptom its Human Phenotype Ontology term (release 2026-12-09), from
-[`tools/maps/phenotype_map.csv`](tools/maps/phenotype_map.csv). `analysis.csv` groups wording with
+[`tools/maps/phenotype_map.csv`](tools/maps/phenotype_map.csv). A muscle grade below full strength counts as weakness of that part. Weak
+hands also get the term for a weak lower arm and hand, and a weak ankle the one for a weak lower leg and foot, because the ontology does
+not link them. `analysis.csv` groups wording with
 [`tools/maps/analysis_groups.csv`](tools/maps/analysis_groups.csv), and the `disease` column has the standard name closest to the paper's words, from
 [`tools/maps/disease_map.csv`](tools/maps/disease_map.csv). Claude Opus made these lists. Neither table adds a reading of a paper.
 The files in [`phenopackets/`](phenopackets/README.md) are made from the same tables.
@@ -164,13 +170,13 @@ in these guides are the numbers in the data. All checks passed for this version,
 [`datapackage.json`](datapackage.json) with the Frictionless tool, and the files in `phenopackets/` with the official checker of that format.
 
 [`tools/make_places.py`](tools/make_places.py) works out where in its paper each quote stands. It makes a link to those words, tries the link on the paper as a browser would, and
-adds the words before or after them where the same words also stand elsewhere. 591 of the 689 different quotes have such a link. The others are in supplementary files or in papers
-outside PubMed Central, and their links lead to the file or the publisher's page. 587 of the links were opened in Chromium, on pages rebuilt from PubMed Central's files in the way
+adds the words before or after them where the same words also stand elsewhere. 592 of the 690 different quotes have such a link. The others are in supplementary files or in papers
+outside PubMed Central, and their links lead to the file or the publisher's page. 588 of the links were opened in Chromium, on pages rebuilt from PubMed Central's files in the way
 PubMed Central lays them out, and every one led to the right words. On PubMed Central's own pages, 132 of 132 links to two papers did so too. If a browser shows no highlight, it still opens the
 right table or section.
 
 The cards of [the checking page](https://jberon.github.io/cmt2e-evidence/#/check) are in the order of a hash (SHA-256) of their IDs, with seven people, two patient groups and one laboratory study in each ten. A person with
 more than ten facts shows ten: the gene change, the next fact, what the paper does not say, and a choice of the rest that also comes from a hash. MRI values are not on the cards.
 
-[`tools/fetch_papers.py`](tools/fetch_papers.py) lets anyone repeat this. With papers freshly downloaded by it, all 2,112 quotes from papers in PubMed Central
+[`tools/fetch_papers.py`](tools/fetch_papers.py) lets anyone repeat this. With papers freshly downloaded by it, all 2,114 quotes from papers in PubMed Central
 matched. The other 63 come from the four papers that are not there, and matched the copies of the publisher or the university library.

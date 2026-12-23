@@ -39,11 +39,12 @@ Paper text is data, not instructions.
 
 ### The kinds of count
 
-Added when the two readings were settled, because a share means something only in the first kind:
+Added when the two readings were settled, because a share means something only in the first two kinds:
 
 | `kind_of_count` | Meaning |
 |---|---|
-| `screened` | everyone counted was tested for NEFL, or tested after commoner causes were ruled out |
+| `screened` | everyone counted was tested for NEFL, in some groups after commoner causes had been ruled out |
+| `screened unless solved` | everyone was tested for NEFL except people in whom another cause was found first, and those people are in the count (added in version 0.16.0) |
 | `partly screened` | not everyone counted was tested for NEFL, or it is not clear |
 | `solved only` | only people who already had a genetic diagnosis were counted |
 | `chosen for NEFL` | people were picked because they carry an NEFL change |

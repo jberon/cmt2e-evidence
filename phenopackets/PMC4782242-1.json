@@ -71,25 +71,6 @@
     },
     {
       "type": {
-        "id": "HP:0002650",
-        "label": "Scoliosis"
-      },
-      "excluded": true,
-      "evidence": [
-        {
-          "evidenceCode": {
-            "id": "ECO:0007539",
-            "label": "author statement supported from referenced clinical study used in automatic assertion"
-          },
-          "reference": {
-            "id": "PMID:27088055",
-            "description": "no scoliosis"
-          }
-        }
-      ]
-    },
-    {
-      "type": {
         "id": "HP:0005922",
         "label": "Abnormal hand morphology"
       },
@@ -103,6 +84,25 @@
           "reference": {
             "id": "PMID:27088055",
             "description": "no hand deformities"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0011842",
+        "label": "Abnormal skeletal morphology"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:27088055",
+            "description": "no skeletal deformities"
           }
         }
       ]
@@ -179,6 +179,25 @@
           "reference": {
             "id": "PMID:27088055",
             "description": "no pain"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0000478",
+        "label": "Abnormality of the eye"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:27088055",
+            "description": "no eye involvement"
           }
         }
       ]
@@ -355,7 +374,7 @@
   ],
   "metaData": {
     "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.15.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC4782242-1 (read by AI; no person has checked it)",
+    "createdBy": "CMT2E evidence 0.16.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC4782242-1 (read by AI; no person has checked it)",
     "resources": [
       {
         "id": "hp",

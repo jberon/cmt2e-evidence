@@ -69,8 +69,26 @@
     },
     {
       "type": {
-        "id": "HP:0002460",
-        "label": "Distal muscle weakness"
+        "id": "HP:0002312",
+        "label": "Clumsiness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:29888333",
+            "description": "clumsy movements"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0008959",
+        "label": "Distal upper limb muscle weakness"
       },
       "evidence": [
         {
@@ -87,8 +105,26 @@
     },
     {
       "type": {
-        "id": "HP:0003693",
-        "label": "Distal amyotrophy"
+        "id": "HP:0009053",
+        "label": "Distal lower limb muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:29888333",
+            "description": "slowly progressive neuropathy with distal muscle weakness in upper and lower extremities"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0007210",
+        "label": "Lower limb amyotrophy"
       },
       "evidence": [
         {
@@ -99,6 +135,42 @@
           "reference": {
             "id": "PMID:29888333",
             "description": "muscle atrophy in legs and intrinsic hand muscles"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0008954",
+        "label": "Intrinsic hand muscle atrophy"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:29888333",
+            "description": "muscle atrophy in legs and intrinsic hand muscles"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0001771",
+        "label": "Achilles tendon contracture"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:29888333",
+            "description": "orthopedic surgery for feet deformities and tight Achilles tendon"
           }
         }
       ]
@@ -141,8 +213,8 @@
     },
     {
       "type": {
-        "id": "HP:0009027",
-        "label": "Foot dorsiflexor weakness"
+        "id": "HP:0007010",
+        "label": "Poor fine motor coordination"
       },
       "evidence": [
         {
@@ -152,7 +224,7 @@
           },
           "reference": {
             "id": "PMID:29888333",
-            "description": "ankle plantar and dorsiflexion essentially lost"
+            "description": "grip strength reduced, pinching impossible, fine motor skills decreased"
           }
         }
       ]
@@ -189,6 +261,42 @@
           "reference": {
             "id": "PMID:29888333",
             "description": "tendon reflexes absent"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:5200038",
+        "label": "Bradylalia"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:29888333",
+            "description": "slow articulation without dysarthria, facial weakness or other bulbar symptoms"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0001263",
+        "label": "Global developmental delay"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:29888333",
+            "description": "investigated for motor and developmental delay in early childhood"
           }
         }
       ]
@@ -249,8 +357,8 @@
     },
     {
       "type": {
-        "id": "HP:0001256",
-        "label": "Mild intellectual disability"
+        "id": "HP:0009027",
+        "label": "Foot dorsiflexor weakness"
       },
       "evidence": [
         {
@@ -260,7 +368,61 @@
           },
           "reference": {
             "id": "PMID:29888333",
-            "description": "mild intellectual disability"
+            "description": "ankle plantar and dorsiflexion movements essentially lost"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0001629",
+        "label": "Ventricular septal defect"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:29888333",
+            "description": "ventricle septum defect in childhood"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0001650",
+        "label": "Aortic valve stenosis"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:29888333",
+            "description": "later aortic valve stenosis and regurgitation"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0001659",
+        "label": "Aortic regurgitation"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:29888333",
+            "description": "later aortic valve stenosis and regurgitation"
           }
         }
       ]
@@ -279,6 +441,24 @@
           "reference": {
             "id": "PMID:29888333",
             "description": "unspecific mild white matter lesions on brain MRI, not progressive"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0001256",
+        "label": "Mild intellectual disability"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:29888333",
+            "description": "mild intellectual disability"
           }
         }
       ]
@@ -343,6 +523,25 @@
       "type": {
         "id": "HP:0030319",
         "label": "Weakness of facial musculature"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:29888333",
+            "description": "slow articulation without dysarthria, facial weakness or other bulbar symptoms"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0002483",
+        "label": "Bulbar signs"
       },
       "excluded": true,
       "evidence": [
@@ -440,7 +639,7 @@
   ],
   "metaData": {
     "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.15.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC5991776-1 (read by AI; no person has checked it)",
+    "createdBy": "CMT2E evidence 0.16.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC5991776-1 (read by AI; no person has checked it)",
     "resources": [
       {
         "id": "hp",

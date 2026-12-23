@@ -38,7 +38,7 @@ How a person walks was found for 83 people. For 38 of them it comes from the fun
 | under 10 | 4 | 3 | 1 | 0 | 0 | 0 |
 | 10 to 19 | 14 | 2 | 4 | 3 | 5 | 0 |
 | 20 to 39 | 21 | 10 | 1 | 5 | 3 | 2 |
-| 40 or over | 39 | 10 | 0 | 6 | 11 | 12 |
+| 40 or over | 39 | 10 | 0 | 5 | 12 | 12 |
 | not given | 5 | 0 | 1 | 0 | 4 | 0 |
 
 An aid is a cane, crutches, a walker, or the arm of another person. The FDS does not record braces, so some people in the first group may wear them. Where the aid is not stated, the paper says only that the person walks, or describes the gait.
@@ -117,9 +117,9 @@ Three papers give only steps, defined by the same grades. Every grade, with the 
 | [PMC4439312-4](https://jberon.github.io/cmt2e-evidence/#/person/PMC4439312-4) | E210\* | ulnar nerve, motor speed, m/s | age 0.33: 18; age 10: 20; age 13: 21 |
 | [PMC4439312-4](https://jberon.github.io/cmt2e-evidence/#/person/PMC4439312-4) | E210\* | median nerve, motor response, mV | age 0.33: 3.8; age 10: 1.8; age 13: 1.2 |
 | [PMC4439312-4](https://jberon.github.io/cmt2e-evidence/#/person/PMC4439312-4) | E210\* | ulnar nerve, motor response, mV | age 0.33: 2.6; age 10: 2.4; age 13: 1.8 |
-| [PMC5991776-1](https://jberon.github.io/cmt2e-evidence/#/person/PMC5991776-1) | R367\* | median nerve, motor speed, m/s | age 8: 21; four years later: no response |
-| [PMC5991776-1](https://jberon.github.io/cmt2e-evidence/#/person/PMC5991776-1) | R367\* | ulnar nerve, motor speed, m/s | age 8: 16; four years later: 11, no response (motor or sensory not stated) |
-| [PMC5991776-1](https://jberon.github.io/cmt2e-evidence/#/person/PMC5991776-1) | R367\* | ulnar nerve, sensory speed, m/s | age 8: 19, 9; four years later: no response |
+| [PMC5991776-1](https://jberon.github.io/cmt2e-evidence/#/person/PMC5991776-1) | R367\* | median nerve, motor speed, m/s | age 8: 21; age 12: no response |
+| [PMC5991776-1](https://jberon.github.io/cmt2e-evidence/#/person/PMC5991776-1) | R367\* | ulnar nerve, motor speed, m/s | age 8: 16; age 12: 11, no response (motor or sensory not stated) |
+| [PMC5991776-1](https://jberon.github.io/cmt2e-evidence/#/person/PMC5991776-1) | R367\* | ulnar nerve, sensory speed, m/s | age 8: 19, 9; age 12: no response |
 | [PMC13227709-1](https://jberon.github.io/cmt2e-evidence/#/person/PMC13227709-1) | L94F | CMT score for children (0 to 44) | first: 32; one year later: 26 |
 | [PMC13227709-1](https://jberon.github.io/cmt2e-evidence/#/person/PMC13227709-1) | L94F | the parts of that score that changed (0 to 4 each) | Functional Dexterity Test 4 to 3; Nine-Hole Peg Test 3 to 1; grip strength 2 to 1; pinprick 3 to 2; long jump 1 to 2; 6-minute walk test 4 to 2 |
 | [PMC8830812-3](https://jberon.github.io/cmt2e-evidence/#/person/PMC8830812-3) | P22R | thigh, fat in muscle on MRI (0 to 4), average of 62 readings | age 17: 1.16; age 22: 1.82 |
@@ -172,6 +172,8 @@ These papers report NEFL as a group, so the people cannot be told apart. A few o
 | CMT1F (NEFL) in the supplement | 7 | CMTNS (CMT neuropathy score) 16 (5 to 29) points (median) | [Fridman 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4516002/) |
 | children with NEFL changes | 5 | age at diagnosis 7 (6 to 8) years (median); people with a foot deformity 5 of 5; people with an ankle contracture 4 of 5; people with hammertoes 2 of 5; people with a dislocated hip 1 of 5; people with scoliosis 0 of 5; people with a demyelinating nerve study 4 of 5 | [Alawneh 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC12735297/) |
 | one Karachay family (P22H) | 13 | age at onset 13 to 18 years; median nerve conduction velocity 30 to 42 m/s | [Zinchenko 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC6981994/) |
+| everyone examined in the Karachay-Cherkess Republic, Russia (P22H) | 410367 | people with CMT2E in the population 1:31,567 | [Zinchenko 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC6981994/) |
+| the Karachays among them (P22H) | — | people with CMT2E in the population 1:12,496 | [Zinchenko 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC6981994/) |
 | patients 1 to 3 (N98S) | 3 | arm motor conduction velocity 23 to 35 m/s | [Horga 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5580821/) |
 | CMT2E | 9 | age 46.9 ± 5.0 years; blood TMPRSS5 3.44 ± 0.14 NPX (log2 scale) (median) | [Wang 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC6952315/) |
 | CMT2E | 9 | age 46.9 (95% interval 35.9 to 57.8) years; blood neurofilament light 5.58 (3.84 to 17.6) pg/mL (median) | [Rossor 2022](https://pubmed.ncbi.nlm.nih.gov/34851050/) |

@@ -87,24 +87,6 @@
     },
     {
       "type": {
-        "id": "HP:0002066",
-        "label": "Gait ataxia"
-      },
-      "evidence": [
-        {
-          "evidenceCode": {
-            "id": "ECO:0007539",
-            "label": "author statement supported from referenced clinical study used in automatic assertion"
-          },
-          "reference": {
-            "id": "PMID:28501821",
-            "description": "gait ataxia"
-          }
-        }
-      ]
-    },
-    {
-      "type": {
         "id": "HP:0001284",
         "label": "Areflexia"
       },
@@ -123,8 +105,8 @@
     },
     {
       "type": {
-        "id": "HP:0003693",
-        "label": "Distal amyotrophy"
+        "id": "HP:0030237",
+        "label": "Hand muscle weakness"
       },
       "evidence": [
         {
@@ -134,15 +116,15 @@
           },
           "reference": {
             "id": "PMID:28501821",
-            "description": "muscle atrophy UL distal, LL distal"
+            "description": "muscle weakness UL hands 4–5"
           }
         }
       ]
     },
     {
       "type": {
-        "id": "HP:0030237",
-        "label": "Hand muscle weakness"
+        "id": "HP:0008959",
+        "label": "Distal upper limb muscle weakness"
       },
       "evidence": [
         {
@@ -189,6 +171,24 @@
           "reference": {
             "id": "PMID:28501821",
             "description": "vibration reduced to elbows/ankles"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0002066",
+        "label": "Gait ataxia"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:28501821",
+            "description": "gait steppage, ataxic"
           }
         }
       ]
@@ -297,6 +297,42 @@
           "reference": {
             "id": "PMID:28501821",
             "description": "BAEPs absent"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0007149",
+        "label": "Distal upper limb amyotrophy"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:28501821",
+            "description": "distal muscle atrophy in upper and lower limbs"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0008944",
+        "label": "Distal lower limb amyotrophy"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:28501821",
+            "description": "distal muscle atrophy in upper and lower limbs"
           }
         }
       ]
@@ -481,7 +517,7 @@
   ],
   "metaData": {
     "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.15.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC5580821-3 (read by AI; no person has checked it)",
+    "createdBy": "CMT2E evidence 0.16.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC5580821-3 (read by AI; no person has checked it)",
     "resources": [
       {
         "id": "hp",

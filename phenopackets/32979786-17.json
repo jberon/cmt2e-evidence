@@ -15,24 +15,6 @@
   "phenotypicFeatures": [
     {
       "type": {
-        "id": "HP:0002061",
-        "label": "Lower limb spasticity"
-      },
-      "evidence": [
-        {
-          "evidenceCode": {
-            "id": "ECO:0007539",
-            "label": "author statement supported from referenced clinical study used in automatic assertion"
-          },
-          "reference": {
-            "id": "PMID:32979786",
-            "description": "LL spasticity +"
-          }
-        }
-      ]
-    },
-    {
-      "type": {
         "id": "HP:0002317",
         "label": "Unsteady gait"
       },
@@ -45,42 +27,6 @@
           "reference": {
             "id": "PMID:32979786",
             "description": "Balance difficulties +"
-          }
-        }
-      ]
-    },
-    {
-      "type": {
-        "id": "HP:0001347",
-        "label": "Hyperreflexia"
-      },
-      "evidence": [
-        {
-          "evidenceCode": {
-            "id": "ECO:0007539",
-            "label": "author statement supported from referenced clinical study used in automatic assertion"
-          },
-          "reference": {
-            "id": "PMID:32979786",
-            "description": "PTR ↑"
-          }
-        }
-      ]
-    },
-    {
-      "type": {
-        "id": "HP:0003487",
-        "label": "Babinski sign"
-      },
-      "evidence": [
-        {
-          "evidenceCode": {
-            "id": "ECO:0007539",
-            "label": "author statement supported from referenced clinical study used in automatic assertion"
-          },
-          "reference": {
-            "id": "PMID:32979786",
-            "description": "Extensor plantar response +"
           }
         }
       ]
@@ -159,6 +105,78 @@
     },
     {
       "type": {
+        "id": "HP:0033206",
+        "label": "Hyperactive Achilles reflex"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:32979786",
+            "description": "ATR ↑"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0002061",
+        "label": "Lower limb spasticity"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:32979786",
+            "description": "LL spasticity +"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0007083",
+        "label": "Hyperactive patellar reflex"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:32979786",
+            "description": "PTR ↑"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0003487",
+        "label": "Babinski sign"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:32979786",
+            "description": "Extensor plantar response +"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0008994",
         "label": "Proximal lower limb muscle weakness"
       },
@@ -172,44 +190,6 @@
           "reference": {
             "id": "PMID:32979786",
             "description": "Proximal LL weakness –"
-          }
-        }
-      ]
-    },
-    {
-      "type": {
-        "id": "HP:0002066",
-        "label": "Gait ataxia"
-      },
-      "excluded": true,
-      "evidence": [
-        {
-          "evidenceCode": {
-            "id": "ECO:0007539",
-            "label": "author statement supported from referenced clinical study used in automatic assertion"
-          },
-          "reference": {
-            "id": "PMID:32979786",
-            "description": "Gait ataxia –"
-          }
-        }
-      ]
-    },
-    {
-      "type": {
-        "id": "HP:0002070",
-        "label": "Limb ataxia"
-      },
-      "excluded": true,
-      "evidence": [
-        {
-          "evidenceCode": {
-            "id": "ECO:0007539",
-            "label": "author statement supported from referenced clinical study used in automatic assertion"
-          },
-          "reference": {
-            "id": "PMID:32979786",
-            "description": "Limb ataxia –"
           }
         }
       ]
@@ -248,6 +228,44 @@
           "reference": {
             "id": "PMID:32979786",
             "description": "Distal LL weakness –"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0002066",
+        "label": "Gait ataxia"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:32979786",
+            "description": "Gait ataxia –"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0002070",
+        "label": "Limb ataxia"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:32979786",
+            "description": "Limb ataxia –"
           }
         }
       ]
@@ -333,7 +351,7 @@
   ],
   "metaData": {
     "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.15.0, https://jberon.github.io/cmt2e-evidence/#/person/32979786-17 (read by AI; no person has checked it)",
+    "createdBy": "CMT2E evidence 0.16.0, https://jberon.github.io/cmt2e-evidence/#/person/32979786-17 (read by AI; no person has checked it)",
     "resources": [
       {
         "id": "hp",

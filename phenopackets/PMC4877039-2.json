@@ -30,6 +30,24 @@
     },
     {
       "type": {
+        "id": "HP:0007010",
+        "label": "Poor fine motor coordination"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:27206872",
+            "description": "struggled with manipulating buttons and shoelaces"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0001761",
         "label": "Pes cavus"
       },
@@ -84,6 +102,42 @@
     },
     {
       "type": {
+        "id": "HP:0009027",
+        "label": "Foot dorsiflexor weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:27206872",
+            "description": "muscle strength 4/4 in bilateral ankle dorsal flexors, 5/5 in remaining muscles"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0009053",
+        "label": "Distal lower limb muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:27206872",
+            "description": "muscle strength 4/4 in bilateral ankle dorsal flexors, 5/5 in remaining muscles"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0031936",
         "label": "Delayed ability to walk"
       },
@@ -114,6 +168,44 @@
           "reference": {
             "id": "PMID:27206872",
             "description": "frequent falls throughout childhood"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0003701",
+        "label": "Proximal muscle weakness"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:27206872",
+            "description": "muscle strength 4/4 in bilateral ankle dorsal flexors, 5/5 in remaining muscles"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0003484",
+        "label": "Upper limb muscle weakness"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:27206872",
+            "description": "muscle strength 4/4 in bilateral ankle dorsal flexors, 5/5 in remaining muscles"
           }
         }
       ]
@@ -209,7 +301,7 @@
   ],
   "metaData": {
     "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.15.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC4877039-2 (read by AI; no person has checked it)",
+    "createdBy": "CMT2E evidence 0.16.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC4877039-2 (read by AI; no person has checked it)",
     "resources": [
       {
         "id": "hp",

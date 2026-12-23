@@ -10,24 +10,6 @@
   "phenotypicFeatures": [
     {
       "type": {
-        "id": "HP:0012469",
-        "label": "Infantile spasms"
-      },
-      "evidence": [
-        {
-          "evidenceCode": {
-            "id": "ECO:0007539",
-            "label": "author statement supported from referenced clinical study used in automatic assertion"
-          },
-          "reference": {
-            "id": "PMID:42641602",
-            "description": "Infantile spasms"
-          }
-        }
-      ]
-    },
-    {
-      "type": {
         "id": "HP:0002104",
         "label": "Apnea"
       },
@@ -40,6 +22,24 @@
           "reference": {
             "id": "PMID:42641602",
             "description": "apnea"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0012469",
+        "label": "Infantile spasms"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:42641602",
+            "description": "Infantile spasms"
           }
         }
       ]
@@ -120,7 +120,7 @@
   ],
   "metaData": {
     "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.15.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC13580031-1 (read by AI; no person has checked it)",
+    "createdBy": "CMT2E evidence 0.16.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC13580031-1 (read by AI; no person has checked it)",
     "resources": [
       {
         "id": "hp",

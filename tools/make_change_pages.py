@@ -119,7 +119,11 @@ def page(c, S, ps, more, labels, papers, families, other, studies, beside):
         names = collections.Counter(p['disease'] for p in ps if p['disease'] != 'NR').most_common()
         if names: out.append('<p>What the papers call the disease, by the closest standard name: ' + '; '.join(f'{esc(name)} ({n})' for name, n in names) + '.</p>')
         signs = [[esc(sign), n['yes'] or '0', n['no'] or '0', len(ps) - n['yes'] - n['no'] or '0'] for column, sign in SIGNS if (n := collections.Counter(p[column] for p in ps))['yes'] + n['no']]
-        if signs: out += ['<h2>Signs beyond weakness and numbness</h2>', table(['Sign', '>Has it', '>Said not to', '>Paper silent'], sorted(signs, key=lambda r: -int(r[1])))]
+        reflexes = [(name, [f'{word} in {n}' for word in ('absent', 'reduced', 'normal', 'brisk') if (n := sum(p[column] == word for p in ps))]) for column, name in (('knee_reflexes', 'Knee reflexes'), ('ankle_reflexes', 'Ankle reflexes'))]
+        reflexes = ' '.join(f"{name}: {', '.join(found)}." for name, found in reflexes if found)
+        if signs or reflexes: out.append('<h2>Signs besides weakness</h2>')
+        if signs: out.append(table(['Sign', '>Has it', '>Said not to', '>Paper silent'], sorted(signs, key=lambda r: -int(r[1]))))
+        if reflexes: out.append(f'<p>{reflexes}</p>')
         speed = lambda p: esc(p['median_motor_velocity_m_s']) if number(p['median_motor_velocity_m_s']) is not None else f"{p['ulnar_motor_velocity_m_s']} (ulnar)" if number(p['ulnar_motor_velocity_m_s']) is not None else ''
         began = lambda i: next(iter(known(more[i]['age_at_onset_years'], more[i]['onset_text'])), '')
         cell = lambda x: '' if x == 'NR' else esc(x)

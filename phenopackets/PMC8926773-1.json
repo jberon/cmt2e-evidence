@@ -30,6 +30,78 @@
     },
     {
       "type": {
+        "id": "HP:0010830",
+        "label": "Impaired tactile sensation"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:35274844",
+            "description": "hypoesthesia to light tactile and pinprick stimuli in left ulnar nerve area"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0007328",
+        "label": "Impaired pain sensation"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:35274844",
+            "description": "hypoesthesia to light tactile and pinprick stimuli in left ulnar nerve area"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0002949",
+        "label": "Fused cervical vertebrae"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:35274844",
+            "description": "cervical spine fusions and clefts probably from congenital abnormality"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0008428",
+        "label": "Vertebral clefting"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:35274844",
+            "description": "cervical spine fusions and clefts probably from congenital abnormality"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0003401",
         "label": "Paresthesia"
       },
@@ -41,7 +113,7 @@
           },
           "reference": {
             "id": "PMID:35274844",
-            "description": "most symptoms completely recovered during 1-year follow-up, mild tingling on left forearm persisting"
+            "description": "paresthesia for 1 day after a nap resting on the left arm"
           }
         }
       ]
@@ -80,6 +152,25 @@
           "reference": {
             "id": "PMID:35274844",
             "description": "no muscle weakness or atrophy"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0003487",
+        "label": "Babinski sign"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:35274844",
+            "description": "normal flexor response"
           }
         }
       ]
@@ -217,7 +308,7 @@
   ],
   "metaData": {
     "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.15.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC8926773-1 (read by AI; no person has checked it)",
+    "createdBy": "CMT2E evidence 0.16.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC8926773-1 (read by AI; no person has checked it)",
     "resources": [
       {
         "id": "hp",

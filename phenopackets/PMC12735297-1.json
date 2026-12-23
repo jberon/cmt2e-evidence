@@ -9,6 +9,26 @@
     },
     "sex": "UNKNOWN_SEX"
   },
+  "phenotypicFeatures": [
+    {
+      "type": {
+        "id": "HP:0001611",
+        "label": "Hypernasal speech"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41450731",
+            "description": "Dysmorphism/nasal speech"
+          }
+        }
+      ]
+    }
+  ],
   "interpretations": [
     {
       "id": "PMC12735297-1",
@@ -47,8 +67,16 @@
   ],
   "metaData": {
     "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.15.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC12735297-1 (read by AI; no person has checked it)",
+    "createdBy": "CMT2E evidence 0.16.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC12735297-1 (read by AI; no person has checked it)",
     "resources": [
+      {
+        "id": "hp",
+        "name": "Human Phenotype Ontology",
+        "url": "http://purl.obolibrary.org/obo/hp.owl",
+        "version": "2026-12-09",
+        "namespacePrefix": "HP",
+        "iriPrefix": "http://purl.obolibrary.org/obo/HP_"
+      },
       {
         "id": "omim",
         "name": "Online Mendelian Inheritance in Man",
@@ -64,6 +92,14 @@
         "version": "read 2026-12-23",
         "namespacePrefix": "HGNC",
         "iriPrefix": "https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/HGNC:"
+      },
+      {
+        "id": "eco",
+        "name": "Evidence and Conclusion Ontology",
+        "url": "http://purl.obolibrary.org/obo/eco.owl",
+        "version": "2026-12-15",
+        "namespacePrefix": "ECO",
+        "iriPrefix": "http://purl.obolibrary.org/obo/ECO_"
       }
     ],
     "phenopacketSchemaVersion": "2.0",

@@ -87,8 +87,8 @@
     },
     {
       "type": {
-        "id": "HP:0001324",
-        "label": "Muscle weakness"
+        "id": "HP:0001367",
+        "label": "Abnormal joint morphology"
       },
       "evidence": [
         {
@@ -98,7 +98,115 @@
           },
           "reference": {
             "id": "PMID:35938991",
-            "description": "mild/moderate muscle weakness"
+            "description": "joint deformities in the upper and lower limbs"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0009129",
+        "label": "Upper limb amyotrophy"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:35938991",
+            "description": "muscle atrophy upper limbs = lower limbs"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0007210",
+        "label": "Lower limb amyotrophy"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:35938991",
+            "description": "muscle atrophy upper limbs = lower limbs"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0008959",
+        "label": "Distal upper limb muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:35938991",
+            "description": "muscle strength distal/proximal, upper limb 4/4, lower limb 3/4"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0008997",
+        "label": "Proximal upper limb muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:35938991",
+            "description": "muscle strength distal/proximal, upper limb 4/4, lower limb 3/4"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0009053",
+        "label": "Distal lower limb muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:35938991",
+            "description": "muscle strength distal/proximal, upper limb 4/4, lower limb 3/4"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0008994",
+        "label": "Proximal lower limb muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:35938991",
+            "description": "muscle strength distal/proximal, upper limb 4/4, lower limb 3/4"
           }
         }
       ]
@@ -185,7 +293,7 @@
   ],
   "metaData": {
     "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.15.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC9480926-1 (read by AI; no person has checked it)",
+    "createdBy": "CMT2E evidence 0.16.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC9480926-1 (read by AI; no person has checked it)",
     "resources": [
       {
         "id": "hp",

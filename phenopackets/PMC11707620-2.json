@@ -66,6 +66,25 @@
     },
     {
       "type": {
+        "id": "HP:0001765",
+        "label": "Hammertoe"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:39776111",
+            "description": "hammer toes: No"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0002650",
         "label": "Scoliosis"
       },
@@ -79,6 +98,25 @@
           "reference": {
             "id": "PMID:39776111",
             "description": "scoliosis: No"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0031910",
+        "label": "Abnormal cranial nerve physiology"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:39776111",
+            "description": "cranial nerve involvement: No"
           }
         }
       ]
@@ -183,7 +221,7 @@
   ],
   "metaData": {
     "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.15.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC11707620-2 (read by AI; no person has checked it)",
+    "createdBy": "CMT2E evidence 0.16.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC11707620-2 (read by AI; no person has checked it)",
     "resources": [
       {
         "id": "hp",

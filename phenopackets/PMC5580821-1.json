@@ -87,24 +87,6 @@
     },
     {
       "type": {
-        "id": "HP:0002066",
-        "label": "Gait ataxia"
-      },
-      "evidence": [
-        {
-          "evidenceCode": {
-            "id": "ECO:0007539",
-            "label": "author statement supported from referenced clinical study used in automatic assertion"
-          },
-          "reference": {
-            "id": "PMID:28501821",
-            "description": "gait ataxia"
-          }
-        }
-      ]
-    },
-    {
-      "type": {
         "id": "HP:0001284",
         "label": "Areflexia"
       },
@@ -123,8 +105,8 @@
     },
     {
       "type": {
-        "id": "HP:0003693",
-        "label": "Distal amyotrophy"
+        "id": "HP:0007149",
+        "label": "Distal upper limb amyotrophy"
       },
       "evidence": [
         {
@@ -141,8 +123,26 @@
     },
     {
       "type": {
-        "id": "HP:0007210",
-        "label": "Lower limb amyotrophy"
+        "id": "HP:0008944",
+        "label": "Distal lower limb amyotrophy"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:28501821",
+            "description": "muscle atrophy UL distal, LL distal and proximal"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0008956",
+        "label": "Proximal lower limb amyotrophy"
       },
       "evidence": [
         {
@@ -161,6 +161,42 @@
       "type": {
         "id": "HP:0030237",
         "label": "Hand muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:28501821",
+            "description": "muscle weakness UL hands 0–2, forearms 1–4, proximal 4–5"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0008959",
+        "label": "Distal upper limb muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:28501821",
+            "description": "muscle weakness UL hands 0–2, forearms 1–4, proximal 4–5"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0008997",
+        "label": "Proximal upper limb muscle weakness"
       },
       "evidence": [
         {
@@ -206,7 +242,7 @@
           },
           "reference": {
             "id": "PMID:28501821",
-            "description": "proximal lower limb weakness"
+            "description": "muscle weakness LL distal 0, proximal 2–5"
           }
         }
       ]
@@ -267,6 +303,24 @@
     },
     {
       "type": {
+        "id": "HP:0002066",
+        "label": "Gait ataxia"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:28501821",
+            "description": "gait steppage, ataxic"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0003376",
         "label": "Steppage gait"
       },
@@ -297,24 +351,6 @@
           "reference": {
             "id": "PMID:28501821",
             "description": "pes cavus"
-          }
-        }
-      ]
-    },
-    {
-      "type": {
-        "id": "HP:0001260",
-        "label": "Dysarthria"
-      },
-      "evidence": [
-        {
-          "evidenceCode": {
-            "id": "ECO:0007539",
-            "label": "author statement supported from referenced clinical study used in automatic assertion"
-          },
-          "reference": {
-            "id": "PMID:28501821",
-            "description": "dysarthria"
           }
         }
       ]
@@ -465,8 +501,26 @@
     },
     {
       "type": {
-        "id": "HP:0001371",
-        "label": "Flexion contracture"
+        "id": "HP:0001260",
+        "label": "Dysarthria"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:28501821",
+            "description": "dysarthria"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0034681",
+        "label": "Finger joint contracture"
       },
       "evidence": [
         {
@@ -605,7 +659,7 @@
   ],
   "metaData": {
     "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.15.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC5580821-1 (read by AI; no person has checked it)",
+    "createdBy": "CMT2E evidence 0.16.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC5580821-1 (read by AI; no person has checked it)",
     "resources": [
       {
         "id": "hp",

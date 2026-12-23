@@ -33,8 +33,44 @@
     },
     {
       "type": {
-        "id": "HP:0003693",
-        "label": "Distal amyotrophy"
+        "id": "HP:0009053",
+        "label": "Distal lower limb muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:39973457",
+            "description": "dorsiflexion weakness (MRC 3/5)"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0009130",
+        "label": "Hand muscle atrophy"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:39973457",
+            "description": "muscle atrophy in hands and feet"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0008944",
+        "label": "Distal lower limb amyotrophy"
       },
       "evidence": [
         {
@@ -69,24 +105,6 @@
     },
     {
       "type": {
-        "id": "HP:0002936",
-        "label": "Distal sensory impairment"
-      },
-      "evidence": [
-        {
-          "evidenceCode": {
-            "id": "ECO:0007539",
-            "label": "author statement supported from referenced clinical study used in automatic assertion"
-          },
-          "reference": {
-            "id": "PMID:39973457",
-            "description": "diminished sensation in all four limbs except proprioception in feet"
-          }
-        }
-      ]
-    },
-    {
-      "type": {
         "id": "HP:0001284",
         "label": "Areflexia"
       },
@@ -105,8 +123,44 @@
     },
     {
       "type": {
+        "id": "HP:0002936",
+        "label": "Distal sensory impairment"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:39973457",
+            "description": "diminished sensation of all modalities in four limbs except proprioception in feet"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0030237",
         "label": "Hand muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:39973457",
+            "description": "hand weakness"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0008959",
+        "label": "Distal upper limb muscle weakness"
       },
       "evidence": [
         {
@@ -198,7 +252,7 @@
   ],
   "metaData": {
     "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.15.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC11949311-1 (read by AI; no person has checked it)",
+    "createdBy": "CMT2E evidence 0.16.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC11949311-1 (read by AI; no person has checked it)",
     "resources": [
       {
         "id": "hp",

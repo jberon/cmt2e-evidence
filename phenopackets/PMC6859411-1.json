@@ -51,6 +51,42 @@
     },
     {
       "type": {
+        "id": "HP:6000490",
+        "label": "Impaired heel-walking ability"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:31788662",
+            "description": "walking on heels and tiptoes difficult, mainly due to ataxia"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0034052",
+        "label": "Impaired toe-walking ability"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:31788662",
+            "description": "walking on heels and tiptoes difficult, mainly due to ataxia"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0002403",
         "label": "Positive Romberg sign"
       },
@@ -87,8 +123,62 @@
     },
     {
       "type": {
+        "id": "HP:0012391",
+        "label": "Hyporeflexia of upper limbs"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:31788662",
+            "description": "myotatic reflexes abolished in lower limbs and reduced distally in upper limbs"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0002936",
         "label": "Distal sensory impairment"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:31788662",
+            "description": "stocking and glove pattern of diminished tactile and pain sensation"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0010830",
+        "label": "Impaired tactile sensation"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:31788662",
+            "description": "stocking and glove pattern of diminished tactile and pain sensation"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0007328",
+        "label": "Impaired pain sensation"
       },
       "evidence": [
         {
@@ -135,6 +225,24 @@
           "reference": {
             "id": "PMID:31788662",
             "description": "numbness in feet"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0002136",
+        "label": "Broad-based gait"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:31788662",
+            "description": "wide-based ataxic gait"
           }
         }
       ]
@@ -192,6 +300,25 @@
           "reference": {
             "id": "PMID:31788662",
             "description": "no distal or proximal muscle weakness in upper and lower limbs on manual examination"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0031910",
+        "label": "Abnormal cranial nerve physiology"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:31788662",
+            "description": "cranial nerves unremarkable"
           }
         }
       ]
@@ -296,7 +423,7 @@
   ],
   "metaData": {
     "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.15.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC6859411-1 (read by AI; no person has checked it)",
+    "createdBy": "CMT2E evidence 0.16.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC6859411-1 (read by AI; no person has checked it)",
     "resources": [
       {
         "id": "hp",

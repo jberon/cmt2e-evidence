@@ -51,8 +51,62 @@
     },
     {
       "type": {
-        "id": "HP:0003693",
-        "label": "Distal amyotrophy"
+        "id": "HP:0008959",
+        "label": "Distal upper limb muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:20039262",
+            "description": "slowly progressive atrophy and weakness in distal muscles of feet and hands"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0009053",
+        "label": "Distal lower limb muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:20039262",
+            "description": "slowly progressive atrophy and weakness in distal muscles of feet and hands"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0007149",
+        "label": "Distal upper limb amyotrophy"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:20039262",
+            "description": "slowly progressive atrophy and weakness in distal muscles of feet and hands"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0008944",
+        "label": "Distal lower limb amyotrophy"
       },
       "evidence": [
         {
@@ -81,42 +135,6 @@
           "reference": {
             "id": "PMID:20039262",
             "description": "moderate sensory impairment in glove and stocking pattern"
-          }
-        }
-      ]
-    },
-    {
-      "type": {
-        "id": "HP:0008959",
-        "label": "Distal upper limb muscle weakness"
-      },
-      "evidence": [
-        {
-          "evidenceCode": {
-            "id": "ECO:0007539",
-            "label": "author statement supported from referenced clinical study used in automatic assertion"
-          },
-          "reference": {
-            "id": "PMID:20039262",
-            "description": "MRC arms proximal 5, distal 3"
-          }
-        }
-      ]
-    },
-    {
-      "type": {
-        "id": "HP:0009053",
-        "label": "Distal lower limb muscle weakness"
-      },
-      "evidence": [
-        {
-          "evidenceCode": {
-            "id": "ECO:0007539",
-            "label": "author statement supported from referenced clinical study used in automatic assertion"
-          },
-          "reference": {
-            "id": "PMID:20039262",
-            "description": "legs proximal 5, distal 3"
           }
         }
       ]
@@ -190,6 +208,120 @@
           "reference": {
             "id": "PMID:20039262",
             "description": "no"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0003487",
+        "label": "Babinski sign"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:20039262",
+            "description": "no pathological reflexes, palpably enlarged nerves, ulcerated feet or cranial neuropathies"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0012645",
+        "label": "Enlarged peripheral nerve"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:20039262",
+            "description": "no pathological reflexes, palpably enlarged nerves, ulcerated feet or cranial neuropathies"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0200042",
+        "label": "Skin ulcer"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:20039262",
+            "description": "no pathological reflexes, palpably enlarged nerves, ulcerated feet or cranial neuropathies"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0031910",
+        "label": "Abnormal cranial nerve physiology"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:20039262",
+            "description": "no pathological reflexes, palpably enlarged nerves, ulcerated feet or cranial neuropathies"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0008997",
+        "label": "Proximal upper limb muscle weakness"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:20039262",
+            "description": "MRC arms proximal 5, distal 3"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0008994",
+        "label": "Proximal lower limb muscle weakness"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:20039262",
+            "description": "legs proximal 5, distal 3"
           }
         }
       ]
@@ -351,7 +483,7 @@
   ],
   "metaData": {
     "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.15.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC4439312-2 (read by AI; no person has checked it)",
+    "createdBy": "CMT2E evidence 0.16.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC4439312-2 (read by AI; no person has checked it)",
     "resources": [
       {
         "id": "hp",

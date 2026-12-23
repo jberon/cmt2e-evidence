@@ -33,6 +33,114 @@
     },
     {
       "type": {
+        "id": "HP:0008997",
+        "label": "Proximal upper limb muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "MRC (R/L): arm abduction 4/4, arm flexion 4/4, wrist extension 3/3, FDI and APB 1/1, hip flexion 4+/4+, knee extension 4+/4+, foot dorsiflexion 0/0, foot plantarflexion 0/0"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0008959",
+        "label": "Distal upper limb muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "MRC (R/L): arm abduction 4/4, arm flexion 4/4, wrist extension 3/3, FDI and APB 1/1, hip flexion 4+/4+, knee extension 4+/4+, foot dorsiflexion 0/0, foot plantarflexion 0/0"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0030237",
+        "label": "Hand muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "MRC (R/L): arm abduction 4/4, arm flexion 4/4, wrist extension 3/3, FDI and APB 1/1, hip flexion 4+/4+, knee extension 4+/4+, foot dorsiflexion 0/0, foot plantarflexion 0/0"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0008994",
+        "label": "Proximal lower limb muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "MRC (R/L): arm abduction 4/4, arm flexion 4/4, wrist extension 3/3, FDI and APB 1/1, hip flexion 4+/4+, knee extension 4+/4+, foot dorsiflexion 0/0, foot plantarflexion 0/0"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0009027",
+        "label": "Foot dorsiflexor weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "MRC (R/L): arm abduction 4/4, arm flexion 4/4, wrist extension 3/3, FDI and APB 1/1, hip flexion 4+/4+, knee extension 4+/4+, foot dorsiflexion 0/0, foot plantarflexion 0/0"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0009053",
+        "label": "Distal lower limb muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "MRC (R/L): arm abduction 4/4, arm flexion 4/4, wrist extension 3/3, FDI and APB 1/1, hip flexion 4+/4+, knee extension 4+/4+, foot dorsiflexion 0/0, foot plantarflexion 0/0"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0001284",
         "label": "Areflexia"
       },
@@ -62,43 +170,7 @@
           },
           "reference": {
             "id": "PMID:41906391",
-            "description": "vibration UL/LL Normal/↓, Ankles"
-          }
-        }
-      ]
-    },
-    {
-      "type": {
-        "id": "HP:0030237",
-        "label": "Hand muscle weakness"
-      },
-      "evidence": [
-        {
-          "evidenceCode": {
-            "id": "ECO:0007539",
-            "label": "author statement supported from referenced clinical study used in automatic assertion"
-          },
-          "reference": {
-            "id": "PMID:41906391",
-            "description": "FDI and APB (R/L): 1/1"
-          }
-        }
-      ]
-    },
-    {
-      "type": {
-        "id": "HP:0009027",
-        "label": "Foot dorsiflexor weakness"
-      },
-      "evidence": [
-        {
-          "evidenceCode": {
-            "id": "ECO:0007539",
-            "label": "author statement supported from referenced clinical study used in automatic assertion"
-          },
-          "reference": {
-            "id": "PMID:41906391",
-            "description": "Foot dorsiflexion (R/L): 0/0"
+            "description": "Vibration in UL/LL: Normal/↓, Ankles"
           }
         }
       ]
@@ -153,7 +225,7 @@
           },
           "reference": {
             "id": "PMID:41906391",
-            "description": "pain or temperature UL/LL Normal/Normal"
+            "description": "Pain or temperature in UL/LL: Normal/Normal"
           }
         }
       ]
@@ -235,7 +307,7 @@
   ],
   "metaData": {
     "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.15.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC13033916-3 (read by AI; no person has checked it)",
+    "createdBy": "CMT2E evidence 0.16.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC13033916-3 (read by AI; no person has checked it)",
     "resources": [
       {
         "id": "hp",

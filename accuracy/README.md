@@ -10,6 +10,9 @@ Two readings that agree are not proof that they are right. So all 168 people hav
 In short: no printed number had been copied wrongly for any person, but three scores that a paper marks as not done had been stored as if they
 were scores. Apart from that, the checks found missing results, wrong labels, and mistakes in the table of tested groups, which was the weakest part.
 
+**After that, the whole dataset was taken apart into sentences**, and the stronger model compared 4,110 of them with the papers. It called 22 wrong, and none of
+those is about a person's gene change, sex, age, signs or test results. To see how well it looks, 175 mistakes had been hidden in the list. It caught 167.
+
 ## How the first two readings compared
 
 The first two readings found the same people. This is how often they differed over one of the 160 rows from the first search. No two readings gave
@@ -67,20 +70,50 @@ Every difference was then checked against the paper by Claude Opus. [`third-read
 | 3 | 64 groups of patients who were tested | **A wrong detail in 20 of them**, such as how many were tested, or whether everyone counted had been tested for NEFL |
 | 4 | How people walk, in the 49 papers with people other than PMC8830812 | All 80 facts were found again with the same value. **Eight had been left out**, and one age was wrong |
 
-Everything it found is fixed. The groups in `cohorts.csv` had already been read twice, so expect more mistakes there than elsewhere.
+Everything it found is fixed.
 
 The papers of the first round are PMC10789325, PMC11091643, PMC13100818, PMC3242783, PMC4439312, PMC5991776, PMC6224714 and PMC8926773. Papers
 with people were then searched again for tables that never print the gene name. One more value turned up: the age at onset of the patient in PMC4782242.
+
+## Every sentence compared with its paper
+
+Almost everything in the dataset can be written as short sentences, such as "The disease began at age 12". [The checking page](https://jberon.github.io/cmt2e-evidence/#/check)
+shows them. For this check, notes and results of groups were added, and the MRI measurements, which a script had copied, were left out. That made 4,285 sentences about 118 papers.
+A script first made 175 of them wrong: it changed a number, a nerve or a side, or put in a sentence from another paper. Then Claude Fable compared every sentence with the paper. It did
+not know which ones had been changed.
+
+**It caught 167 of the 175 planted mistakes**, which is 95% (likely range 91% to 98%). The eight that it missed are five signs, one nerve, one kind of laboratory study and one cause that had been
+ruled out. No mistake was planted in the gene changes themselves, so how well it looks there is not known.
+
+This is what it said of the other 4,110:
+
+| Sentences about | Checked | Wrong | Not exact | Could not tell |
+|---|---:|---:|---:|---:|
+| a person: gene change, sex, age, family, signs, walking, scores, nerve tests, strength, biopsies and blood tests | 2,995 | 0 | 3 | 22 |
+| what a paper does not say about a person, which only the checking page has | 110 | 7 | 3 | 1 |
+| groups that were tested, and results for groups | 427 | 7 | 6 | 1 |
+| laboratory studies | 289 | 0 | 1 | 13 |
+| gene changes that a paper only names | 45 | 2 | 1 | 3 |
+| notes | 244 | 6 | 2 | 13 |
+| **All** | **4,110** | **22** | **16** | **53** |
+
+- **Wrong or not exact, 38:** [`statement-check.csv`](statement-check.csv) lists each one with what was decided. Two stay as they were, and the others were corrected in version 0.16.0. Six of them
+  come from one mistake about a single paper, PMC6562034.
+- **Could not tell, 53:** the fact stands in a supplement or in another paper that it had not been given. Each was looked up there. The country of one group turned out to be only the address of the authors,
+  and one note was shortened. The others were right.
+- **Not in the sentences, 206:** it also listed what the papers say and the sentences do not. Most of that stands in columns that the sentences had left out, or is left out of this dataset on purpose, such as what the
+  laboratory studies found. What was worth having was added, for example nerve results that a paper gives only in words.
 
 ## What this does not show
 
 - Most of these people come from tables. Facts in running text are harder, and only a few were tested against a separate reference.
 - A comparison with a table does not test what the paper says about the same people in its text.
-- The third reading came from the same company's models. It is a stronger check than a repeat, not an independent one.
+- The third reading and the check of sentences were made by the same company's models. They are stronger than a repeat, but not independent.
 - Mistakes were also found outside these checks. PMC3242783 and PMC8340036 print "NR" and define it as "no response". Both first readings copied "NR", which in this dataset
   means "not reported", for 14 nerve results. That was fixed in version 0.8.0, and a release check now catches it.
 - A script reading a table cannot notice a mistake in the table itself.
-- The laboratory studies, the families and the changes named in papers have not had a third reading.
+- The laboratory studies, the families and the changes named in papers have not had a third reading. Their sentences were compared with the papers in the last check.
+- Comparing sentences with a paper finds what is wrong. It is less good at finding what is missing.
 
 Two smaller models that run on a laptop were tried as extra readers. They copied simple table values correctly but made up DNA changes, so nothing from them is
 used.

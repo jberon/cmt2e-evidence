@@ -33,6 +33,114 @@
     },
     {
       "type": {
+        "id": "HP:0008997",
+        "label": "Proximal upper limb muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "MRC (R/L): arm abduction 2/2, arm flexion 3/4—, wrist extension 0/3, FDI and APB 0/0, hip flexion 5/4—, knee extension 5/5, foot dorsiflexion 0/0, foot plantarflexion 0/0"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0008959",
+        "label": "Distal upper limb muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "MRC (R/L): arm abduction 2/2, arm flexion 3/4—, wrist extension 0/3, FDI and APB 0/0, hip flexion 5/4—, knee extension 5/5, foot dorsiflexion 0/0, foot plantarflexion 0/0"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0030237",
+        "label": "Hand muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "MRC (R/L): arm abduction 2/2, arm flexion 3/4—, wrist extension 0/3, FDI and APB 0/0, hip flexion 5/4—, knee extension 5/5, foot dorsiflexion 0/0, foot plantarflexion 0/0"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0008994",
+        "label": "Proximal lower limb muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "MRC (R/L): arm abduction 2/2, arm flexion 3/4—, wrist extension 0/3, FDI and APB 0/0, hip flexion 5/4—, knee extension 5/5, foot dorsiflexion 0/0, foot plantarflexion 0/0"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0009027",
+        "label": "Foot dorsiflexor weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "MRC (R/L): arm abduction 2/2, arm flexion 3/4—, wrist extension 0/3, FDI and APB 0/0, hip flexion 5/4—, knee extension 5/5, foot dorsiflexion 0/0, foot plantarflexion 0/0"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0009053",
+        "label": "Distal lower limb muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "MRC (R/L): arm abduction 2/2, arm flexion 3/4—, wrist extension 0/3, FDI and APB 0/0, hip flexion 5/4—, knee extension 5/5, foot dorsiflexion 0/0, foot plantarflexion 0/0"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0001284",
         "label": "Areflexia"
       },
@@ -62,61 +170,7 @@
           },
           "reference": {
             "id": "PMID:41906391",
-            "description": "vibration UL/LL ↓, Wrists/↓, Knees"
-          }
-        }
-      ]
-    },
-    {
-      "type": {
-        "id": "HP:0008997",
-        "label": "Proximal upper limb muscle weakness"
-      },
-      "evidence": [
-        {
-          "evidenceCode": {
-            "id": "ECO:0007539",
-            "label": "author statement supported from referenced clinical study used in automatic assertion"
-          },
-          "reference": {
-            "id": "PMID:41906391",
-            "description": "marked proximal weakness of the upper limbs (MRC 2/5 bilaterally) with relative preservation of proximal strength in the lower limbs"
-          }
-        }
-      ]
-    },
-    {
-      "type": {
-        "id": "HP:0030237",
-        "label": "Hand muscle weakness"
-      },
-      "evidence": [
-        {
-          "evidenceCode": {
-            "id": "ECO:0007539",
-            "label": "author statement supported from referenced clinical study used in automatic assertion"
-          },
-          "reference": {
-            "id": "PMID:41906391",
-            "description": "FDI and APB (R/L): 0/0"
-          }
-        }
-      ]
-    },
-    {
-      "type": {
-        "id": "HP:0009027",
-        "label": "Foot dorsiflexor weakness"
-      },
-      "evidence": [
-        {
-          "evidenceCode": {
-            "id": "ECO:0007539",
-            "label": "author statement supported from referenced clinical study used in automatic assertion"
-          },
-          "reference": {
-            "id": "PMID:41906391",
-            "description": "Foot dorsiflexion (R/L): 0/0"
+            "description": "Vibration in UL/LL: ↓, Wrists/↓, Knees"
           }
         }
       ]
@@ -141,6 +195,24 @@
     },
     {
       "type": {
+        "id": "HP:0008954",
+        "label": "Intrinsic hand muscle atrophy"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "severe muscle atrophy of the forearms and intrinsic hand muscles"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0007328",
         "label": "Impaired pain sensation"
       },
@@ -153,7 +225,7 @@
           },
           "reference": {
             "id": "PMID:41906391",
-            "description": "pain or temperature UL/LL Normal/Normal"
+            "description": "Pain or temperature in UL/LL: Normal/Normal"
           }
         }
       ]
@@ -235,7 +307,7 @@
   ],
   "metaData": {
     "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.15.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC13033916-2 (read by AI; no person has checked it)",
+    "createdBy": "CMT2E evidence 0.16.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC13033916-2 (read by AI; no person has checked it)",
     "resources": [
       {
         "id": "hp",

@@ -38,7 +38,7 @@ person has checked the values yet**.
    some papers say only "CMT". Each file has the standard name closest to the paper's words, and
    [`disease_map.csv`](../tools/maps/disease_map.csv) shows every choice.
 8. **There is more about most people in `data/`.** Nerve tests, severity scores, how people walk, strength, scans, biopsies and blood
-   tests are not in these files. 36 people have no signs here, because their paper gives none that has a standard name.
+   tests are not in these files. 34 people have no signs here, because their paper gives none that has a standard name.
 
 ## Loading them in GPSEA
 
@@ -65,7 +65,7 @@ cohort, report = load_phenopackets(people, configure_caching_cohort_creator(hpo)
 report.summarize()
 ```
 
-GPSEA leaves out people without a sign or without a place on the genome for their change, so 128 people remain. It also passes over the 8
+GPSEA leaves out people without a sign or without a place on the genome for their change, so 129 people remain. It also passes over the 8
 ages at which the disease began that are ranges, such as 10 to 19.
 
 ## How the files were checked

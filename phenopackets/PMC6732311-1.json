@@ -15,24 +15,6 @@
   "phenotypicFeatures": [
     {
       "type": {
-        "id": "HP:0000365",
-        "label": "Hearing impairment"
-      },
-      "evidence": [
-        {
-          "evidenceCode": {
-            "id": "ECO:0007539",
-            "label": "author statement supported from referenced clinical study used in automatic assertion"
-          },
-          "reference": {
-            "id": "PMID:31393079",
-            "description": "yes"
-          }
-        }
-      ]
-    },
-    {
-      "type": {
         "id": "HP:0001761",
         "label": "Pes cavus"
       },
@@ -45,6 +27,24 @@
           "reference": {
             "id": "PMID:31393079",
             "description": "pes cavus"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0001757",
+        "label": "High-frequency sensorineural hearing impairment"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:31393079",
+            "description": "audiogram with moderate slope on the high frequencies"
           }
         }
       ]
@@ -130,7 +130,7 @@
   ],
   "metaData": {
     "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.15.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC6732311-1 (read by AI; no person has checked it)",
+    "createdBy": "CMT2E evidence 0.16.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC6732311-1 (read by AI; no person has checked it)",
     "resources": [
       {
         "id": "hp",

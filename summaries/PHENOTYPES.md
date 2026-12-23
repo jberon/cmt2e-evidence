@@ -119,18 +119,19 @@ One changed copy that cuts the protein short, by family. In two of them the carr
 - E210\*, [Yum 2009](https://pmc.ncbi.nlm.nih.gov/articles/PMC4439312/): 2 without signs
 - R367\*, [Sainio 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5991776/): 2 without signs
 
-## Signs beyond weakness and numbness
+## Signs besides weakness
 
 How many of the 168 people have each sign, how many are said not to, and how many papers are silent. **Silence is not a no.**
 
 | Sign | Has it | Said not to | Paper silent | Mostly in people with |
 |---|---:|---:|---:|---|
+| Reduced sense of vibration | 80 | 3 | 85 | T88P 21, I384F 12, E396K 11, Y18\* 4 |
 | High arches | 78 | 17 | 73 | I384F 12, E396K 11, T88P 10, N98S 8 |
 | Ataxia of any kind | 44 | 17 | 107 | E396K 10, T88P 9, I384F 7, N98S 4 |
-| Hearing loss | 36 | 7 | 125 | N98S 12, E396K 7, L94F 4, P22R 3 |
+| Hearing loss | 37 | 7 | 124 | N98S 12, E396K 7, L94F 4, P22R 3 |
 | Late motor milestones | 26 | 7 | 135 | N98S 9, R421\* 4, E210\* 4, E396K 3 |
 | Tremor | 25 | 2 | 141 | N98S 4, P22R 4, Y18\* 3, E396K 3 |
-| Pyramidal signs | 24 | 11 | 133 | T88P 20, D99A 3, Y265C 1 |
+| Pyramidal signs | 24 | 16 | 128 | T88P 20, D99A 3, Y265C 1 |
 | Scoliosis | 16 | 4 | 148 | R421\* 4, E396K 3, I384F 2, N98S 2 |
 | Can no longer walk, or never could | 14 | 69 | 85 | R421\* 4, P22R 3, E396K 2, N98S 2 |
 | Facial weakness | 10 | 3 | 155 | Y18\* 4, R421\* 4, E266\* 1, Y265C 1 |
@@ -145,6 +146,16 @@ How many of the 168 people have each sign, how many are said not to, and how man
 A result of a brain MRI is reported for 25 people: normal in 14, cerebellar atrophy in 5, small vessel disease in 5, mild white matter lesions in 1.
 
 Every sign in standard terms (Human Phenotype Ontology) is in [`data/phenotypes.csv`](../data/phenotypes.csv).
+
+## Reflexes in the legs
+
+Brisk reflexes point to the pathways in the brain and spinal cord, and lost ones to the nerves.
+
+| Change | People | Knee: absent | Knee: reduced | Knee: normal | Knee: brisk | Ankle: absent | Ankle: reduced | Ankle: normal | Ankle: brisk |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| [T88P](https://jberon.github.io/cmt2e-evidence/#/change/T88P) | 22 | — | 1 | 5 | 16 | 15 | 2 | 2 | 3 |
+| [D99A](https://jberon.github.io/cmt2e-evidence/#/change/D99A) | 3 | — | — | — | 3 | 3 | — | — | — |
+| All others | 80 | 51 | 18 | 4 | 3 | 62 | 14 | 2 | 2 |
 
 ## How the columns are worked out
 

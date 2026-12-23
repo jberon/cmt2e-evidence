@@ -51,8 +51,8 @@
     },
     {
       "type": {
-        "id": "HP:0001265",
-        "label": "Hyporeflexia"
+        "id": "HP:0009072",
+        "label": "Decreased Achilles reflex"
       },
       "evidence": [
         {
@@ -62,7 +62,7 @@
           },
           "reference": {
             "id": "PMID:38578900",
-            "description": "reduced ATR reflexes"
+            "description": "reduced reflexes at ATR"
           }
         }
       ]
@@ -139,6 +139,25 @@
           "reference": {
             "id": "PMID:38578900",
             "description": "mental development normal"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0003546",
+        "label": "Exercise intolerance"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:38578900",
+            "description": "no reduced endurance or gait disturbances"
           }
         }
       ]
@@ -240,7 +259,7 @@
   ],
   "metaData": {
     "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.15.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC11091643-3 (read by AI; no person has checked it)",
+    "createdBy": "CMT2E evidence 0.16.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC11091643-3 (read by AI; no person has checked it)",
     "resources": [
       {
         "id": "hp",

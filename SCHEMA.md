@@ -9,7 +9,7 @@ This page is written by `tools/make_datapackage.py` from `tools/tables.py`. `dat
 | [`data/analysis.csv`](#dataanalysiscsv) | one person, with values grouped so that papers can be compared. Start here for statistics | 173 | worked out by script |
 | [`data/individuals.csv`](#dataindividualscsv) | one person as one paper reports them | 173 | read from the papers |
 | [`data/families.csv`](#datafamiliescsv) | one family. A person whose relatives are not described is a family of one | 113 | read from the papers |
-| [`data/phenotypes.csv`](#dataphenotypescsv) | one sign or symptom of one person, as a term of the Human Phenotype Ontology (HPO) | 1,429 | worked out by script |
+| [`data/phenotypes.csv`](#dataphenotypescsv) | one sign or symptom of one person, as a term of the Human Phenotype Ontology (HPO) | 1,721 | worked out by script |
 | [`data/strength.csv`](#datastrengthcsv) | the strength of one muscle group of one person, on one side where the paper gives sides | 225 | read from the papers |
 | [`data/walking.csv`](#datawalkingcsv) | one fact about how one person walks | 131 | read from the papers |
 | [`data/electrophysiology.csv`](#dataelectrophysiologycsv) | one nerve finding of one person | 1,133 | read from the papers |
@@ -17,7 +17,7 @@ This page is written by `tools/make_datapackage.py` from `tools/tables.py`. `dat
 | [`data/imaging.csv`](#dataimagingcsv) | one MRI result: the fat in one muscle, or the area of the sciatic nerve, at one level on one side. A script copied all of them from the supplement of PMC8830812 | 1,110 | read from the papers |
 | [`data/biopsies.csv`](#databiopsiescsv) | one biopsy of one person | 11 | read from the papers |
 | [`data/blood_tests.csv`](#datablood_testscsv) | one blood test of one person | 27 | read from the papers |
-| [`data/group_results.csv`](#datagroup_resultscsv) | one result that a paper gives only for a group of people, not for each of them | 52 | read from the papers |
+| [`data/group_results.csv`](#datagroup_resultscsv) | one result that a paper gives only for a group of people, not for each of them | 54 | read from the papers |
 | [`data/variants.csv`](#datavariantscsv) | one NEFL change, on transcript NM_006158.5 and protein NP_006149.2. Every change that a person here carries, that a paper found here names, or that ClinVar lists as disease-causing | 117 | looked up |
 | [`data/variant_summary.csv`](#datavariant_summarycsv) | one NEFL change, with what every other table holds on it | 117 | worked out by script |
 | [`data/variant_literature.csv`](#datavariant_literaturecsv) | one NEFL change in one publication | 285 | worked out by script |
@@ -26,7 +26,7 @@ This page is written by `tools/make_datapackage.py` from `tools/tables.py`. `dat
 | [`data/cohorts.csv`](#datacohortscsv) | one group of people who were tested, and how many of them had an NEFL change | 79 | read from the papers |
 | [`data/sources.csv`](#datasourcescsv) | one paper that was used, and how much of it was read | 90 | read from the papers |
 | [`data/duplicates.csv`](#dataduplicatescsv) | one comparison: are these rows the same person | 18 | read from the papers |
-| [`data/quote_places.csv`](#dataquote_placescsv) | one quote, with the place in the paper where it stands and a link that opens the paper there | 689 | worked out by script |
+| [`data/quote_places.csv`](#dataquote_placescsv) | one quote, with the place in the paper where it stands and a link that opens the paper there | 690 | worked out by script |
 | [`screening/not-included.csv`](#screeningnot-includedcsv) | one paper about people with NEFL changes that could not be used, and why | 59 | read from the papers |
 | [`screening/second-search.csv`](#screeningsecond-searchcsv) | one paper that the second search turned up, and what became of it | 54 | a record of the work |
 | [`screening/variant_mentions.csv`](#screeningvariant_mentionscsv) | one NEFL change that one paper reports or lists, where its people have no rows here | 89 | read from the papers |
@@ -100,6 +100,9 @@ One row is one person, with values grouped so that papers can be compared. Start
 | `motor_delay` | words | Late motor milestones, such as walking: yes, no, conflicting, or NR where the paper does not say |
 | `loss_of_ambulation` | words | Can no longer walk, or never could: yes, no, conflicting, or NR where the paper does not say. walking has more |
 | `facial_weakness` | words | Weak face muscles: yes, no, conflicting, or NR where the paper does not say |
+| `vibration_sense_reduced` | words | Feels a tuning fork less than normal, most often in the feet: yes, no, conflicting, or NR where the paper does not say |
+| `knee_reflexes` | words | Tendon reflex at the knee: absent, reduced, normal, brisk or NR. The weaker side decides. What a paper says of all reflexes, or of those in the legs, counts where it does not name the knee |
+| `ankle_reflexes` | words | Tendon reflex at the ankle, in the same words |
 | `sensory_ataxia` | words | yes where the paper calls the ataxia sensory or peripheral. NR where it does not say |
 | `cerebellar_signs` | words | Signs of cerebellar disease on examination, in those words: yes, no, conflicting, or NR where the paper does not say |
 | `brain_mri` | words | What the paper says of a brain MRI: normal, cerebellar atrophy, small vessel disease, mild white matter lesions, not done, or NR |
@@ -175,7 +178,7 @@ One row is one family. A person whose relatives are not described is a family of
 
 ## `data/phenotypes.csv`
 
-One row is one sign or symptom of one person, as a term of the Human Phenotype Ontology (HPO). Worked out by script. 1,429 rows.
+One row is one sign or symptom of one person, as a term of the Human Phenotype Ontology (HPO). Worked out by script. 1,721 rows.
 
 | Column | Holds | Meaning |
 |---|---|---|
@@ -237,7 +240,7 @@ One row is one nerve finding of one person. Read from the papers. 1,133 rows.
 | `value_number` | numbers | The value as a number. NR where the paper prints a word or a range |
 | `no_response` | words | yes where the nerve was tested and gave no response |
 | `unit` | words | m/s, mV, µV or ms |
-| `age_at_study_years` | numbers | Age at this nerve study |
+| `age_at_study_years` | numbers | Age at this nerve study. Where the paper gives only the years between two studies, the second age is worked out from them |
 | `study_number` | whole numbers | 1 for the first study of the person, 2 for the next, and so on. PMC8830812-24 and PMC8830812-29 have a second set of numbers at the same age with no label in the paper. It is 2 here, and may be the other side of the body |
 | `quote` | words | Words copied from the paper, so that the passage can be found. Cells of a table in the paper are joined with semicolons |
 | `agreement` | words | Whether both of the first two readings recorded it, or it came from the third |
@@ -309,7 +312,7 @@ One row is one blood test of one person. Read from the papers. 27 rows.
 
 ## `data/group_results.csv`
 
-One row is one result that a paper gives only for a group of people, not for each of them. Read from the papers. 52 rows.
+One row is one result that a paper gives only for a group of people, not for each of them. Read from the papers. 54 rows.
 
 | Column | Holds | Meaning |
 |---|---|---|
@@ -457,7 +460,7 @@ One row is one laboratory study of one NEFL change. Read from the papers. 78 row
 | `evidence_source` | words | full text with its ID, or abstract where only that was read |
 | `license` | words | The licence or the text-mining notice that the paper is under. Where none was found, only its abstract was used |
 | `quote` | words | Words copied from the paper, so that the passage can be found. Cells of a table in the paper are joined with semicolons |
-| `variant_named_in` | words | same, or the review that says which changes an abstract leaves unnamed |
+| `variant_named_in` | words | same: the text that was read names it. Otherwise the review or the full paper that names it, with its words |
 | `notes` | words | Doubts, contradictions in the paper, and anything else needed to read the row |
 
 ## `data/cohorts.csv`
@@ -478,7 +481,7 @@ One row is one group of people who were tested, and how many of them had an NEFL
 | `ruled_out_first` | words | What had been ruled out before this test, so that people with it are not in the group. A share is higher than it would be among everyone with the condition where a common cause was ruled out |
 | `age_group` | words | children, adults, all ages or NR |
 | `method` | words | How they were tested |
-| `kind_of_count` | words | screened: everyone counted was tested for NEFL, in some groups after commoner causes had been ruled out (see ruled_out_first), so a share can be worked out. partly screened: some were not tested for it, or it is not clear. solved only: only people with a known genetic cause are counted. chosen for NEFL: picked because they have a change. not given: the paper does not say how many |
+| `kind_of_count` | words | screened: everyone counted was tested for NEFL, in some groups after commoner causes had been ruled out (see ruled_out_first), so a share can be worked out. screened unless solved: everyone was tested for NEFL except people in whom another cause was found first, and those people are in the count, so a share can be worked out here too. partly screened: some were not tested for it, or it is not clear. solved only: only people with a known genetic cause are counted. chosen for NEFL: picked because they have a change. not given: the paper does not say how many |
 | `n_tested` | whole numbers | How many were tested or counted |
 | `n_tested_unit` | words | people, index patients or families |
 | `n_solved` | whole numbers | How many got a genetic diagnosis of any kind |
@@ -537,7 +540,7 @@ One row is one comparison: are these rows the same person. Read from the papers.
 
 ## `data/quote_places.csv`
 
-One row is one quote, with the place in the paper where it stands and a link that opens the paper there. Worked out by script. 689 rows.
+One row is one quote, with the place in the paper where it stands and a link that opens the paper there. Worked out by script. 690 rows.
 
 | Column | Holds | Meaning |
 |---|---|---|

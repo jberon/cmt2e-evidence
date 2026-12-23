@@ -69,7 +69,8 @@ TABLES = {
     'brain_mri': 'What the paper says of a brain MRI: normal, cerebellar atrophy, small vessel disease, mild white matter lesions, not done, or NR',
     'cerebellar_atrophy': 'Cerebellar atrophy on that MRI: yes, no where the MRI is reported without it, or NR where none is reported', 'cognitive_or_learning_problem': f'Cognitive or learning problem: {SIGN}',
     'motor_delay': f'Late motor milestones, such as walking: {SIGN}', 'loss_of_ambulation': f'Can no longer walk, or never could: {SIGN}. walking has more',
-    'facial_weakness': f'Weak face muscles: {SIGN}'}),
+    'facial_weakness': f'Weak face muscles: {SIGN}', 'vibration_sense_reduced': f'Feels a tuning fork less than normal, most often in the feet: {SIGN}',
+    'knee_reflexes': 'Tendon reflex at the knee: absent, reduced, normal, brisk or NR. The weaker side decides. What a paper says of all reflexes, or of those in the legs, counts where it does not name the knee', 'ankle_reflexes': 'Tendon reflex at the ankle, in the same words'}),
 'data/individuals.csv': ('one person as one paper reports them', READ, {
     'record_id': "The person: the paper's ID plus a number", 'family_id': "The paper's own label for the family", 'individual_label': "The paper's own label for the person",
     'proband': 'Whether the person was the first of the family to be studied: yes, no or NR', 'relationship': 'Relationship to another person in the paper',
@@ -116,7 +117,7 @@ TABLES = {
     'measure': 'What was measured: CMAP is the size of the motor response and SNAP the size of the sensory response', 'stimulation_site': 'Where the nerve was stimulated',
     'segment': 'The stretch of nerve measured', 'value': 'The number as printed, or the word the paper uses',
     'value_number': 'The value as a number. NR where the paper prints a word or a range', 'no_response': 'yes where the nerve was tested and gave no response',
-    'unit': 'm/s, mV, µV or ms', 'age_at_study_years': 'Age at this nerve study',
+    'unit': 'm/s, mV, µV or ms', 'age_at_study_years': 'Age at this nerve study. Where the paper gives only the years between two studies, the second age is worked out from them',
     'study_number': '1 for the first study of the person, 2 for the next, and so on. PMC8830812-24 and PMC8830812-29 have a second set of numbers at the same age with no label in the paper. It is 2 here, and may be the other side of the body',
     'agreement': 'Whether both of the first two readings recorded it, or it came from the third'}),
 'data/scores.csv': ('one severity score of one person', READ, {
@@ -174,12 +175,12 @@ TABLES = {
     'study_row_id': 'The row: PubMed ID, change and a word for the model', 'variant_id': 'The NEFL change, or NR where the study is not about one change', 'protein': 'Protein change on NP_006149.2',
     'variant_as_printed': 'The change as the paper prints it. Mouse and rat proteins count one higher from about position 268', 'study_kind': 'mouse model, zebrafish model, patient cells, patient tissue, cell assay or protein assay',
     'model': 'What was studied', 'intervention_tested': 'What was tested to undo the effect of the change, or none', 'evidence_source': 'full text with its ID, or abstract where only that was read', 'license': 'The licence or the text-mining notice that the paper is under. Where none was found, only its abstract was used',
-    'variant_named_in': 'same, or the review that says which changes an abstract leaves unnamed'}),
+    'variant_named_in': 'same: the text that was read names it. Otherwise the review or the full paper that names it, with its words'}),
 'data/cohorts.csv': ('one group of people who were tested, and how many of them had an NEFL change', READ, {
     'source_id': 'The paper. Links to sources.csv, or to screening/not-included.csv where only the abstract was read', 'cohort_id': "The group: the paper's ID plus C and a number", 'read_from': 'full text, or abstract only where the paper could not be used', 'country': 'Where the people come from',
     'country_from': "Where that is known from: the paper, its abstract, or the authors' addresses", 'centre': 'Hospital or laboratory', 'period': 'When they were seen or tested',
     'condition': 'What they were tested for', 'who_was_tested': 'Who they were', 'ruled_out_first': 'What had been ruled out before this test, so that people with it are not in the group. A share is higher than it would be among everyone with the condition where a common cause was ruled out', 'age_group': 'children, adults, all ages or NR', 'method': 'How they were tested',
-    'kind_of_count': 'screened: everyone counted was tested for NEFL, in some groups after commoner causes had been ruled out (see ruled_out_first), so a share can be worked out. partly screened: some were not tested for it, or it is not clear. solved only: only people with a known genetic cause are counted. chosen for NEFL: picked because they have a change. not given: the paper does not say how many',
+    'kind_of_count': 'screened: everyone counted was tested for NEFL, in some groups after commoner causes had been ruled out (see ruled_out_first), so a share can be worked out. screened unless solved: everyone was tested for NEFL except people in whom another cause was found first, and those people are in the count, so a share can be worked out here too. partly screened: some were not tested for it, or it is not clear. solved only: only people with a known genetic cause are counted. chosen for NEFL: picked because they have a change. not given: the paper does not say how many',
     'n_tested': 'How many were tested or counted', 'n_tested_unit': 'people, index patients or families', 'n_solved': 'How many got a genetic diagnosis of any kind',
     'n_nefl': 'How many had an NEFL change that the authors hold responsible', 'n_nefl_unit': 'people, index patients or families', 'n_nefl_uncertain': 'How many more had an NEFL change of uncertain meaning',
     'nefl_variants': 'The changes found', 'overlaps_with': 'Other papers that may include some of the same people. Do not add these groups together',

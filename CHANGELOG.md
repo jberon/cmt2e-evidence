@@ -1,5 +1,36 @@
 # Changes
 
+## 0.16.0 (2026-12-23)
+
+**New**
+
+- **The dataset was compared with the papers, sentence by sentence.** A stronger AI model checked 4,110 sentences made from it. It called 22 wrong, and none of those is about a
+  person's gene change, age, signs or test results. To see how well it looks, 175 mistakes had been hidden in the list. It caught 167. [The details](accuracy/README.md) and
+  [every sentence that it questioned](accuracy/statement-check.csv) are here. This is one more check by AI, so still no person has checked a row.
+- **Many more signs have a standard name.** `phenotypes` now holds 1,721 rows with 195 different signs. It had 1,429 rows with 127. So software can compare people on far more of them.
+- **Knee reflexes, ankle reflexes and the sense of vibration** each have a column in `analysis`. [What each change looks like](summaries/PHENOTYPES.md) and the page of each change count them. With T88P the
+  knee reflexes are brisk in 16 of 22 people, while the ankle reflexes are absent in 15 of the 22. With most other changes both are absent or reduced.
+- **How common the disease is in a whole population.** One study says so. It examined 410,367 people in a republic in the south of Russia. [The figure](summaries/COHORTS.md) comes from one family.
+- [SCHEMA.md](SCHEMA.md) explains all 432 columns of the 28 tables.
+
+**Mistakes in version 0.15.0, now put right**
+
+- Details of 21 of the 79 tested groups were wrong, missing or not exact. Eight groups were said to have been tested for NEFL one and all, although some of the people already had
+  another cause and were not. For PMC6562034, the paper does say how many people had each change: two P8R, one P22S and three E396K.
+- Two signs had the wrong standard name. Mild claw toes were stored as hammertoes. Someone whose knee and ankle reflexes are gone was stored as having no reflexes at all, although those in the arms are there
+  (PMC13100818-1).
+- One person was said to walk with an aid. The paper says only that she needs support when she turns (PMC6859411-1).
+- What two papers say about nerve tests only in words was missing for seven people (PMC5580821 and PMC11091643).
+- For some people, the checking page said that a paper does not give their age or any nerve test result, although it does.
+- The notes of six laboratory studies named two human changes, E396K and Q332P, as the one that was studied. Each now names only the right one.
+
+**If a script of yours reads these files**
+
+- `analysis` has three new columns: `knee_reflexes`, `ankle_reflexes` and `vibration_sense_reduced`. They stand between the older ones, so read columns by name.
+- `kind_of_count` in `cohorts` has a new value, `screened unless solved`: people whose cause was found first are in the count, but were not tested for NEFL.
+- `features` and `cns_involvement` are shorter for 85 people, because 435 wordings that said the same thing twice were taken out. Every person keeps the same signs in `phenotypes`.
+- [`phenotype_map.csv`](tools/maps/phenotype_map.csv) now holds only wordings that are in use.
+
 ## 0.15.0 (2026-12-23)
 
 **New**

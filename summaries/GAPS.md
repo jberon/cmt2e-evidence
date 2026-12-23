@@ -76,7 +76,7 @@ How many of the 168 people have each of these. Anyone who writes up a new person
 
 ## Where groups have been tested
 
-Groups of patients in which NEFL was tested, or was found, come from 28 named countries: Australia, Bosnia and Herzegovina, Brazil, Canada, China, Czech Republic, France, Germany, India, Iran, Italy, Japan, Netherlands, New Zealand, Norway, Russia, Saudi Arabia, Slovenia, South Africa, South Korea, Spain, Taiwan, Thailand, Türkiye, United Kingdom, United States, Vietnam, Zambia. A few studies cover many countries without naming them. [COHORTS.md](COHORTS.md) has the numbers.
+Groups of patients in which NEFL was tested, or was found, come from 27 named countries: Australia, Bosnia and Herzegovina, Brazil, Canada, China, Czech Republic, France, Germany, India, Iran, Italy, Japan, Netherlands, New Zealand, Norway, Russia, Saudi Arabia, Slovenia, South Africa, South Korea, Spain, Taiwan, Thailand, Türkiye, United Kingdom, United States, Vietnam. A few studies cover many countries without naming them. [COHORTS.md](COHORTS.md) has the numbers.
 
 ## Papers that could add the most people
 
