@@ -1,5 +1,75 @@
 # Changes
 
+## 0.13.0 (2026-12-23)
+
+**Mistakes in version 0.12.0, now put right.** No number copied from a paper for a person was wrong, but these were:
+
+- It said that only 2 of the 40 changes had published treatment work, and that the other 38 had none. That was wrong, because the list of
+  laboratory studies had 9 entries and had missed most of them, mice with P8R and P22S among them. The list now has 78 entries from 47 papers. At least one laboratory
+  study was found for 22 of the 43 changes that people here carry. A review that is not a study (PMID 31689415) was taken out.
+- In `analysis.csv`, the nerve results of five people were mixed from more than one visit, and those of a sixth were averaged over two points of the same nerve. Each
+  person's nerve results now come from one visit, with the age at it.
+- CURATION.md counted new changes and affected relatives once for each person. It now counts them once for each family.
+- `gnomad_af` held some frequencies from other studies than gnomAD. They are now apart, and each has its source.
+- Three severity scores that the paper marks "ND", which means not done, were listed as scores. They are removed.
+- The hearing loss of one person (PMC4262589-1) was missing, and the class of a change that a paper calls "probably pathogenic" was filed under another scale.
+- Some people who may be the same as someone else here were not marked. 12 are now, where 7 were before.
+- The places of two deletions on the genome were one letter too low.
+- "E397K is mouse numbering" was only half true: some older human papers count one position higher as well.
+- Some totals did not agree from one page to another. A script now compares the numbers in the guides with the data.
+
+**New people and papers**
+
+- A second search looked inside full papers and their supplementary files. It added 24 papers and 9 people, and showed that the first screen had left out three papers that belong
+  here. [METHODS.md](METHODS.md) has the details, and [`screening/second-search.csv`](screening/second-search.csv) has every paper.
+- 90 papers, 168 people (between 156 and 168 different ones) from 113 families, 117 NEFL changes of which 43 are carried by people here, 1,133 nerve results and 124 severity scores.
+
+**New tables**
+
+- `families`: de novo changes, whether affected relatives carry the change, and whether families have it from one shared ancestor, with the paper's words
+- `strength`, `imaging`, `biopsies` and `blood_tests`: muscle strength, MRI of muscles and nerves, biopsies, blood tests
+- `group_results`: results that a paper gives only for a group
+- `cohorts`: 79 groups of people who were tested, and how many had an NEFL change
+- `published_counts`: how many people a 2017 review counted for each change
+- `variant_summary` and `variant_literature`: everything here on each change, and every paper that reports it, used here or not
+- `variants` now lists every change that a person here carries, that a paper found here names, or that ClinVar lists as disease-causing, with ClinVar's class, places on both
+  builds of the genome, and older names
+
+**New columns**
+
+- `analysis`: `sensory_ataxia` and `cerebellar_signs` stand apart from `ataxia`, because most papers do not say which kind of ataxia they saw. `brain_mri`, `romberg_sign`,
+  weakness in arms and legs, the age at the nerve study, the country, and whether the change is new in the family are there too.
+- `models_and_therapies`: `license` gives the reuse terms of each laboratory paper.
+- `duplicates`: 18 comparisons, each with the reasons in plain words and what would settle it. There were 12.
+
+**New ways to read it**
+
+- [The web page](https://jberon.github.io/cmt2e-evidence/) is rebuilt: a page for every change, person and paper, search by change, older name, sign, country or author, a table
+  of the nerve tests and severity for each change, charts, and drawings that fit a phone.
+- [`summaries/`](summaries/) has five new pages: [what has been measured](summaries/OUTCOMES.md), [where people were found](summaries/COHORTS.md),
+  [models and laboratory studies](summaries/MODELS.md), [the papers](summaries/LITERATURE.md) and [what is still missing](summaries/GAPS.md).
+- [SCHEMA.md](SCHEMA.md) explains all 411 columns of the 26 tables, and `datapackage.json` describes them for software.
+- The Excel file stores numbers as numbers, and links to every paper.
+
+**Checked**
+
+- Claude Fable read the new material without seeing the dataset: 13 rows about people, 225 strength grades, 48 group results, 27 blood tests and 64 groups of patients. No value for a
+  person was wrong. It found three biopsies that had been missed and a wrong detail in 20 of the 64 groups, all put right.
+- The signs that Claude Fable had recorded for 86 people were compared with those here, one by one. The signs that PMC4782242-1 does not have, and a normal EEG of PMC11091643-2, were
+  missing and are added.
+- The terms of the 86 papers from PubMed Central were compared with its own records. All were as recorded. PubMed marks none of the 90 papers as retracted.
+- The six people with axonal CMT in PMC6562034 turned out to be the six of PMC3242783. Their group results are marked as people who are listed here.
+
+**If a script of yours reads these files**
+
+- The pages moved to `summaries/`, the scripts to `tools/`, the lists of wordings to `tools/maps/`, and `datapackage.json` to the top folder.
+- `individuals`: `segregation_confirmed` and `segregation_method` moved to `families`. `affected` and `family_key` are new.
+- `analysis`: `family` is now `family_key`.
+- `sources`: `cohort_country` is now `country`.
+- `variants`: `clinvar_ids` is now `clinvar_id`, and `gnomad_af` is now four columns. `individuals_count` and `has_mouse_model` are now in `variant_summary`. `lovd`,
+  `targeted_by` and `haplotype_coverage_note` are gone.
+- `models_and_therapies`: `therapy_id` is now `study_row_id`, `model_system` is `model`, `approach` is split into `study_kind` and `intervention_tested`, and `status` and `quote_verified` are gone.
+
 ## 0.12.0 (2026-12-22)
 
 **New**
@@ -27,8 +97,8 @@
 
 ## 0.11.0 (2026-12-22)
 
-- **Two new pages for readers, made from the same data.** [PHENOTYPES.md](PHENOTYPES.md) shows what each variant
-  looks like in published patients. [CURATION.md](CURATION.md) gathers the evidence for variants that ClinVar calls
+- **Two new pages for readers, made from the same data.** [PHENOTYPES.md](summaries/PHENOTYPES.md) shows what each variant
+  looks like in published patients. [CURATION.md](summaries/CURATION.md) gathers the evidence for variants that ClinVar calls
   uncertain or does not list. `make_summaries_md.py` writes both. No data changed.
 
 ## 0.10.0 (2026-12-22): first public version
@@ -82,4 +152,3 @@ since been taken out.
 ## Planned
 
 - A person checks a sample of rows against the papers. This is needed before version 1.0.
-- Ask authors and publishers of the papers left out for permission to include them.

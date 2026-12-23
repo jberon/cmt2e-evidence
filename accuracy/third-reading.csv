@@ -14,3 +14,6 @@
 "PMC7488033","onset Infancy is of the illness that led to testing, not stated to be neuropathy","noted"
 "PMC8926773","found when a checking sheet was reviewed: 'sudden onset' of an episode of numbness was stored as onset of the disease","removed from onset_text"
 "PMC4262589","hearing loss was taken from a sentence about mice that resemble the patient","changed to NR and explained in notes"
+"PMC5580821, PMC4227917","third round: three muscle biopsies were not in biopsies.csv (patients 1 and 2 of the first paper, and an earlier biopsy of one child in the second)","added"
+"20 of 64 groups in cohorts.csv","third round: a detail of the group was wrong, such as how many people were tested, or whether everyone counted had been tested for NEFL","each checked against the paper and corrected"
+"the nine papers with people from the second search","third round: none in any value","nothing to change"

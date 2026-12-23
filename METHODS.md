@@ -1,6 +1,10 @@
 # How this was made
 
-## 1. Search and screening
+All of it was done on 22 and 23 December 2026 with AI models from Anthropic. Claude Sonnet 5.6 made the first two readings.
+Claude Opus, mostly version 5.6, wrote the rules and the scripts and settled the differences. Claude Fable 5.2 made the third
+reading. No person has checked the result yet.
+
+## 1. The first search
 
 Europe PMC was searched on 22 December 2026:
 
@@ -8,89 +12,147 @@ Europe PMC was searched on 22 December 2026:
 (NEFL) AND ("Charcot-Marie-Tooth" OR CMT1F OR CMT2E OR CMTDIG) AND (mutation OR variant OR patients OR family)
 ```
 
-It returned 621 records. AI screened titles and abstracts against the written criteria in
-[`protocol/SCREENING.md`](protocol/SCREENING.md): 113 went forward and 508 were excluded. A second,
-blind screen of 62 randomly chosen records made the same decision on all 62. Every decision and
-reason is in [`screening/screened.csv`](screening/screened.csv). Three non-English papers were
-excluded, and conference abstract books were not searched.
+It returned 621 records. AI read the titles and abstracts against written criteria ([`protocol/SCREENING.md`](protocol/SCREENING.md)):
+113 went forward and 508 did not. A second, blind screen of 62 records chosen at random made the same decision on all 62. The
+decision and the reason for every record are in [`screening/screened.csv`](screening/screened.csv), and the second screen is in
+[`screening/second-screen.csv`](screening/second-screen.csv).
 
-## 2. What happened to the 113 papers
+## 2. The second search
+
+A title and an abstract do not show everyone. In large studies, a person with an NEFL change is often one line in a supplementary table.
+So on 23 December, scripts looked for NEFL changes inside papers, and every hit was then read:
+
+- the full text of 371 of the 508 papers that had been excluded. **Three of them belonged after all**, which makes 116 papers that went forward
+- 2,270 full texts from a wider search of Europe PMC, with 3,480 records
+- the supplementary files of 502 papers that name NEFL
+- 7,787 open papers about inherited nerve, muscle and brain diseases that never name NEFL in their text. 4,251 of them had
+  supplementary files. 267 named NEFL in a file, and 21 had an NEFL change beside it
+- papers that cite, or are cited by, 114 of the papers already found
+- the 114 papers that ClinVar and UniProt cite for NEFL changes
+
+Two lists made by others were used as a test. Of the 39 papers with patients in a 2021 review (PMC10174713), 36 had been seen already.
+Of 28 papers in a 2026 gene list (PMC13856313), 27 had been seen.
+
+The second search turned up 54 papers. [`screening/second-search.csv`](screening/second-search.csv) says how each was found and what became of
+it: 24 are used, 12 belong here but could not be used, 1 gave a frequency, and 17 had nothing to add.
+
+**What may still be missing:** people in about 120 supplementary files larger than 25 MB and in 160 PDF files that are only pictures, which
+were not read; papers not in English, of which three were set aside; conference abstracts; and papers behind a subscription whose
+abstract does not mention NEFL.
+
+## 3. What happened to the papers
 
 | | Papers |
 |---|---:|
-| Read in full twice and in the dataset (39 report at least one individual, 6 give only group data or none) | 45 |
-| Read in full once and in the dataset; none reports an individual counted as an NEFL case | 19 |
-| In the dataset from their supplementary tables; main text searched for NEFL but not read in full | 2 |
-| Subscription only | 28 |
-| Left out for rights reasons | 15 |
-| Preprint of a paper already included (2), or a thesis not obtained (1) | 3 |
-| Not online | 1 |
+| **Used** | **90** |
+| with people described one by one | 50 |
+| with numbers only, or with NEFL changes only named | 40 |
+| **Belong here but could not be used** | **59** |
+| behind a subscription | 38 |
+| left out for rights reasons | 16 |
+| a preprint of a paper that is used (2), or a thesis (1) | 3 |
+| the supplement that holds the person could not be reached | 1 |
+| not online | 1 |
 
-The 47 that are not in the dataset are listed one by one in
-[`screening/not-included.csv`](screening/not-included.csv).
+Each paper is listed in [`data/sources.csv`](data/sources.csv) or in [`screening/not-included.csv`](screening/not-included.csv). By the way
+they were found:
 
-**The rights rule.** A paper is used only if it carries an open licence, or a notice in its PubMed Central
-copy that it is available for text mining. Being free to read is not enough. A paper with neither is
-left out, and so is one that itself reserves text-and-data-mining or AI rights. The rule was tightened in
-version 0.10.0. Before that, only a clause in the paper itself was looked for, not the publisher's website terms.
+| | Used | Belong here but could not be used |
+|---|---:|---:|
+| Went forward from the first search (116) | 69 | 47 |
+| Found only by the second search | 21 | 12 |
 
-## 3. Reading
+**The rights rule.** A paper is used only if it has an open licence, or a notice in its PubMed Central copy that it is available for text
+mining. Being free to read is not enough. A paper with neither is left out, and so is one whose publisher reserves text-and-data-mining
+or AI rights for it. The terms of the 86 papers taken from PubMed Central were compared with PubMed Central's own records on 23 December.
+All were as recorded here. The terms of the other 4 were read on the page of the publisher or of the university library that offers them.
+PubMed marks none of the 90 papers as retracted. Two have a published correction, and neither touches NEFL: PMC3242783 (the spelling of an
+author's name) and PMC4082881 (another gene).
 
-Each paper that reports individual people was read twice by an AI model (Anthropic's Claude Sonnet), in separate readings that
-could not see each other, from the same instructions
-([`protocol/EXTRACTION.md`](protocol/EXTRACTION.md)). In the first five papers, a pilot, one
-clause differed between the two sets of instructions; they were identical after that.
+Of the 90 papers, 76 have a Creative Commons licence: 47 allow any use with credit, and 29 forbid commercial use, of which 11 also forbid
+changed versions. The other 14 have PubMed Central's text-mining notice. This dataset takes facts and short quotes from them, not their
+tables or figures. For two papers the facts cover whole tables: Tables 2 and 3 and supplementary Tables S2 to S4 of PMC8830812, and
+Table 1 of 32979786. They are arranged in this dataset's own columns.
 
-The main rules: copy what the paper prints, never infer or convert, never give a group's average
-to a person, and attach an exact quote. Quotes are kept to the sentence or table cells needed to find the fact.
+For papers that could not be used, some facts come from the free abstract: how many people were tested, which changes were found, and what a
+laboratory study did. Those rows say `abstract only`.
 
-Supplementary files came from the open-access copies that the US National Library of Medicine
-publishes. Nine papers had supplementary tables that describe NEFL carriers; those were read twice in
-the same way. The `supplement` column in `data/sources.csv` records what was done for each paper.
+## 4. Reading about people
 
-Nineteen papers were first searched for every mention of NEFL and then read in full once. None adds a
-person. One, PMC4545408, describes two people who carry a rare NEFL variant (p.Ala195Val, p.Gln537Arg)
-but whose disease the authors attribute to another gene. They are named in `data/sources.csv` and are
-not counted as NEFL cases.
+AI read the papers in separate readings that could not see each other, from the same instructions
+([`protocol/EXTRACTION.md`](protocol/EXTRACTION.md)). The main rules: copy what the paper prints, never infer or convert, never give a
+group's average to a person, and attach an exact quote. A quote is kept to the sentence or the table cells that are needed to find the
+fact.
 
-35 papers (84 people) were then read a third time by a stronger model (Claude Fable), which saw the instructions and the papers but not the dataset. What it found is in
-[accuracy/README.md](accuracy/README.md).
+| Papers | | How they were read |
+|---|---:|---|
+| First search, with people described one by one | 41 | In full, twice, except two papers of which the first two readings covered the supplementary tables and the passages that name NEFL (PMC11043192 and PMC13227709). Then 36 were read a third time, those two among them, and 5 were compared with a separate reference |
+| First search, without such people | 25 | In full, 6 of them twice. The other 19 were first searched for every mention of NEFL and then read once |
+| Second search, with people described one by one | 9 | Three times: every passage and table row that names NEFL, and everything said about the person |
+| Second search, without such people | 15 | Once: every passage and table row that names NEFL |
 
-## 4. Settling differences
+Before this, five of the papers were read twice as a pilot, to test the instructions: PMC6859411, PMC8830812, PMC11707620, PMC13033916
+and PMC13100818. They were then read again with the rest, and only the later readings are used.
 
-A script compared the two readings and applied fixed rules. Where they worded something
-differently, it kept the wording that appears in the paper. Every settled difference after the
-pilot is in [`accuracy/adjudication-log.csv`](accuracy/adjudication-log.csv), except choices of
-quote. Harder cases were judged by a stronger model (Claude Opus).
+Supplementary files came from the open copies that the US National Library of Medicine publishes. The `supplement` column in
+`data/sources.csv` says what was done for each paper.
 
-Of 1,133 nerve findings, 1,078 were recorded by both of the first two readings and 7 by one of them.
-The other 48 come from the third reading and were each checked against the paper by Claude Opus. The
-`agreement` column says which is which.
+One paper, PMC4545408, describes two people who carry a rare NEFL change but whose disease the authors put down to another gene. They
+are named in `data/sources.csv` and are not counted.
 
-## 5. Variants
+**The third reading** was made by a stronger model, which saw the instructions and the papers but not the dataset. It covered 45 of the 50
+papers with people. The people in the other 5 were compared with a separate reading or with a scripted copy of the printed tables. What
+this found is in [accuracy/README.md](accuracy/README.md).
 
-Each printed change was checked base by base against NM_006158.5, then matched to the 829 NEFL
-records in ClinVar on 23 December 2026 (UTC). Where a paper prints only the protein change, the
-DNA change was filled in only if a single one-base change could produce it. Each step is in
-`normalisation_note`.
+## 5. Settling differences
 
-## 6. People reported twice
+A script compared the first two readings and applied fixed rules. Where they worded something differently, it kept the wording that is in the
+paper. Harder cases were judged by Claude Opus against the paper. The settled differences are in
+[`accuracy/adjudication-log.csv`](accuracy/adjudication-log.csv), except those of the pilot and choices of quote. The nine people of the
+second search were settled the same way, and the `adjudication` column of `data/individuals.csv` says how.
 
-Papers with the same variant and an overlapping group or country were compared. One row is a
-confirmed repeat of a person in another paper, so 160 rows are 159 people. Seven more rows are
-marked as possible repeats that cannot be settled from what is printed, so the true number is between
-152 and 159. The first seven of the twelve judgements were made twice, separately, with the same
-result; number 6 was then settled by a supplementary table. The other five were made once.
+Of the 1,133 nerve results, 1,078 were recorded by both of the first two readings and 7 by one of them. The other 48 come from the third
+reading, and each was checked against the paper. The `agreement` column says which is which.
 
-## 7. Files worked out from the others
+## 6. The other tables
 
-`data/phenotypes.csv` applies `phenotype_map.csv`, which lists every wording of a sign or symptom and the Human Phenotype
-Ontology term it was given (release 2026-12-09). `data/analysis.csv` groups wording with `analysis_groups.csv`. Claude
-Opus made both lists. Neither file adds a reading of a paper. The Excel file, the web page and the summary pages are made
-from the same data by script.
+| Table | How it was filled |
+|---|---|
+| `cohorts` | Two separate readings, settled against the paper. Then 64 of the 79 groups were read a third time, blind |
+| `models_and_therapies` | Two separate readings, settled against the abstract or the paper |
+| `strength`, `biopsies`, `blood_tests`, `group_results` | Read once by Claude Opus, then read again, blind, by Claude Fable. Four group results were added after that and read once |
+| `families` | Put together by Claude Opus from the readings and the papers, with a quote for each statement |
+| `imaging` | Copied by script from the supplementary tables of PMC8830812 |
+| `published_counts` | Copied from a table of the 2017 review by Horga and colleagues (PMC5580821) |
+| `screening/variant_mentions` | Read once, from the papers or their abstracts |
+| `phenotypes`, `analysis`, `variant_summary`, `variant_literature` | Worked out by script from the tables above |
 
-## 8. Checks
+`phenotypes.csv` gives each wording of a sign or symptom its Human Phenotype Ontology term (release 2026-12-09), from
+[`tools/maps/phenotype_map.csv`](tools/maps/phenotype_map.csv). `analysis.csv` groups wording with
+[`tools/maps/analysis_groups.csv`](tools/maps/analysis_groups.csv). Claude Opus made both lists. Neither table adds a reading of a paper.
 
-`check.py` runs the release checks: links between tables, allowed values, numbers, counts, unique
-keys, repeated findings, results stored as a bare `NR`, and every quote against its paper's text. All passed for this version,
-including the quote check, which was run on the source texts before release.
+## 7. The NEFL changes
+
+- **Names.** Each printed change was checked letter by letter against the transcript NM_006158.5. Where a paper prints only the protein
+  change, the DNA change was filled in only if exactly one single-letter change can produce it. `normalisation_note` explains each case.
+- **ClinVar.** The changes were matched to the 829 NEFL records in ClinVar on 23 December 2026. Changes that ClinVar lists as disease-causing are
+  in the table even where no paper here names them.
+- **Positions on the genome** were worked out from the exons of the transcript, for both builds. The 89 single-letter changes for which ClinVar gives a
+  position all agree with it.
+- **Frequencies** are gnomAD's, as dbSNP shows them, or as the European Bioinformatics Institute does where dbSNP has none.
+- **Older names** come from the papers. Mouse and rat positions are one higher than human ones from about position 268 on, and some older human
+  papers also count one higher or one lower.
+
+## 8. People reported twice
+
+Papers with the same change and an overlapping group or country were compared, and the 18 judgements are in
+[`data/duplicates.csv`](data/duplicates.csv). Five rows are confirmed repeats of a person in another paper, so 173 rows are 168 people.
+Twelve more people may be repeats, which cannot be settled from what is printed, so the true number is between 156 and 168. The first seven judgements were
+made twice, separately, with the same result. The rest were made once.
+
+## 9. Checks
+
+[`tools/check.py`](tools/check.py) runs the release checks. It compares every quote with its paper, letter by letter. It checks the links between tables, the fixed words, the
+numbers and the counts, the genetic code and the genome positions. It also checks that every page, chart and file made from the tables is up to date, and that the numbers
+in these guides are the numbers in the data. All checks passed for this version, with the papers' texts in place. The tables were also validated against
+[`datapackage.json`](datapackage.json) with the Frictionless tool.

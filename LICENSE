@@ -10,6 +10,12 @@ changes.
 Licence:     https://creativecommons.org/licenses/by/4.0/
 Legal text:  https://creativecommons.org/licenses/by/4.0/legalcode
 
-What this licence does not cover: the short quotations from published papers in the `quote`
-columns remain under each paper's own terms, which are recorded per paper in data/sources.csv.
-They are included so that each row can be checked against its source.
+What this licence does not cover:
+
+- The short quotations from published papers in the quote columns. They remain under each
+  paper's own terms, which are recorded per paper in data/sources.csv. They are included so
+  that each row can be checked against its source.
+- The titles of papers, and what is copied from ClinVar, dbSNP, gnomAD, UniProt and the
+  Human Phenotype Ontology. Each has its own terms of use.
+- The typeface of the web page, Atkinson Hyperlegible Next, which is under the SIL Open Font
+  License 1.1. See tools/page/fonts/OFL.txt.

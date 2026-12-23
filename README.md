@@ -1,125 +1,134 @@
-# Published NEFL (CMT2E) case evidence
+# CMT2E evidence: published people with NEFL changes
 
 ## What this is, in plain words
 
-Charcot-Marie-Tooth disease type 2E (CMT2E) is a rare inherited nerve disease. It weakens the feet, legs
-and hands, and there is no cure yet. It is caused by changes in one gene, called **NEFL**.
+Charcot-Marie-Tooth disease type 2E (CMT2E) is a rare inherited nerve disease. It weakens the feet, legs and hands,
+and there is no cure yet. It is caused by changes in one gene, called **NEFL**.
 
-What doctors have learned about people with it is scattered across dozens of research papers. To answer
-a simple question, such as "who else has this gene change, and how did it affect them?", someone has to
-find and read those papers one by one.
+What doctors have learned about people with it is scattered across more than a hundred research papers. To answer a simple question,
+such as "who else has this gene change, and how did it affect them?", someone has to find and read those papers one by one.
 
-**This project puts those published cases in one free table that anyone can download and check.** It shows:
+**This project gathers those published cases in one free place that anyone can search, download and check.** Beside each
+person, and nearly every result, are the words in the paper that it came from.
 
-- the published people with each gene change, and what the papers say about their symptoms, age at onset
-  and nerve tests
-- the short sentence or table row in the paper behind each person and each nerve result, so anyone can check it
-- which gene changes have published treatment research aimed at them, and which have none
+**[Open the web page](https://jberon.github.io/cmt2e-evidence/)** to look up a gene change, a symptom, a country or a paper.
+Or **[download everything as one Excel file](cmt2e-evidence.xlsx)**.
 
-**The easiest way in: [browse it by gene change](https://jberon.github.io/cmt2e-evidence/).** Or
-[download everything as one Excel file](cmt2e-evidence.xlsx).
+![Every published person here, by gene change and the age when it began](summaries/figures/people-by-change.svg)
 
-The aim is to save CMT2E researchers time and to show where the gaps are. It is not complete yet, and it
-contains only what is already published: no names and no private medical records. It uses only papers that are
-openly licensed or that may be read by software, and it never includes the papers themselves.
+> **Status: version 0.13.0, a pre-release.** AI read the papers. **No person has checked any row against its paper yet**, and
+> no clinician or geneticist has reviewed the whole. Open the paper before you rely on a value. Corrections are very
+> welcome: [how to report one](CONTRIBUTING.md).
+>
+> **This is not a patient registry and not medical advice.** Do not use it to diagnose anyone, to classify a change for a
+> patient, or to guide treatment.
 
-## In technical terms
+## What is in it
 
-An open, checkable record of published people with a variant in NEFL (CMT2E, also reported as CMT1F
-and CMTDIG). One row per person, one row per nerve finding, one row per variant, with a short quote from
-the paper behind every person and every nerve finding.
+168 people from 50 papers, carrying 43 different NEFL changes. Twelve of them may be repeats of someone else here, so the
+number of different people is between 156 and 168. Where the papers say so, you will find:
 
-> **Status: v0.12.0, a pre-release.** The papers were read by AI. **No person has
-> checked any row against its paper yet** (`verified` is `no` on every row). If you use a value,
-> open the paper and check it. Corrections are very welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+- the age when it began, the family, and whether the change was new (de novo) or inherited
+- 1,133 nerve test results, 124 severity scores, 225 muscle strength grades and 1,110 MRI measurements of muscles and nerves
+- signs and symptoms, biopsies and blood tests
 
-**This is not a patient registry and not medical advice.** Do not use it to diagnose anyone, to
-classify a variant for a patient, or to guide treatment.
+Around those people:
+
+- 117 NEFL changes: 93 that papers name, and 24 that only ClinVar lists as disease-causing. Each has ClinVar's class, how
+  rare it is, its place on both versions of the human genome map, and its older names
+- 79 groups of patients who were tested, and how many of them had an NEFL change
+- 78 laboratory studies from 47 papers: mice, patient cells, and tests of the altered protein
 
 ## What it shows so far
 
-159 people from 41 papers, carrying 40 variants. Seven of the 159 may be repeats of someone else
-here, so the number of distinct people is between 152 and 159.
-
-- **Many published variants are unresolved in ClinVar.** 14 of the 40 are of uncertain
-  significance there (28 people here). Another 4, carried by 7 people, were searched for and are
-  not in ClinVar at all.
-- **Almost all variants have no published treatment work aimed at them.** 2 of the 40 do:
-  p.Glu396Lys and p.Asn98Ser. The other 38 are carried by 125 of the 159 people.
-- **One of the largest groups does not look like classic CMT.** p.Thr88Pro has 23 published
-  carriers here. 22 come from one 2020 paper describing a mainly hereditary spastic paraplegia
-  picture.
+- **One gene, very different diseases.** With the change N98S, the disease began at about age 1 or 2. With T88P, the largest
+  group here, it began at about 50, and the paper behind 22 of those 23 people describes mainly hereditary spastic
+  paraplegia, a stiffness of the legs, and not typical CMT.
+- **For half of the changes, no laboratory study was found.** That is 21 of the 43, carried by 64 people. Of the 47
+  laboratory papers, 21 are about just two changes, N98S and E396K.
+- **More than half are uncertain, disputed or missing in ClinVar**, the public record of what gene changes do. That is 24 of
+  the 43, carried by 78 people.
+- **Much of what a trial would need has hardly been published.** Eight people were examined more than once with results, nine
+  had a measured MRI, and three have a printed blood neurofilament value. No study was found that follows a group over time.
+- **NEFL changes are rare among people tested for CMT.** Six countries have a tested group of 150 people or more. In the
+  largest group from each, 1.0% to 2.8% had an NEFL change. Five of those six ruled out commoner causes first, which makes the
+  share look higher. The largest group with nothing ruled out, in Taiwan, had 8 of 427 (1.9%).
 
 ## Where to start
 
 | If you | Open |
 |---|---|
-| have one gene change in mind | [the web page](https://jberon.github.io/cmt2e-evidence/): everyone reported with it, and the words in the paper behind each person |
-| develop or test a treatment, or plan a study | [PHENOTYPES.md](PHENOTYPES.md): age at onset, nerve results, hearing and severity for each of the 17 variants with three or more people |
-| classify variants | [CURATION.md](CURATION.md): the variants with published patients that ClinVar calls uncertain or does not list, with links to the papers |
-| want to know what has been published on one variant | [VARIANTS.md](VARIANTS.md): all 40 on one page |
-| work in Excel | [cmt2e-evidence.xlsx](cmt2e-evidence.xlsx): every table in one file, with a guide to the columns |
-| want to run your own analysis | [`data/analysis.csv`](data/analysis.csv): one row per person, with the wording of different papers grouped so it can be compared |
-| want to combine this with other data | [`data/phenotypes.csv`](data/phenotypes.csv): signs and symptoms as standard Human Phenotype Ontology (HPO) terms |
-
-## The files
-
-| File | Rows | One row is |
-|---|---:|---|
-| [`data/analysis.csv`](data/analysis.csv) | 160 | one person, with grouped values. Worked out from the other files |
-| [`data/phenotypes.csv`](data/phenotypes.csv) | 1,286 | one sign or symptom for one person, as an HPO term: 109 terms, 126 people |
-| [`data/individuals.csv`](data/individuals.csv) | 160 | one person as one paper reports them (159 people after one confirmed repeat) |
-| [`data/electrophysiology.csv`](data/electrophysiology.csv) | 1,133 | one nerve finding for one person |
-| [`data/scores.csv`](data/scores.csv) | 104 | one severity score for one person |
-| [`data/variants.csv`](data/variants.csv) | 40 | one variant, on NM_006158.5, linked to ClinVar and dbSNP |
-| [`data/sources.csv`](data/sources.csv) | 66 | one paper, and how much of it was read |
-| [`data/models_and_therapies.csv`](data/models_and_therapies.csv) | 9 | one published model or treatment approach |
-| [`data/duplicates.csv`](data/duplicates.csv) | 12 | one judgement on whether two papers describe the same person |
-
-They are plain CSV files that open in Excel. `NR` always means "the paper does not say", never
-"normal" or "absent". [`data/README.md`](data/README.md) explains how to read them.
+| have one gene change in mind | [the web page](https://jberon.github.io/cmt2e-evidence/): everyone reported with it, and the words behind each result |
+| plan a study or a trial | [what has been measured](summaries/OUTCOMES.md), [what each change looks like](summaries/PHENOTYPES.md) and [where people were found](summaries/COHORTS.md) |
+| develop or test a treatment | [models and laboratory studies](summaries/MODELS.md) |
+| are choosing what to study next | [what is still missing](summaries/GAPS.md) |
+| classify gene changes | [the evidence for every change that ClinVar leaves open](summaries/CURATION.md) |
+| look for a change under an old name | [every change on record](summaries/VARIANTS.md) |
+| want a reading list | [the papers](summaries/LITERATURE.md), used and not used |
+| want to run your own analysis | [`data/analysis.csv`](data/analysis.csv), one row per person, after [how to read the data](data/README.md) |
+| write software | [`datapackage.json`](datapackage.json), which describes every table and column in the Frictionless Data format |
 
 ## How far to trust it
 
 | Question | Answer |
 |---|---|
-| Who read the papers? | An AI model. The 41 papers that report individual people were read twice, in separate readings with the same instructions. 35 of them were then read a third time by a stronger model that was not shown the results |
-| Did the two readings agree? | They found the same people and variants, and no number differed where both recorded one. Differences in wording were settled by written rules |
-| Is that the same as being right? | No. All readings used the same family of models, so they can share a mistake |
-| Was it checked again? | Yes, by AI or script, for all 159 people. 84 had the third reading. The other 75 were compared with a separate AI reading or with a scripted copy of the printed tables. No printed number was found to have been copied wrongly. The checks did find 48 missing nerve results and some values given the wrong meaning or label, now fixed. See [accuracy/README.md](accuracy/README.md) |
+| Who read the papers? | AI models. Every paper with people in it was read twice, separately. Then 93 of the 168 people were read a third time by a stronger model that was not shown the results, and the other 75 were compared with a separate reading or with a copy of the printed tables made by script |
+| Did the readings agree? | They found the same people and the same changes, and no number differed where both had one. They missed some results and gave some the wrong label. Those that were found are fixed, and [listed](accuracy/README.md) |
+| Is that the same as being right? | No. All the readers are models from one company, so they can share a mistake |
 | Has a person checked it? | Not yet |
-| Does it cover every published case? | No. 47 of the 113 papers that passed screening are not in it. [Each is listed with the reason](screening/not-included.csv) |
+| Is it complete? | No. A 2017 review counted 320 people published up to July 2016. This dataset has only 43 of those years, from the review itself or from papers that may be reused, and 125 from later papers. [The 59 papers that belong here but could not be used](screening/not-included.csv) are listed with the reason |
+| How current is it? | The searches were run on 22 and 23 December 2026. [CHANGELOG.md](CHANGELOG.md) says what each version added |
+| How long did it take? | Two days, 22 and 23 December 2026. That is fast for so many papers, and one more reason to check a value before you use it |
 
-Read [LIMITATIONS.md](LIMITATIONS.md) before relying on any number, and
-[METHODS.md](METHODS.md) for how it was made.
+Read [LIMITATIONS.md](LIMITATIONS.md) before you rely on any number, and [METHODS.md](METHODS.md) for how it was made.
 
 ## Where the papers came from
 
-- **No paper behind a subscription was used.** 28 papers are missing for that reason.
-- **Every paper used has an open licence or, in 12 cases, a notice allowing text mining.** The terms are listed for each one in
-  `data/sources.csv`.
-- **Papers without that permission were left out**, even when free to read. There are 15. Between them they
-  report at least 56 people who are not in this dataset.
-- **The papers' texts and figures are not here.** What is here is facts, and short quotes that let you find
-  the passage.
+- **Every paper used allows it.** 76 have a Creative Commons licence, of which 29 forbid commercial use and 11 of those also
+  forbid changed versions. The other 14 have a notice in PubMed Central that allows text mining. The terms of each one are in
+  [`data/sources.csv`](data/sources.csv).
+- **No paper behind a subscription was read.** For those, only what the free abstract says is used, and it is marked.
+- **16 papers were left out for rights reasons, although most are free to read.** Together they describe more than 80 people.
+- **The papers' texts and figures are not here.** What is here is facts, and short quotes that let you find the passage.
 
 If you hold the rights to a paper and see a problem, please open an issue and it will be dealt with.
+
+## If you or someone close to you has CMT2E
+
+The people here are the ones whom doctors chose to write about, and those are often the unusual or the more severe ones. They
+do not show how the disease will go for you or your family. Questions about your own results belong with your doctor or a
+genetic counsellor. Please do not post anything about your own health here: everything on this site is public.
+
+## What is where
+
+| Folder | Holds |
+|---|---|
+| [`data/`](data/) | the tables, as plain CSV files. [SCHEMA.md](SCHEMA.md) explains every column |
+| [`summaries/`](summaries/) | the pages listed above, and the charts. All are made from the tables |
+| [`screening/`](screening/) | every paper that was looked at, and what was decided |
+| [`accuracy/`](accuracy/) | the checks, and what they found |
+| [`protocol/`](protocol/) | the instructions that the AI readers were given |
+| [`tools/`](tools/) | the scripts that build and check everything |
 
 ## Check it yourself
 
 ```
-python3 check.py
+python3 tools/check.py
 ```
 
-`build.sh` rebuilds every file that is worked out from the others and then runs the same checks. The Excel file needs
-`openpyxl`; nothing else needs more than Python 3.
+`sh tools/build.sh` rebuilds every file that is worked out from the others and then runs the same checks. The Excel file needs
+`openpyxl`. Everything else needs only Python 3.
 
-The papers' texts are not redistributed here, so the check that compares
-each quote with its paper is skipped unless you add your own copies to a `papers/` folder.
+The papers' texts are not shared here, so the check that compares each quote with its paper is skipped, unless you put your own
+copies in a folder called `papers/`.
 
 ## Licence and citation
 
-[CC BY 4.0](LICENSE). Please cite it using [CITATION.cff](CITATION.cff), and cite the original
-papers too: they are the evidence. Signs and symptoms use the
-[Human Phenotype Ontology](https://hpo.jax.org), release 2026-12-09. Quotes remain under each paper's own terms, listed in
-`data/sources.csv`.
+[CC BY 4.0](LICENSE): use it for anything, and say where it came from. Please cite it with [CITATION.cff](CITATION.cff), and
+cite the original papers too, because they are the evidence. The quotes stay under each paper's own terms.
+
+Made by [Joshua Beron](https://github.com/jberon) with Claude, an AI model from Anthropic. Signs and symptoms use the
+[Human Phenotype Ontology](https://hpo.jax.org), release 2026-12-09. Classes come from
+[ClinVar](https://www.ncbi.nlm.nih.gov/clinvar/), and frequencies from [gnomAD](https://gnomad.broadinstitute.org) by way of
+[dbSNP](https://www.ncbi.nlm.nih.gov/snp/) and the [European Bioinformatics Institute](https://www.ebi.ac.uk/proteins/api/), all read on
+23 December 2026.

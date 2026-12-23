@@ -1,86 +1,90 @@
 # What this dataset does not establish
 
-Read this before using any number in it.
+Read this before you use any number in it.
 
-1. **No person has checked any row.** AI read the papers, AI settled the differences, and the
-   checks that followed used AI readings or scripts. `verified` is `no` on all 160 rows.
+1. **No person has checked any row.** AI read the papers, AI settled the differences, and the checks that followed were made by AI
+   or by script. `verified` is `no` on all 173 rows.
 
-2. **Readings that agree can still be wrong.** All of them used the same family of models, so a mistake
-   one tends to make, another may make too. Every person has now had one more check: 84 were read a
-   third time by a stronger model, and 75 were compared with a separate AI reading or a scripted copy of
-   the printed tables. See [accuracy/README.md](accuracy/README.md). These checks found mistakes that two
-   readings shared: "no response" results stored as if nothing was reported, nerve results left out, and
-   results for all nerves stored as results for the legs. A person would probably find more.
+2. **Readings that agree can still be wrong.** They all come from models of one company, so a mistake that one tends to make,
+   another may make too. The later checks found mistakes that two readings had shared: nerve results left out, "no response" stored
+   as if nothing was reported, results for all nerves stored as results for the legs, and a wrong detail in 20 of 64 patient
+   groups. A person would probably find more. [accuracy/README.md](accuracy/README.md) says what was found.
 
-3. **It is not every published case.** 47 of the 113 papers that passed screening are not in it.
-   28 are behind a subscription and 15 were left out for rights reasons (see 12). The missing papers
-   include several of the early family reports. Nineteen papers with
-   no countable case were read once, not twice, and two were read only in their supplementary tables.
-   See [`screening/not-included.csv`](screening/not-included.csv).
+3. **It is only part of what has been published, and thin on the older papers.** A 2017 review counted 320 people published up
+   to July 2016, in 67 families if each person without affected relatives counts as one. This dataset has 43 people of those
+   years, from the review itself or from papers that may be reused, and 125 from later papers. 59 papers that belong here could
+   not be used: 38 are behind a subscription and 16 were left out for rights reasons (see 13).
+   [Each is listed](screening/not-included.csv). There are surely others that the searches missed.
 
-4. **It is not a count of how many people have CMT2E.** People reported in papers that are missing
-   here, and people never published, are not counted. Some are probably counted twice: 7
-   rows are marked as possible repeats, so the number of distinct people is between 152 and 159, and
-   repeats that the papers give no sign of would not have been caught.
+4. **The number of people with a change does not show how common it is.** It depends on which papers may be reused. P22S has 72
+   people in the 2017 review and 1 here. L268P has 17 there and 1 here.
 
-5. **`NR` means the paper does not say.** An empty hearing field does not mean normal hearing. How
-   often each field is filled, over the 160 rows:
+5. **It is not a count of everyone with CMT2E.** People who were never published are not in it. Some who were may be in it twice:
+   12 are marked as possible repeats, so the number of different people is between 156 and 168. Repeats that the papers give no
+   sign of would not have been caught.
+
+6. **`NR` means that the paper does not say.** An empty hearing field does not mean normal hearing. How often each field is filled,
+   for the 168 people:
 
    | Field | Filled |
    |---|---:|
    | sex | 78% |
-   | age at examination | 67% |
-   | neuropathy type | 59% |
+   | age when examined | 67% |
    | inheritance | 64% |
-   | age at onset, as a number | 62% |
-   | zygosity | 49% |
-   | central nervous system involvement | 39% |
-   | hearing loss | 27% |
-   | walking ability | 19% |
-   | ancestry | 16% |
+   | age when it began, as a number | 61% |
+   | type of neuropathy | 57% |
+   | one or two copies changed | 51% |
+   | brain or spinal cord | 38% |
+   | hearing | 26% |
+   | walking | 19% |
+   | ancestry | 15% |
 
-   So do not read a rate off these columns. "Hearing loss in x% of carriers" cannot be worked out
-   from this dataset.
+   So do not calculate a rate from these columns. "Hearing loss in x% of carriers" cannot be worked out from this dataset. 21 people are
+   known by little more than their change: no age, no nerve test and no sign.
 
-6. **Published cases are not typical cases.** Unusual and severe patients are more likely to be
-   written up, and a few large families and cohorts supply many of the rows.
+7. **Published people are not typical people.** The unusual and the severe are more likely to be written up. Two papers supply 63
+   of the 168 people, and many of the others are relatives of each other.
 
-7. **Some detail in the papers is missing here.** Figures and pedigrees were not read.
-   Supplementary files were read or searched where the open-access copy has them; the `supplement`
-   column in `data/sources.csv` says which. The muscle MRI grades and sciatic nerve sizes in the
-   supplement of PMC8830812 are not here. In PMC5580821 some "greater than" and "less than" signs may have been
-   lost from the CMAP values. Check those against the paper.
+8. **For nearly everyone there are results from one examination only.** 8 people were examined more than once with results. A
+   difference between younger and older people here does not show how one person changes.
 
-8. **Values are as printed**, except in `analysis.csv` and `phenotypes.csv` (see 13). In the other files nothing is converted. "Childhood" stays a word, and units stay as the
-   paper gives them. `features` is free text built from two readings, so it can say the same thing
-   twice; do not count words in it.
+9. **Some detail in the papers is missing here.** Figures and family trees were not read. Supplementary files were read or searched
+   where the open copy has them, and the `supplement` column of `data/sources.csv` says which. The 24 papers of the second
+   search were read for what they say about NEFL, and not from start to finish. In PMC5580821, some "greater than" and "less than"
+   signs may have been lost from the CMAP values. Check those against the paper.
 
-9. **A few assignments rest on judgement.** Each is explained in `notes` or `normalisation_note`.
-   - PMC13033916 prints c.54G>C with p.Tyr18\*. That DNA change is not possible on NM_006158.5. It is
-     recorded as printed and flagged.
-   - One person in 32979786 is counted by the paper as a carrier but was not tested.
-   - The variants of the two people in PMC11707620 come from its supplementary table, matched to them by
-     zygosity and variant type.
-   - 5 rows are known only by variant, in some cases with a phenotype label (PMC4994270, PMC8409130,
-     PMC11043192), and 8 more only by variant and phenotype label (PMC4578331).
-   - The father in PMC11949311 is included although the paper never says outright that he carries the
-     variant.
+10. **Values are as printed**, except in the tables that are worked out from others (see 14). "Childhood" stays a word, and units stay
+    as the paper gives them. `features` is free text from two readings and can say the same thing twice, so count signs in
+    `phenotypes.csv` instead.
 
-10. **The classification columns are not this dataset's opinion.** ClinVar's class was copied on 23
-    December 2026 (UTC) and can change. `classification_normalised` groups the papers' own wording
-    into six values using `classification_map.csv`.
+11. **Some entries rest on judgement.** Each is explained in its notes.
+    - PMC13033916 prints c.54G>C with p.Tyr18\*. That DNA change is not possible on NM_006158.5. It is recorded as printed and marked.
+    - One person in 32979786 is counted by the paper as a carrier but was not tested.
+    - The changes of the two people in PMC11707620 come from its supplementary table, matched to them by the number of copies and the
+      type of change.
+    - The father in PMC11949311 is included, although the paper never says outright that he carries the change.
+    - One child in PMC12735297 is included although the paper does not name the change.
 
-11. **The treatment table lists published work only.** A programme that is funded but unpublished is
-    not in it. Its absence says nothing about whether it is moving forward.
+12. **Classes and frequencies are copies.** They were read from ClinVar, dbSNP and the European Bioinformatics Institute on 23 December
+    2026, and they change. gnomAD itself was not searched, so "no figure found" does not prove that nobody carries a change. No
+    class in any table is this dataset's own opinion.
 
-12. **Papers were left out for rights reasons.** A paper is used only if it has an open licence or a notice
-    allowing text mining. 15 papers that passed screening do not, although most are free to read. Between
-    them they report at least 56 people who are not here, including the first family described with this disease and
-    several of the largest families. Each is listed with the reason in
-    [`screening/not-included.csv`](screening/not-included.csv). Their absence says nothing about their
-    quality: read them too.
+13. **Papers were left out for rights reasons.** A paper is used only if it has an open licence or a notice that allows text
+    mining. 16 papers were left out under this rule, although most are free to read. Together they describe more than 80 people,
+    among them the first family reported with this disease and several of the largest families. Leaving them out says nothing about
+    their quality. Read them too. 12 of the 16 had been read for early versions of this dataset, before the rule was set. What came
+    from their full texts was then removed, except how many people each one describes.
 
-13. **`analysis.csv` and `phenotypes.csv` involve choices.** They group wording and give symptoms standard names, so some
-    detail is lost. An AI made the choices, and they are open to correction in `analysis_groups.csv` and
-    `phenotype_map.csv`. 332 of the 948 wordings have no HPO term, because they are normal results, test details or too vague to
-    code. A sign with no row was not reported, which is not the same as absent.
+14. **`analysis.csv` and `phenotypes.csv` involve choices.** They group the papers' wording and give signs standard names, so some
+    detail is lost. An AI made the choices, and they can be corrected in [`tools/maps/`](tools/maps/). 349 of the 1,011 wordings have
+    no standard name, because they are normal results, details of a test, or too vague. A sign with no row was not reported, which is
+    not the same as absent.
+
+15. **The groups of patients that were tested cannot simply be compared.** They differ in who was sent for testing and in which genes were
+    ruled out first, and some include the same people. A share can be worked out only where `kind_of_count` is `screened`, both
+    numbers are given, and both count the same thing, for example families. Where commoner causes were ruled out first, the share is
+    higher than among everyone with CMT.
+
+16. **The laboratory studies are a list, not a judgement.** 55 of the 78 entries were read from the abstract alone. Only published work
+    is there. A programme that has been announced or funded, but not published, is not in it, and that says nothing about whether
+    the work continues.

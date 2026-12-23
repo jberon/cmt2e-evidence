@@ -1,71 +1,126 @@
-# Reading the data
+# How to read the data
 
-To run an analysis, start with `analysis.csv`. To see what a paper says about a person, start with `individuals.csv`: every
-other table links to it or from it.
+Every table is a plain CSV file. It opens in Excel, and in any statistics program. The same tables are in one Excel file,
+[`cmt2e-evidence.xlsx`](../cmt2e-evidence.xlsx). [SCHEMA.md](../SCHEMA.md) explains every column.
 
-| To find | Look in | Linked by |
+## Which table to open
+
+| To find | Open | Linked by |
 |---|---|---|
-| a person's nerve findings | `electrophysiology.csv` | `record_id` |
-| a person's signs and symptoms, as HPO terms | `phenotypes.csv` | `record_id` |
-| a person's severity scores | `scores.csv` | `record_id` |
-| the variant they carry | `variants.csv` | `variant_id` |
-| the paper they come from | `sources.csv` | `source_id` |
-| whether they appear in another paper | `duplicates.csv` | `record_id`, inside the text |
-| published models and treatments | `models_and_therapies.csv` | `variant_id` |
+| **one row per person, ready for statistics** | `analysis.csv` | `record_id` |
+| what a paper says about a person, with its own words | `individuals.csv` | `record_id` |
+| families, new (de novo) changes, and whether affected relatives carry the change | `families.csv` | `family_key` |
+| signs and symptoms under standard names | `phenotypes.csv` | `record_id` |
+| nerve tests | `electrophysiology.csv` | `record_id` |
+| severity scores | `scores.csv` | `record_id` |
+| muscle strength | `strength.csv` | `record_id` |
+| MRI of muscles and nerves | `imaging.csv` | `record_id` |
+| biopsies, and blood tests | `biopsies.csv`, `blood_tests.csv` | `record_id` |
+| results given only for a group of people | `group_results.csv` | `source_id` |
+| the NEFL changes | `variants.csv`, and counts of everything in `variant_summary.csv` | `variant_id` |
+| which papers report which change, used here or not | `variant_literature.csv` | `variant_id` |
+| how many people a 2017 review counted for each change | `published_counts.csv` | `variant_id` |
+| laboratory studies and tested treatments | `models_and_therapies.csv` | `variant_id` |
+| who was tested, where, and how many had an NEFL change | `cohorts.csv` | `source_id` |
+| the papers, and the terms for reusing each | `sources.csv` | `source_id` |
+| whether two papers describe the same person | `duplicates.csv` | in the text |
 
-A `record_id` is the paper's ID plus a number: `PMC6859411-1` is the first person in PMC6859411. An
-ID that starts with `PMC` is a PubMed Central ID. One that is only digits is a PubMed ID.
+A `record_id` is the paper's ID plus a number: `PMC6859411-1` is the first person in PMC6859411. An ID that starts with `PMC` is
+a PubMed Central ID. One with only digits is a PubMed ID.
 
-## Counting people correctly
+## Six things to know first
 
-`individuals.csv` has 160 rows for 159 people. To count each person once, leave out the 1 row whose
-`duplicate_of` starts with `PMC`, or keep the rows of `analysis.csv` where `count_this_person` is `yes`. Rows marked `possible, unresolved` may or may not be repeats.
+1. **`NR` means that the paper does not say.** It never means normal, absent or zero. Hearing is `NR` for most people, so the
+   share of people with hearing loss cannot be worked out from this dataset, and neither can most other rates.
+2. **Count people, not rows.** The 173 rows are 168 people. Keep the rows of `analysis.csv` where `count_this_person` is `yes`, or
+   leave out the 5 rows of `individuals.csv` whose `duplicate_of` starts with `PMC`. Twelve more people may be repeats, and the
+   papers do not settle it: `possible_repeat` marks them. To be strict, count without them as well.
+3. **Relatives are not separate evidence.** They share genes, and often one paper. The 168 people belong to 113 families. Use
+   `family_key` to count each family once.
+4. **Not everyone is ill.** `affected` is `no` for 5 people who carry a change without signs, and `NR` for one whose paper does not
+   say. Decide whether to keep them.
+5. **The number of people with a change does not show how common it is.** It depends on which papers may be reused.
+   `published_counts.csv` shows how different the count can be: P22S has 72 people in the 2017 review and 1 here.
+6. **The examination and the nerve test have their own ages.** They can be years apart. In `analysis.csv`, use
+   `age_at_nerve_study_years` beside the nerve results and `age_at_exam_years` beside the rest. It has one of each for a person. The
+   other visits of those who were examined more than once are in `electrophysiology.csv` and `scores.csv`.
 
-## Columns that need explaining
+## A first look
 
-| Column | What it means |
-|---|---|
-| any column showing `NR` | the paper does not say. Never "normal", "absent" or zero |
-| `age_at_onset_years`, `onset_text` | the number goes in the first; words such as "childhood" go in the second. 122 of the 159 people have one or the other |
-| `variant_classification_reported` | the paper's own wording |
-| `classification_normalised` | that wording grouped into six values, for filtering |
-| `quote` | words copied from the paper, so you can find the passage |
-| `agreement` | whether both readings recorded it the same way, or a difference was settled |
-| `adjudication` | how each difference was settled. "Pass A" and "pass B" are the two readings |
-| `verified` | whether a person has checked the row against the paper. Currently `no` everywhere |
+```python
+import pandas as pd
 
-In `electrophysiology.csv`, `value` can be a number or the paper's own word, such as `absent`. A
-missing response is never written as 0. Some papers print "NR" for it; that is stored as `NR (no response)` or
-`NR (non-reactive)`, so it cannot be mistaken for "the paper does not say".
+people = pd.read_csv('data/analysis.csv', na_values='NR')
+people = people[people.count_this_person == 'yes']
 
-In `variants.csv`, `cdna_normalised` is the change on NM_006158.5, and `normalisation_note` says how
-it was reached. `gnomad_af` holds only frequencies that ClinVar shows, for 7 of the 40 variants;
-gnomAD itself was not searched.
+# Age when it began, for each change with five people or more
+exact = people[people.onset_min_years == people.onset_max_years]
+print(exact.groupby('protein_change').onset_min_years.describe().query('count >= 5'))
+```
 
-In `models_and_therapies.csv`, `evidence_source` says whether the full paper or only its abstract
-was read. Mouse numbering can be one higher than human: E397K in the mouse is E396K here.
+```r
+people <- read.csv("data/analysis.csv", na.strings = "NR")
+people <- subset(people, count_this_person == "yes")
 
-## Using `analysis.csv`
+# The same: age when it began, for each change with five people or more
+exact <- subset(people, onset_min_years == onset_max_years)
+by_change <- split(exact$onset_min_years, exact$protein_change)
+sapply(Filter(function(x) length(x) >= 5, by_change), summary)
+```
 
-- It has no new facts. Each value is grouped or picked from the other tables, so go back to them for the exact wording and the quote.
-- `onset_min_years` and `onset_max_years` give the range the paper's words allow. They are equal where the paper prints one
-  number. "Second decade" becomes 10 and 19, never 15.
-- `affected` is `no` for 5 carriers the papers call asymptomatic or healthy. Decide whether to keep them.
-- Nerve columns use the first study only. Where several numbers are printed, for example left and right, they hold the mean.
-  `absent` means no response could be recorded, and is not the same as zero or `NR`.
-- `cmtns` mixes two versions of the score. `cmtns_version` says which.
-- Relatives share genes and often a paper. Use `family` and `source_id` so that one family or one paper does not count as many
-  separate findings.
+## Columns that need care
 
-## Mistakes and numbering differences in the papers
+**Age when it began.** `age_at_onset_years` holds a printed number, and `onset_text` holds words. 126 of the 168 people have one or
+the other. In `analysis.csv`, `onset_min_years` and `onset_max_years` give the range that the words allow: "second decade" becomes 10
+and 19, and never 15.
 
-These are recorded as printed and explained in the notes:
+**Nerve results.** In `electrophysiology.csv`, `value` is what the paper prints, a number or a word such as `absent`.
+`value_number` has the numbers alone, and `no_response` is `yes` where a nerve gave no response. Some papers print "NR" for that. It is
+stored as `NR (no response)`, so that it cannot be mistaken for "the paper does not say". One paper (PMC4439312) prints 0 for it, and
+`value` keeps that 0. In `analysis.csv`, all nerve results in a row come from one visit, and `absent` means no response.
+
+**Severity.** `cmtns` in `analysis.csv` mixes two versions of the score, and `cmtns_version` says which. Do not average across them without a
+reason.
+
+**Strength.** Some papers print the grade from 0 to 5, and others give only categories, such as ++. `weakness` puts both into the same
+four steps.
+
+**Ataxia.** Most papers do not say which kind of ataxia they saw. `ataxia` in `analysis.csv` is `yes` for any kind, `sensory_ataxia` only
+where the paper calls it sensory or peripheral, and `cerebellar_signs` only where it names a cerebellar sign.
+
+**De novo or inherited.** `families.csv` counts these once for each family, with the paper's words. `inheritance_reported` in
+`individuals.csv` is as printed for each person, so it can hold AD, AR or SPO, short for autosomal dominant, autosomal recessive and
+sporadic. `inheritance_group` in `analysis.csv` puts all wordings into the same few groups.
+
+**Country.** In `individuals.csv` it is filled only where the paper gives it for that person or family. `analysis.csv` falls back on the paper's
+country, and `country_known_from` says so.
+
+**How rare a change is.** `gnomad_exomes_af` and `gnomad_genomes_af` are shares of alleles, as dbSNP or the European
+Bioinformatics Institute shows them. `NR` means that no figure was found, which does not prove that nobody carries the change.
+
+**Groups that were tested.** Work out a share from `cohorts.csv` only where `kind_of_count` is `screened`, `n_tested` and `n_nefl` are both
+numbers, and `n_tested_unit` is the same as `n_nefl_unit`. For people tested because of CMT, also keep only the rows whose `condition`
+starts with CMT. `ruled_out_first` says what had been ruled out before, which makes a share higher. `overlaps_with` names groups that may
+include the same people, so do not add those together.
+
+**Laboratory studies.** `evidence_source` says whether the full paper or only its abstract was read. Mouse positions can be one higher
+than human ones: E397K in the mouse is E396K here.
+
+**How sure a row is.** `agreement` and `adjudication` show how the readings compared, and `verified` whether a person has checked the row. It is `no`
+everywhere so far.
+
+**The words behind a value.** `quote` holds them. MRI values have none, but `table_in_paper` names the table they were copied from. Rows
+of `cohorts.csv` and `group_results.csv` that were read only from an abstract have none either.
+
+**Where `NR` says something else.** In `duplicate_of` it means that nothing suggests a repeat, in `second_variant_id` that no second NEFL change
+is reported, and in `variant_id` of `models_and_therapies.csv` that the study is not about one change.
+
+## Mistakes and older numbering in the papers
+
+These are recorded as printed, and explained in the notes:
 
 - PMC13033916 prints c.54G>C for p.Tyr18\*. Position 54 is a C, so that change is not possible.
-- PMC6732311 prints c.293A>C in its text and c.293A>G in its table. Only the second gives
-  p.Asn98Ser.
-- Some older papers count one codon higher than the current reference. The first family report
-  (Mersiyanova 2000, cited in PMC4782242) gives A998C, Gln333Pro for what is now c.995A>C, p.Gln332Pro.
-
-Every column of every table is explained in `datapackage.json`, and the rules behind them are in
-[`../SCHEMA.md`](../SCHEMA.md).
+- PMC6732311 prints c.293A>C in its text and c.293A>G in a table. Only the second gives p.Asn98Ser.
+- Some older papers count one position higher. The first family report (Mersiyanova 2000, cited in PMC4782242) gives A998C and Gln333Pro
+  for what is now c.995A>C, p.Gln332Pro. `also_written_as` in `variants.csv` lists such names, and the search box on the
+  [web page](https://jberon.github.io/cmt2e-evidence/) understands them.

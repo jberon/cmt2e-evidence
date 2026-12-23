@@ -1,21 +1,24 @@
 cff-version: 1.2.0
 message: "If you use this dataset, please cite it, and cite the original papers."
-title: "Published NEFL (CMT2E) case evidence, per variant and per reported individual"
+title: "CMT2E evidence: published people with NEFL changes"
 type: dataset
 authors:
   - family-names: "Beron"
     given-names: "Joshua"
-version: 0.12.0
-date-released: 2026-12-22
+version: 0.13.0
+date-released: 2026-12-23
 license: CC-BY-4.0
+url: "https://jberon.github.io/cmt2e-evidence/"
+repository-code: "https://github.com/jberon/cmt2e-evidence"
 abstract: >-
-  159 published people with a reported NEFL variant, from 41 papers, extracted by AI in at
-  least two readings, with a quote behind each person and nerve finding, linked to ClinVar and
-  dbSNP and to published preclinical work. Pre-release: no row has been checked by a person.
-  Not a registry and not medical advice.
+  168 published people with a change in the gene NEFL (Charcot-Marie-Tooth disease type 2E, also reported as 1F and as
+  dominant intermediate G), from 50 papers, with the words of the paper behind each person and nearly every result. Also 117
+  NEFL changes, 79 groups of patients who were tested, and 78 laboratory studies. AI read every paper with people in it at
+  least twice. Pre-release: no person has checked a row. Not a registry and not medical advice.
 keywords:
   - CMT2E
   - NEFL
+  - neurofilament light
   - Charcot-Marie-Tooth
   - rare disease
   - variant curation

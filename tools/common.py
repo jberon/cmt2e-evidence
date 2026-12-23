@@ -1,0 +1,69 @@
+"""Shared by the scripts in this folder: where the files are, how tables are read and written, and how people are counted."""
+import csv, os, re, statistics
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# The ways the papers print a nerve response that was looked for and not found.
+ABSENT = {'a', 'nr (no response)', 'nr (non-reactive)', 'no response', 'absent', '- (absent)', 'nonresponsive', 'unexcitable',
+          'no excitability', 'not recordable', 'not measurable', 'no recordable responses', 'did not show sensory responses',
+          'no conduction', 'not reproducible', '0'}
+
+
+def read(*path):
+    with open(os.path.join(ROOT, *path), newline='', encoding='utf-8') as f:
+        return list(csv.DictReader(f))
+
+
+def data(name):
+    return read('data', name + '.csv')
+
+
+def write(path, rows, columns=None):
+    with open(os.path.join(ROOT, path), 'w', newline='', encoding='utf-8') as f:
+        w = csv.DictWriter(f, columns or list(rows[0]), quoting=csv.QUOTE_ALL, lineterminator='\n')
+        w.writeheader()
+        w.writerows(rows)
+
+
+def save(path, lines):
+    with open(os.path.join(ROOT, path), 'w', encoding='utf-8') as f:
+        f.write('\n'.join(lines).rstrip('\n') + '\n')
+
+
+def number(x):
+    """The value as a number, or None if the paper printed anything else."""
+    return float(x) if re.fullmatch(r'-?\d+(\.\d+)?', (x or '').strip()) else None
+
+
+def plain(x, places=2):
+    return 'NR' if x is None else f'{x:.{places}f}'.rstrip('0').rstrip('.') if '.' in f'{x:.{places}f}' else f'{x:.0f}'
+
+
+def counted(person):
+    """False for a row that repeats a person who already has a row from another paper."""
+    return not person['duplicate_of'].startswith('PMC')
+
+
+def middle(values, places=1):
+    """Median, lowest and highest, and how many: '34 (20 to 55, n=12)'."""
+    if not values: return '—'
+    if len(values) == 1: return f'{plain(values[0], places)} (n=1)'
+    return f'{plain(statistics.median(values), places)} ({plain(min(values), places)} to {plain(max(values), places)}, n={len(values)})'
+
+
+def url(source_id):
+    return (f'https://pmc.ncbi.nlm.nih.gov/articles/{source_id}/' if source_id.startswith('PMC')
+            else f'https://pubmed.ncbi.nlm.nih.gov/{source_id}/' if source_id.isdigit() else '')
+
+
+def link(source_id, text=None):
+    return f'[{text or source_id}]({url(source_id)})' if url(source_id) else (text or source_id)
+
+
+def star(x):
+    """Markdown reads * as emphasis, and the short form of a stop codon ends in one."""
+    return x.replace('*', '\\*').replace('|', '\\|')
+
+
+def many(n, one, more=None):
+    return f'{n:,} {one if n == 1 else more or one + "s"}'

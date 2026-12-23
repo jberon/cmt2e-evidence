@@ -1,4 +1,13 @@
-# Extraction instructions v1.0
+# Extraction instructions
+
+These are the instructions that the AI readers were given for papers about people, word for word. Version 1.0 was used for the first papers and version 1.1 for all the
+others. The `SCHEMA.md` that they mention is [the one from version 0.12.0](https://github.com/jberon/cmt2e-evidence/blob/18bca765ea4ef5c4edca1b58724a32df11ae5e52/SCHEMA.md).
+Today's [SCHEMA.md](../SCHEMA.md) explains the finished tables. Version 1.2, at the end, says what has changed since. The instructions for the other tables are in
+[OTHER_TABLES.md](OTHER_TABLES.md).
+
+---
+
+## v1.0
 
 Read `SCHEMA.md` first. It defines the four tables and the fields. This file says how to
 fill them from a paper. Both extraction passes receive this file and nothing else that
@@ -111,3 +120,24 @@ from wording or scope, so these are vocabulary and scope rules, not new judgemen
 7. **Partial descriptions.** Transcribe the whole clinical description for a person, not
    the part that fits the field best. Where two sentences describe the same finding,
    include both, separated by a semicolon.
+
+---
+
+## v1.2: rules added for version 0.13.0
+
+These were added while the readings were being settled and the new tables were being built.
+
+1. **Some facts have moved.** Whether a change is new, and whether relatives fit, is now recorded once for each family, in `families.csv`, with the paper's words. The country
+   of a group or a clinic is in the `country` column of `sources.csv`. `individuals.csv` has a new column, `affected`, which is `no` for carriers whom the paper calls healthy
+   or asymptomatic.
+2. **A quote is one passage.** Two passages are never joined into one quote. In a table, the cells of one row may be joined with semicolons.
+3. **One printed cell is one row** of `electrophysiology.csv`. A cell that is empty or holds only a dash gives no row, unless the paper says that a dash means "absent".
+4. **"NR" printed by a paper for "no response"** is stored as `NR (no response)`.
+5. **No midpoints.** "Second decade" stays in words. In `analysis.csv` it becomes 10 to 19, and never 15.
+6. **A second genetic cause.** Carriers whose disease the authors put down to another gene are named in the notes of `sources.csv` and are not counted as people here.
+7. **The other tables.** Where a paper prints it, record:
+   - `strength.csv`: one row per person, muscle group and side, with the grade as printed. A script then puts it into one of four steps: none, grade 4, below grade 4, or
+     reaches the upper arm or thigh.
+   - `biopsies.csv`: one row per biopsy, with the findings in the paper's own terms and nothing added.
+   - `blood_tests.csv`: one row per test, with the unit and the reference range as printed. `raised` is `yes` only where the paper says so.
+   - `group_results.csv`: a result that the paper gives for a group and not for each person, with the kind of average and the kind of spread.

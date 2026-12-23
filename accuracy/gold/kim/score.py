@@ -21,7 +21,7 @@ for r in rd(H, 'PMC8830812-table2.csv'):
     cmp(r['patient'], 'sex', {'M': 'male', 'F': 'female'}[r['sex']], p['sex'])
     cmp(r['patient'], 'age at exam', r['age_at_exam'], p['age_at_exam_years'])
     cmp(r['patient'], 'age at onset', r['age_at_onset'], p['age_at_onset_years'])
-    for scale in ('FDS', 'CMTNSv2'): cmp(r['patient'], scale, r[scale], scores.get((p['record_id'], scale), 'missing'))
+    for scale in ('FDS', 'CMTNSv2'): cmp(r['patient'], scale, r[scale], scores.get((p['record_id'], scale), 'ND'))   # "ND", not done, is stored as no score at all
     for label, column in (('distal weakness of arm', 'arm'), ('distal weakness of leg', 'leg'), ('muscle atrophy', 'atrophy'),
                           ('sensory loss', 'sensory'), ('knee/ankle jerks', 'jerks'), ('pes cavus', 'pes_cavus'), ('other findings:', 'other')):
         held = [x[len(label):].strip() for x in f if x.lower().startswith(label)]

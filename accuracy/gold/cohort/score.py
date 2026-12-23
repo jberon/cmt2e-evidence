@@ -11,7 +11,8 @@ rows=[]; ok=wrong=miss=0
 def cmp(label, field, expect, got, note=''):
     global ok, wrong, miss
     e=(expect or '').strip(); g=(got or '').strip()
-    if g.upper()=='NR' and e and e.upper() not in ('ND','NR'): state='missing'; miss+=1
+    if e=='ND': e='NR'   # the paper's "ND" (not done) is stored as no score at all
+    if g.upper()=='NR' and e and e.upper()!='NR': state='missing'; miss+=1
     elif e.lower()==g.lower(): state='match'; ok+=1
     else: state='WRONG'; wrong+=1
     rows.append((label, field, e, g, state, note))
@@ -30,7 +31,7 @@ for lab, gd in gold.items():
     # scores: FDS and CMTNSv2 from scores.csv
     mine={s['scale'].upper().replace(' ',''): s['value'] for s in sco if s['record_id']==d['record_id']}
     cmp(lab,'FDS',gd['fds'],mine.get('FDS','NR'))
-    cmp(lab,'CMTNSv2',gd['cmtnsv2'],mine.get('CMTNSV2','NR'),'ND in the paper' if gd['cmtnsv2']=='ND' else '')
+    cmp(lab,'CMTNSv2',gd['cmtnsv2'],mine.get('CMTNSV2','NR'))
     # hearing loss and CNS findings, as words in the paper's Other findings cell
     other=gd['other_findings'].lower()
     cmp(lab,'hearing_loss','Hearing loss' if 'hearing loss' in other else 'NR',

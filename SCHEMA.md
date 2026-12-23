@@ -1,188 +1,627 @@
-# Data model
+# Every table and every column
 
-The core tables, and the rules for filling them. One row per thing, nothing repeated between them.
-Several rules exist because an earlier round of extraction (called a "run" below) went wrong
-without them. Clinical scores have their own table, `scores.csv`: `record_id`, `scale`,
-`scale_as_printed`, `value`, `quote`.
+This page is written by `tools/make_datapackage.py` from `tools/tables.py`. `datapackage.json` holds the same for software. How to use the tables is in [`data/README.md`](data/README.md), and the rules they were filled by are in [`protocol/EXTRACTION.md`](protocol/EXTRACTION.md).
 
-Reference transcript for every variant: **NM_006158.5** (MANE Select for NEFL),
-protein **NP_006149.2**. Any variant given against another transcript is recorded as
-printed and, separately, as its NM_006158.5 equivalent, with the conversion marked.
+`NR` means that the paper does not say. It never means normal, absent or zero. Every other word and number is as the paper prints it, unless the column says otherwise.
 
-## 1. `sources.csv` — one row per paper
+| Table | One row is | Rows | How it was filled |
+|---|---|---|---|
+| [`data/analysis.csv`](#dataanalysiscsv) | one person, with values grouped so that papers can be compared. Start here for statistics | 173 | worked out by script |
+| [`data/individuals.csv`](#dataindividualscsv) | one person as one paper reports them | 173 | read from the papers |
+| [`data/families.csv`](#datafamiliescsv) | one family. A person whose relatives are not described is a family of one | 113 | read from the papers |
+| [`data/phenotypes.csv`](#dataphenotypescsv) | one sign or symptom of one person, as a term of the Human Phenotype Ontology (HPO) | 1,355 | worked out by script |
+| [`data/strength.csv`](#datastrengthcsv) | the strength of one muscle group of one person, on one side where the paper gives sides | 225 | read from the papers |
+| [`data/electrophysiology.csv`](#dataelectrophysiologycsv) | one nerve finding of one person | 1,133 | read from the papers |
+| [`data/scores.csv`](#datascorescsv) | one severity score of one person | 124 | read from the papers |
+| [`data/imaging.csv`](#dataimagingcsv) | one MRI result: the fat in one muscle, or the area of the sciatic nerve, at one level on one side. A script copied all of them from the supplement of PMC8830812 | 1,110 | read from the papers |
+| [`data/biopsies.csv`](#databiopsiescsv) | one biopsy of one person | 11 | read from the papers |
+| [`data/blood_tests.csv`](#datablood_testscsv) | one blood test of one person | 27 | read from the papers |
+| [`data/group_results.csv`](#datagroup_resultscsv) | one result that a paper gives only for a group of people, not for each of them | 52 | read from the papers |
+| [`data/variants.csv`](#datavariantscsv) | one NEFL change, on transcript NM_006158.5 and protein NP_006149.2. Every change that a person here carries, that a paper found here names, or that ClinVar lists as disease-causing | 117 | looked up |
+| [`data/variant_summary.csv`](#datavariant_summarycsv) | one NEFL change, with what every other table holds on it | 117 | worked out by script |
+| [`data/variant_literature.csv`](#datavariant_literaturecsv) | one NEFL change in one publication | 285 | worked out by script |
+| [`data/published_counts.csv`](#datapublished_countscsv) | one NEFL change, as counted by Horga and colleagues in 2017 in everything published up to July 2016 | 30 | read from the papers |
+| [`data/models_and_therapies.csv`](#datamodels_and_therapiescsv) | one laboratory study of one NEFL change | 78 | read from the papers |
+| [`data/cohorts.csv`](#datacohortscsv) | one group of people who were tested, and how many of them had an NEFL change | 79 | read from the papers |
+| [`data/sources.csv`](#datasourcescsv) | one paper that was used, and how much of it was read | 90 | read from the papers |
+| [`data/duplicates.csv`](#dataduplicatescsv) | one comparison: are these rows the same person | 18 | read from the papers |
+| [`screening/not-included.csv`](#screeningnot-includedcsv) | one paper about people with NEFL changes that could not be used, and why | 59 | read from the papers |
+| [`screening/second-search.csv`](#screeningsecond-searchcsv) | one paper that the second search turned up, and what became of it | 54 | a record of the work |
+| [`screening/variant_mentions.csv`](#screeningvariant_mentionscsv) | one NEFL change that one paper reports or lists, where its people have no rows here | 89 | read from the papers |
+| [`screening/screened.csv`](#screeningscreenedcsv) | one paper of the first search, with the decision on its title and abstract | 621 | a record of the work |
+| [`screening/second-screen.csv`](#screeningsecond-screencsv) | one of the 62 papers of the first search that were screened a second time, without sight of the first decision | 62 | a record of the work |
+| [`accuracy/third-reading.csv`](#accuracythird-readingcsv) | one kind of difference that the third reading found, and what was done | 18 | a record of the work |
+| [`accuracy/adjudication-log.csv`](#accuracyadjudication-logcsv) | one difference between the first two readings, and how it was settled | 745 | a record of the work |
 
-| Field | Notes |
-| --- | --- |
-| `source_id` | PMCID where there is one, else the PubMed ID |
-| `pmcid`, `pmid`, `doi` | identifiers |
-| `year`, `journal`, `first_author` | |
-| `title` | |
-| `design` | case report / family study / cohort / diagnostic yield |
-| `individuals_reported` | how many NEFL carriers this paper reports first-hand |
-| `individuals_extracted` | how many are in `individuals.csv` |
-| `cohort_only_data` | means, medians and ranges that belong to the group, not a person |
-| `full_text_source` | PMC XML / publisher page / not available |
-| `supplement` | read twice / searched for NEFL; nothing to add / none in the open-access copy / not checked … |
-| `license` | the paper's licence, where stated |
-| `screening_decision` | include / maybe, carried from the screen |
-| `notes` | anything a later reader needs, including suspected overlap with another paper |
+## `data/analysis.csv`
 
-## 2. `individuals.csv` — one row per reported person
+One row is one person, with values grouped so that papers can be compared. Start here for statistics. Worked out by script. 173 rows.
 
-Identity and family: `record_id` (`<source_id>-<n>`), `source_id`, `family_id`,
-`individual_label`, `proband`, `relationship`, `consanguinity`.
+| Column | Holds | Meaning |
+|---|---|---|
+| `record_id` | words | The person: the paper's ID plus a number. Links to individuals.csv |
+| `source_id` | words | The paper: its PubMed Central ID, or its PubMed ID where it has none. Links to sources.csv |
+| `paper` | words | First author and year |
+| `family_key` | words | The family. Links to families.csv. People of one family share genes, so count families where that matters |
+| `count_this_person` | words | no for a row that repeats a person who already has a row. Keep only yes to count people once |
+| `possible_repeat` | words | yes where the person may also appear in another row, and the papers do not settle it |
+| `affected` | words | no for carriers whom the paper calls asymptomatic or healthy |
+| `variant_id` | words | The NEFL change. Links to variants.csv |
+| `protein_change` | words | Short name of the protein change |
+| `dna_change` | words | DNA change on NM_006158.5 |
+| `consequence` | words | missense, nonsense (a stop), frameshift, in-frame deletion or splice site |
+| `protein_region` | words | head (1 to 92), rod (93 to 396) or tail (397 to 543) |
+| `clinvar_class` | words | ClinVar's class for the change, read on 2026-12-23. NR for one change that could not be looked up, because the paper prints a DNA change that is not possible |
+| `zygosity` | words | heterozygous, homozygous or NR. Filled only where the paper says so |
+| `second_variant_id` | words | A second NEFL change in the same person |
+| `other_genetic_findings` | words | Reported changes in other genes that the paper treats as relevant for this person |
+| `inheritance_group` | words | dominant, recessive, de novo, isolated case and so on, as the paper says it of this person. tools/maps/analysis_groups.csv has the wording behind each group |
+| `family_de_novo` | words | Whether the change is new in the family, from families.csv: yes, assumed, from a mosaic parent, or NR |
+| `sex` | words | male, female or NR |
+| `country` | words | Country of the person, or of the paper's patients where the paper names none for the person |
+| `country_known_from` | words | person, paper, or authors' addresses where the paper names no country at all |
+| `onset_group` | words | Age when the disease began, in bands: under 2, 2 to 9, 10 to 19, 20 or over, or childhood or adolescence where no age is given |
+| `onset_min_years` | numbers | Youngest age that the paper's words allow. The same as the oldest where the paper prints one number |
+| `onset_max_years` | numbers | Oldest age that the paper's words allow. "Second decade" becomes 10 and 19, never 15 |
+| `age_at_exam_years` | whole numbers | Age when examined |
+| `years_from_onset_to_exam` | numbers | Age when examined minus age when it began, where both are numbers |
+| `neuropathy_group` | words | axonal, demyelinating, intermediate or mixed, as the paper calls it |
+| `nerve_studies` | whole numbers | How many times the paper gives nerve results for the person |
+| `nerve_study_used` | whole numbers | Which of them the next seven columns come from: the one with the most of the six results, and the earliest of those |
+| `age_at_nerve_study_years` | whole numbers | Age at that nerve study |
+| `median_motor_velocity_m_s` | words | Median nerve, motor velocity in m/s, at the nerve study used. The mean where the paper prints several numbers, for example left and right. absent means that no response could be recorded, also where the paper says so only of all nerves, all sensory nerves or the legs |
+| `median_cmap_mv` | words | Median nerve, size of the motor response (CMAP) in mV, at the nerve study used. The mean where the paper prints several numbers, for example left and right. absent means that no response could be recorded, also where the paper says so only of all nerves, all sensory nerves or the legs |
+| `ulnar_motor_velocity_m_s` | words | Ulnar nerve, motor velocity in m/s, at the nerve study used. The mean where the paper prints several numbers, for example left and right. absent means that no response could be recorded, also where the paper says so only of all nerves, all sensory nerves or the legs |
+| `ulnar_cmap_mv` | words | Ulnar nerve, size of the motor response (CMAP) in mV, at the nerve study used. The mean where the paper prints several numbers, for example left and right. absent means that no response could be recorded, also where the paper says so only of all nerves, all sensory nerves or the legs |
+| `peroneal_cmap_mv` | words | Peroneal nerve, size of the motor response (CMAP) in mV, at the nerve study used. The mean where the paper prints several numbers, for example left and right. absent means that no response could be recorded, also where the paper says so only of all nerves, all sensory nerves or the legs |
+| `sural_snap_uv` | words | Sural nerve, size of the sensory response (SNAP) in µV, at the nerve study used. The mean where the paper prints several numbers, for example left and right. absent means that no response could be recorded, also where the paper says so only of all nerves, all sensory nerves or the legs. normal where the paper gives that word and no number |
+| `cmtns` | whole numbers | CMT Neuropathy Score, 0 to 36, where higher is worse. Version 2 where the paper gives both |
+| `cmtns_version` | words | Which version the score is: CMTNS (the first) or CMTNSv2. They are not the same scale |
+| `fds` | whole numbers | Functional Disability Scale, 0 to 8, where higher is worse |
+| `other_scores` | words | Any other severity score, with its name |
+| `distal_arm_weakness` | words | Weakness in the hands: none, grade 4, below grade 4, or reaches the upper arm or thigh. The weakest muscle decides. From strength.csv |
+| `distal_leg_weakness` | words | Weakness at the ankles and in the feet, in the same steps. From strength.csv |
+| `muscle_mri` | words | yes where imaging.csv has results for the person |
+| `biopsy` | words | yes where biopsies.csv has a result for the person |
+| `hearing_loss` | words | Hearing loss: yes, no, conflicting, or NR where the paper does not say |
+| `pes_cavus` | words | High-arched feet: yes, no, conflicting, or NR where the paper does not say |
+| `scoliosis` | words | Curved spine: yes, no, conflicting, or NR where the paper does not say |
+| `tremor` | words | Tremor: yes, no, conflicting, or NR where the paper does not say |
+| `ataxia` | words | Ataxia of any kind. Most papers do not say which: yes, no, conflicting, or NR where the paper does not say |
+| `romberg_sign` | words | Loses balance with the eyes closed (Romberg test), which points to lost position sense: yes, no, conflicting, or NR where the paper does not say |
+| `pyramidal_signs` | words | Upper motor neuron signs, such as spasticity or a Babinski sign: yes, no, conflicting, or NR where the paper does not say |
+| `cognitive_or_learning_problem` | words | Cognitive or learning problem: yes, no, conflicting, or NR where the paper does not say |
+| `motor_delay` | words | Late motor milestones, such as walking: yes, no, conflicting, or NR where the paper does not say |
+| `loss_of_ambulation` | words | Can no longer walk, or never could: yes, no, conflicting, or NR where the paper does not say |
+| `facial_weakness` | words | Weak face muscles: yes, no, conflicting, or NR where the paper does not say |
+| `sensory_ataxia` | words | yes where the paper calls the ataxia sensory or peripheral. NR where it does not say |
+| `cerebellar_signs` | words | Signs of cerebellar disease on examination, in those words: yes, no, conflicting, or NR where the paper does not say |
+| `brain_mri` | words | What the paper says of a brain MRI: normal, cerebellar atrophy, small vessel disease, mild white matter lesions, not done, or NR |
+| `cerebellar_atrophy` | words | Cerebellar atrophy on that MRI: yes, no where the MRI is reported without it, or NR where none is reported |
 
-Genetics: `variant_id` (foreign key to `variants.csv`), `second_variant_id` for a
-compound heterozygote, `other_genetic_findings` for reported variants in other genes that the paper treats as
-relevant for this person, `zygosity`, `inheritance_reported`, `segregation_confirmed`,
-`variant_classification_reported` (the paper's own ACMG class, if given, verbatim).
-`classification_normalised` (derived, added 2026-12-22): that verbatim value mapped to one of
-pathogenic / likely pathogenic / pathogenic or likely pathogenic / uncertain significance /
-other scale / NR, through `classification_map.csv` at the dataset root, which lists every verbatim
-spelling found and why it maps where it does. Never edit this column by hand: add the spelling to
-the map and re-derive. A paper's own non-ACMG scale (`PP` for "probably pathogenic",
-`Likely to cause disease: +`) maps to `other scale`, not to an ACMG class. Three release checks
-enforce this: every spelling is in the map, every row matches the map, and no value falls outside
-the six.
+## `data/individuals.csv`
 
-Person: `sex`, `country`, `ancestry`, `age_at_onset_years`, `onset_text`,
-`age_at_exam_years`, `age_at_last_followup_years`, `first_symptom`.
+One row is one person as one paper reports them. Read from the papers. 173 rows.
 
-Phenotype: `phenotype_reported` (the authors' own label), `neuropathy_type_reported`
-(axonal / demyelinating / intermediate, as the authors call it), `ambulation`, `features` (semicolon list), `cns_involvement`,
-`hearing_loss`, `deceased_age`.
+| Column | Holds | Meaning |
+|---|---|---|
+| `record_id` | words | The person: the paper's ID plus a number |
+| `source_id` | words | The paper: its PubMed Central ID, or its PubMed ID where it has none. Links to sources.csv |
+| `family_key` | words | The family: the paper's ID plus F and a number. Links to families.csv |
+| `family_id` | words | The paper's own label for the family |
+| `individual_label` | words | The paper's own label for the person |
+| `proband` | words | Whether the person was the first of the family to be studied: yes, no or NR |
+| `relationship` | words | Relationship to another person in the paper |
+| `consanguinity` | words | Whether the parents are related, as printed |
+| `variant_id` | words | The NEFL change. Links to variants.csv |
+| `second_variant_id` | words | A second NEFL change in the same person |
+| `other_genetic_findings` | words | Reported changes in other genes that the paper treats as relevant for this person |
+| `zygosity` | words | heterozygous, homozygous or NR. Filled only where the paper says so |
+| `inheritance_reported` | words | Inheritance, as stated for this person or family |
+| `variant_classification_reported` | words | The paper's own class for the change, as printed |
+| `classification_normalised` | words | That class in one of six words, from tools/maps/classification_map.csv |
+| `affected` | words | no for carriers whom the paper calls asymptomatic or healthy |
+| `sex` | words | male, female or NR |
+| `country` | words | Country, only where the paper gives it for this person or family |
+| `ancestry` | words | Ancestry, as printed |
+| `age_at_onset_years` | numbers | Age when the disease began, where a number is printed |
+| `onset_text` | words | Age when the disease began, where only words or a range are printed |
+| `age_at_exam_years` | whole numbers | Age when examined |
+| `age_at_last_followup_years` | whole numbers | Age at the last follow-up |
+| `first_symptom` | words | First symptom, as printed |
+| `phenotype_reported` | words | The paper's own name for the disease or picture |
+| `neuropathy_type_reported` | words | Axonal, demyelinating or intermediate, in the paper's words |
+| `ambulation` | words | Walking, as printed |
+| `features` | words | Other findings, separated by semicolons. To count signs, use phenotypes.csv |
+| `cns_involvement` | words | Findings in the brain or spinal cord |
+| `hearing_loss` | words | Hearing, as printed |
+| `deceased_age` | whole numbers | Age at death |
+| `notes` | words | Doubts, contradictions in the paper, and anything else needed to read the row |
+| `quote` | words | Words copied from the paper, so that the passage can be found. Cells of a table in the paper are joined with semicolons |
+| `adjudication` | words | How each difference was settled. "Pass A" and "pass B" are the first two readings |
+| `verified` | words | Whether a person has checked the row against the paper |
+| `duplicate_of` | words | The row that counts for this person where it is another one, or a note that the person may be the same as someone else here. duplicates.csv has the evidence. NR means that nothing suggests a repeat |
+| `core_fields_agreement` | words | Whether the first two readings agreed on the main columns: both passes, or adjudicated where a difference was settled. NR for the people of two papers, where it was not worked out |
 
-Provenance: `quote` (an exact substring of the source text), `agreement`
-(`both passes` / `one pass only` / `third reading only, checked against the paper` / `adjudicated`), `adjudication`, `verified`, `duplicate_of`.
+## `data/families.csv`
 
-Rules that cost us in run 1, now explicit:
+One row is one family. A person whose relatives are not described is a family of one. Read from the papers. 113 rows.
 
-- An identifier is transcribed or `NR`. A label the paper does not print is never minted.
-- `inheritance_reported` comes only from a statement about this individual or this family.
-  A sentence about the gene, the disease or a cohort never reaches a row.
-- A cohort mean, median or range is not an individual value. It goes in `sources.csv`.
-- "Childhood", "since birth", "first decade" stay verbatim in `onset_text`;
-  `age_at_onset_years` stays `NR`. No decade midpoints, ever.
+| Column | Holds | Meaning |
+|---|---|---|
+| `family_key` | words | The family: the paper's ID plus F and a number |
+| `source_id` | words | The paper. Links to sources.csv |
+| `also_reported_in` | words | Other papers with people of this family |
+| `family_label` | words | The paper's own label for the family |
+| `variant_id` | words | The NEFL change. Links to variants.csv |
+| `people` | whole numbers | How many of its members have a row in individuals.csv |
+| `affected_carriers` | whole numbers | Of those, how many are affected |
+| `unaffected_carriers` | whole numbers | Of those, how many carry the change without signs |
+| `affected_carriers_in_paper` | whole numbers | How many affected carriers the paper counts, where it counts more than it describes |
+| `unaffected_relatives_without_variant` | whole numbers | How many healthy relatives were tested and do not carry the change, where the paper says so |
+| `de_novo` | words | Whether the change is new in the family: yes (the paper says so), assumed, from a mosaic parent, or NR |
+| `de_novo_quote` | words | The paper's words for that |
+| `segregation` | words | Whether the change goes with the disease in the family: yes (the paper says so), affected relatives carry it, no, unclear, not tested, or NR |
+| `segregation_quote` | words | The paper's words for that |
+| `shared_ancestor` | words | Whether the families with this change in the paper have it from one shared ancestor: likely (the authors think so for most of these families), no (the DNA around the gene differs between them), or NR |
+| `shared_ancestor_quote` | words | The paper's words for that |
+| `notes` | words | Doubts, contradictions in the paper, and anything else needed to read the row |
 
-## 3. `electrophysiology.csv` — one row per nerve per measure per person
+## `data/phenotypes.csv`
 
-| Field | Notes |
-| --- | --- |
-| `record_id` | the individual |
-| `nerve` | median, ulnar, peroneal, tibial, sural, radial … as named |
-| `side` | left / right / `NR` |
-| `measure` | motor NCV / CMAP / sensory NCV / SNAP / F-wave latency / distal latency |
-| `value` | number as printed, or the paper's own word (`absent`, `not evoked`). Never a bare `NR`: if a paper prints NR for "no response", write `NR (no response)` |
-| `unit` | m/s, mV, µV, ms |
-| `age_at_study_years` | where the paper gives a separate age for the study |
-| `quote` | exact substring |
+One row is one sign or symptom of one person, as a term of the Human Phenotype Ontology (HPO). Worked out by script. 1,355 rows.
 
-This exists because papers report several nerves per person and the flat table forced a
-choice between them. Two correct readings disagreed in run 1 for no better reason than
-that.
+| Column | Holds | Meaning |
+|---|---|---|
+| `record_id` | words | The person: the paper's ID plus a number. Links to individuals.csv |
+| `hpo_id` | words | HPO term |
+| `hpo_label` | words | Name of the term, release 2026-12-09. HPO keeps sensory ataxia apart from Ataxia. Most papers do not say which kind they saw, and then Ataxia stands here |
+| `status` | words | present, absent, or conflicting where one paper says both |
+| `field` | words | The column of individuals.csv that the wording came from |
+| `wording` | words | The wording in that column. tools/maps/phenotype_map.csv links wordings to terms |
 
-## 4. `variants.csv` — one row per distinct variant
+## `data/strength.csv`
 
-| Field | Notes |
-| --- | --- |
-| `variant_id` | stable key, from the normalised cDNA change |
-| `cdna_as_printed`, `protein_as_printed` | verbatim, with the transcript the paper used |
-| `cdna_normalised`, `protein_normalised` | against NM_006158.5 / NP_006149.2 |
-| `normalisation_note` | how it was converted, or why it could not be |
-| `consistent` | whether the printed cDNA and protein changes agree with each other |
-| `domain` | head / rod / tail, by codon position |
-| `clinvar_ids`, `lovd`, `gnomad_af`, `dbsnp` | links out, with the date read |
-| `individuals_count` | how many people in this dataset carry it |
-| `has_mouse_model` | with the citation |
-| `targeted_by` | published antisense, gene therapy or editing work naming this variant |
-| `haplotype_coverage_note` | whether a published haplotype-editing strategy would cover it |
+One row is the strength of one muscle group of one person, on one side where the paper gives sides. Read from the papers. 225 rows.
 
-`consistent` is there because PMC13033916 prints `c.54G>C; p.Tyr18*`, which cannot both be
-true. A dataset that silently carries that forward is worse than no dataset.
+| Column | Holds | Meaning |
+|---|---|---|
+| `record_id` | words | The person: the paper's ID plus a number. Links to individuals.csv |
+| `source_id` | words | The paper: its PubMed Central ID, or its PubMed ID where it has none. Links to sources.csv |
+| `limb` | words | arm or leg |
+| `part` | words | The movement or muscles tested |
+| `side` | words | left, right or NR |
+| `scale` | words | MRC, 0 to 5 (the Medical Research Council's scale, where 5 is full strength), or steps based on MRC, where a paper sorts the grades into -, +, ++ and +++ |
+| `grade` | words | The grade, as printed |
+| `weakness` | words | Both scales in the same words: none, grade 4, below grade 4, or reaches the upper arm or thigh |
+| `age_at_exam_years` | whole numbers | Age when examined |
+| `quote` | words | Words copied from the paper, so that the passage can be found. Cells of a table in the paper are joined with semicolons |
+| `notes` | words | Doubts, contradictions in the paper, and anything else needed to read the row |
 
-## Checks that must pass before any release
+## `data/electrophysiology.csv`
 
-1. Every `quote` is an exact substring of its source text.
-2. Every `variant_id` in `individuals.csv` exists in `variants.csv`, and every variant has
-   at least one carrier.
-3. Every `record_id` in `electrophysiology.csv` exists in `individuals.csv`.
-4. No numeric field contains a word, and no text field silently contains a number that
-   belongs in a numeric field.
-5. `age_at_onset_years` is absent wherever `onset_text` holds a non-numeric onset.
-6. Counts in `sources.csv` match the rows actually present.
-7. Suspected duplicates are resolved or flagged, never silently merged.
+One row is one nerve finding of one person. Read from the papers. 1,133 rows.
 
----
+| Column | Holds | Meaning |
+|---|---|---|
+| `record_id` | words | The person: the paper's ID plus a number. Links to individuals.csv |
+| `nerve` | words | The nerve, or the group of nerves that the paper gives the result for |
+| `side` | words | left, right or NR |
+| `measure` | words | What was measured: CMAP is the size of the motor response and SNAP the size of the sensory response |
+| `stimulation_site` | words | Where the nerve was stimulated |
+| `segment` | words | The stretch of nerve measured |
+| `value` | words | The number as printed, or the word the paper uses |
+| `value_number` | numbers | The value as a number. NR where the paper prints a word or a range |
+| `no_response` | words | yes where the nerve was tested and gave no response |
+| `unit` | words | m/s, mV, µV or ms |
+| `age_at_study_years` | numbers | Age at this nerve study |
+| `study_number` | whole numbers | 1 for the first study of the person, 2 for the next, and so on. PMC8830812-24 and PMC8830812-29 have a second set of numbers at the same age with no label in the paper. It is 2 here, and may be the other side of the body |
+| `quote` | words | Words copied from the paper, so that the passage can be found. Cells of a table in the paper are joined with semicolons |
+| `agreement` | words | Whether both of the first two readings recorded it, or it came from the third |
 
-## Electrophysiology, revised after run 2
+## `data/scores.csv`
 
-Run 2 showed that `record_id` + `nerve` + `measure` does not identify a measurement. Papers
-print one value per cell of a table whose columns are side, stimulation site and segment,
-and two correct readings of the same table could not be aligned without those. The table
-now carries them, and a row is identified by all of them together:
+One row is one severity score of one person. Read from the papers. 124 rows.
 
-| Field | Notes |
-| --- | --- |
-| `record_id` | the individual |
-| `nerve` | median, ulnar, peroneal, tibial, sural, radial, facial … as the paper names it. `upper limb (unspecified)`, `lower limb (unspecified)` or `unspecified` where it names none, `all nerves` or `all sensory nerves` where it says that |
-| `side` | left \| right \| NR. Required wherever the paper prints both sides, even if the row for one side is the only one with a value |
-| `measure` | motor nerve conduction velocity \| sensory nerve conduction velocity \| CMAP \| SNAP \| distal latency \| F-wave latency \| nerve conduction velocity (motor or sensory not stated) \| response (type not stated) \| other, written out |
-| `stimulation_site` | wrist, elbow, knee, fibular head, ankle … where the paper gives one; else NR. Never inside `measure` |
-| `segment` | wrist–elbow, elbow–axilla, knee–ankle … where the paper reports a segment; else NR |
-| `value` | the number as printed, or the paper's own word (`absent`, `not evoked`, `no response`, `not reproducible`) — never translated into another word |
-| `unit` | m/s, mV, µV, ms |
-| `age_at_study_years` | where the paper gives a separate age for the study |
-| `study_number` | 1 for the first study, 2 for a later one, where a person was studied more than once |
-| `quote` | exact substring |
+| Column | Holds | Meaning |
+|---|---|---|
+| `record_id` | words | The person: the paper's ID plus a number. Links to individuals.csv |
+| `scale` | words | Short name of the scale. "CMTPedS part" is one of the tests that make up the CMT Pediatric Scale |
+| `visit` | words | Which visit, where the paper gives more than one |
+| `value` | whole numbers | The score. Higher is worse on every scale here |
+| `scale_as_printed` | words | The paper's own name for the scale |
+| `quote` | words | Words copied from the paper, so that the passage can be found. Cells of a table in the paper are joined with semicolons |
 
-One printed cell is one row. A cell the paper leaves blank or marks `-` produces no row.
+## `data/imaging.csv`
 
-## phenotypes.csv and analysis.csv (added in version 0.12.0)
+One row is one MRI result: the fat in one muscle, or the area of the sciatic nerve, at one level on one side. A script copied all of them from the supplement of PMC8830812. Read from the papers. 1,110 rows.
 
-Both are worked out from the other files by script and are never edited by hand.
+| Column | Holds | Meaning |
+|---|---|---|
+| `record_id` | words | The person: the paper's ID plus a number. Links to individuals.csv |
+| `source_id` | words | The paper: its PubMed Central ID, or its PubMed ID where it has none. Links to sources.csv |
+| `scan_number` | whole numbers | 1 for the first scan of the person, 2 for the second |
+| `age_at_scan_years` | whole numbers | Age at that scan |
+| `body_part` | words | thigh or calf |
+| `level` | words | Where along the thigh or calf |
+| `structure` | words | The muscle or nerve |
+| `compartment` | words | The group of muscles it belongs to |
+| `side` | words | left or right |
+| `measure` | words | Fat grade (Goutallier, 0 for none to 4 for more fat than muscle), or cross-sectional area |
+| `value` | numbers | The result |
+| `unit` | words | grade or mm2 |
+| `table_in_paper` | words | Which table of the supplement it comes from |
 
-- `phenotypes.csv`: one row per person per HPO term, with `status` (`present`, `absent` or `conflicting`) and the wording it
-  came from. To change a term, edit `phenotype_map.csv`.
-- `analysis.csv`: one row per person. To change a group, edit `analysis_groups.csv`. A range or a phrase becomes the youngest
-  and oldest age it allows, never a midpoint.
-- Every column is explained in `data/datapackage.json` and in the column guide of the Excel file.
+## `data/biopsies.csv`
 
-## models_and_therapies.csv (added 2026-12-23)
+One row is one biopsy of one person. Read from the papers. 11 rows.
 
-One row per published paper per variant it works on. Columns:
-`therapy_id, variant_id, variant_as_printed, approach, model_system, status, pmid, pmcid,
-year, journal, title, evidence_source, quote, quote_verified`.
+| Column | Holds | Meaning |
+|---|---|---|
+| `record_id` | words | The person: the paper's ID plus a number. Links to individuals.csv |
+| `source_id` | words | The paper: its PubMed Central ID, or its PubMed ID where it has none. Links to sources.csv |
+| `tissue` | words | nerve or muscle |
+| `site` | words | Where it was taken |
+| `age_at_biopsy_years` | whole numbers | Age at the biopsy |
+| `findings` | words | What was found, in short |
+| `quote` | words | Words copied from the paper, so that the passage can be found. Cells of a table in the paper are joined with semicolons |
+| `notes` | words | Doubts, contradictions in the paper, and anything else needed to read the row |
 
-Rules:
-- `variant_id` uses the same key as `variants.csv`, or `NR` for work that is not
-  variant-specific (a pathway approach such as SARM1 inhibition).
-- `variant_as_printed` keeps the paper's own label, including mouse numbering
-  (E397K in mouse is E396K in human) so the offset is visible rather than silently corrected.
-- `evidence_source` is `full text (PMC)` or `abstract only`. Three of these papers are not
-  in the PMC open-access subset, so only their abstracts could be read; the field says so.
-- `quote_verified` must be `yes`: the release check re-tests every quote against its source.
-- Only published work is recorded. A funded but unpublished programme is not a row.
+## `data/blood_tests.csv`
 
-## Variant-layer columns (added 2026-12-23)
+One row is one blood test of one person. Read from the papers. 27 rows.
 
-`genomic_grch38`, `spdi`, `clinvar_submissions`, and populated `dbsnp` / `gnomad_af`,
-all from the ClinVar record for that variant via eutils. Where ClinVar holds no frequency,
-`gnomad_af` says "not reported in ClinVar; gnomAD not queried directly" rather than `NR`,
-because a blank there would read as "not present in the population".
+| Column | Holds | Meaning |
+|---|---|---|
+| `record_id` | words | The person: the paper's ID plus a number. Links to individuals.csv |
+| `source_id` | words | The paper: its PubMed Central ID, or its PubMed ID where it has none. Links to sources.csv |
+| `test` | words | What was measured |
+| `value` | numbers | The result as printed. NR where the paper only says that it was normal or raised |
+| `unit` | words | Unit, as printed |
+| `reference_as_printed` | words | The normal range that the paper gives |
+| `raised` | words | yes, no, or NR where the paper does not say |
+| `age_at_test_years` | words | Age at the test |
+| `quote` | words | Words copied from the paper, so that the passage can be found. Cells of a table in the paper are joined with semicolons |
+| `notes` | words | Doubts, contradictions in the paper, and anything else needed to read the row |
 
-## Adjudication rule added 2026-12-23: never merge a quote
+## `data/group_results.csv`
 
-When the two passes give different `quote` values for the same row, the adjudicator must pick one
-pass's quote **whole**. It must not take the union, the longer one, or any blend: a merged quote is
-not a substring of the paper, so it fails the release check and, worse, it misrepresents the source.
-The rule is: keep the first pass's quote that is an exact substring of the paper; if neither is, the
-row's quote is `NR` and the reason goes in `adjudication`.
+One row is one result that a paper gives only for a group of people, not for each of them. Read from the papers. 52 rows.
 
-This was found when 23 rows from the second retrieval round failed the quote check. All 23 were
-repaired from a single pass's verbatim text. No other field is affected, because only `quote` carries
-the promise of being the paper's own words.
+| Column | Holds | Meaning |
+|---|---|---|
+| `result_id` | words | The result: the paper's ID plus G and a number |
+| `source_id` | words | The paper. Links to sources.csv, or to screening/not-included.csv where only the abstract was read |
+| `read_from` | words | full text, or abstract only where the paper could not be used |
+| `group` | words | Who is in the group |
+| `variants` | words | The NEFL changes they carry, where the paper says |
+| `people` | whole numbers | How many people the result covers |
+| `people_listed_here` | words | Whether the same people have their own rows in individuals.csv: yes, partly or no. Do not add the group to the people where it is not no |
+| `measure` | words | What was measured |
+| `statistic` | words | mean, median, count, range, difference, correlation, or in words |
+| `value` | words | The result |
+| `spread` | words | The number after the ± sign, or the one the paper calls a spread |
+| `spread_kind` | words | What that number is: a standard deviation (SD), a standard error (SEM), or not explained in the paper |
+| `low` | numbers | Lowest value |
+| `high` | numbers | Highest value |
+| `unit` | words | Unit |
+| `quote` | words | Words copied from the paper, so that the passage can be found. Cells of a table in the paper are joined with semicolons |
+| `notes` | words | Doubts, contradictions in the paper, and anything else needed to read the row |
 
-## Source texts
+## `data/variants.csv`
 
-The papers' texts are not redistributed. `check.py` looks for `papers/<source_id>.txt`; where no
-text is present it reports the quote as skipped, not passed.
+One row is one NEFL change, on transcript NM_006158.5 and protein NP_006149.2. Every change that a person here carries, that a paper found here names, or that ClinVar lists as disease-causing. Looked up. 117 rows.
+
+| Column | Holds | Meaning |
+|---|---|---|
+| `variant_id` | words | The change: NEFL plus the DNA change, or plus the protein change where the DNA change is not certain |
+| `cdna_normalised` | words | DNA change on NM_006158.5 |
+| `protein_normalised` | words | Protein change on NP_006149.2 |
+| `protein_short` | words | The same in one-letter code |
+| `consequence` | words | missense, nonsense (a stop), frameshift, in-frame deletion or splice site |
+| `codon` | whole numbers | Position in the protein, 1 to 543 |
+| `domain` | words | Part of the protein: head (1 to 92), rod (93 to 396) or tail (397 to 543) |
+| `cdna_as_printed` | words | DNA change as the papers print it |
+| `protein_as_printed` | words | Protein change as the papers print it |
+| `also_written_as` | words | Older or other names, most often with positions counted one higher or lower |
+| `consistent` | words | Whether the printed DNA change gives the printed protein change |
+| `normalisation_note` | words | How the change was matched to the transcript |
+| `genomic_grch38` | words | Position on genome build GRCh38. NEFL lies on the minus strand, so the letters are the opposite ones |
+| `genomic_grch37` | words | Position on genome build GRCh37 (hg19) |
+| `spdi` | words | The change in SPDI notation, on GRCh38 |
+| `dbsnp` | words | dbSNP ID |
+| `clinvar_id` | words | ClinVar record |
+| `clinvar_class` | words | ClinVar's class for the change, read on 2026-12-23. NR for one change that could not be looked up, because the paper prints a DNA change that is not possible |
+| `clinvar_review_status` | words | How well supported that class is, in ClinVar's words. "Criteria provided, multiple submitters, no conflicts" is two stars |
+| `clinvar_submissions` | whole numbers | How many laboratories or others submitted it to ClinVar |
+| `gnomad_exomes_af` | numbers | Share of alleles that carry it among gnomAD's exomes (version 4), as dbSNP or EBI shows it. NR means that no figure was found, which does not prove that nobody carries it |
+| `gnomad_exomes_alleles` | whole numbers | How many times it was seen there: the number of alleles that carry it, not of all alleles read |
+| `gnomad_genomes_af` | numbers | The same share, among gnomAD's genomes |
+| `gnomad_genomes_alleles` | whole numbers | How many times it was seen there |
+| `other_frequencies` | words | Frequencies from other population studies |
+
+## `data/variant_summary.csv`
+
+One row is one NEFL change, with what every other table holds on it. Worked out by script. 117 rows.
+
+| Column | Holds | Meaning |
+|---|---|---|
+| `variant_id` | words | The NEFL change. Links to variants.csv |
+| `protein_change` | words | Short name of the protein change |
+| `dna_change` | words | DNA change on NM_006158.5 |
+| `consequence` | words | missense, nonsense (a stop), frameshift, in-frame deletion or splice site |
+| `protein_region` | words | head (1 to 92), rod (93 to 396) or tail (397 to 543) |
+| `codon` | whole numbers | Position in the protein, 1 to 543 |
+| `why_listed` | words | people here, second change of a person here, named in a paper, or ClinVar only |
+| `people` | whole numbers | People here who carry it as their main change |
+| `possible_repeats` | whole numbers | How many of them may also be someone else here |
+| `families` | whole numbers | Their families |
+| `affected` | whole numbers | How many of the people are affected |
+| `unaffected_carriers` | whole numbers | How many carry it without signs |
+| `people_with_it_as_second_change` | whole numbers | People who carry it beside another NEFL change |
+| `families_de_novo` | whole numbers | Families where the change is new, or assumed to be |
+| `families_segregation_shown` | whole numbers | Families where the paper says that it goes with the disease |
+| `papers_here` | whole numbers | Papers with those people |
+| `papers_not_readable_here` | whole numbers | Papers with people who carry it that could not be used |
+| `papers_that_only_count_or_name_it` | whole numbers | Papers that count or list it without describing anyone |
+| `review_families_to_2016` | whole numbers | Families in all papers up to July 2016, as counted by Horga and colleagues in 2017 |
+| `review_people_to_2016` | whole numbers | People in the same count |
+| `clinvar_class` | words | ClinVar's class for the change, read on 2026-12-23. NR for one change that could not be looked up, because the paper prints a DNA change that is not possible |
+| `clinvar_review_status` | words | How well supported that class is, in ClinVar's words. "Criteria provided, multiple submitters, no conflicts" is two stars |
+| `mouse_studies` | whole numbers | Papers with a mouse that has the change |
+| `patient_cell_studies` | whole numbers | Papers with living cells from a patient |
+| `patient_tissue_studies` | whole numbers | Papers that studied tissue from a biopsy of a patient |
+| `cell_and_protein_studies` | whole numbers | Papers that made the altered protein in cells or in a tube |
+| `interventions_tested` | words | What those studies tested to undo its effect |
+
+## `data/variant_literature.csv`
+
+One row is one NEFL change in one publication. Worked out by script. 285 rows.
+
+| Column | Holds | Meaning |
+|---|---|---|
+| `variant_id` | words | The NEFL change. Links to variants.csv |
+| `protein_change` | words | Short name of the protein change |
+| `kind` | words | What the publication holds: people here; people, paper not readable here; second change of a person here; counted or named only; counted in a review; or laboratory study |
+| `source_id` | words | The publication |
+| `pmid` | words | PubMed ID |
+| `doi` | words | DOI |
+| `year` | whole numbers | Year of publication |
+| `first_author` | words | First author |
+| `people` | whole numbers | How many people, where it says |
+| `families` | whole numbers | How many families, where it says |
+| `variant_as_printed` | words | The change as the publication prints it |
+| `note` | words | How this is known, and anything else worth knowing |
+
+## `data/published_counts.csv`
+
+One row is one NEFL change, as counted by Horga and colleagues in 2017 in everything published up to July 2016. Read from the papers. 30 rows.
+
+| Column | Holds | Meaning |
+|---|---|---|
+| `variant_id` | words | The NEFL change. Links to variants.csv |
+| `protein_short` | words | Short name of the protein change |
+| `variant_as_printed` | words | The change as the review prints it |
+| `families` | whole numbers | Families with more than one affected member, and people without affected relatives, together |
+| `people_in_families` | whole numbers | Affected people in families |
+| `people_without_affected_relatives` | whole numbers | People with no affected relative |
+| `new_changes` | whole numbers | How many of those were shown to be new (de novo) |
+| `counted_by` | words | Who counted |
+| `source_id` | words | The paper: its PubMed Central ID, or its PubMed ID where it has none. Links to sources.csv |
+| `counted_from` | words | What they counted |
+| `quote` | words | Words copied from the paper, so that the passage can be found. Cells of a table in the paper are joined with semicolons |
+
+## `data/models_and_therapies.csv`
+
+One row is one laboratory study of one NEFL change. Read from the papers. 78 rows.
+
+| Column | Holds | Meaning |
+|---|---|---|
+| `study_row_id` | words | The row: PubMed ID, change and a word for the model |
+| `variant_id` | words | The NEFL change, or NR where the study is not about one change |
+| `protein` | words | Protein change on NP_006149.2 |
+| `variant_as_printed` | words | The change as the paper prints it. Mouse and rat proteins count one higher from about position 268 |
+| `study_kind` | words | mouse model, zebrafish model, patient cells, patient tissue, cell assay or protein assay |
+| `model` | words | What was studied |
+| `intervention_tested` | words | What was tested to undo the effect of the change, or none |
+| `pmid` | words | PubMed ID |
+| `pmcid` | words | PubMed Central ID |
+| `doi` | words | DOI |
+| `year` | whole numbers | Year of publication |
+| `first_author` | words | First author |
+| `journal` | words | Journal |
+| `title` | words | Title of the paper |
+| `evidence_source` | words | full text with its ID, or abstract where only that was read |
+| `license` | words | The licence or the text-mining notice that the paper is under. Where none was found, only its abstract was used |
+| `quote` | words | Words copied from the paper, so that the passage can be found. Cells of a table in the paper are joined with semicolons |
+| `variant_named_in` | words | same, or the review that says which changes an abstract leaves unnamed |
+| `notes` | words | Doubts, contradictions in the paper, and anything else needed to read the row |
+
+## `data/cohorts.csv`
+
+One row is one group of people who were tested, and how many of them had an NEFL change. Read from the papers. 79 rows.
+
+| Column | Holds | Meaning |
+|---|---|---|
+| `cohort_id` | words | The group: the paper's ID plus C and a number |
+| `source_id` | words | The paper. Links to sources.csv, or to screening/not-included.csv where only the abstract was read |
+| `read_from` | words | full text, or abstract only where the paper could not be used |
+| `country` | words | Where the people come from |
+| `country_from` | words | Where that is known from: the paper, its abstract, or the authors' addresses |
+| `centre` | words | Hospital or laboratory |
+| `period` | words | When they were seen or tested |
+| `condition` | words | What they were tested for |
+| `who_was_tested` | words | Who they were |
+| `ruled_out_first` | words | What had been ruled out before this test, so that people with it are not in the group. A share is higher than it would be among everyone with the condition where a common cause was ruled out |
+| `age_group` | words | children, adults, all ages or NR |
+| `method` | words | How they were tested |
+| `kind_of_count` | words | screened: everyone counted was tested for NEFL, in some groups after commoner causes had been ruled out (see ruled_out_first), so a share can be worked out. partly screened: some were not tested for it, or it is not clear. solved only: only people with a known genetic cause are counted. chosen for NEFL: picked because they have a change. not given: the paper does not say how many |
+| `n_tested` | whole numbers | How many were tested or counted |
+| `n_tested_unit` | words | people, index patients or families |
+| `n_solved` | whole numbers | How many got a genetic diagnosis of any kind |
+| `n_nefl` | whole numbers | How many had an NEFL change that the authors hold responsible |
+| `n_nefl_unit` | words | people, index patients or families |
+| `n_nefl_uncertain` | whole numbers | How many more had an NEFL change of uncertain meaning |
+| `nefl_variants` | words | The changes found |
+| `overlaps_with` | words | Other papers that may include some of the same people. Do not add these groups together |
+| `quote_tested` | words | The words behind the number tested. NR where only the abstract was read, or no number is given |
+| `quote_nefl` | words | The words behind the number with an NEFL change. NR where only the abstract was read |
+| `notes` | words | Doubts, contradictions in the paper, and anything else needed to read the row |
+
+## `data/sources.csv`
+
+One row is one paper that was used, and how much of it was read. Read from the papers. 90 rows.
+
+| Column | Holds | Meaning |
+|---|---|---|
+| `source_id` | words | The paper: its PubMed Central ID, or its PubMed ID where it has none |
+| `pmcid` | words | PubMed Central ID |
+| `pmid` | words | PubMed ID |
+| `doi` | words | DOI |
+| `year` | whole numbers | Year of publication |
+| `journal` | words | Journal |
+| `first_author` | words | First author |
+| `title` | words | Title of the paper |
+| `design` | words | case report, family study, cohort, diagnostic yield or review |
+| `country` | words | Where its patients come from |
+| `country_from` | words | Where that is known from: the paper or the authors' addresses |
+| `individuals_reported` | whole numbers | How many NEFL carriers the paper itself reports |
+| `individuals_extracted` | whole numbers | How many of them have a row in individuals.csv |
+| `cohort_only_data` | words | Results that the paper gives only for the group |
+| `full_text_source` | words | Where the full text came from |
+| `supplement` | words | What was done with the supplementary files |
+| `license` | words | The licence, or the text-mining notice, that allows its use here |
+| `found_in` | words | first search or second search |
+| `screening_decision` | words | What was decided from the title and abstract in the first search: include or maybe, or exclude for three papers that the second search brought back. NR for papers that only the second search found |
+| `notes` | words | Doubts, contradictions in the paper, and anything else needed to read the row |
+
+## `data/duplicates.csv`
+
+One row is one comparison: are these rows the same person. Read from the papers. 18 rows.
+
+| Column | Holds | Meaning |
+|---|---|---|
+| `pair` | whole numbers | Number of the comparison |
+| `papers` | words | The papers compared |
+| `variants` | words | The NEFL change that both sides carry |
+| `first_records` | words | The rows on one side |
+| `second_records` | words | The rows on the other side |
+| `verdict` | words | same person, different people, cannot tell, or cannot tell, probably the same person |
+| `confidence` | words | How sure the judgement is: high, medium or low |
+| `judged` | words | twice where two readings judged it without seeing each other, once where one did |
+| `evidence` | words | What the papers say |
+| `what_would_settle_it` | words | What would decide it |
+
+## `screening/not-included.csv`
+
+One row is one paper about people with NEFL changes that could not be used, and why. Read from the papers. 59 rows.
+
+| Column | Holds | Meaning |
+|---|---|---|
+| `id` | words | The paper: its PubMed Central ID, its PubMed ID or another key. The pmid column links it to screened.csv, which uses the PubMed ID for some of them |
+| `pmcid` | words | PubMed Central ID |
+| `pmid` | words | PubMed ID |
+| `doi` | words | DOI |
+| `year` | whole numbers | Year of publication |
+| `first_author` | words | First author |
+| `journal` | words | Journal |
+| `title` | words | Title of the paper |
+| `status` | words | subscription only, excluded on rights grounds, supplement not reached, preprint or thesis, or not online |
+| `nefl_people` | words | What its abstract or another paper says about the people in it |
+| `nefl_changes` | words | The NEFL changes in it, where known |
+| `changes_named_in` | words | Where that is known from |
+| `note` | words | Anything else |
+
+## `screening/second-search.csv`
+
+One row is one paper that the second search turned up, and what became of it. A record of the work. 54 rows.
+
+| Column | Holds | Meaning |
+|---|---|---|
+| `id` | words | The paper: its PubMed Central ID or its PubMed ID |
+| `pmid` | words | PubMed ID |
+| `doi` | words | DOI |
+| `year` | whole numbers | Year of publication |
+| `first_author` | words | First author |
+| `title` | words | Title of the paper |
+| `found_by` | words | How it was found |
+| `result` | words | people added, counts added, change listed, frequency added, cannot be used, or not used |
+| `reason` | words | Why |
+
+## `screening/variant_mentions.csv`
+
+One row is one NEFL change that one paper reports or lists, where its people have no rows here. Read from the papers. 89 rows.
+
+| Column | Holds | Meaning |
+|---|---|---|
+| `variant_id` | words | The NEFL change. Links to variants.csv |
+| `source_id` | words | The paper |
+| `pmid` | words | PubMed ID |
+| `doi` | words | DOI |
+| `year` | whole numbers | Year of publication |
+| `first_author` | words | First author |
+| `kind` | words | people not readable here (the paper describes people but could not be used), or counted or named only |
+| `variant_as_printed` | words | The change as printed |
+| `people` | whole numbers | How many people, where it says |
+| `families` | whole numbers | How many families, where it says |
+| `known_from` | words | full text, abstract, title, supplementary data, or another source |
+| `note` | words | Anything else |
+
+## `screening/screened.csv`
+
+One row is one paper of the first search, with the decision on its title and abstract. A record of the work. 621 rows.
+
+| Column | Holds | Meaning |
+|---|---|---|
+| `id` | words | The paper: its PubMed Central ID or its PubMed ID |
+| `decision` | words | include, maybe or exclude |
+| `first_decision` | words | What was decided at first. Three papers that were excluded then were included after their full text or supplement had been read |
+| `reason` | words | Why it was left out. protocol/SCREENING.md explains the words |
+| `confidence` | words | How sure the decision was |
+| `note` | words | Anything else |
+| `batch` | words | Which batch it was screened in |
+| `pmcid` | words | PubMed Central ID |
+| `pmid` | words | PubMed ID |
+| `year` | whole numbers | Year of publication |
+| `title` | words | Title of the paper |
+| `journal` | words | Journal |
+| `oa` | words | Y where Europe PMC marks it open access |
+| `inEPMC` | words | Y where Europe PMC holds its full text |
+| `doi` | words | DOI |
+
+## `screening/second-screen.csv`
+
+One row is one of the 62 papers of the first search that were screened a second time, without sight of the first decision. A record of the work. 62 rows.
+
+| Column | Holds | Meaning |
+|---|---|---|
+| `id` | words | The paper: its PubMed Central ID or its PubMed ID |
+| `first_decision` | words | The first decision: include, maybe or exclude |
+| `second_decision` | words | The second decision |
+| `reason` | words | Why, at the second time |
+| `confidence` | words | How sure the second decision was |
+| `note` | words | Anything else |
+
+## `accuracy/third-reading.csv`
+
+One row is one kind of difference that the third reading found, and what was done. A record of the work. 18 rows.
+
+| Column | Holds | Meaning |
+|---|---|---|
+| `source_id` | words | The papers concerned |
+| `difference` | words | What the third reading found |
+| `decision` | words | What was changed, after looking at the paper |
+
+## `accuracy/adjudication-log.csv`
+
+One row is one difference between the first two readings, and how it was settled. A record of the work. 745 rows.
+
+| Column | Holds | Meaning |
+|---|---|---|
+| `round` | whole numbers | Which batch of papers: 2, 3, 5 or 6. The first was the pilot, and the papers of the fourth were removed in version 0.10.0 |
+| `record_id` | words | The person: the paper's ID plus a number. Links to individuals.csv |
+| `field` | words | The column that differed |
+| `pass_a` | words | What the first reading had |
+| `pass_b` | words | What the second reading had |
+| `kept` | words | What was kept |
+| `why` | words | Why |

@@ -1,0 +1,571 @@
+"""Write the pages in summaries/ from data/. Run after make_figures.py.
+
+VARIANTS.md    every NEFL change that a paper or ClinVar names, and what is known about it
+PHENOTYPES.md  what each change looks like in the people here
+CURATION.md    the published evidence for changes that ClinVar leaves open
+COHORTS.md     where people with NEFL changes have been found, and how often
+OUTCOMES.md    what has been measured, how it runs with age, and who was examined more than once
+MODELS.md      animals, patient cells and laboratory tests, by change
+LITERATURE.md  every paper, what it holds and why some are left out
+GAPS.md        what is still missing: changes nobody has studied, measures nobody has taken
+
+No page is edited by hand. Counts of people leave out anyone already counted from another paper.
+"""
+import collections, os, re, statistics
+from urllib.parse import quote
+from common import ROOT, counted, data, link, many, middle, number, plain, read, save, star, url
+from make_analysis import results_for
+from make_figures import cells, interval, measured_rows, ruled_out, screened, young
+
+PAGE = 'https://jberon.github.io/cmt2e-evidence/'
+CLINVAR_READ = '23 December 2026'
+WARNING = 'An AI read the papers, and no person has checked these values yet. Open the paper before you rely on one.'
+REPO_ONLY = ' <!-- not on the web page -->'
+MADE = 'Written by `tools/make_summaries.py` from the files in `data/`. Do not edit by hand.' + REPO_ONLY
+dash = lambda x: '—' if x in ('', 'NR', None) else x
+
+
+def table(head, rows, right=()):
+    """A Markdown table. `right` lists the columns of numbers."""
+    return ['| ' + ' | '.join(head) + ' |', '|' + '|'.join('---:' if h in right else '---' for h in head) + '|'] + ['| ' + ' | '.join(str(c) for c in r) + ' |' for r in rows]
+
+
+def change(v, page=True):
+    """The short name, linked to the web page, with the DNA change."""
+    short, dna = v.get('protein_short') or v['protein_change'], v.get('cdna_normalised') or v['dna_change']
+    if short == 'NR': short, dna = dna, 'NR'
+    name = f"[{star(short)}]({PAGE}#/change/{quote(short)})" if page else star(short)
+    return name + (f' {dna}' if dna != 'NR' else '' if short.startswith('c.') else ' (DNA change not certain)')
+
+
+def clinvar(v):
+    kind = v['clinvar_class']
+    if kind == 'NR': return 'cannot be looked up'
+    if kind == 'not in ClinVar': return kind
+    stars = {'criteria provided, multiple submitters, no conflicts': '2 stars', 'criteria provided, single submitter': '1 star', 'criteria provided, conflicting classifications': '1 star', 'reviewed by expert panel': '3 stars'}.get(v['clinvar_review_status'], '0 stars')
+    words = kind.replace(' classifications of pathogenicity', '').replace('/Likely', ' or likely').replace('listed, no class given', 'listed without a class')
+    text = f"{words}, {stars}"
+    number_ = re.search(r'VCV0*(\d+)', v.get('clinvar_id', ''))
+    return f'[{text}](https://www.ncbi.nlm.nih.gov/clinvar/variation/{number_[1]}/)' if number_ else text
+
+
+def rare(v):
+    """How often gnomAD found it, as a share of chromosomes, and how many times it was seen."""
+    for kind, note in (('exomes', ''), ('genomes', 'in genomes, ')):
+        share, seen = v[f'gnomad_{kind}_af'], v[f'gnomad_{kind}_alleles']
+        if share == 'NR': continue
+        if float(share) == 0: return 'not seen'
+        return f"about 1 in {float(f'{1 / float(share):.2g}'):,.0f}" + (f" ({note}seen {many(int(seen), 'time')})" if seen != 'NR' else '')
+    return '—'
+
+
+def rank_correlation(pairs):
+    """Spearman's: 1 if one always rises with the other, 0 if they are unrelated."""
+    def ranks(v):
+        first = {}
+        for i, x in enumerate(sorted(v)): first.setdefault(x, []).append(i)
+        return [statistics.mean(first[x]) for x in v]
+    return statistics.correlation(*(ranks(v) for v in zip(*pairs)))
+
+
+word = lambda n: 'no one two three four five six seven eight nine ten'.split()[n] if n <= 10 else f'{n:,}'
+
+
+def people_here():
+    return [p for p in data('analysis') if p['count_this_person'] == 'yes']
+
+
+REVIEW = 'PMC5580821'
+
+
+def review():
+    """How many people and families a 2017 review counted up to July 2016, and how many people here are from papers of those years
+    or are the review's own patients, whom it counted too."""
+    total = lambda *columns: sum(int(r[c]) for r in data('published_counts') for c in columns if number(r[c]) is not None)
+    year = {s['source_id']: int(s['year']) for s in data('sources')}
+    return total('people_in_families', 'people_without_affected_relatives'), total('families'), sum(year[p['source_id']] <= 2016 or p['source_id'] == REVIEW for p in people_here())
+
+
+def reviewed(s):
+    """What the 2017 review counts for one change."""
+    return f"{s['review_people_to_2016']} in {many(int(s['review_families_to_2016']), 'family', 'families')}" if s['review_families_to_2016'] != '0' else '—'
+
+
+def laboratory(s):
+    """How many papers studied one change, by kind."""
+    n = {c: int(s[c + '_studies']) for c in ('mouse', 'patient_cell', 'patient_tissue', 'cell_and_protein')}
+    return ', '.join(x for x in (many(n['mouse'], 'mouse study', 'mouse studies') if n['mouse'] else '', f"{n['patient_cell']} in patient cells" if n['patient_cell'] else '', f"{n['patient_tissue']} in patient tissue" if n['patient_tissue'] else '',
+                                 f"{n['cell_and_protein']} in cells or on protein" if n['cell_and_protein'] else '') if x) or 'none found'
+
+
+# ---------------------------------------------------------------- VARIANTS
+def variants():
+    V, S = {v['variant_id']: v for v in data('variants')}, data('variant_summary')
+    here = sorted((s for s in S if s['why_listed'] in ('people here', 'second change of a person here')), key=lambda s: (-int(s['people']), int(s['codon'])))
+    named = [s for s in S if s['why_listed'] == 'named in a paper']; only = [s for s in S if s['why_listed'] == 'ClinVar only']
+    main = [s for s in here if s['people'] != '0']; proteins = cells(main, 'protein_change'); shared = [c for c, ss in proteins.items() if len(ss) > 1]
+    nobody = sum(p['protein_change'] == 'NR' for p in people_here())
+    out = ['# Every NEFL change on record', '',
+           f'{len(S)} changes: {len(here)} carried by people described one by one here, {len(named)} more that a paper names or counts, and {len(only)} that only ClinVar lists as disease-causing.',
+           f'Each name opens the page for that change on the [web page]({PAGE}), with every person, paper and quote.' + REPO_ONLY, '', WARNING, '',
+           f'How many there are depends on what is counted. Of the {len(here)}, {word(len(here) - len(main))} are carried only beside another change. The other {len(main)} are changes in the DNA, and they make {len(proteins)} altered proteins, '
+           f'because {" and ".join(star(c) for c in shared)} can each come from two changes in the DNA.', '',
+           '![Every published person here, by gene change and the age when it began](figures/people-by-change.svg)', '',
+           '## Changes carried by people here', '',
+           '**The number of people here does not show how common a change is.** Only papers that allow reuse could be read in full. The columns "In papers not used" and '
+           f'"In the 2017 review" show how much more there is. That review (Horga and colleagues, {link(REVIEW)}) counted {review()[0]} people published up to July 2016. Only {review()[2]} of the people here are among them.', '']
+    rows = []
+    for s in here:
+        v = V[s['variant_id']]
+        extra = f" +{s['people_with_it_as_second_change']} beside another change" if s['people_with_it_as_second_change'] != '0' else ''
+        rows.append([change(v), v['domain'], s['people'] + (' †' if s['possible_repeats'] != '0' else '') + extra, s['families'], s['unaffected_carriers'], s['papers_not_readable_here'], reviewed(s), clinvar(v), rare(v), laboratory(s)])
+    out += table(['Change', 'Part of the protein', 'People here', 'Families', 'Carriers without signs', 'In papers not used', 'In the 2017 review', 'ClinVar', 'In gnomAD', 'Laboratory studies'], rows, ('People here', 'Families', 'Carriers without signs', 'In papers not used'))
+    out += ['', '† One or more may be the same person as someone else here. [`data/duplicates.csv`](../data/duplicates.csv) says who and why.',
+            f'{many(nobody, "person is", "people are")} not in this table, because the paper does not name the change.', '',
+            '## Changes that a paper names or counts, with nobody described here', '']
+    out += table(['Change', 'Part of the protein', 'Papers not used that report people', 'Papers that only name or count it', 'In the 2017 review', 'ClinVar', 'In gnomAD', 'Laboratory studies'],
+                 [[change(V[s['variant_id']]), V[s['variant_id']]['domain'], s['papers_not_readable_here'], s['papers_that_only_count_or_name_it'], reviewed(s), clinvar(V[s['variant_id']]), rare(V[s['variant_id']]), laboratory(s)] for s in named],
+                 ('Papers not used that report people', 'Papers that only name or count it'))
+    out += ['', '## Disease-causing in ClinVar, and in no paper found', '',
+            'A laboratory sent each of these to ClinVar as disease-causing or likely so. No published person was found for any of them.', '']
+    out += table(['Change', 'Part of the protein', 'Effect', 'ClinVar', 'In gnomAD'], [[change(V[s['variant_id']]), V[s['variant_id']]['domain'], V[s['variant_id']]['consequence'], clinvar(V[s['variant_id']]), rare(V[s['variant_id']])] for s in only])
+    odd = [v for v in V.values() if v['also_written_as'] != 'NR' or v['consistent'] == 'no']
+    out += ['', '## Other names for the same change', '',
+            'Older papers number NEFL differently. Mouse and rat proteins have one more amino acid from about position 268 on, so work in animals often prints a number one higher. Some papers on people do the same, and a few leave out the first '
+            'amino acid and print one lower. Every name here is on NM_006158.5 and NP_006149.2.', '']
+    out += table(['Change here', 'Also printed as', 'Note'], [[change(v), star(v['also_written_as']) if v['also_written_as'] != 'NR' else star(v['protein_as_printed']), star(v['normalisation_note']) if v['consistent'] == 'no' else ''] for v in odd])
+    out += ['', '## How to read the columns', '',
+            f'- **ClinVar** was read on {CLINVAR_READ}. The class is ClinVar\'s, not this dataset\'s. More stars mean more review: 1 star is one laboratory with stated criteria, 2 stars several that agree.',
+            '- **In gnomAD** is the share of chromosomes that carry it in people who were not chosen for having this disease, and how many times it was seen. A dash means that no figure was found, which does not prove that nobody carries it. Figures from other collections are in [`data/variants.csv`](../data/variants.csv).',
+            '- **In the 2017 review** has a dash where that review does not list the change.',
+            '- **Laboratory studies** counts papers. [MODELS.md](MODELS.md) lists them.', '- [`data/variant_summary.csv`](../data/variant_summary.csv) has this table as a file, and [`data/variant_literature.csv`](../data/variant_literature.csv) names every paper behind it.', '', MADE]
+    return out
+
+
+# ---------------------------------------------------------------- PHENOTYPES
+SIGNS = [('pes_cavus', 'High arches'), ('ataxia', 'Ataxia of any kind'), ('hearing_loss', 'Hearing loss'), ('motor_delay', 'Late motor milestones'), ('tremor', 'Tremor'), ('pyramidal_signs', 'Pyramidal signs'), ('scoliosis', 'Scoliosis'),
+         ('facial_weakness', 'Facial weakness'), ('cognitive_or_learning_problem', 'Cognitive or learning problem'), ('loss_of_ambulation', 'Can no longer walk, or never could'), ('romberg_sign', 'Positive Romberg test'),
+         ('sensory_ataxia', 'Sensory ataxia'), ('cerebellar_signs', 'Cerebellar signs'), ('cerebellar_atrophy', 'Cerebellar atrophy on MRI')]
+NERVES = [('median_motor_velocity_m_s', 'Median nerve, motor speed, m/s'), ('median_cmap_mv', 'Median nerve, motor response, mV'), ('ulnar_motor_velocity_m_s', 'Ulnar nerve, motor speed, m/s'), ('ulnar_cmap_mv', 'Ulnar nerve, motor response, mV'),
+          ('peroneal_cmap_mv', 'Peroneal nerve, motor response, mV'), ('sural_snap_uv', 'Sural nerve, sensory response, µV')]
+
+
+def ages(ps):
+    exact = [float(p['onset_min_years']) for p in ps if p['onset_min_years'] != 'NR' and p['onset_min_years'] == p['onset_max_years']]
+    rough = sum(p['onset_group'] != 'NR' for p in ps) - len(exact)
+    return ', and '.join(x for x in (middle(exact) if exact else '', f'{rough} in words' if rough else '') if x) or '—'
+
+
+def nerve(ps, column):
+    """One nerve result in a group of people: the numbers, and how many gave no response. Speeds of children under 5 are left out."""
+    got = [p[column] for p in ps if p[column] != 'NR' and not (column.endswith('_m_s') and young(p))]
+    numbers = [number(x) for x in got if number(x) is not None]; none, normal = got.count('absent'), got.count('normal'); rest = len(got) - len(numbers) - none - normal
+    return '; '.join(x for x in (middle(numbers) if numbers else '', f'no response in {none}' if none else '', f'normal in {normal}' if normal else '', f'in words in {rest}' if rest else '') if x) or '—'
+
+
+def nerve_profile(ps):
+    """How many of them have a nerve result, and what each nerve gave."""
+    return [sum(any(p[c] != 'NR' for c, _ in NERVES) for p in ps)] + [nerve(ps, c) for c, _ in NERVES]
+
+
+def missing(ps, column):
+    got = [p[column] for p in ps if p[column] != 'NR']
+    return f"{got.count('absent')} of {len(got)}" if got else '—'
+
+
+def kinds(ps):
+    c = collections.Counter(p['neuropathy_group'] for p in ps); c.pop('NR', None)
+    return ', '.join(f'{n} {k}' for k, n in c.most_common()) or '—'
+
+
+def severity(ps):
+    """The CMT neuropathy score. Its two versions are not the same scale, so they stay apart."""
+    of = lambda version: [float(p['cmtns']) for p in ps if p['cmtns_version'] == version and number(p['cmtns']) is not None]
+    return '; '.join(x for x in (middle(of('CMTNSv2')) if of('CMTNSv2') else '', 'first version ' + middle(of('CMTNS')) if of('CMTNS') else '') if x) or '—'
+
+
+def line(ps): return [ages(ps), middle([float(p['age_at_exam_years']) for p in ps if number(p['age_at_exam_years']) is not None]), kinds(ps), severity(ps)]
+
+
+def phenotypes():
+    people = people_here(); V = {v['protein_short']: v for v in data('variants')}
+    by = cells([p for p in people if p['protein_change'] != 'NR'], 'protein_change')
+    big = sorted((c for c in by if len(by[c]) >= 3), key=lambda c: (-len(by[c]), int(V[c]['codon'])))
+    name = lambda c: f"[{star(c)}]({PAGE}#/change/{c.replace('*', '%2A')})"
+    cols = ['Age when it began, years', 'Age when examined', 'Type the papers give', 'CMTNS']
+    out = ['# What each change looks like', '',
+           f'What papers say about the {len(people)} people here, by gene change. Numbers are medians, with the lowest and highest in brackets, and `n` is how many people are behind them.', '', WARNING, '',
+           '**These are not rates.** Papers pick unusual patients, relatives are related cases, and a dash means that no paper here says.', '',
+           '![Age when it began, by gene change](figures/onset.svg)', '', f'## The {len(big)} changes with at least three people', '']
+    out += table(['Change', 'People', 'Families', 'Papers'] + cols, [[name(c), str(len(by[c])) + (' †' if any(p['possible_repeat'] == 'yes' for p in by[c]) else ''), len({p['family_key'] for p in by[c]}), len({p['source_id'] for p in by[c]})] + line(by[c]) for c in big], ('People', 'Families', 'Papers'))
+    out += ['', f'The other {len(by) - len(big)} altered proteins have one or two people each. [VARIANTS.md](VARIANTS.md) has them all.', '',
+            '† One or more may be the same person as someone else here.', '',
+            'T88P stands apart. Most of its people come from [one Dutch paper](https://pubmed.ncbi.nlm.nih.gov/32979786/) that describes mainly hereditary spastic paraplegia, from 13 families. Twelve of them have shared ancestors or come from the same region, which suggests that the change has one origin.', '',
+            '## Nerve tests, by gene change', '',
+            f'All results of one person come from one examination. {sum(any(p[c] != "NR" for c, _ in NERVES) for p in people)} of the {len(people)} people have at least one of these six results.', '',
+            '![Motor speed in the median nerve, by gene change](figures/nerve-speed.svg)', '']
+    tested = sorted((c for c in by if nerve_profile(by[c])[0]), key=lambda c: (-nerve_profile(by[c])[0], int(V[c]['codon'])))
+    out += table(['Change', 'People tested'] + [n for _, n in NERVES], [[name(c)] + nerve_profile(by[c]) for c in tested] + [['Everyone here'] + nerve_profile(people)], ('People tested',))
+    out += ['', f"The sural nerve in the leg carries only feeling. It gave no response in {missing(people, 'sural_snap_uv')} people tested, and the peroneal nerve, which works the muscles that lift the foot, gave none in {missing(people, 'peroneal_cmap_mv')}.", '',
+            '## Two ways to have NEFL disease', '',
+            'Most people here have one changed copy of the gene that makes an altered protein. A smaller group has both copies changed so that little or no protein is made.', '']
+    cut = lambda p: p['consequence'] in ('nonsense', 'frameshift')
+    other = lambda p: p['consequence'] in ('missense', 'in-frame deletion')
+    one = [p for p in people if cut(p) and p['zygosity'] == 'heterozygous']
+    groups = [('Altered protein, one copy changed', [p for p in people if other(p) and p['zygosity'] == 'heterozygous']), ('Altered protein, the paper does not say how many copies', [p for p in people if other(p) and p['zygosity'] == 'NR']),
+              ('Altered protein, both copies changed', [p for p in people if other(p) and p['zygosity'] == 'homozygous']), ('Protein cut short, both copies changed', [p for p in people if cut(p) and p['zygosity'] == 'homozygous']),
+              ('Protein cut short, one copy changed', one)]
+    placed = {p['record_id'] for _, ps in groups for p in ps}
+    groups.append(('Not known: the change, or how many copies of a cut-short protein', [p for p in people if p['record_id'] not in placed]))
+    out += table(['Group', 'People', 'Families', 'Changes', 'With signs'] + cols[:3] + ['Median nerve, motor speed, m/s', 'Sural response absent', 'Peroneal response absent', 'CMTNS'],
+                 [[g, len(ps), len({p['family_key'] for p in ps}), len({p['variant_id'] for p in ps} - {'NR'}), sum(p['affected'] == 'yes' for p in ps)] + line(ps)[:3] + [nerve(ps, 'median_motor_velocity_m_s'), missing(ps, 'sural_snap_uv'), missing(ps, 'peroneal_cmap_mv'), severity(ps)] for g, ps in groups if ps], ('People', 'Families', 'Changes', 'With signs'))
+    say = {'yes': 'with signs', 'no': 'without signs', 'NR': 'not said whether they have signs'}
+    lines = [f"- {star(ps[0]['protein_change'])}, {link(ps[0]['source_id'], ps[0]['paper'])}: " + ', '.join(f'{n} {say[a]}' for a, n in collections.Counter(p['affected'] for p in ps).items()) for ps in cells(one, 'family_key').values()]
+    out += ['', 'One changed copy that cuts the protein short, by family. In two of them the carriers are parents of children with two changed copies. The third has muscle weakness from birth, with signs of both muscle and nerve disease.', ''] + lines + ['',
+            '## Signs beyond weakness and numbness', '',
+            f'How many of the {len(people)} people have each sign, how many are said not to, and how many papers are silent. **Silence is not a no.**', '']
+    rows = []
+    for column, sign in SIGNS:
+        c = collections.Counter(p[column] for p in people)
+        top = collections.Counter(p['protein_change'] for p in people if p[column] == 'yes').most_common(4)
+        rows.append([sign, c['yes'], c['no'], len(people) - c['yes'] - c['no'], ', '.join(f'{star(k)} {n}' for k, n in top)])
+    out += table(['Sign', 'Has it', 'Said not to', 'Paper silent', 'Mostly in people with'], sorted(rows, key=lambda r: -r[1]), ('Has it', 'Said not to', 'Paper silent'))
+    unsteady = [p for p in people if p['ataxia'] == 'yes']; open_ = [p for p in unsteady if p['sensory_ataxia'] != 'yes' and p['cerebellar_signs'] != 'yes']
+    scans = collections.Counter(p['brain_mri'] for p in people if p['brain_mri'] not in ('NR', 'not done'))
+    out += ['', f'**Ataxia means different things in different papers.** Unsteadiness can come from lost feeling in the feet or from the cerebellum. Of the {len(unsteady)} people with ataxia, '
+            f'{sum(p["sensory_ataxia"] == "yes" for p in unsteady)} are said to have the sensory kind and {sum(p["cerebellar_signs"] == "yes" for p in unsteady)} to have cerebellar signs. For {len(open_)} the paper does not say which it is.', '',
+            f'A result of a brain MRI is reported for {sum(scans.values())} people: ' + ', '.join(f'{k} in {n}' for k, n in scans.most_common()) + '.', '',
+            'Every sign in standard terms (Human Phenotype Ontology) is in [`data/phenotypes.csv`](../data/phenotypes.csv).', '', '## How the columns are worked out', '',
+            '- **Age when it began** uses ages printed as numbers. Ages given in words, such as "infancy" or "second decade", are counted beside them. The chart shows them as bars where they can be put in years.',
+            '- **Nerve results** for a person all come from one examination, the one with the most results. Speeds from children under 5 are left out, because nerves are still speeding up at that age.',
+            '- **No response** means that every side tested gave none.',
+            '- **CMTNS** is the CMT neuropathy score, from 0 to 36, where higher is worse. The second version is used unless it says first. Papers that do not name the version are counted with the first.',
+            '- [`data/analysis.csv`](../data/analysis.csv) has the values for each person.', '', MADE]
+    return out
+
+
+# ---------------------------------------------------------------- CURATION
+def curation():
+    V, S = {v['variant_id']: v for v in data('variants')}, {s['variant_id']: s for s in data('variant_summary')}
+    people, fam = [p for p in data('individuals') if counted(p)], cells(data('families'), 'variant_id')
+    papers = {s['source_id']: f"{s['first_author']} {s['year']}" for s in data('sources')}
+    by, lab = cells(people, 'variant_id'), cells(data('models_and_therapies'), 'variant_id')
+    group = lambda v: ('Uncertain significance' if v['clinvar_class'] == 'Uncertain significance' else 'Records in ClinVar disagree' if v['clinvar_class'].startswith('Conflicting')
+                       else 'Not in ClinVar, or listed without a class' if v['clinvar_class'] in ('not in ClinVar', 'listed, no class given') else 'NEFL change cannot be looked up' if v['clinvar_class'] == 'NR' else None)
+    open_ = [i for i in by if i != 'NR' and group(V[i])]
+    n = sum(len(by[i]) for i in open_)
+    out = ['# Published evidence for changes that ClinVar leaves open', '',
+           f'For people who classify variants. {len(open_)} of the {len([i for i in by if i != "NR"])} changes carried by people here are uncertain, disputed or missing in ClinVar (read {CLINVAR_READ}). Together {n} people here carry them.', '',
+           '**This page does not classify anything.** It gathers what papers report. It does not say that any of these changes causes disease.', '', WARNING, '']
+    paper_class = lambda ps: ', '.join(f'{k} {c}' for k, c in collections.Counter(p['classification_normalised'].replace('other scale', 'in other words') for p in ps if p['classification_normalised'] != 'NR').most_common()) or '—'
+    for name in ('Uncertain significance', 'Records in ClinVar disagree', 'Not in ClinVar, or listed without a class', 'NEFL change cannot be looked up'):
+        mine = sorted((i for i in open_ if group(V[i]) == name), key=lambda i: (-len(by[i]), int(V[i]['codon'])))
+        if not mine: continue
+        out += ['## ' + name, '']
+        rows = []
+        for i in mine:
+            f = fam[i]
+            new = [f'{n} {words}'.strip() for value, words in (('yes', ''), ('assumed', 'assumed'), ('from a mosaic parent', 'from a parent with it in some cells only')) if (n := sum(x['de_novo'] == value for x in f))]
+            seg = [x for x in f if x['segregation'] in ('yes', 'affected relatives carry it')]; against = sum(x['segregation'] == 'no' for x in f)
+            rows.append([change(V[i]), str(len(by[i])) + (' †' if any(p['duplicate_of'].startswith('possible') for p in by[i]) else ''), len(f), sum(p['affected'] == 'no' for p in by[i]),
+                         ', '.join(new) or '—', ', '.join(x for x in (str(len(seg)) if seg else '', f'{against} against' if against else '') if x) or '—', rare(V[i]),
+                         len({m['pmid'] for m in lab[i]}), paper_class(by[i]), ', '.join(link(s, papers[s]) for s in sorted({p['source_id'] for p in by[i]}, key=lambda s: papers[s]))])
+        out += table(['Change', 'People', 'Families', 'Carriers without signs', 'New in the family (de novo)', 'Goes with the disease (segregation)', 'In gnomAD', 'Laboratory studies', "The papers' own class, by person", 'Papers'], rows, ('People', 'Families', 'Carriers without signs', 'Laboratory studies')) + ['']
+    out += ['## How to read the columns', '',
+            '- **New in the family (de novo)** counts families in which the paper says that the change arose for the first time in the patient. The quote is in [`data/families.csv`](../data/families.csv).',
+            '- **Goes with the disease (segregation)** counts families in which the paper says that affected relatives carry the change, or that it follows the disease in the family. "Against" means that it did not.',
+            '- A dash means that no paper here reports it, not that it was looked for and ruled out.',
+            '- **In gnomAD** is the share of chromosomes. No figure found is not proof that nobody carries it.',
+            '- **The papers\' own class** is what each paper calls the change. "In other words" means that it uses a scale of its own, or says only that the change causes the disease.',
+            '- † One or more may be the same person as someone in another paper here. Do not count them as independent before reading [`data/duplicates.csv`](../data/duplicates.csv).',
+            '- Papers that could not be used may hold more: see the column "In papers not used" in [VARIANTS.md](VARIANTS.md).', '',
+            'Sending evidence to ClinVar is a matter for the laboratories and expert panels that classify variants, working from the papers themselves.', '', MADE]
+    return out
+
+
+# ---------------------------------------------------------------- COHORTS
+def largest_groups():
+    """The largest group with CMT in each country, because papers from one country often hold some of the same patients; those of them with
+    150 people or more, and the share in each; and the largest group that was tested without ruling anything out first."""
+    first = {}
+    for c in screened():
+        if c['country'] != 'several countries': first.setdefault(c['country'], c)
+    large = [c for c in first.values() if int(c['n_tested']) >= 150]
+    return list(first.values()), large, [100 * int(c['n_nefl']) / int(c['n_tested']) for c in large], max((c for c in screened() if ruled_out(c) == 'nothing'), key=lambda c: int(c['n_tested']))
+
+
+def cohorts():
+    papers = {s['source_id']: f"{s['first_author']} {s['year']}" for s in data('sources')} | {r[k]: f"{r['first_author']} {r['year']}" for r in read('screening', 'not-included.csv') for k in ('id', 'pmid')}
+    C, people, shown = data('cohorts'), people_here(), screened()
+    cite = lambda c: link(c['source_id'], papers[c['source_id']]) + ('' if c['read_from'] == 'full text' else ' (abstract)')
+    tested = lambda c: f"{int(c['n_tested']):,} {c['n_tested_unit']}" if number(c['n_tested']) is not None else 'not given'
+    found = lambda c: ('not given' if c['n_nefl'] == 'NR' else c['n_nefl'] + ('' if c['n_nefl_unit'] == c['n_tested_unit'] else ' ' + c['n_nefl_unit'])) + (f" (+{c['n_nefl_uncertain']} uncertain)" if c['n_nefl_uncertain'] not in ('NR', '0') else '')
+    where = lambda c: c['country'] if c['country'] != 'NR' else 'not given'
+    changes = lambda c: star(c['nefl_variants']) if c['nefl_variants'] != 'NR' else '—'
+
+    def percent(c):
+        k, n = int(c['n_nefl']), int(c['n_tested']); low, high = interval(k, n)
+        return f'{100 * k / n:.1f}% ({100 * low:.1f} to {100 * high:.1f})'
+
+    def share(c):
+        """For a group outside the comparison: the share, or what it is at least where not everyone was tested for NEFL."""
+        if c['kind_of_count'] not in ('screened', 'partly screened') or None in (number(c['n_tested']), number(c['n_nefl'])) or c['n_tested_unit'] != c['n_nefl_unit']: return '—'
+        part = 100 * int(c['n_nefl']) / int(c['n_tested'])
+        if c['kind_of_count'] == 'screened': return f'{part:.1f}%' if part >= .1 or not part else f'{part:.2f}%'
+        return f'at least {part:.1f}%' if part else '—'
+    main, large, shares, open_ = largest_groups()
+    more = [c for c in shown if c not in main]
+    out = ['# Where people with NEFL changes have been found', '',
+           f'{len(C)} groups of patients from {len({c["source_id"] for c in C})} papers: who was tested, how, and how many had an NEFL change. It can help to judge how many people a study could reach, and where.', '',
+           WARNING, '', '## How common NEFL changes are among people tested for CMT', '',
+           f'In {len(shown)} groups everyone counted was tested for NEFL, so a share can be worked out. {sum(ruled_out(c) == "commoner causes" for c in shown)} of them first ruled out commoner causes, most often an extra copy of the PMP22 gene. '
+           'That makes NEFL look more common than it is among everyone with CMT, so the chart keeps the two kinds apart.', '',
+           f'- **Largest group in each country:** in the {len(large)} with 150 people or more, {min(shares):.1f}% to {max(shares):.1f}% had a change that the authors blame for the disease. {sum(ruled_out(c) == "commoner causes" for c in large)} of the {len(large)} had ruled out commoner causes first.',
+           f'- **Largest group with nothing ruled out first:** {where(open_)}, {open_["n_nefl"]} of {int(open_["n_tested"]):,} ({100 * int(open_["n_nefl"]) / int(open_["n_tested"]):.1f}%).', '',
+           '![Share of people tested for CMT who had an NEFL change, by group](figures/share-by-group.svg)', '', f'### The largest group in each country ({len(main)})', '']
+    head = ['Where', 'Tested', 'With an NEFL change', 'Share, with 95% range', 'Ruled out first', 'Who was tested', 'Changes named', 'Paper']
+    row = lambda c: [where(c), tested(c), found(c), percent(c), dash(c['ruled_out_first']), c['who_was_tested'], changes(c), cite(c)]
+    out += table(head, [row(c) for c in main], ('Tested', 'With an NEFL change'))
+    twin = lambda c: ', '.join(link(x, papers[x]) for x in c['overlaps_with'].split('; ')) if c['overlaps_with'] != 'NR' else '—'
+    out += ['', f'### Other groups ({len(more)})', '', 'Some hold patients who are also in a group above, so do not add these numbers up.', '']
+    out += table(head[:-1] + ['Shares patients with', 'Paper'], [row(c)[:-1] + [twin(c), cite(c)] for c in more], ('Tested', 'With an NEFL change'))
+    ids = {c['cohort_id'] for c in shown}
+    rest = [('Groups of people with CMT where not everyone was tested for NEFL, or it is not clear', lambda c: c['condition'].startswith('CMT') and c['kind_of_count'] in ('partly screened', 'not given', 'screened'), 'The true share may be higher than the one here, by an unknown amount.'),
+            ('Groups that only count people with a known genetic cause', lambda c: c['kind_of_count'] == 'solved only', 'These show how NEFL compares with other genes, not how common it is.'),
+            ('Groups chosen because they have an NEFL change', lambda c: c['kind_of_count'] == 'chosen for NEFL', 'Everyone in these groups was picked because of an NEFL change, so they say nothing about how common the changes are.'),
+            ('Found while testing for something else', lambda c: True, 'NEFL changes turn up in people sent for testing for hearing loss, spastic paraplegia, dystonia, delayed development and other conditions.')]
+    for title, keep, note in rest:
+        mine = [c for c in C if c['cohort_id'] not in ids and keep(c)]; ids |= {c['cohort_id'] for c in mine}
+        same, known = all(c['condition'].startswith('CMT') for c in mine), any(share(c) != '—' for c in mine)
+        out += ['', '## ' + title, '', note, '']
+        out += table(['Where'] + ([] if same else ['Tested for']) + ['Counted', 'With an NEFL change'] + (['Share'] if known else []) + ['Who', 'Changes named', 'Paper'],
+                     [[where(c)] + ([] if same else [c['condition']]) + [tested(c), found(c)] + ([share(c)] if known else []) + [c['who_was_tested'], changes(c), cite(c)] for c in sorted(mine, key=lambda c: (c['condition'], where(c)))], ('Counted', 'With an NEFL change', 'Share'))
+    place, known = cells(people, 'country'), collections.Counter(p['country_known_from'] for p in people)
+    out += ['', '## Where the people described one by one live or were seen', '',
+            f'The paper gives a country for {known["person"]} of the {len(people)} people themselves. For {known["paper"]} it is where the paper says its patients come from, and for {known["authors\' addresses"]} it is the address of the authors.', '']
+    out += table(['Country', 'People', 'Families', 'Changes'], [[k, len(ps), len({p['family_key'] for p in ps}), ', '.join(f'{star(c)} {n}' for c, n in collections.Counter(p['protein_change'] for p in ps).most_common())] for k, ps in sorted(place.items(), key=lambda x: (-len(x[1]), x[0]))], ('People', 'Families'))
+    out += ['', 'The same tables as a file, with centres, dates, methods and quotes: [`data/cohorts.csv`](../data/cohorts.csv).', '', MADE]
+    return out
+
+
+# ---------------------------------------------------------------- OUTCOMES
+def outcomes():
+    people = people_here(); ids = {p['record_id']: p for p in people}
+    scores, nerves, groups, blood = data('scores'), data('electrophysiology'), data('group_results'), data('blood_tests')
+    papers = {s['source_id']: f"{s['first_author']} {s['year']}" for s in data('sources')} | {r['pmid']: f"{r['first_author']} {r['year']}" for r in read('screening', 'not-included.csv')}
+    rows_, total = measured_rows(); again = dict(rows_)['Examined more than once, with results']
+    second, earlier = ([p for p in people if p['cmtns_version'] == version and number(p['cmtns']) is not None] for version in ('CMTNSv2', 'CMTNS'))
+    aged, lived = ([(float(p[c]), float(p['cmtns'])) for p in second if number(p[c]) is not None] for c in ('age_at_exam_years', 'years_from_onset_to_exam'))
+    (source, most), = collections.Counter(p['source_id'] for p in second).most_common(1)
+    out = ['# What has been measured', '',
+           'For anyone planning a study: which measures have been used in people with NEFL changes, what they showed, and where nothing has been published.', '', WARNING, '',
+           '![Number of people here with each kind of information](figures/what-was-measured.svg)', '',
+           f'**The largest gap is change over time.** Results from more than one examination were found for {again} of {total} people. No published study was found that follows a group of people with NEFL changes and reports them separately.', '',
+           '## Severity scores', '', '![Severity against age](figures/severity-and-age.svg)', '',
+           'The CMT neuropathy score (CMTNS) has two versions that are not the same scale, so they are not mixed here. '
+           f'With the second version, the score tends to be higher the longer someone has had the disease (rank correlation {plain(rank_correlation(lived))}, {len(lived)} people), and less so with age alone ({plain(rank_correlation(aged))}, {len(aged)} people). '
+           f'{most} of those {len(second)} people come from one paper ({link(source, papers[source])}). The other {len(earlier)} scores are of the first version, or the paper does not name the version, and they come from {len({p["source_id"] for p in earlier})} papers.', '',
+           'Each of these people has one score, and they carry different changes. This does not show how fast one person gets worse.', '']
+    names = {'CMTNSv2': 'CMT neuropathy score, second version (0 to 36)', 'CMTNS': 'CMT neuropathy score, first or unstated version (0 to 36)', 'FDS': 'Functional disability scale (0 to 8)', 'CMTES': 'CMT examination score, no nerve tests (0 to 28)', 'CMTESv2': 'CMT examination score, second version (0 to 28)', 'CMTPedS': 'CMT score for children (0 to 44)'}
+    rows = []
+    for scale, ss in sorted(cells([s for s in scores if s['record_id'] in ids and ' part: ' not in s['scale']], 'scale').items(), key=lambda x: -len({s['record_id'] for s in x[1]})):
+        rows.append([names.get(scale, scale), len({s['record_id'] for s in ss}), middle([float(s['value']) for s in ss]).replace(f'n={len(ss)}', many(len(ss), 'score')), ', '.join(link(x, papers[x]) for x in sorted({s['record_id'].rsplit('-', 1)[0] for s in ss}))])
+    out += table(['Scale', 'People', 'Median, lowest and highest', 'Papers'], rows, ('People',))
+    out += ['', 'Higher is worse on every scale. Values are in [`data/scores.csv`](../data/scores.csv), with the eleven parts of the children\'s score for one child.', '', '## Muscle strength', '']
+    grades, steps = data('strength'), ('none', 'grade 4', 'below grade 4', 'reaches the upper arm or thigh')
+    out += [f'Doctors grade strength from 0 (no movement) to 5 (normal). Grades were found for {len({g["record_id"] for g in grades} & ids.keys())} people, more than have any single severity score. This table takes the weakest muscle of the hands, and of the feet and ankles.', '']
+    ages_ = (('under 10', 0, 10), ('10 to 19', 10, 20), ('20 to 39', 20, 40), ('40 or over', 40, 200))
+    rows = []
+    for column, name in (('distal_arm_weakness', 'Hands'), ('distal_leg_weakness', 'Feet and ankles')):
+        for words, low, high in ages_ + (('not given', None, None),):
+            c = collections.Counter(p[column] for p in people if p[column] != 'NR' and (number(p['age_at_exam_years']) is None if low is None else number(p['age_at_exam_years']) is not None and low <= number(p['age_at_exam_years']) < high))
+            if c: rows.append([name, words, sum(c.values())] + [c[s] for s in steps])
+    out += table(['Where', 'Age when examined', 'People', 'Normal', 'Grade 4', 'Below grade 4', 'Weakness reaches the upper arm or thigh'], rows, ('People', 'Normal', 'Grade 4', 'Below grade 4', 'Weakness reaches the upper arm or thigh'))
+    out += ['', 'Three papers give only steps, defined by the same grades. Every grade, with the muscle and the side, is in [`data/strength.csv`](../data/strength.csv).', '', '## People examined more than once', '']
+    rows = []
+    compared = (('median', 'motor nerve conduction velocity', 'm/s', 'median nerve, motor speed'), ('ulnar', 'motor nerve conduction velocity', 'm/s', 'ulnar nerve, motor speed'), ('median', 'CMAP', 'mV', 'median nerve, motor response'),
+                ('ulnar', 'CMAP', 'mV', 'ulnar nerve, motor response'), ('median', 'sensory nerve conduction velocity', 'm/s', 'median nerve, sensory speed'), ('ulnar', 'sensory nerve conduction velocity', 'm/s', 'ulnar nerve, sensory speed'))
+    for i, es in cells(nerves, 'record_id').items():
+        studies = {int(n): x for n, x in cells(es, 'study_number').items()}; age = {n: x[0]['age_at_study_years'] for n, x in studies.items()}
+        if i not in ids or len(set(age.values())) < 2: continue
+        when = lambda n: f'age {plain(float(age[n]))}' if age[n] != 'NR' else 'four years later' if any(e['quote'].startswith('Four years later') for e in studies[n]) else 'age not given'
+        def told(nerve, measure, study):
+            """What one study says, as printed. A speed that the paper calls neither motor nor sensory stands in for the motor one, and says so."""
+            exact = [e for e in study if (e['nerve'], e['measure']) == (nerve, measure)] if 'sensory' in measure else results_for(nerve, measure, study)
+            loose = [] if exact or measure != 'motor nerve conduction velocity' else [e for e in study if e['nerve'] == nerve and 'not stated' in e['measure'] and 'velocity' in e['measure']]
+            values = list(dict.fromkeys('no response' if e['no_response'] == 'yes' else e['value'] for e in exact or loose))
+            return values and values[:-1] + [values[-1] + (' (motor or sensory not stated)' if loose else '')]
+        for nerve, measure, unit, name in compared:
+            seen = [(when(n), values) for n in sorted(studies) if (values := told(nerve, measure, studies[n]))]
+            if len(seen) > 1 and any(v != 'no response' for _, values in seen for v in values):
+                rows.append([f"[{i}]({PAGE}#/person/{i})", star(ids[i]['protein_change']), name + ', ' + unit, '; '.join(f"{words}: {', '.join(values)}" for words, values in seen)])
+    for i, ss in cells([s for s in scores if s['visit'] != 'NR'], 'record_id').items():
+        for scale, two in cells(ss, 'scale').items():
+            if i in ids and len(two) > 1 and ' part: ' not in scale: rows.append([f"[{i}]({PAGE}#/person/{i})", star(ids[i]['protein_change']), names.get(scale, scale), '; '.join(f"{s['visit']}: {s['value']}" for s in sorted(two, key=lambda s: s['visit'] != 'first'))])
+        parts = {s['scale'].partition(' part: ')[2]: {} for s in ss if ' part: ' in s['scale']}
+        for s in ss:
+            if ' part: ' in s['scale']: parts[s['scale'].partition(' part: ')[2]][s['visit']] = s['value']
+        moved = [f"{k} {v['first']} to {v['one year later']}" for k, v in parts.items() if v['first'] != v['one year later']]
+        if moved: rows.append([f"[{i}]({PAGE}#/person/{i})", star(ids[i]['protein_change']), 'the parts of that score that changed (0 to 4 each)', '; '.join(moved)])
+    fat = cells([m for m in data('imaging') if 'grade' in m['unit']], 'record_id')
+    for i, ms in fat.items():
+        scans = sorted({(float(m['age_at_scan_years']), m['scan_number']) for m in ms})
+        if len(scans) > 1:
+            key = lambda m: (m['body_part'], m['level'], m['structure'], m['side'])
+            first, last = ({key(m): float(m['value']) for m in ms if m['scan_number'] == n} for n in (scans[0][1], scans[-1][1])); both = first.keys() & last.keys()
+            for part in ('thigh', 'calf'):
+                k = [x for x in both if x[0] == part]
+                rows.append([f"[{i}]({PAGE}#/person/{i})", star(ids[i]['protein_change']), f'{part}, fat in muscle on MRI (0 to 4), average of {len(k)} readings', f'age {plain(scans[0][0])}: {plain(statistics.mean(first[x] for x in k))}; age {plain(scans[-1][0])}: {plain(statistics.mean(last[x] for x in k))}'])
+    out += table(['Person', 'Change', 'Measured', 'Results'], rows)
+    out += ['', 'The average of fat grades is worked out here. The single grades are in [`data/imaging.csv`](../data/imaging.csv).', '', '## Neurofilament light in the blood', '',
+            'Neurofilament light is the usual blood marker of nerve damage, and it is the protein that NEFL makes. Whether it rises in CMT2E therefore matters for any trial. **Two reports were found, and they do not agree.**', '']
+    nfl = [g for g in groups if g['measure'] == 'blood neurofilament light']; one = [b for b in blood if b['test'] == 'neurofilament light']
+    score = lambda b: m[1].removeprefix('= ') if (m := re.search(r'Z-Score ([=>] [\d.]+)\)', b['quote'].split(' ; ')[1 + one.index(b)])) else 'not printed'
+    out += table(['Paper', 'People', 'NEFL change', 'Result', 'Raised?'], [[link(g['source_id'], papers[g['source_id']]), g['people'], 'not named', f"median {g['value']} {g['unit']} ({g['low']} to {g['high']}) in plasma; 25 healthy people had 7.54 (4.52 to 15.8)", 'no (P = .939)'] for g in nfl] +
+                 [[link(one[0]['source_id'], papers[one[0]['source_id']]), len(one), ', '.join(dict.fromkeys(star(ids[b['record_id']]['protein_change']) for b in one)), '; '.join(f"{b['value']} {b['unit']} at age {ids[b['record_id']]['age_at_exam_years']} (Z-score {score(b)})" for b in one) + ' in serum', 'yes, for their age, the paper says']], ('People',))
+    out += ['', f'Neither can stand for everyone with NEFL disease. The first does not say which changes its nine people carry. The three people in the second are from {word(len({ids[b["record_id"]]["family_key"] for b in one}))} families with one change, L97I, which ClinVar calls uncertain. '
+            'The two also used different tests, one on plasma and one on serum, so their numbers cannot be compared. The authors of the first give two possible reasons for the low values: less of the protein in the nerve fibres, or a changed protein that the antibodies in the test no longer recognise.', '',
+            'Other blood tests of single people are in [`data/blood_tests.csv`](../data/blood_tests.csv): ' + ', '.join(f'{t} ({len({b["record_id"] for b in bs})})' for t, bs in cells([b for b in blood if b['test'] != 'neurofilament light'], 'test').items()) + '.', '',
+            '## Biopsies', '']
+    out += table(['Person', 'Change', 'Tissue', 'Age', 'What was seen', 'Paper'], [[f"[{b['record_id']}]({PAGE}#/person/{b['record_id']})", star(ids[b['record_id']]['protein_change']), (b['site'] + ' ' if b['site'] != 'NR' else '') + b['tissue'], dash(b['age_at_biopsy_years']), b['findings'], link(b['source_id'], papers[b['source_id']])] for b in data('biopsies')])
+    out += ['', '## Results given only for a group', '', 'These papers report NEFL as a group, so the people cannot be told apart. A few of them may also be here one by one.', '']
+    def shown(g):
+        if g['statistic'] == 'count': return f"{g['measure']} {g['value']} of {g['people']}"
+        if g['statistic'] == 'in words': return f"{g['measure']}: {g['value']}"
+        spread = '' if g['spread'] == 'NR' or g['spread_kind'] == 'first and third quartile' else f" (95% interval {g['spread']})" if g['spread_kind'].startswith('95%') else f" ± {g['spread']}"
+        reach = f"{g['low']} to {g['high']}" if g['low'] != 'NR' else ''
+        number_ = f"{g['value']}{spread}" + (f' ({reach})' if reach else '') if g['value'] != 'NR' else reach
+        return f"{g['measure']} {number_}" + ('' if g['unit'] in ('NR', 'people', 'biopsies') else ' ' + g['unit']) + (f" ({g['statistic']})" if g['statistic'] == 'median' else '')
+    whole = collections.defaultdict(list)
+    for g in groups: whole[g['source_id'], g['group'], g['variants']].append(g)
+    out += table(['Group', 'People', 'Results', 'Paper'], [[name + (f' ({star(changes)})' if changes != 'NR' else ''), dash(max((g['people'] for g in gs), key=lambda n: number(n) or 0)), '; '.join(shown(g) for g in gs),
+                 link(source, papers.get(source, source)) + (' (abstract)' if gs[0]['read_from'] != 'full text' else '')] for (source, name, changes), gs in whole.items()], ('People',))
+    out += ['', 'A number after ± is the spread that the paper gives, and numbers in brackets are the lowest and highest. Values are means unless they say median. Wang 2020 and Rossor 2022 each report nine people from the same clinic with the same average age, so they are probably the same nine.']
+    out += ['', 'Quotes and notes are in [`data/group_results.csv`](../data/group_results.csv).', '', '## What each measure covers', '',
+            f'- **Nerve tests**: {len(nerves):,} results from {len({e["record_id"] for e in nerves})} people, each with nerve, side, place and age where given: [`data/electrophysiology.csv`](../data/electrophysiology.csv).',
+            f'- **MRI**: {len(data("imaging")):,} readings from {len({m["record_id"] for m in data("imaging")})} people in one Korean paper: fat in {len({m["structure"] for m in data("imaging") if "grade" in m["unit"]})} muscles of the thigh and calf, and the size of the sciatic nerve or its branches.' if any(m['measure'] == 'cross-sectional area' for m in data('imaging')) else '',
+            '- **Not found for single people with NEFL changes**: walking distance or speed, grip measured with a device, quality of life, and data from wearable sensors. One child has a walking test and grip as parts of the children\'s score. This is what these papers print, not proof that nobody has measured more.', '', MADE]
+    return out
+
+
+# ---------------------------------------------------------------- MODELS
+def not_studied():
+    """Changes carried by people here with no laboratory study. The altered protein is what counts, whichever DNA change makes it."""
+    S = data('variant_summary')
+    studied = {s['protein_change'] for s in S if laboratory(s) != 'none found'}
+    here = [s for s in S if s['people'] != '0']
+    return here, sorted((s for s in here if s['protein_change'] not in studied), key=lambda s: (-int(s['people']), int(s['codon'])))
+
+
+def models():
+    M, V = data('models_and_therapies'), {v['variant_id']: v for v in data('variants')}
+    here = collections.Counter(p['variant_id'] for p in people_here()); by = cells(M, 'variant_id')
+    changes, bare = not_studied()
+    tested = [m for m in M if not m['intervention_tested'].startswith('none')]
+    paper = lambda m: f"[{m['first_author']} {m['year']}]({url(m['pmcid']) if m['pmcid'] != 'NR' else url(m['pmid'])})"
+    out = ['# Models and laboratory studies', '',
+           f'{len(M)} entries from {len({m["pmid"] for m in M})} papers: animals, patient cells, and tests of the altered protein in cells or on its own. A list of what exists, not a judgement of it.', '',
+           f'Of the {len(changes)} changes in the DNA carried by people here, {len(changes) - len(bare)} have at least one such study, and {len(bare)} have none that was found. {sum(int(s["people"]) for s in bare)} of the {sum(here.values())} people carry one of those {len(bare)}. [GAPS.md](GAPS.md) lists them.', '',
+           'It covers published papers only. Work that a company or charity has announced but not published is not here, and that says nothing about whether the work continues. Most entries were read from the abstract, as the last column says.', '', WARNING, '', '## How much there is, by change', '',
+           'Each number counts papers, and one paper can stand in more than one column. Changes with people here and no paper at all are in [GAPS.md](GAPS.md).', '']
+    kinds_ = (('In mice', 'mouse model'), ('In zebrafish', 'zebrafish model'), ('In patient cells', 'patient cells'), ('In patient tissue', 'patient tissue'), ('In other cells', 'cell assay'), ('On the protein alone', 'protein assay'))
+    papers_in = lambda ms, keep=lambda m: True: len({m['pmid'] for m in ms if keep(m)})
+    proteins = cells([m | {'short': V[m['variant_id']]['protein_short']} for m in M if m['variant_id'] != 'NR'], 'short'); carried = collections.Counter(p['protein_change'] for p in people_here())
+    out += table(['Change', 'People here', 'Papers'] + [h for h, _ in kinds_] + ['Something tested to change the course'],
+                 [[f"[{star(c)}]({PAGE}#/change/{quote(c)})", carried[c], papers_in(ms)] + [papers_in(ms, lambda m: m['study_kind'] == k) for _, k in kinds_] + [papers_in(ms, lambda m: not m['intervention_tested'].startswith('none'))] for c, ms in sorted(proteins.items(), key=lambda x: (-papers_in(x[1]), -carried[x[0]], x[0]))],
+                 ('People here', 'Papers', *(h for h, _ in kinds_), 'Something tested to change the course'))
+    out += ['', '## Anything tested as a treatment, or to change the course', '']
+    out += table(['What was tested', 'Change', 'In', 'What the paper says', 'Paper', 'Read from'], [[m['intervention_tested'], change(V[m['variant_id']]) if m['variant_id'] != 'NR' else star(m['variant_as_printed']), m['model'], f"“{star(m['quote'])}”", paper(m), 'full text' if m['evidence_source'].startswith('full') else 'abstract'] for m in sorted(tested, key=lambda m: m['year'])])
+    order = sorted((i for i in by if i != 'NR'), key=lambda i: (int(V[i]['codon']), i))
+    names = {'mouse model': 'Mouse', 'zebrafish model': 'Zebrafish', 'patient cells': 'Patient cells', 'patient tissue': 'Patient tissue', 'cell assay': 'Cells', 'protein assay': 'Protein'}
+    out += ['', '## Everything, by change', '']
+    for i in order + ['NR']:
+        out += ['### ' + (f"{change(V[i])}, {many(here[i], 'person', 'people') if here[i] else 'nobody'} here" if i != 'NR' else 'Not one change found in a patient, or the abstract does not say which'), '']
+        out += table(['Kind', 'Model', 'What the paper says', 'Paper', 'Read from'], [[names[m['study_kind']], m['model'] + (f" (printed as {star(m['variant_as_printed'])})" if i == 'NR' else ''), f"“{star(m['quote'])}”" + (f" {m['notes']}" if m['notes'] != 'NR' else ''), paper(m), 'full text' if m['evidence_source'].startswith('full') else 'abstract'] for m in sorted(by[i], key=lambda m: (list(names).index(m['study_kind']), m['year']))]) + ['']
+    out += ['The same list as a file: [`data/models_and_therapies.csv`](../data/models_and_therapies.csv).', '', MADE]
+    return out
+
+
+# ---------------------------------------------------------------- LITERATURE
+def literature():
+    S, N = data('sources'), read('screening', 'not-included.csv')
+    n = collections.Counter(p['source_id'] for p in data('individuals'))
+    other = {t: {(r['source_id'] if 'source_id' in r else r['record_id'].rsplit('-', 1)[0]) for r in data(t)} for t in ('electrophysiology', 'scores', 'strength', 'imaging', 'biopsies', 'blood_tests', 'group_results', 'cohorts')}
+    words = {'electrophysiology': 'nerve tests', 'scores': 'scores', 'strength': 'muscle strength', 'imaging': 'MRI', 'biopsies': 'biopsies', 'blood_tests': 'blood tests', 'group_results': 'results for a group', 'cohorts': 'numbers tested'}
+    title = lambda s: s['title'].replace('|', '/')
+    out = ['# The papers', '', f'A reading list for NEFL disease in people: {len(S)} papers used here, and {len(N)} that belong here but could not be used. Laboratory studies are in [MODELS.md](MODELS.md).', '',
+           f'The search behind it, and what it may have missed, is in [METHODS.md](../METHODS.md). What was decided about every paper looked at is in [`screening/`](../screening/).', '', f'## Papers with people described one by one ({sum(s["individuals_extracted"] != "0" for s in S)})', '']
+    holds = lambda s: ', '.join(words[t] for t in words if s['source_id'] in other[t]) or '—'
+    with_people = sorted((s for s in S if s['individuals_extracted'] != '0'), key=lambda s: (-int(s['individuals_extracted']), s['year']))
+    out += table(['Paper', 'People', 'Country', 'Also holds', 'Title'], [[link(s['source_id'], f"{s['first_author']} {s['year']}"), s['individuals_extracted'], s['country'] if s['country'] != 'NR' else '—', holds(s), title(s)] for s in with_people], ('People',))
+    out += ['', f'People counted from another paper as well are included in these numbers. {sum(not counted(p) for p in data("individuals"))} rows are confirmed repeats.', '']
+    none = {c['source_id'] for c in data('cohorts') if c['n_nefl'] == '0'}
+    groups = sorted((s for s in S if s['individuals_extracted'] == '0'), key=lambda s: (s['year'], s['first_author']))
+    gives = [s for s in groups if s['cohort_only_data'] != 'NR' and s['source_id'] not in none]
+    says = lambda s: (s['cohort_only_data'] if s['cohort_only_data'] != 'NR' else s['notes']).replace('Read in full once, not twice. ', '')
+    rows = lambda some: [[link(s['source_id'], f"{s['first_author']} {s['year']}"), s['country'] if s['country'] != 'NR' else '—', says(s), title(s)] for s in some]
+    out += [f'## Papers that count or describe people only as a group ({len(gives)})', ''] + table(['Paper', 'Country', 'What it gives', 'Title'], rows(gives))
+    nothing = [s for s in groups if s not in gives]
+    out += ['', f'## Papers read in full that turned out to hold no one with NEFL disease ({len(nothing)})', '', 'They tested the gene and found nothing in it, found a change that the authors do not blame, or do not give a result for it.', ''] + table(['Paper', 'Country', 'What was found', 'Title'], rows(nothing))
+    why = {'excluded on rights grounds': 'Free to read, but without permission for this use', 'subscription only': 'Behind a subscription, and no free copy found', 'supplement not reached': 'The NEFL results are in a file that could not be reached', 'not online': 'Not online', 'preprint or thesis': 'Preprints and theses'}
+    where = lambda r: url(r['pmid']) if r['pmid'] != 'NR' else 'https://doi.org/' + r['doi'] if r['doi'] != 'NR' else re.search(r'https://\S+', r['note'])[0]
+    out += ['', f'## Papers that belong here but could not be used ({len(N)})', '', 'What their abstracts say about NEFL, so that anyone with access knows where to look. A dash means that the abstract does not say.', '']
+    for status, heading in why.items():
+        mine = [r for r in N if r['status'] == status]
+        if mine: out += [f'### {heading} ({len(mine)})', ''] + table(['Paper', 'People with an NEFL change', 'Changes named', 'Title'], [[f"[{r['first_author']} {r['year']}]({where(r)})", dash(r['nefl_people']), star(dash(r['nefl_changes'])), title(r)] for r in sorted(mine, key=lambda r: (r['year'], r['first_author']))]) + ['']
+    out += ['The reason for each is in [`screening/not-included.csv`](../screening/not-included.csv).', '', MADE]
+    return out
+
+
+# ---------------------------------------------------------------- GAPS
+def gaps():
+    V = {v['variant_id']: v for v in data('variants')}
+    people, M, N = people_here(), data('models_and_therapies'), read('screening', 'not-included.csv')
+    here, bare = not_studied()
+    top = [c for c, _ in collections.Counter(p for p, _ in {(m['protein'], m['pmid']) for m in M if m['protein'] != 'NR'}).most_common(2)]
+    on_top = len({m['pmid'] for m in M if m['protein'] in top})
+    out = ['# What is still missing', '',
+           'For anyone deciding what to study next. Everything here is counted from the papers in this dataset, so a gap means that no paper we may use reports it. It does not mean that nobody has done it.', '', WARNING, '',
+           '## Changes found in people, with no laboratory study', '',
+           f'{len(bare)} of the {len(here)} changes in the DNA carried by people here have no published study in mice, patient cells or tissue, other cells or on the protein that we found. {sum(int(s["people"]) for s in bare)} of the {len(people)} people here carry one of them. '
+           f'The studies that exist sit on a few changes: {on_top} of the {len({m["pmid"] for m in M})} papers in [MODELS.md](MODELS.md) are about {" or ".join(star(c.replace("p.", "")) for c in top)}.', '']
+    out += table(['Change', 'Part of the protein', 'People here', 'Families', 'In the 2017 review', 'ClinVar'],
+                 [[change(V[s['variant_id']]), s['protein_region'], s['people'] + (' †' if s['possible_repeats'] != '0' else ''), s['families'], reviewed(s), clinvar(V[s['variant_id']])] for s in bare], ('People here', 'Families'))
+    rows, total = measured_rows()
+    few = sorted((r for r in rows if r[1] < total / 4), key=lambda r: r[1])
+    kinds_by = cells([p for p in people if p['neuropathy_group'] != 'NR' and p['protein_change'] != 'NR'], 'protein_change')
+    split = sorted(((c, collections.Counter(p['neuropathy_group'] for p in ps)) for c, ps in kinds_by.items() if len({p['neuropathy_group'] for p in ps}) > 1), key=lambda x: -sum(x[1].values()))
+    out += ['', '† One or more may be the same person as someone else here.', '', '## Rarely measured in people', '',
+            f'Of the {total} people here, this many have each result. [OUTCOMES.md](OUTCOMES.md) has all of them.', ''] + [f'- {name}: {n}' for name, n in few]
+    out += ['- Walking distance or speed, grip in kilograms, quality of life, and data from wearable sensors: none found', '',
+            'No published study was found that follows a group of people with NEFL changes over time and reports them separately.', '',
+            '## What papers leave out about a person', '',
+            f'How many of the {len(people)} people have each of these. Anyone who writes up a new person can add most by giving the ones at the bottom.', '']
+    given = [('Sex', 'sex'), ('Age when examined', 'age_at_exam_years'), ('How it was inherited', 'inheritance_reported'), ('Age when it began, as a number', 'age_at_onset_years'), ('Type of nerve disease', 'neuropathy_type_reported'), ('One or two copies changed', 'zygosity'),
+             ('Brain and spinal cord, normal or not', 'cns_involvement'), ('Hearing, normal or not', 'hearing_loss'), ('Walking', 'ambulation'), ('Ancestry', 'ancestry'), ('Country, for this person', 'country')]
+    whole = [p for p in data('individuals') if counted(p)]; says = {c: sum(p[c] != 'NR' for p in whole) for _, c in given}
+    out += table(['What', 'People', 'Share'], [[name, says[c], f'{100 * says[c] / len(whole):.0f}%'] for name, c in sorted(given, key=lambda x: -says[x[1]])] + [['Results from more than one examination', dict(rows)['Examined more than once, with results'], f"{100 * dict(rows)['Examined more than once, with results'] / len(whole):.0f}%"]], ('People', 'Share'))
+    out += ['', '## Reports that do not agree', '',
+            '- **Neurofilament light in the blood.** One paper found it no higher than in healthy people (9 people, changes not named), and another found it raised (3 people, all with L97I). They used different tests. The numbers are in [OUTCOMES.md](OUTCOMES.md).',
+            '- **The type of nerve disease.** Papers give more than one type for the same change, so a study that takes one type only would leave out some of the people who carry it: ' + '; '.join(f"{star(c)} ({', '.join(f'{n} {k}' for k, n in ks.most_common())})" for c, ks in split) + '.',
+            f"- **What ClinVar says.** Its records disagree for {' and '.join(star(V[i]['protein_short']) for i in dict.fromkeys(s['variant_id'] for s in sorted(here, key=lambda s: -int(s['people']))) if V[i]['clinvar_class'].startswith('Conflicting'))}. [CURATION.md](CURATION.md) has the evidence for every change that ClinVar leaves open.", '']
+    named = sorted({w for c in data('cohorts') for w in re.sub(r' \(.*?\)', '', c['country']).split('; ') if not re.search(r'^\d|several|NR', w)})
+    out += ['## Where groups have been tested', '',
+            f'Groups of patients in which NEFL was tested, or was found, come from {len(named)} named countries: {", ".join(named)}. A few studies cover many countries without naming them. [COHORTS.md](COHORTS.md) has the numbers.', '',
+            '## Papers that could add the most people', '',
+            'These describe the most people with NEFL changes among the papers that could not be used here. The reason for each is in [LITERATURE.md](LITERATURE.md).', '']
+    size = lambda r: next((int(x) for x in re.findall(r'\d+', r['nefl_people'])), 0)
+    most = [r for r in N if size(r) >= 3 or re.search(r'famil', r['nefl_people'])]
+    out += table(['Paper', 'People with an NEFL change', 'Changes named', 'Title'], [[f"[{r['first_author']} {r['year']}]({url(r['pmid'])})", r['nefl_people'], star(dash(r['nefl_changes'])), r['title'].replace('|', '/')] for r in sorted(most, key=lambda r: (-size(r), r['year']))])
+    return out + ['', MADE]
+
+
+PAGES = {'VARIANTS.md': variants, 'PHENOTYPES.md': phenotypes, 'CURATION.md': curation, 'COHORTS.md': cohorts, 'OUTCOMES.md': outcomes, 'MODELS.md': models, 'LITERATURE.md': literature, 'GAPS.md': gaps}
+
+
+def build(): return {name: '\n'.join(page()).rstrip('\n') + '\n' for name, page in PAGES.items()}
+
+
+if __name__ == '__main__':
+    for name, text in build().items():
+        save('summaries/' + name, text.split('\n')); print(f'summaries/{name}: {text.count(chr(10))} lines')

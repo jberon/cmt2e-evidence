@@ -1,14 +1,14 @@
 # Corrections and additions
 
-**Found a mistake?** Open an issue with the `record_id` (for example `PMC6859411-1`), the column,
-and what the paper says, with the page or table. One wrong cell is worth reporting.
+**Found a mistake?** [Open an issue](https://github.com/jberon/cmt2e-evidence/issues/new) with the `record_id` (for example `PMC6859411-1`), the column, and what the paper says, with
+the page or table. You need a GitHub account for that, which is free. On the [web page](https://jberon.github.io/cmt2e-evidence/), the link under each person opens an issue with the first part filled in. One wrong cell is worth
+reporting.
 
-**Know a paper that is missing?** Check `data/sources.csv` and `screening/not-included.csv` first,
-then open an issue with its PubMed ID or DOI.
+**Know a paper that is missing?** Look for it on the [list of papers](summaries/LITERATURE.md) first, which also has the ones that could not be used. If it is not there, open an
+issue with its PubMed ID or DOI.
 
-**Are you an author of one of these papers?** Corrections, and answers to the open questions in
-`data/duplicates.csv`, are especially useful.
+**Are you an author of one of these papers?** Corrections are especially useful, and so are answers to the open questions in [`data/duplicates.csv`](data/duplicates.csv). If you
+hold the rights to a paper that could not be used and would like it to be, please say so in an issue.
 
-**Please do not post** anything about a patient that is not already published, including your own
-or a relative's details, and do not attach papers you do not have the right to share. Issues are
-public.
+**Please do not post** anything about a patient that is not already published, including your own or a relative's details, and do not attach papers that you do not have the right to
+share. Issues are public.
