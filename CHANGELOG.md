@@ -17,12 +17,13 @@ The text of a paper does not hold everything that its pictures show. For this ve
 - **Five changes that papers name as harmless or doubtful**: V76A, L97F, D468N, A498T and K529E. There are now 122 changes in `variants`.
 - **More about people who were already here**, from their family trees: the sex of 8, whether one or both copies are changed for 12, and the place in the family for 13.
 - **[A one-minute video](https://jberon.github.io/cmt2e-evidence/video/cmt2e-evidence.mp4)** that says in plain words what this is. It is at the top of the web page too, where “Why I built this” was. That is now under “About”.
+- **[Only what we are allowed to use](https://jberon.github.io/cmt2e-evidence/#/about?at=permission)**: where the papers came from and on what terms, on the web page and near the top of the README.
 - **The first check by a person**, of a small sample of plain facts. [What it shows, and what it does not](accuracy/README.md#checked-by-a-person).
 - **[A quick check](https://jberon.github.io/cmt2e-evidence/#/check) that needs no medical knowledge.** It shows one fact at a time beside the words of the paper, and you say whether the two match. The cards are now for people who know the field.
 - **Family trees [to check](https://jberon.github.io/cmt2e-evidence/#/check).** A card shows a tree as it was drawn here, and a link opens the one in the paper.
 - **[One page for everyone who wants to help](https://jberon.github.io/cmt2e-evidence/#/contribute)**: report a mistake, suggest a paper, ask for a feature, get the form for a new patient, check some of it, or send an email.
 - **New papers are looked for about once a month** from now on. The first search, on 23 December 2026, found none to add.
-- **[Why this was built](https://jberon.github.io/cmt2e-evidence/#/?at=why)**, on the start page and in the README, with an address for questions and corrections.
+- **[Why this was built](https://jberon.github.io/cmt2e-evidence/#/about?at=why)**, on the page “About” and in the README, with an address for questions and corrections.
 - **Easier on a phone.** Buttons and links are larger, and the answers of the quick check stay within reach of the thumb.
 
 **Put right**

@@ -263,6 +263,7 @@ details .pairs { font-size: 16px; }
 }
 .subtitle { font-size: clamp(20px, 2.2vw, 25px); line-height: 1.35; max-width: 34ch; margin: 0 0 16px; color: var(--ink); text-wrap: balance; }
 .holds { margin: 20px 0 0; }
+.allowed { margin: 6px 0 0; }
 .hero .actions { margin-top: 14px; }
 .why-built { max-width: 66ch; margin: 0 0 28px; border: 1px solid var(--line); border-radius: 10px; padding: 18px 22px 8px; background: var(--wash); }
 .why-built h2 { margin: 0 0 8px; font-size: 19px; }

@@ -16,6 +16,9 @@ person, and nearly every result, are the words in the paper that it came from, a
 **[Open the web page](https://jberon.github.io/cmt2e-evidence/)** to look up a gene change, a symptom, a country or a paper.
 Or **[download everything as one Excel file](cmt2e-evidence.xlsx)**.
 
+**Every paper used here allows it, and none came from behind a paywall.** When the terms did not allow it, or were not clear, the paper was
+left out. [Where the papers came from](#where-the-papers-came-from)
+
 New to this? **[Watch the one-minute video](https://jberon.github.io/cmt2e-evidence/video/cmt2e-evidence.mp4)**. Its numbers are those of version 0.21.0.
 
 > **Status: version 0.21.0, a pre-release.** AI read the papers. **No person has checked a whole row yet**, and no clinician
@@ -127,6 +130,7 @@ Read [LIMITATIONS.md](LIMITATIONS.md) before you rely on any number, and [METHOD
 - **16 papers were left out for rights reasons, although most are free to read.** Together they describe more than 80 people.
 - **The papers' texts and figures are not here.** What is here is facts, and short quotes that let you find the passage. A script draws the
   family trees from the table, with the usual symbols. They are not copies of the papers' pictures.
+- **Only published cases are here.** There are no private medical records, and nobody's unpublished details.
 
 If you hold the rights to a paper and see a problem, please open an issue and it will be dealt with.
 

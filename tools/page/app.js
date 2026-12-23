@@ -431,9 +431,10 @@ function home() {
     make('p', {}, 'Some changes in the NEFL gene cause Charcot-Marie-Tooth disease type 2E, which papers also call type 1F or dominant intermediate G. Look one up to see everyone published with it, what was measured, and the paper behind every value.'),
     ), film(), make('div', { cls: 'looking' }, form, make('p', { cls: 'soft' }, 'For example ', example('N98S', at('change', 'N98S')), ', ', example('c.1186G>A', at('change', 'E396K')), ', ', example('E397K', at('change', 'E396K')), ', ', example('Japan'), ', ', example('hearing'), ' or ', example('Horga'), '.'),
     make('p', { cls: 'holds' }, ...[[COUNTED.length, ` people from ${papersWith} papers, `], [every.length, ' gene changes, '], [Object.keys(D.trees).length, ' family trees and '], [D.models.length, ' laboratory studies.']].flatMap(([n, words]) => [make('strong', {}, String(n)), words])),
+    make('p', { cls: 'allowed' }, 'Every paper used here allows it, and none came from behind a paywall. ', link('#/about?at=permission', 'How we made sure')),
     make('div', { cls: 'actions' }, make('a', { cls: 'button', href: EXCEL }, 'Download everything (Excel)'), make('a', { cls: 'button', href: '#/changes' }, 'See every change'), make('a', { cls: 'button', href: '#/about?at=cite' }, 'How to cite it')))),
     figure('people-by-change'),
-    make('p', {}, `These are ${COUNTED.length} people from ${papersWith} papers, with ${every.filter(d => d.people).length} different changes of the DNA that alter the protein in ${SEEN.length} ways. ${unnamed ? `The chart leaves out ${unnamed === 1 ? 'one of them' : unnamed + ' of them'}, whose paper does not name the change. ` : ''}Only papers that allow reuse could be read, so the number of dots does not show how common a change is.`),
+    make('p', {}, `These are ${COUNTED.length} people from ${papersWith} papers, with ${every.filter(d => d.people).length} different changes of the DNA that alter the protein in ${SEEN.length} ways. ${unnamed ? `The chart leaves out ${unnamed === 1 ? 'one of them' : unnamed + ' of them'}, whose paper does not name the change. ` : ''}Only papers that allow it could be used, so the number of dots does not show how common a change is.`),
     make('h2', {}, 'What is here'), make('ul', { cls: 'doors' }, doors.map(([to, name, words]) => make('li', {}, link('#/' + to, name), make('span', {}, words)))),
     make('h2', {}, 'Take it with you'), downloads()];
 }
@@ -631,10 +632,25 @@ function searchPage(_, asked) {
 }
 
 const CITE = () => `Beron J. CMT2E evidence: published people with NEFL changes (version ${D.version}) [data set]. 2026. ${D.repo}`;
+// Where the papers came from, and on what terms. The numbers come from sources.csv and not-included.csv.
+function permission() {
+  const all = Object.values(D.papers), used = all.filter(p => p.licence), open = used.filter(p => p.licence.startsWith('CC')).length, left = all.filter(p => p.closed === 'excluded on rights grounds').length;
+  const point = (says, ...more) => make('li', {}, make('strong', {}, says), ' ', ...more);
+  return [make('h2', { id: 'permission' }, 'Only what we are allowed to use'), make('p', {}, 'The terms of every paper here were checked. This is what we did, and what we did not do.'), make('ul', {},
+    point('Every paper used allows it.', `Of the ${used.length} papers, ${open} have a Creative Commons licence. The other ${used.length - open} have a notice in PubMed Central that allows text mining. The terms of each one are in `, link(`${D.repo}/blob/main/data/sources.csv`, 'the list of sources'), '.'),
+    point('When the terms did not allow it, or were not clear, we left the paper out.', `That is ${left} papers, although most of them are free to read. `, link('#/papers', 'They are listed'), '.'),
+    point('No paper behind a subscription was read.', 'For those, only what the free abstract says is used, and it is marked.'),
+    point('The papers and their pictures are not copied here.', 'What is here is facts and short quotes, with a link to the paper each one came from.'),
+    point('Only published cases are here.', 'There are no private medical records, and nobody’s unpublished details.'),
+    point('We say what AI did.', `AI read the papers, and a person has checked only ${D.human.facts} facts so far.`)),
+    make('p', {}, 'If you hold the rights to a paper and see a problem, ', link(MAIL, 'email me'), ' and it will be dealt with.')];
+}
+
 function aboutPage() {
   return [make('h1', {}, 'About this page'),
     whyBuilt(),
     make('p', { cls: 'lead' }, `What has been published about people with NEFL changes is spread over more than a hundred papers, and it is hard to find by name. A PubMed search for “CMT2E” finds only ${D.pubmed.CMT2E} of the ${D.pubmed.papers} papers behind the people with signs here, and one for “NEFL” finds ${D.pubmed.NEFL}. This page puts it in one place, one row for each person, with the paper behind every value.`),
+    ...permission(),
     make('h2', {}, 'How it was made'), make('p', {}, `AI models read every paper with people in it twice, separately, and settled the differences against the paper. Then everyone had one more check: a third reading by a stronger model, or a comparison with a separate copy of the printed tables. The exception is ${COUNTED.filter(p => p.printed.read_from_tree === 'whole row').length} people who are only in family trees, which two different models read separately. Scripts check that every quote stands word for word in its paper.`),
     make('p', {}, 'More on ', link(`${D.repo}/blob/main/METHODS.md`, 'how it was made'), ' and ', link(`${D.repo}/blob/main/accuracy/README.md`, 'what the checks found'), '.'),
     make('p', {}, `New papers are looked for about once a month. The last search was on ${D.searched}.`),
