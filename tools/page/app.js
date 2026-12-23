@@ -387,7 +387,7 @@ const whyBuilt = () => make('section', { cls: 'why-built', id: 'why', tabindex: 
   make('p', {}, link(D.julia, 'Donate to Team Julia')),
   make('p', { cls: 'soft small' }, 'This is an independent project. Questions or corrections? ', link(MAIL, 'Email me'), ', but please don’t include patient details.'));
 
-// The video about the project, in docs/video/. Nothing of it but the small first picture loads before someone asks for it. The captions are part of the picture, so it needs no
+// The video about the project, in docs/video/. Nothing of it loads before someone asks for it. Until then the nerve stands there, which nerve.py draws. The captions are part of the picture, so it needs no
 // caption track: a track in the page has kept a video from starting on iPhones. The film shows the numbers of one version, so FILMED stays as it is until there is a new film.
 const FILMED = '0.21.0', SPOKEN = [
   'CMT2E is a rare inherited nerve disease. Over time, it weakens the feet, legs and hands.',
@@ -406,8 +406,9 @@ function film() {
     box.classList.add('open'); box.firstChild.replaceWith(video); video.focus();
     video.play()?.catch(() => {}); // if the browser says no, the controls are there
   };
-  box.append(make('button', { type: 'button', cls: 'film-start', on: { click: play } }, make('span', { cls: 'film-picture' }, make('img', { src: 'video/first-picture.jpg', alt: '', width: 960, height: 540 })), make('span', {}, make('strong', {}, 'Watch the one-minute video'), make('span', { cls: 'soft' }, 'What this is and why it helps, in plain words'))),
-    make('div', { cls: 'film-notes' }, make('p', { cls: 'soft' }, `The numbers are those of version ${FILMED}.`), make('details', {}, make('summary', {}, 'Read it instead'), SPOKEN.map(words => make('p', {}, words)))));
+  const nerve = document.getElementById('figure-nerve').content.cloneNode(true);
+  box.append(make('div', { cls: 'film-first' }, make('div', { cls: 'nerve' }, nerve, make('p', {}, 'Each ring is one person')), make('button', { type: 'button', cls: 'film-start', on: { click: play } }, 'Watch the one-minute video')),
+    make('div', { cls: 'film-notes' }, make('p', { cls: 'film-version' }, `The numbers are those of version ${FILMED}.`), make('details', {}, make('summary', {}, 'Read it instead'), SPOKEN.map(words => make('p', {}, words)))));
   return box;
 }
 
@@ -427,17 +428,24 @@ function home() {
     ['papers', 'The papers', 'Every paper used, and the ones that could not be'],
     ['contribute', 'Contribute', 'Report a mistake, suggest a paper, ask for a feature, or check some of it yourself'],
   ];
-  return [make('div', { cls: 'hero' }, make('div', {}, make('h1', {}, 'What papers say about people with CMT2E, in one free place'),
-    make('p', {}, 'CMT2E is a rare inherited nerve disease. Over time, it weakens the feet, legs and hands. What is known about it is scattered across more than a hundred papers. ', make('strong', {}, 'This page is for researchers and doctors who study it.'), ' Look up a gene change to see the people here who have it, what was measured, and the paper behind every value.'),
-    make('p', { cls: 'soft small' }, 'In full: Charcot-Marie-Tooth disease type 2E, from changes in the NEFL gene. Papers also call it type 1F or dominant intermediate G. If you or someone close to you has it, ', link('#/about?at=close-to-you', 'read this first'), '.'),
-    ), film(), make('div', { cls: 'looking' }, form, make('p', { cls: 'soft' }, 'For example ', example('N98S', at('change', 'N98S')), ', ', example('c.1186G>A', at('change', 'E396K')), ', ', example('E397K', at('change', 'E396K')), ', ', example('Japan'), ', ', example('hearing'), ' or ', example('Horga'), '.'),
-    make('p', { cls: 'holds' }, ...[[COUNTED.length, ` people from ${papersWith} papers, `], [every.length, ' gene changes, '], [Object.keys(D.trees).length, ' family trees and '], [D.models.length, ' laboratory studies.']].flatMap(([n, words]) => [make('strong', {}, String(n)), words])),
-    make('p', { cls: 'allowed' }, 'Every paper used here allows it, and none came from behind a paywall. ', link('#/about?at=permission', 'How we made sure')),
-    make('div', { cls: 'actions' }, make('a', { cls: 'button', href: EXCEL }, 'Download everything (Excel)'), make('a', { cls: 'button', href: '#/changes' }, 'See every change'), make('a', { cls: 'button', href: '#/about?at=cite' }, 'How to cite it')))),
+  const number = (to, n, words) => make('li', {}, make('a', { href: to }, make('strong', {}, String(n)), ' ', words));
+  return [make('div', { cls: 'hero' }, make('div', { cls: 'wide' },
+      make('div', { cls: 'said-first' }, make('h1', {}, 'What papers say about people with CMT2E, in one free place'),
+        make('p', { cls: 'intro' }, 'CMT2E is a rare inherited nerve disease that weakens the feet, legs and hands. For researchers and doctors who study it, this page brings the published cases together, with the paper behind every value.')),
+      make('div', { cls: 'looking' }, form, make('p', {}, 'Try ', example('N98S', at('change', 'N98S')), ', ', example('E397K', at('change', 'E396K')), ', ', example('Japan'), ', ', example('hearing'), ' or ', example('Horga'))),
+      film())),
+    make('aside', { cls: 'caution', 'aria-label': 'Caution' }, document.querySelector('.caution p').cloneNode(true)),
+    make('div', { cls: 'wide' },
+      make('ul', { cls: 'numbers' }, number('#/people', COUNTED.length, 'people'), number('#/papers', papersWith, 'papers that describe them'), number('#/changes', every.length, 'gene changes'), number('#/trees', Object.keys(D.trees).length, 'family trees'), number('#/models', D.models.length, 'laboratory studies')),
+      make('div', { cls: 'know' },
+        make('p', {}, make('strong', {}, 'Every paper used here allows it'), 'None came from behind a paywall. ', link('#/about?at=permission', 'How we made sure')),
+        make('p', {}, make('strong', {}, 'Other names'), 'CMT2E is Charcot-Marie-Tooth disease type 2E, from changes in the NEFL gene. Papers also call it type 1F or dominant intermediate G.'),
+        make('p', {}, make('strong', {}, 'Living with CMT2E?'), 'If you or someone close to you has it, ', link('#/about?at=close-to-you', 'read this first'), '.')),
+      make('div', { cls: 'actions' }, make('a', { cls: 'button main', href: EXCEL }, 'Download everything (Excel)'), make('a', { cls: 'button', href: '#/about?at=cite' }, 'How to cite it')),
     figure('people-by-change'),
     make('p', {}, `These are ${COUNTED.length} people from ${papersWith} papers, with ${every.filter(d => d.people).length} different changes of the DNA that alter the protein in ${SEEN.length} ways. ${unnamed ? `The chart leaves out ${unnamed === 1 ? 'one of them' : unnamed + ' of them'}, whose paper does not name the change. ` : ''}Only papers that allow it could be used, so the number of dots does not show how common a change is.`),
     make('h2', {}, 'What is here'), make('ul', { cls: 'doors' }, doors.map(([to, name, words]) => make('li', {}, link('#/' + to, name), make('span', {}, words)))),
-    make('h2', {}, 'Take it with you'), downloads()];
+    make('h2', {}, 'Take it with you'), downloads())];
 }
 
 const EXCEL = `${D.repo}/raw/main/cmt2e-evidence.xlsx`;
@@ -702,7 +710,8 @@ function sideways(part) {
 // ------------------------------------------------------------------ checking it against the papers
 /*CHECK*/
 // ------------------------------------------------------------------ moving between pages
-const NAV = [['changes', 'Changes'], ['people', 'People'], ['phenotypes', 'What they look like'], ['measures', 'Measures'], ['groups', 'Where tested'], ['trees', 'Family trees'], ['models', 'Laboratory'], ['curators', 'Uncertain in ClinVar'], ['gaps', 'Missing'], ['papers', 'Papers'], ['about', 'About'], ['contribute', 'Contribute']];
+const NAV = [['changes', 'Changes'], ['people', 'People'], ['measures', 'Measures'], ['trees', 'Family trees'], ['models', 'Laboratory'], ['papers', 'Papers'], ['about', 'About']];
+const MORE = [['phenotypes', 'What they look like'], ['groups', 'Where tested'], ['curators', 'Uncertain in ClinVar'], ['gaps', 'What is missing'], ['contribute', 'Contribute']]; // under “More” on a wide screen, and in the row on a narrow one
 const VIEWS = { '': home, change: changePage, person: personPage, people: peoplePage, search: searchPage, about: aboutPage, contribute: contributePage, check: checkPage };
 /* Each page opened gets a number, kept in the browser's history, so that going back returns to the same place on it. */
 const places = new Map(); let current = null, back = false, count = Date.now();
@@ -721,7 +730,8 @@ function render() {
   const title = main.firstElementChild.dataset?.title || heading.textContent;
   document.title = name === '' ? 'CMT2E evidence: published people with NEFL changes' : `${title} | CMT2E evidence`;
   for (const a of document.querySelectorAll('#nav a')) a.getAttribute('href') === '#/' + ({ change: 'changes', person: 'people' }[name] || name) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
-  document.querySelector('#nav a[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'instant' });
+  more.classList.toggle('here', !!more.querySelector('[aria-current]'));
+  document.querySelector('#nav > li:not(.more) > a[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'instant' });
   tip.hidden = true;
   const asked = new URLSearchParams(query), next = asked.has('quick') && places.size > 0 && innerWidth <= 760; // on a phone the next question starts below the menu
   const part = !back && (next ? main : document.getElementById(asked.get('at') || ' ')), spot = back ? places.get(current) || 0 : 0; back = false;
@@ -729,7 +739,10 @@ function render() {
   setTimeout(() => part ? part.scrollIntoView({ behavior: 'instant' }) : scrollTo({ top: spot, behavior: 'instant' }));
 }
 
-document.getElementById('nav').append(...NAV.map(([to, words]) => make('li', {}, link('#/' + to, words))));
+const entry = cls => ([to, words]) => make('li', { cls }, link('#/' + to, words)), more = make('details', {}, make('summary', {}, 'More'), make('ul', {}, MORE.map(entry(''))));
+document.getElementById('nav').append(...NAV.map(entry('')), ...MORE.map(entry('extra')), make('li', { cls: 'more' }, more));
+document.addEventListener('click', e => { if (!more.contains(e.target) || e.target.closest('a')) more.open = false; });
+more.addEventListener('keydown', e => { if (e.key === 'Escape') { more.open = false; more.firstChild.focus(); } });
 finder(document.getElementById('top-find'), false);
 document.getElementById('foot').append(make('p', {}, `Version ${D.version}. Free to use under CC BY 4.0, `, link('#/about?at=cite', 'with credit'), '. ', link(D.repo, 'Files and method on GitHub'), '. ', link('change/', 'A plain page for each change'), ', to print or send. Not medical advice.'),
   make('p', {}, link('#/contribute', 'Contribute'), ': report a mistake, suggest a paper or ask for a feature. ', link('#/about?at=why', 'Why I built this')));

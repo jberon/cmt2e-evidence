@@ -253,38 +253,91 @@ details .pairs { font-size: 16px; }
   table { font-size: 9pt; } tr { break-inside: avoid; }
 }
 
-/* The top of the home page: what it is and the search on the left, the video on the right. On a phone the video comes between them. */
-.hero { display: grid; gap: 0 48px; }
-.hero > :first-child > :last-child { margin-bottom: 0; }
-@media (min-width: 1060px) {
-  .hero { grid-template: "said film" auto "looking film" 1fr / minmax(0, 1fr) minmax(372px, 38%); }
-  .hero .film { grid-area: film; margin: 8px 0 0; }
-  .hero .looking { grid-area: looking; }
+/* The top of every page: one row where there is room, with the less used pages under “More”. */
+nav { flex: 1 1 auto; min-width: 0; }
+nav > ul { padding-left: 0; }
+nav details { margin: 0; }
+nav summary { list-style: none; }
+nav summary::-webkit-details-marker { display: none; }
+nav summary::after { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 2px 3px 8px; border: solid; border-width: 0 1.5px 1.5px 0; rotate: 45deg; }
+.more summary { padding: 8px 0 9px; color: var(--soft); font-weight: 400; font-size: 16px; border-bottom: 3px solid transparent; }
+.more .here > summary, .more summary:hover { color: var(--ink); text-decoration: none; }
+.more .here summary { font-weight: 650; border-color: var(--stain); }
+.more ul { position: absolute; right: 0; top: 100%; z-index: 6; display: block; padding: 8px; min-width: 220px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 10px 34px rgba(15, 45, 85, .17); }
+.more li a { padding: 8px 12px; border: 0; border-radius: 6px; }
+.more li a:hover { background: var(--pick); }
+@media (min-width: 1100px) {
+  .top > div { padding-block: 8px; gap: 36px; }
+  nav ul { overflow: visible; }
+  .extra { display: none; }
+  .more { position: relative; }
+  .top .small-find { flex: 0 1 250px; }
+  .home nav > ul { justify-content: flex-end; }
+  .home .small-find { display: none; }
 }
-.hero h1 { margin: 0 0 16px; }
-.holds { margin: 20px 0 0; }
-.allowed { margin: 6px 0 0; }
-.hero .actions { margin-top: 14px; }
+@media (max-width: 1099px) {
+  .more { display: none; }
+  .top > div { flex-wrap: wrap; gap: 4px 24px; }
+  nav { order: 3; flex-basis: 100%; }
+}
+
+/* The top of the home page: what it is and the search on the left, the nerve and the video on the right. */
+.home main { max-width: none; padding: 0 0 64px; }
+.home > .caution { display: none; }
+.hero { background: var(--stain); color: #fff; }
+.hero > .wide { display: grid; gap: 0 64px; padding-block: 40px 34px; }
+.hero h1 { font-size: clamp(31px, 4.1vw, 52px); line-height: 1.08; letter-spacing: -.022em; max-width: 17ch; margin: 0; }
+.hero .intro { font-size: clamp(17.5px, 1.5vw, 20px); line-height: 1.5; margin: 20px 0 0; max-width: 56ch; }
+.hero a, .hero summary { color: #fff; }
+.hero :focus-visible, .hero .find input:focus { outline-color: #ffd58a; }
+.hero .find input { border-color: #fff; color: var(--ink); }
+.hero .big-find { margin: 28px 0 10px; max-width: 620px; }
+.hero .hits { color: var(--ink); }
+.hero .looking > p { margin: 0; font-size: 16px; }
+.numbers { list-style: none; margin: 0; padding: 26px 0 24px; display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 18px 24px; border-bottom: 1px solid var(--line); }
+.numbers li { margin: 0; }
+.numbers a { display: block; color: var(--soft); text-decoration: none; font-size: 16px; line-height: 1.3; }
+.numbers strong { display: block; color: var(--stain); font-size: 46px; font-weight: 700; line-height: 1; letter-spacing: -.02em; margin-bottom: 6px; }
+.numbers a:hover { color: var(--ink); text-decoration: underline; }
+.know { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 14px 44px; margin: 24px 0 0; }
+.know p { margin: 0; font-size: 16px; color: var(--soft); }
+.know strong { display: block; color: var(--ink); font-size: 17px; }
+.home .actions + figure { margin-top: 48px; }
 .why-built { max-width: 66ch; margin: 0 0 28px; border: 1px solid var(--line); border-radius: 10px; padding: 18px 22px 8px; background: var(--wash); }
 .why-built h2 { margin: 0 0 8px; font-size: 19px; }
 .why-built p { margin: 0 0 12px; font-size: 16px; }
 .why-built .signed { font-weight: 600; }
 
-/* The video: a picture until someone starts it. */
-.film { margin: 18px 0 6px; max-width: 560px; }
-.film-start { display: block; width: 100%; padding: 0; overflow: hidden; text-align: left; line-height: 1.35; border-color: var(--line); border-radius: 10px; }
-.film-start > span:last-child { display: block; padding: 11px 16px 13px; }
-.film-start strong, .film-start .soft { display: block; }
-.film-start .soft { font-size: 15.5px; }
-.film-picture { display: block; position: relative; }
-.film-picture img { display: block; width: 100%; height: auto; }
-.film-picture::after { content: ""; position: absolute; left: 16px; bottom: 16px; width: 56px; height: 56px; border-radius: 50%; background: var(--stain); }
-.film-picture::before { content: ""; position: absolute; z-index: 1; left: 37px; bottom: 32px; width: 18px; height: 24px; background: #fff; clip-path: polygon(0 0, 100% 50%, 0 100%); }
-@media (max-width: 400px) { .film-picture::after { left: 12px; bottom: 10px; width: 44px; height: 44px; } .film-picture::before { left: 28px; bottom: 23px; width: 14px; height: 18px; } }
-.film video { display: block; width: 100%; height: auto; border-radius: 10px; background: var(--wash); }
-.film-notes { display: flex; flex-wrap: wrap; gap: 0 18px; align-items: baseline; font-size: 15.5px; }
-.film-notes > * { margin: 6px 0 0; }
+/* The video: the nerve stands in its place until someone starts it. */
+.film-first { display: grid; justify-items: center; }
+.nerve { width: 100%; max-width: 372px; text-align: center; }
+.nerve svg { display: block; width: 100%; height: auto; }
+.nerve circle { fill: #e6effa; }
+.nerve ellipse { fill: #fff; stroke: var(--deep); transition: stroke .12s; }
+.nerve ellipse:hover { stroke: #e8386a; }
+.nerve p { margin: 8px 0 0; font-size: 15px; max-width: none; }
+.film-start { min-height: 48px; padding: 8px 22px 8px 18px; gap: 12px; margin-top: 14px; border: 0; border-radius: 999px; background: #fff; color: var(--deep); font-size: 17px; font-weight: 650; }
+.film-start::before { content: ""; width: 14px; height: 18px; background: var(--stain); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.film video { display: block; width: 100%; height: auto; border-radius: 10px; background: var(--deep); }
+.film-notes { font-size: 15.5px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; align-items: baseline; }
+.film-notes > * { margin: 8px 0 0; }
+.film:not(.open) .film-version { display: none; }
 .film-notes details[open] { flex-basis: 100%; }
 .film-notes details p { margin: 6px 0 0; }
-@media print { .film { display: none; } }
+@media (min-width: 1000px) {
+  .hero > .wide { grid-template: "said film" auto "looking film" 1fr / minmax(0, 1fr) minmax(380px, 40%); }
+  .hero .film { grid-area: film; align-self: center; }
+  .hero .looking { grid-area: looking; }
+}
+@media (max-width: 999px) { .film { margin-top: 26px; } }
+@media (max-width: 760px) {
+  .hero > .wide { padding-block: 28px 30px; }
+  .hero .intro { margin-top: 14px; }
+  .hero .big-find { margin-top: 20px; }
+  .film-start { order: -1; margin: 0 0 20px; width: 100%; justify-content: center; }
+  .nerve { max-width: 290px; }
+  .numbers { grid-template-columns: 1fr 1fr; justify-content: stretch; padding-top: 24px; }
+  .numbers strong { font-size: 38px; }
+}
+@media print { .film { display: none; } .hero { background: none; color: inherit; } .hero a { color: inherit; } }
 svg.fig{font-family:inherit,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:13px;background:#fff}svg.fig text{fill:#5b6875}svg.fig .ink{fill:#16222e}svg.fig .title{fill:#16222e;font-size:17px;font-weight:600}svg.fig .rule{stroke:#e6e9ec;stroke-width:1}svg.fig .axis{stroke:#bcc4cb;stroke-width:1}svg.fig .dot{stroke:#fff;stroke-width:1.5}svg.fig .number{font-size:11px}svg.fig .record{fill:#2370cd;font-weight:600}svg.fig .limit{stroke:#5b6875;stroke-width:1.5;stroke-dasharray:6 4}
