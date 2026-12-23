@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: Every way to contribute, and an email address
+    url: https://jberon.github.io/cmt2e-evidence/#/contribute
+    about: Also the form for writing up a new patient. An email is not public, an issue here is.
   - name: Check some of it yourself
     url: https://jberon.github.io/cmt2e-evidence/#/check
     about: Compare short sentences with the papers, one card at a time. You need no medical knowledge.

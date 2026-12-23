@@ -1,17 +1,22 @@
 # What the checks found
 
-Two readings that agree are not proof that they are right. So all 168 people have had one more check, by AI or by script:
+Two readings that agree are not proof that they are right. So all but ten of the 178 people have had one more check, by AI or by script:
 
 - **93 people** were read a third time by a stronger model that was not shown the dataset.
 - **75 people, from 5 papers**, were compared with a separate reference made from the paper.
+- **10 people** are only in family trees. Two different models read those trees separately, and nothing differed.
 
-**No person has made or checked any of this.** A person checking a sample is still to come.
+**Those checks were not made by people.** A person has compared 60 facts with the words of the papers so far, and all of them matched.
+[What that shows, and what it does not](#checked-by-a-person).
 
 In short: no printed number had been copied wrongly for any person, but three scores that a paper marks as not done had been stored as if they
 were scores. Apart from that, the checks found missing results, wrong labels, and mistakes in the table of tested groups, which was the weakest part.
 
 **After that, the whole dataset was taken apart into sentences**, and the stronger model compared 4,110 of them with the papers. It called 22 wrong, and none of
-those is about a person's gene change, sex, age, signs or test results. To see how well it looks, 175 mistakes had been hidden in the list. It caught 167.
+those is about a person's gene change, sex, age, signs or test results. To measure how many mistakes this check finds, 175 had been hidden in the list. It caught 167.
+
+**The pictures came last.** All figures of the papers were looked at, and what they show about people with NEFL changes was read twice, by two different models.
+[What this found](#the-pictures) is below.
 
 ## How the first two readings compared
 
@@ -78,12 +83,12 @@ with people were then searched again for tables that never print the gene name. 
 ## Every sentence compared with its paper
 
 Almost everything in the dataset can be written as short sentences, such as "The disease began at age 12". [The checking page](https://jberon.github.io/cmt2e-evidence/#/check)
-shows them. For this check, notes and results of groups were added, and the MRI measurements, which a script had copied, were left out. That made 4,285 sentences about 118 papers.
+shows them. For this check, notes and results of groups were added, and the MRI measurements, which a script had copied, were left out. That made 4,285 sentences about 118 papers. That is more than the 90 used here, because laboratory studies were checked too.
 A script first made 175 of them wrong: it changed a number, a nerve or a side, or put in a sentence from another paper. Then Claude Fable compared every sentence with the paper. It did
 not know which ones had been changed.
 
 **It caught 167 of the 175 planted mistakes**, which is 95% (likely range 91% to 98%). The eight that it missed are five signs, one nerve, one kind of laboratory study and one cause that had been
-ruled out. No mistake was planted in the gene changes themselves, so how well it looks there is not known.
+ruled out. No mistake was planted in the gene changes themselves, so it is not known how many it would find there.
 
 This is what it said of the other 4,110:
 
@@ -104,6 +109,42 @@ This is what it said of the other 4,110:
 - **Not in the sentences, 206:** it also listed what the papers say and the sentences do not. Most of that stands in columns that the sentences had left out, or is left out of this dataset on purpose, such as what the
   laboratory studies found. What was worth having was added, for example nerve results that a paper gives only in words.
 
+## The pictures
+
+The text of a paper does not hold everything that its pictures show. For version 0.21.0, Claude Opus looked at all 247 figures of the papers and at the 112
+supplementary files of the open copies. Claude Fable then read the same things again and was not shown the first reading.
+
+| What was read twice | How much | What the second reading found |
+|---|---|---|
+| Family trees | 24 trees, 1,631 facts: the shape of each symbol, whether it is filled, struck through or marked with an arrow, whose child it is, and what is printed beside it | No difference |
+| Charts | 20 results for groups that stand only in a chart | No difference, with values that had to be measured rounded to what the chart allows |
+| Results for groups, from text and tables | the 40 others that were added at the same time | No difference |
+| A video | 16 strength grades, for eight movements on both sides | No difference |
+| Which figures and videos show people with NEFL changes, their scans or their tissue | 22 figures and one video | **One brain scan had been missed.** It stands beside a family tree in the same figure (PMC4877039) |
+
+A script then compared the trees with what the papers say in words, and Claude Opus compared each drawing made from the table with the picture in its paper. They agree, except where a
+paper contradicts itself. In PMC3242783 the legend swaps two patients, 32979786 draws as a man someone whom its table lists as a woman, and PMC4877039 draws a husband as affected and calls him unaffected.
+The notes in `family_trees.csv` say what was kept.
+
+The measured values were also held against what the papers print. The eight ataxia scores above zero in PMC8584387 have the average and the spread that its text gives, and the nine blood values in
+34851050 have its median, its lowest and its highest value.
+
+## Checked by a person
+
+A person has compared 60 facts with the words of the papers so far, and all of them matched. That was
+on 23 December 2026, and it was the maker of this dataset, who is not a clinician. [`human-check.csv`](human-check.csv) has every answer, as
+[`tools/add_answers.py`](../tools/add_answers.py) took it from the file that the page saves. For the two answers that were not a match at first, `second_look` says what was found.
+
+- **What was compared:** the first 60 questions of the quick check on [the checking page](https://jberon.github.io/cmt2e-evidence/#/check), from 29 papers. They are ages, sex, walking, results of nerve
+  tests and sizes of patient groups. A rule chose them and chance put them in order, as [METHODS](../METHODS.md) says. All 200 questions are in [`quick-check.json`](quick-check.json).
+- **How:** the person saw the fact beside the words of the paper, with the key word highlighted. A script had already found those words in the paper.
+- **What it shows:** with none wrong among 60, up to 6% of facts like these could still be wrong. More answers will make that range narrower.
+- **What it does not show:** whether signs and symptoms were understood correctly, or whether something was left out. That needs someone who knows the field and opens the papers.
+- **Two answers were changed by the same person**, and the file says so.
+  - A CMTNS score of 12 was first marked as not matching, with the note that the score itself is correct. What did not seem to fit was the paper's number for this person, 6, which looks
+    like an age. The question now says that it is not one.
+  - Whether an Achilles tendon release is surgery on the feet or ankles was first answered with "I can't tell". That tendon is at the back of the ankle, and the question now says so.
+
 ## What this does not show
 
 - Most of these people come from tables. Facts in running text are harder, and only a few were tested against a separate reference.
@@ -112,7 +153,7 @@ This is what it said of the other 4,110:
 - Mistakes were also found outside these checks. PMC3242783 and PMC8340036 print "NR" and define it as "no response". Both first readings copied "NR", which in this dataset
   means "not reported", for 14 nerve results. That was fixed in version 0.8.0, and a release check now catches it.
 - A script reading a table cannot notice a mistake in the table itself.
-- The laboratory studies, the families and the changes named in papers have not had a third reading. Their sentences were compared with the papers in the last check.
+- The laboratory studies, the families and the changes named in papers have not had a third reading. Their sentences were compared with the papers in the check of every sentence.
 - Comparing sentences with a paper finds what is wrong. It is less good at finding what is missing.
 
 Two smaller models that run on a laptop were tried as extra readers. They copied simple table values correctly but made up DNA changes, so nothing from them is

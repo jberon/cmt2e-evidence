@@ -110,11 +110,14 @@ const TOPICS = [
   ['Walking', 'aids, braces, wheelchair and first steps, by age', '#/measures?at=walking', ['gait', 'ambulation', 'ambulatory', 'wheelchair', 'braces', 'orthoses', 'orthotics', 'ankle foot orthosis', 'AFO', 'walking aid', 'cane', 'crutches', 'walker', 'foot surgery']], ['People with walking described', 'one row each', '#/people?has=walking'],
   ['Reflexes in the legs', 'knee and ankle: absent, reduced, normal or brisk', '#/phenotypes', ['tendon reflexes', 'knee jerk', 'ankle jerk', 'areflexia', 'hyperreflexia']],
   ['Muscle strength', 'MRC grades', '#/people?has=strength'], ['Biopsy', 'nerve and muscle', '#/people?has=biopsies', ['sural nerve biopsy', 'muscle biopsy', 'onion bulbs']],
+  ['Pictures and videos', 'photographs, scans and tissue, and where to see them', '#/measures?at=pictures-and-videos', ['photograph', 'photo', 'image', 'video', 'X-ray', 'CT scan', 'histology', 'electron microscopy']],
   ['Laboratory studies', 'mice, patient cells and the altered protein', '#/models', ['mouse models', 'animal model', 'knock-in mouse', 'iPSC', 'stem cells', 'motor neurons', 'treatment', 'therapy', 'gene editing', 'CRISPR', 'antisense', 'gene therapy']],
   ['How common NEFL changes are', 'among people tested for CMT', '#/groups', ['prevalence', 'frequency', 'epidemiology', 'cohorts', 'yield']],
+  ['Family trees', 'who is affected and who carries the change', '#/trees', ['pedigree', 'family tree', 'segregation', 'cosegregation', 'PP1', 'penetrance', 'inheritance', 'relatives']],
   ['ClinVar', 'changes it leaves open', '#/curators', ['uncertain significance', 'VUS', 'variant classification', 'ACMG']],
   ['De novo', 'new in the family', '#/people?denovo=yes', ['new mutation', 'sporadic']], ['Recessive', 'both copies changed', '#/people?q=homozygous', ['homozygous', 'biallelic', 'both copies']],
-  ['What is still missing', 'changes nobody has studied and measures nobody has taken', '#/gaps', ['gaps', 'research questions']], ['Writing up a new patient', 'what others need to know, and a form for it', '#/gaps?at=what-papers-leave-out-about-a-person', ['form', 'case report', 'template', 'minimum data set', 'common data elements']], ['Download', 'Excel, CSV and how to cite', '#/about', ['cite', 'citation', 'Excel', 'CSV', 'licence', 'license', 'mistake']],
+  ['What is still missing', 'changes nobody has studied and measures nobody has taken', '#/gaps', ['gaps', 'research questions']], ['Writing up a new patient', 'what others need to know, and a form for it', '#/gaps?at=what-papers-leave-out-about-a-person', ['form', 'case report', 'template', 'minimum data set', 'common data elements']], ['Download', 'Excel, CSV and how to cite', '#/about', ['cite', 'citation', 'Excel', 'CSV', 'licence', 'license']],
+  ['Contribute', 'mistakes, missing papers, ideas and email', '#/contribute', ['mistake', 'error', 'correction', 'feature', 'request', 'suggest', 'missing paper', 'contact', 'email', 'feedback', 'help']],
 ];
 for (const [name, words, go, more = []] of TOPICS) enter('Topic', name, words, go, [name, words, ...more], 30);
 
@@ -222,6 +225,16 @@ function figure(name) {
   const [title, ...about] = svg.getAttribute('aria-label').split('. ');
   return make('figure', { cls: small ? 'chart upright' : 'chart' }, make('figcaption', {}, title, make('span', {}, about.join('. '))), make('div', { cls: 'scroll' }, alive(svg)),
     make('p', { cls: 'small' }, link(`${D.repo}/raw/main/summaries/figures/${name}.svg`, 'Download this chart (SVG)'), make('span', { cls: 'soft' }, ' Free to use with credit.')));
+}
+
+/* A family tree, drawn from the table and not copied from the paper. ring: the record of someone to point out. On a checking card its name is no link. */
+const HOW_TO_READ = () => link('#/trees?at=how-to-read-the-drawings', 'How to read the drawings');
+function pedigree(key, ring = '', card = false) {
+  const t = D.trees[key], svg = alive(document.getElementById('figure-tree-' + key).content.querySelector('svg').cloneNode(true)), about = svg.getAttribute('aria-label').split('. ').slice(1).join('. ');
+  const here = ring && svg.querySelector(`[data-of="${ring}"]`); if (here) here.classList.add('here');
+  return make('figure', { cls: 'tree' }, make('figcaption', {}, card ? 'The same tree, drawn again here' : link(t.link, t.name), make('span', {}, about, here && ' The ring marks this person.')), make('div', { cls: 'scroll' }, svg),
+    t.notes.length > 0 && make('ul', { cls: 'small' }, t.notes.map(([who, note]) => make('li', {}, `Number${who.includes(',') ? 's' : ''} ${who}: ${note}`))),
+    make('details', { cls: 'small' }, make('summary', {}, 'Everyone in this tree, in words'), grid([['Number', r => r[0]], ['Who', r => r[1]], ['Parents', r => r[2]], ['Record', r => r[3] && link(at('person', r[3]), r[3])]], t.people, { bare: true })));
 }
 
 function alive(svg) {
@@ -337,7 +350,9 @@ const range = p => p.analysis.onset_min_years === undefined ? null : [Number(p.a
 const child = p => [p.analysis.age_at_nerve_study_years, p.analysis.age_at_exam_years].some(a => num(a) !== null && num(a) < 5);
 /* Motor speed in the arm: the median nerve, or the ulnar nerve when only that one was tested. */
 const speed = p => num(p.analysis.median_motor_velocity_m_s) ?? (num(p.analysis.ulnar_motor_velocity_m_s) === null ? '' : `${p.analysis.ulnar_motor_velocity_m_s} (ulnar)`);
-const HAS = { electrophysiology: 'nerve tests', scores: 'scores', walking: 'walking', strength: 'strength', imaging: 'MRI', biopsies: 'biopsy', blood_tests: 'blood tests' };
+const HAS = { electrophysiology: 'nerve tests', scores: 'scores', walking: 'walking', strength: 'strength', imaging: 'MRI', biopsies: 'biopsy', blood_tests: 'blood tests', pictures: 'pictures' };
+const treeOnly = p => p.printed.read_from_tree === 'whole row';
+const remark = p => [treeOnly(p) && 'only in the family tree', p.printed.affected === 'no' && 'no signs', !p.printed.affected && 'health not known'].filter(Boolean).join(', ');
 const PERSON_COLUMNS = [
   ['Person', p => link(at('person', p.id), p.id), { cls: 'whole' }],
   ['Sex', p => p.analysis.sex],
@@ -347,6 +362,7 @@ const PERSON_COLUMNS = [
   ['Arm motor speed, m/s', p => speed(p), { n: true }],
   ['CMTNS', p => p.analysis.cmtns && p.analysis.cmtns + (p.analysis.cmtns_version === 'CMTNSv2' ? '' : ' *'), { n: true }],
   ['Walks', p => p.analysis.walking],
+  ['Remark', p => remark(p)],
   ['Country', p => p.analysis.country && make('span', { cls: p.analysis.country_known_from === 'person' ? null : 'soft' }, p.analysis.country)],
   ['Also holds', p => p.has.filter(h => h !== 'walking').map(h => HAS[h]).join(', ')],
   ['Paper', p => [cite(p.paper), p.printed.individual_label && make('span', { cls: 'soft' }, ` “${p.printed.individual_label}”`)], { sort: p => paper(p.paper).name }],
@@ -363,6 +379,14 @@ const pmids = list => uniq(list.map(id => paper(id).pmid).filter(Boolean));
 const REPEAT = { sure: 'This person is also in another paper here, and is counted there.', maybe: 'This may be the same person as someone else here. The papers do not say enough to tell.' };
 
 // ------------------------------------------------------------------ pages
+/* Josh's own words. README.md has the same ones. */
+const MAIL = 'mailto:josh@joshuaberon.com';
+const whyBuilt = () => make('section', { cls: 'why-built', id: 'why', tabindex: '-1' }, make('h2', {}, 'Why I built this'),
+  make('p', {}, 'I built this in honor of my younger sister, Julia. What’s been published about CMT2E is scattered across dozens of papers, often just a few patients at a time. I’m not a scientist, but I work with AI, so I used it to bring together what I could, in one place that anyone can check. I hope it saves researchers time and helps bring a treatment or cure closer.'),
+  make('p', { cls: 'signed' }, link(MAIL, 'Josh Beron')),
+  make('p', {}, link(D.julia, 'Donate to Team Julia')),
+  make('p', { cls: 'soft small' }, 'This is an independent project. Questions or corrections? ', link(MAIL, 'Email me'), ', but please don’t include patient details.'));
+
 function home() {
   const form = finder(make('form', { cls: 'find big-find', role: 'search' }), true);
   const example = (text, to) => link(to || `#/search?q=${encodeURIComponent(text)}`, text);
@@ -370,23 +394,28 @@ function home() {
     ['changes', 'Every change on record', `${every.length} changes, ${every.filter(d => d.why === 'ClinVar only').length} of them only in ClinVar: people, families, ClinVar’s class, how rare each is, and older names`],
     ['people', 'People', `Filter the ${COUNTED.length} people by change, sign, age, country or what was measured, and download them`],
     ['phenotypes', 'What each change looks like', 'Age when it began, nerve tests, severity and other signs, change by change'],
-    ['measures', 'What has been measured', 'How people walk, scores, strength, MRI, blood and biopsies, and what they showed'],
+    ['measures', 'What has been measured', 'How people walk, scores, strength, MRI, blood and biopsies, what they showed, and where to see pictures'],
     ['groups', 'Where people were tested', 'How often an NEFL change turns up in people tested for CMT, country by country'],
+    ['trees', 'Family trees', `The ${Object.keys(D.trees).length} trees that the papers print, drawn in one style: who is affected, who was tested and who carries the change`],
     ['models', 'Laboratory studies', `${many(uniq(D.models.map(m => m.pmid)).length, 'paper')} with mice, patient cells or the altered protein`],
     ['curators', 'Changes ClinVar leaves open', 'The published evidence for each, gathered for people who classify variants'],
     ['gaps', 'What is still missing', 'Changes nobody has studied, measures nobody has taken, and a form for writing up a new patient'],
     ['papers', 'The papers', 'Every paper used, and the ones that could not be'],
+    ['contribute', 'Contribute', 'Report a mistake, suggest a paper, ask for a feature, or check some of it yourself'],
   ];
-  return [make('h1', {}, 'Published people with NEFL changes, in one place'),
-    make('p', { cls: 'lead' }, 'Some changes in the NEFL gene cause Charcot-Marie-Tooth disease type 2E, which papers also call type 1F or dominant intermediate G. Look one up to see everyone published with it, what was measured, and the paper behind every value.'),
+  return [make('div', { cls: 'hero' }, make('div', {}, make('h1', {}, 'CMT2E evidence'), make('p', { cls: 'subtitle' }, 'Every published patient and gene change we could include, in one place'),
+    make('p', {}, 'Some changes in the NEFL gene cause Charcot-Marie-Tooth disease type 2E, which papers also call type 1F or dominant intermediate G. Look one up to see everyone published with it, what was measured, and the paper behind every value.'),
     form, make('p', { cls: 'soft' }, 'For example ', example('N98S', at('change', 'N98S')), ', ', example('c.1186G>A', at('change', 'E396K')), ', ', example('E397K', at('change', 'E396K')), ', ', example('Japan'), ', ', example('hearing'), ' or ', example('Horga'), '.'),
+    make('p', { cls: 'holds' }, ...[[COUNTED.length, ` people from ${papersWith} papers, `], [every.length, ' gene changes, '], [Object.keys(D.trees).length, ' family trees and '], [D.models.length, ' laboratory studies.']].flatMap(([n, words]) => [make('strong', {}, String(n)), words])),
+    make('div', { cls: 'actions' }, make('a', { cls: 'button', href: EXCEL }, 'Download everything (Excel)'), make('a', { cls: 'button', href: '#/changes' }, 'See every change'), make('a', { cls: 'button', href: '#/about?at=cite' }, 'How to cite it'))), whyBuilt()),
     figure('people-by-change'),
     make('p', {}, `These are ${COUNTED.length} people from ${papersWith} papers, with ${every.filter(d => d.people).length} different changes of the DNA that alter the protein in ${SEEN.length} ways. ${unnamed ? `The chart leaves out ${unnamed === 1 ? 'one of them' : unnamed + ' of them'}, whose paper does not name the change. ` : ''}Only papers that allow reuse could be read, so the number of dots does not show how common a change is.`),
     make('h2', {}, 'What is here'), make('ul', { cls: 'doors' }, doors.map(([to, name, words]) => make('li', {}, link('#/' + to, name), make('span', {}, words)))),
     make('h2', {}, 'Take it with you'), downloads()];
 }
 
-const downloads = cited => make('div', { cls: 'actions' }, make('a', { cls: 'button', href: `${D.repo}/raw/main/cmt2e-evidence.xlsx` }, 'Everything in one Excel file'), make('a', { cls: 'button', href: `${D.repo}/archive/refs/heads/main.zip` }, 'Everything as CSV files (zip)'), make('a', { cls: 'button', href: 'reading-list.ris', download: 'cmt2e-reading-list.ris' }, 'The papers, for Zotero or EndNote'), make('a', { cls: 'button', href: 'phenopackets.zip' }, 'Phenopackets (zip)'), cited || make('a', { cls: 'button', href: '#/about' }, 'How to cite it'));
+const EXCEL = `${D.repo}/raw/main/cmt2e-evidence.xlsx`;
+const downloads = cited => make('div', { cls: 'actions' }, make('a', { cls: 'button', href: EXCEL }, 'Everything in one Excel file'), make('a', { cls: 'button', href: `${D.repo}/archive/refs/heads/main.zip` }, 'Everything as CSV files (zip)'), make('a', { cls: 'button', href: 'reading-list.ris', download: 'cmt2e-reading-list.ris' }, 'The papers, for Zotero or EndNote'), make('a', { cls: 'button', href: 'phenopackets.zip' }, 'Phenopackets (zip)'), cited || make('a', { cls: 'button', href: '#/about' }, 'How to cite it'));
 
 // Opens the UCSC Genome Browser at a change, with every change here as marks in it.
 const onGenome = (build, place) => { const [, from, to = from] = place.match(/g\.(\d+)(?:_(\d+))?/); return `https://genome.ucsc.edu/cgi-bin/hgTracks?db=${build}&position=chr8%3A${from - 20}-${Number(to) + 20}&highlight=${build}.chr8%3A${from}-${to}%23ffe9a8&hgct_customText=${encodeURIComponent(`${D.site}genome/nefl-changes.${build}.bed`)}`; };
@@ -417,7 +446,7 @@ function changePage(name, asked) {
     typed && make('p', { cls: 'note' }, `“${typed}” is another name for this change. Some papers count from a different place or follow older rules. On the reference sequence used today it is ${c.name}.`),
     strand(c),
     make('dl', { cls: 'facts' },
-      fact('People described here', counted.length ? many(counted.length, 'person', 'people') : 'nobody', counted.length ? [`${many(total('families'), 'family', 'families')}, ${many(papers.length, 'paper')}`, total('well') ? `; ${many(total('well'), 'carrier')} without signs` : '', total('repeats') ? `; ${total('repeats')} may be the same person as another` : ''] : beside.length ? `${many(beside.length, 'person', 'people')} carry it beside another change` : c.dna.some(d => d.why === 'named in a paper') ? 'Papers name it, but none here describes a person' : 'Only ClinVar lists it'),
+      fact('People described here', counted.length ? many(counted.length, 'person', 'people') : 'nobody', counted.length ? [`${many(total('families'), 'family', 'families')}${kin.some(([, f]) => f.shared_ancestor === 'likely') ? ' (most of them related to each other)' : ''}, ${many(papers.length, 'paper')}`, total('well') ? `; ${many(total('well'), 'carrier')} without signs` : '', total('repeats') ? `; ${total('repeats')} may be the same person as another` : ''] : beside.length ? `${many(beside.length, 'person', 'people')} carry it beside another change` : c.dna.some(d => d.why === 'named in a paper') ? 'Papers name it, but none here describes a person' : 'Only ClinVar lists it'),
       fact('Everyone published up to July 2016', review ? many(review, 'person', 'people') : 'not in that count', review ? [`in ${many(total('review_families'), 'family', 'families')}, counted by `, link(paper('PMC5580821').url, 'Horga 2017')] : ['The count is by ', link(paper('PMC5580821').url, 'Horga 2017')]),
       fact('Papers we could not use', closed ? many(closed, 'more paper') : 'none found', closed ? 'They report people with it, and are listed below' : 'that report people with it'),
       fact('ClinVar', says.length ? each(says, d => d.vcv ? link(`https://www.ncbi.nlm.nih.gov/clinvar/variation/${d.vcv}/`, cap(d.class)) : cap(d.class)) : 'Cannot be looked up', `Read ${D.clinvarRead}`),
@@ -446,7 +475,12 @@ function changePage(name, asked) {
     out.push(make('h2', {}, 'The people'), names.length > 0 && make('p', {}, 'What the papers call the disease, by the closest standard name: ', names.flatMap(([name, n], j) => [j ? '; ' : '', link(`#/people?${new URLSearchParams({ change: c.name, disease: name })}`, name), ` (${n})`]), '.'), grid(PERSON_COLUMNS, [...mine].sort((a, b) => b.counted - a.counted || paper(a.paper).name.localeCompare(paper(b.paper).name)), { go: p => 'person/' + p.id, label: '', filter: false, count: false }), COLUMNS_NOTE());
     if (mine.some(p => !p.counted)) out.push(make('p', { cls: 'soft small' }, `Not counted, because the same person is in another paper: ${mine.filter(p => !p.counted).map(p => p.id).join(', ')}.`));
     const signs = signTables(counted); if (signs) out.push(make('h2', {}, 'Signs that the papers report'), signs);
-    if (told.length) out.push(make('h2', {}, 'What the papers say about inheritance'), grid([['Family', ([, f]) => [cite(f.source_id), f.family_label ? `, ${f.family_label}` : '']], ['People here', ([, f]) => f.people, { n: true }], ['Carriers without signs', ([, f]) => f.unaffected_carriers, { n: true }], ['New in the family (de novo)', ([, f]) => f.de_novo], ['Goes with the disease (segregation)', ([, f]) => f.segregation], ['What the paper says', ([, f]) => [f.de_novo_quote && inQuotes(f.de_novo_quote, f.de_novo_place), f.segregation_quote && inQuotes(f.segregation_quote, f.segregation_place)], { cls: 'quote long' }]], told, { name: file('families'), filter: false, count: false }),
+    const seen = D.pictures.filter(v => v.changes.includes(c.name));
+    if (seen.length) out.push(make('h2', {}, 'Pictures and videos'), make('p', { cls: 'soft' }, 'The papers show these. Each link opens the paper at the picture.'), grid([['Where', v => [link(v.link, v.name), `, ${paper(v.paper).name}`]], ['Kind', v => cap(v.kind)], ['What can be seen', v => [v.shows, v.note && make('div', { cls: 'soft' }, v.note)], { cls: 'long' }],
+      ['People with this change', v => { const ours = v.people.filter(i => mine.some(p => p.id === i)).flatMap((i, j) => [j ? ', ' : '', link(at('person', i), i)]); return v.sure ? ours : ['some of ', ...ours]; }], ['Licence of the paper', v => v.licence]], seen, { bare: true }));
+    const drawn = Object.keys(D.trees).filter(k => D.trees[k].change === c.name);
+    if (drawn.length) out.push(make('h2', {}, drawn.length > 1 ? 'Family trees' : 'Family tree'), make('p', { cls: 'soft' }, HOW_TO_READ()), make('div', { cls: 'trees' }, drawn.map(k => pedigree(k))));
+    if (told.length) out.push(make('h2', {}, 'What the papers say about inheritance'), grid([['Family', ([, f]) => [cite(f.source_id), f.family_label ? `, ${f.family_label}` : '']], ['People here', ([, f]) => f.people, { n: true }], ['Carriers without signs', ([, f]) => f.unaffected_carriers, { n: true }], ['New in the family (de novo)', ([, f]) => f.de_novo && f.de_novo + (f.de_novo_basis ? ` (${f.de_novo_basis})` : '')], ['Affected relatives who carry it', ([, f]) => f.affected_relatives_with_it, { n: true }], ['Goes with the disease (segregation)', ([, f]) => f.segregation], ['What the paper says', ([, f]) => [f.de_novo_quote && inQuotes(f.de_novo_quote, f.de_novo_place), f.segregation_quote && inQuotes(f.segregation_quote, f.segregation_place)], { cls: 'quote long' }]], told, { name: file('families'), filter: false, count: false }),
       silent > 0 && make('p', { cls: 'soft small' }, `For the other ${many(silent, 'family', 'families')} with this change, the papers say neither whether it was new nor whether affected relatives carry it.`));
   }
   if (beside.length) out.push(make('h2', {}, 'Carried beside another change'), grid([['Person', p => link(at('person', p.id), p.id)], ['Main change', p => link(at('change', p.change), p.change)], ['Paper', p => cite(p.paper)]], beside, { bare: true }));
@@ -490,7 +524,7 @@ function personPage(id) {
       make('p', {}, `${[!c && 'The paper does not name the NEFL change', dna && dna !== p.change && dna, a.zygosity, r.affected === 'no' && 'no signs of the disease'].filter(Boolean).join(', ')}${r.individual_label ? `. The paper calls this person “${r.individual_label}”.` : ''}`.replace(/^\. /, '')), make('p', { cls: 'soft small' }, `Record ${p.id}`)),
       make('div', { cls: 'next' }, same[i - 1] && make('a', { cls: 'button', href: at('person', same[i - 1].id) }, '‹ Previous'), same[i + 1] && make('a', { cls: 'button', href: at('person', same[i + 1].id) }, 'Next ›'))),
     self.length > 0 && make('p', { cls: 'note' }, p.repeat === 'sure' ? REPEAT.sure : compared.some(d => d.verdict === 'same person') ? 'This person is also in another paper here, and is counted only once.' : REPEAT.maybe, ' See ', also(uniq(self)), '.'),
-    make('div', { cls: 'actions' }, source.url && make('a', { cls: 'button', href: exact ? start[1] : source.url }, exact ? 'Open the paper at this person' : 'Open the paper'), make('a', { cls: 'button', href: issue, title: 'Opens a form on GitHub, where a free account is needed' }, 'Report a mistake'), p.counted && make('a', { cls: 'button', href: '#/check?card=' + p.id }, 'Check this record'), copyButton('Copy link', () => `${location.origin}${location.pathname}${at('person', p.id)}`)),
+    make('div', { cls: 'actions' }, source.url && make('a', { cls: 'button', href: treeOnly(p) ? D.trees[a.family_key].link : exact ? start[1] : source.url }, treeOnly(p) ? 'Open the family tree in the paper' : exact ? 'Open the paper at this person' : 'Open the paper'), make('a', { cls: 'button', href: issue, title: 'Opens a form on GitHub, where a free account is needed' }, 'Report a mistake'), p.counted && make('a', { cls: 'button', href: '#/check?card=' + p.id }, 'Check this record'), copyButton('Copy link', () => `${location.origin}${location.pathname}${at('person', p.id)}`)),
     make('h2', {}, 'The person and the disease'),
     rows([['Sex', a.sex], ['Country', a.country && `${a.country}${a.country_known_from === 'person' ? '' : ' (where the paper’s patients come from)'}`], ['Ancestry', r.ancestry], ['Age when it began', began(p) && (num(began(p)) !== null ? `${began(p)} years` : began(p))], ['First sign', r.first_symptom], ['Age when examined', r.age_at_exam_years && `${r.age_at_exam_years} years`], ['Age when last seen', r.age_at_last_followup_years && `${r.age_at_last_followup_years} years`], ['Age at death', r.deceased_age],
       ['Diagnosis in the paper', r.phenotype_reported], ['Type of nerve disease', r.neuropathy_type_reported], ['Walking', !D.walking[id] && r.ambulation], ['Hearing', r.hearing_loss], ['Brain and spinal cord', r.cns_involvement], ['MRI of the brain', a.brain_mri], ['What was found', parts(r.features)], ['Note', r.notes]]),
@@ -498,6 +532,7 @@ function personPage(id) {
     rows([['NEFL change', c ? [link(at('change', p.change), p.change), dna && dna !== p.change ? `, ${dna}` : ''] : 'not named'], ['Copies changed', r.zygosity], ['Second NEFL change', second && link(at('change', second.name), second.name)], ['Other genes', r.other_genetic_findings], ['Inheritance in the paper', r.inheritance_reported], ['What the paper calls the change', r.variant_classification_reported && `${r.variant_classification_reported}${known ? ` (meaning ${r.classification_normalised})` : ''}`], ['Parents related', r.consanguinity], ['Place in the family', [r.proband === 'yes' ? 'first person seen in the family' : '', r.relationship].filter(Boolean).join(', ')],
       ['New in the family (de novo)', kin.de_novo && [kin.de_novo, kin.de_novo_quote && inQuotes(kin.de_novo_quote, kin.de_novo_place)]], ['Goes with the disease (segregation)', kin.segregation && [kin.segregation, kin.segregation_quote && inQuotes(kin.segregation_quote, kin.segregation_place)]], ['One shared ancestor with other families', kin.shared_ancestor && [kin.shared_ancestor, kin.shared_ancestor_quote && inQuotes(kin.shared_ancestor_quote, kin.shared_ancestor_place)]], ['About the family', kin.notes], ['Relatives here', family.flatMap((f, j) => [j ? ', ' : '', link(at('person', f.id), f.printed.individual_label || f.id)])]]),
   ];
+  if (D.trees[a.family_key]) out.push(make('h3', {}, 'The family tree'), pedigree(a.family_key, id), make('p', { cls: 'soft small' }, HOW_TO_READ()));
   const scores = D.scores[id]; if (scores) out.push(make('h2', {}, 'Scores'), rows(scores.map(([scale, value, visit, k]) => [scale, [sourced(id, 'scores', k, value), visit ? ` (${visit})` : '']])), inPaper(id, 'scores'));
   const walks = D.walking[id]; if (walks) out.push(make('h2', {}, 'Walking'), rows(walks.map(([what, words, , note, k]) => [what, [sourced(id, 'walking', k, cap(words)), note && make('div', { cls: 'soft small' }, note)]])), ...uniq(walks.map(w => w[2]).filter(Boolean)).map(q => inQuotes(q)), inPaper(id, 'walking'));
   if (D.nerves[id]) out.push(make('h2', {}, 'Nerve tests'), ...nerveTables(D.nerves[id], id), inPaper(id, 'nerves'));
@@ -505,10 +540,12 @@ function personPage(id) {
   if (D.imaging[id]) for (const [scan, list] of group(D.imaging[id], x => x[0])) out.push(make('h2', {}, `MRI${list[0][1] ? ` at age ${list[0][1]}` : ''}`), ...[...group(list, x => `${cap(x[2])}: ${x[6]}${x[8] && x[8] !== 'grade' ? ', ' + x[8] : ''}`)].flatMap(([title, some]) => [make('h3', {}, title), pivot(some.map(x => [x[4], `${x[3]}, ${x[5]}`, x[7]]), 'Structure')]));
   if (D.biopsies[id]) out.push(make('h2', {}, 'Biopsies'), rows(D.biopsies[id].map(([site, tissue, age, found, quote, k]) => [cap([site, tissue].filter(Boolean).join(' ')) + (age ? `, age ${age}` : ''), [found, inQuotes(quote, spots(id, 'biopsies')[k])]])));
   if (D.blood[id]) out.push(make('h2', {}, 'Blood tests'), rows(D.blood[id].map(([test, value, unit, normal, raised, k]) => [cap(test), [sourced(id, 'blood', k, [value, unit].filter(Boolean).join(' ') || 'result not given'), normal ? ` (normal ${normal})` : '', raised === 'yes' ? ', raised' : raised === 'no' ? ', not raised' : '']])), inPaper(id, 'blood'));
+  const seen = D.pictures.filter(v => v.people.includes(id));
+  if (seen.length) out.push(make('h2', {}, 'Pictures and videos in the paper'), rows(seen.map(v => [cap(v.kind), [`${v.shows}. `, link(v.link, `Open ${v.name}`), !v.sure && make('div', { cls: 'soft small' }, 'The paper does not say who of the family is shown.'), v.sure && v.note && make('div', { cls: 'soft small' }, v.note)]])));
   if (D.signs[id]) out.push(make('h2', {}, 'Signs in standard terms'), rows([['Has', signChips(id, 'present')], ['Said not to have', signChips(id, 'absent')]]), p.counted && make('p', { cls: 'soft small' }, 'For genetics software, the signs, the disease and the gene change are also in ', link(`${D.repo}/blob/main/phenopackets/${id}.json`, 'a Phenopacket file'), '.'));
   if (compared.length) out.push(make('h2', {}, 'Is this person also someone else here?'), ...compared.map(d => make('div', {}, make('h3', {}, `${d.papers}: ${d.verdict}`), make('p', {}, d.evidence), d.settle && make('p', {}, `What would settle it: ${d.settle.charAt(0).toLowerCase() + d.settle.slice(1)}.`), make('p', { cls: 'soft small' }, 'Compared with ', also(d.others), '.'))));
   out.push(make('h2', {}, 'Where it says so'), r.quote && make('blockquote', {}, tidy(r.quote)), inPaper(id, 'person'), make('p', {}, source.url ? link(source.url, `${source.name}: ${source.title}`) : source.name, source.journal ? ` ${source.journal}.` : ''),
-    make('p', { cls: 'soft small' }, 'The quote places this person in the paper. Most links under “In the paper” open it at the exact words and highlight them. Two separate AI readings were compared, and differences were settled against the text. No person has checked this record.'));
+    make('p', { cls: 'soft small' }, 'The quote places this person in the paper. Most links under “In the paper” open it at the exact words and highlight them. ' + (treeOnly(p) ? 'Only the family tree shows this person. Two AI models read it separately and agreed.' : 'Two separate AI readings were compared, and differences were settled against the text.') + ' No person has checked the whole record.'));
   return out;
 }
 const signChips = (id, status) => D.signs[id].filter(s => s[2] === status).flatMap(([hp, label], j) => [j ? ', ' : '', make('a', { href: `https://hpo.jax.org/browse/term/${hp}`, title: hp }, label)]);
@@ -573,21 +610,42 @@ const CITE = () => `Beron J. CMT2E evidence: published people with NEFL changes 
 function aboutPage() {
   return [make('h1', {}, 'About this page'),
     make('p', { cls: 'lead' }, `What has been published about people with NEFL changes is spread over more than a hundred papers, and it is hard to find by name. A PubMed search for “CMT2E” finds only ${D.pubmed.CMT2E} of the ${D.pubmed.papers} papers behind the people with signs here, and one for “NEFL” finds ${D.pubmed.NEFL}. This page puts it in one place, one row for each person, with the paper behind every value.`),
-    make('h2', {}, 'How it was made'), make('p', {}, 'AI models read every paper with people in it twice, separately, and settled the differences against the paper. Then everyone here had one more check: a third reading by a stronger model, or a comparison with a separate copy of the printed tables. Scripts check that every quote stands word for word in its paper.'),
+    make('h2', {}, 'How it was made'), make('p', {}, `AI models read every paper with people in it twice, separately, and settled the differences against the paper. Then everyone had one more check: a third reading by a stronger model, or a comparison with a separate copy of the printed tables. The exception is ${COUNTED.filter(p => p.printed.read_from_tree === 'whole row').length} people who are only in family trees, which two different models read separately. Scripts check that every quote stands word for word in its paper.`),
     make('p', {}, 'More on ', link(`${D.repo}/blob/main/METHODS.md`, 'how it was made'), ' and ', link(`${D.repo}/blob/main/accuracy/README.md`, 'what the checks found'), '.'),
-    make('h2', {}, 'What to be careful about'), make('ul', {}, make('li', {}, make('strong', {}, 'No person has checked the values yet.'), ' Open the paper before you rely on one.'), make('li', {}, `It is only part of what has been published. A 2017 review counted ${D.review.people} people up to July 2016. Only ${D.review.here} of the people here come from papers of those years or from that review, because most of the older papers are not open for reuse. `, link('#/papers', 'They are listed'), '.'), make('li', {}, 'Papers pick unusual patients, and relatives are related cases. The numbers here are not rates.'), make('li', {}, 'A dash means that the paper does not say. It never means no.'), make('li', {}, 'This is not medical advice, and it does not say whether a change causes disease.'), make('li', {}, 'More in ', link(`${D.repo}/blob/main/LIMITATIONS.md`, 'LIMITATIONS.md'), '.')),
+    make('p', {}, `New papers are looked for about once a month. The last search was on ${D.searched}.`),
+    make('h2', {}, 'What to be careful about'), make('ul', {}, make('li', {}, make('strong', {}, `A person has checked only ${D.human.facts} facts so far.`), ' Open the paper before you rely on a value.'), make('li', {}, `It is only part of what has been published. A 2017 review counted ${D.review.people} people up to July 2016. Only ${D.review.here} of the people here come from papers of those years or from that review, because most of the older papers are not open for reuse. `, link('#/papers', 'They are listed'), '.'), make('li', {}, 'Papers pick unusual patients, and relatives are related cases. The numbers here are not rates.'), make('li', {}, 'A dash means that the paper does not say. It never means no.'), make('li', {}, 'This is not medical advice, and it does not say whether a change causes disease.'), make('li', {}, 'More in ', link(`${D.repo}/blob/main/LIMITATIONS.md`, 'LIMITATIONS.md'), '.')),
     make('h2', {}, 'If you or someone close to you has CMT2E'), make('p', {}, 'The people here are the ones whom doctors chose to write about, and those are often the unusual or the more severe ones. They do not show how the disease will go for you or your family. Questions about your own results belong with your doctor or a genetic counsellor.'),
     make('h2', {}, 'Download it'), downloads(' '), make('p', {}, 'Every column is explained in ', link(`${D.repo}/blob/main/SCHEMA.md`, 'SCHEMA.md'), '. The changes before each version are in ', link(`${D.repo}/blob/main/CHANGELOG.md`, 'CHANGELOG.md'), '.'),
-    make('h2', {}, 'How to cite it'), make('blockquote', {}, CITE()), copyButton('Copy the citation', CITE), make('p', {}, 'Please cite the papers too. They did the work with patients.'),
-    make('h2', {}, 'Help to check it'), make('p', {}, 'You need no medical knowledge for ', link('#/check', 'checking some of it yourself'), '. The page shows one card at a time, and you say whether the paper says the same. If you wrote one of the papers, you can check just that one.'),
-    make('h2', {}, 'Found a mistake?'), make('p', {}, 'Every person has a “Report a mistake” button. You can also ', link(`${D.repo}/issues`, 'open an issue on GitHub'), '. Papers that are missing are welcome there too. Both need a free GitHub account.'),
+    make('h2', { id: 'cite' }, 'How to cite it'), make('blockquote', {}, CITE()), copyButton('Copy the citation', CITE), make('p', {}, 'Please cite the papers too. They did the work with patients.'),
+    make('h2', {}, 'Help to make it better'), make('p', {}, 'You can report a mistake, suggest a paper, ask for a feature, or check some of it against the papers. ', link('#/contribute', 'All the ways to contribute'), '.'),
     make('h2', {}, 'Reuse'), make('p', {}, 'The dataset is free to use, share and change under ', link('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0'), ', with credit. The short quotes belong to their papers. The typeface is Atkinson Hyperlegible Next, made by the Braille Institute, under the SIL Open Font License.')];
+}
+
+/* Every way to help, in one place. */
+function contributePage() {
+  const form = name => `${D.repo}/issues/new?template=${name}.yml`, ways = [
+    [form('mistake'), 'Report a mistake', 'Opens a form on GitHub. One wrong value is worth reporting. The page of each person also has a button for this, which fills in who it is about.'],
+    [form('missing-paper'), 'Suggest a paper', ['Opens a form on GitHub. Papers about people with an NEFL change and laboratory studies both count. Please look at ', link('#/papers', 'the list'), ' first. It also has the ones that could not be used.']],
+    [form('feature'), 'Request a feature', 'Opens a form on GitHub. It can be a chart, a column, a file format, or a question that you could not answer here. It helps most to know what you are trying to do.'],
+    ['new-patient.xlsx', 'Get the form for a new patient', 'If you are writing up someone with an NEFL change, this Excel form asks for the facts that papers often leave out. Put it in the supplement of your paper, and suggest the paper here once it is out.'],
+    ['#/check', 'Check some of it', 'The quick check shows one fact at a time beside the words of the paper. You need no medical knowledge.'],
+    [MAIL, 'Write an email', 'To Josh Beron, who built this. You need no GitHub account, and what you write is not public.']];
+  return [make('h1', {}, 'Contribute'), make('p', { cls: 'lead' }, 'Corrections, missing papers and ideas are all welcome. You do not have to be a researcher.'),
+    make('p', { cls: 'note' }, make('strong', {}, 'Only published cases go in.'), ' Please never send details about a patient that are not already published, on GitHub or by email. That includes your own and those of a relative. ', make('strong', {}, 'What you post on GitHub is public'), ', and you need a free account for it.'),
+    make('ul', { cls: 'doors' }, ways.map(([to, name, words]) => make('li', {}, make('a', to.startsWith('https') ? { href: to, target: '_blank', rel: 'noopener' } : to.endsWith('.xlsx') ? { href: to, download: 'cmt2e-new-patient.xlsx' } : { href: to }, name), make('span', {}, words)))),
+    make('p', {}, 'What changes, and why, is written down in ', link(`${D.repo}/blob/main/CHANGELOG.md`, 'the list of changes'), ' with each version. Say so if you would like to be named there.')];
 }
 
 /* A page from summaries/, with working charts and tables. */
 function summary(route, asked) {
   const part = document.getElementById('view-' + route).content.cloneNode(true);
-  for (const f of part.querySelectorAll('figure[data-figure]')) f.replaceWith(figure(f.dataset.figure));
+  for (const f of part.querySelectorAll('figure[data-figure]')) f.replaceWith(f.dataset.figure.startsWith('tree-') ? pedigree(f.dataset.figure.slice(5)) : figure(f.dataset.figure));
+  const beside = make('div', { cls: 'trees' }); // the family trees, those of one change under its name, and as many side by side as fit
+  for (const h of part.querySelectorAll('h3')) if (h.nextElementSibling?.matches('.tree')) {
+    if (!beside.parentNode) h.before(beside);
+    const row = make('div', { cls: 'trees' }); while (h.nextElementSibling?.matches('.tree')) row.append(h.nextElementSibling);
+    beside.append(make('section', {}, h, row));
+  }
   part.querySelectorAll('table').forEach((t, i) => { const mark = document.createComment(''); t.replaceWith(mark); mark.replaceWith(dress(t, { name: `cmt2e-${route}-${i + 1}`, find: asked.get('find') || '' })); });
   if (asked.get('find')) part.querySelector('h1').after(make('p', { cls: 'note' }, `Only rows with “${asked.get('find')}” are shown. `, link('#/' + route, 'Show everything')));
   return [part];
@@ -595,15 +653,15 @@ function summary(route, asked) {
 
 /* On a narrow screen a table can run off the side without showing it. */
 function sideways(part) {
-  for (const box of part.querySelectorAll('.scroll')) if (box.scrollWidth > box.clientWidth + 1 && !box.querySelector('a, button')) { box.tabIndex = 0; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Table, scrolls sideways'); }
+  for (const box of part.querySelectorAll('.scroll')) if (box.scrollWidth > box.clientWidth + 1 && !box.querySelector('a, button')) { box.tabIndex = 0; box.setAttribute('role', 'group'); box.setAttribute('aria-label', `${box.querySelector('table') ? 'Table' : 'Drawing'}, scrolls sideways`); }
   for (const box of part.querySelectorAll('.scroll')) if (narrow() && box.scrollWidth > box.clientWidth + 8 && !box.previousElementSibling?.matches('.hint')) box.before(make('p', { cls: 'hint' }, 'Swipe sideways to see the rest'));
 }
 
 // ------------------------------------------------------------------ checking it against the papers
 /*CHECK*/
 // ------------------------------------------------------------------ moving between pages
-const NAV = [['changes', 'Changes'], ['people', 'People'], ['phenotypes', 'What they look like'], ['measures', 'Measures'], ['groups', 'Where tested'], ['models', 'Laboratory'], ['curators', 'Uncertain in ClinVar'], ['gaps', 'Missing'], ['papers', 'Papers'], ['about', 'About']];
-const VIEWS = { '': home, change: changePage, person: personPage, people: peoplePage, search: searchPage, about: aboutPage, check: checkPage };
+const NAV = [['changes', 'Changes'], ['people', 'People'], ['phenotypes', 'What they look like'], ['measures', 'Measures'], ['groups', 'Where tested'], ['trees', 'Family trees'], ['models', 'Laboratory'], ['curators', 'Uncertain in ClinVar'], ['gaps', 'Missing'], ['papers', 'Papers'], ['about', 'About'], ['contribute', 'Contribute']];
+const VIEWS = { '': home, change: changePage, person: personPage, people: peoplePage, search: searchPage, about: aboutPage, contribute: contributePage, check: checkPage };
 /* Each page opened gets a number, kept in the browser's history, so that going back returns to the same place on it. */
 const places = new Map(); let current = null, back = false, count = Date.now();
 
@@ -623,14 +681,16 @@ function render() {
   for (const a of document.querySelectorAll('#nav a')) a.getAttribute('href') === '#/' + ({ change: 'changes', person: 'people' }[name] || name) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   document.querySelector('#nav a[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'instant' });
   tip.hidden = true;
-  const part = !back && document.getElementById(new URLSearchParams(query).get('at') || ' '), spot = back ? places.get(current) || 0 : 0; back = false;
+  const asked = new URLSearchParams(query), next = asked.has('quick') && places.size > 0 && innerWidth <= 760; // on a phone the next question starts below the menu
+  const part = !back && (next ? main : document.getElementById(asked.get('at') || ' ')), spot = back ? places.get(current) || 0 : 0; back = false;
   history.replaceState(current, '');
   setTimeout(() => part ? part.scrollIntoView({ behavior: 'instant' }) : scrollTo({ top: spot, behavior: 'instant' }));
 }
 
 document.getElementById('nav').append(...NAV.map(([to, words]) => make('li', {}, link('#/' + to, words))));
 finder(document.getElementById('top-find'), false);
-document.getElementById('foot').append(make('p', {}, `Version ${D.version}. Free to use under CC BY 4.0, with credit. `, link(D.repo, 'Files and method on GitHub'), '. ', link('change/', 'A plain page for each change'), ', to print or send. Not medical advice.'));
+document.getElementById('foot').append(make('p', {}, `Version ${D.version}. Free to use under CC BY 4.0, `, link('#/about?at=cite', 'with credit'), '. ', link(D.repo, 'Files and method on GitHub'), '. ', link('change/', 'A plain page for each change'), ', to print or send. Not medical advice.'),
+  make('p', {}, link('#/contribute', 'Contribute'), ': report a mistake, suggest a paper or ask for a feature. ', link('#/?at=why', 'Why I built this')));
 document.getElementById('skip').addEventListener('click', () => { main.scrollIntoView(); main.querySelector('h1').focus({ preventScroll: true }); });
 
 addEventListener('popstate', e => { back = e.state !== null; });   // a page just opened by a link has no number yet

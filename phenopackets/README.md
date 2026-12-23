@@ -1,13 +1,13 @@
 # One file per person, for genetics software
 
-This folder has one file for each of the 168 people, in the GA4GH Phenopacket format (version 2.0). Programs that study rare
+This folder has one file for each of the 178 people, in the GA4GH Phenopacket format (version 2.0). Programs that study rare
 diseases read this format. One of them, [GPSEA](https://github.com/P2GX/gpsea), tests whether a gene change goes with certain signs.
 
 **[Download all of them in one zip file](https://jberon.github.io/cmt2e-evidence/phenopackets.zip)**, or open one here. Each has the
 person's `record_id` as its name.
 
 A script makes them from the tables in [`data/`](../data/README.md). As everywhere in this dataset, an AI read the papers, and **no
-person has checked the values yet**.
+person has checked a whole record yet**.
 
 ## What a file holds
 
@@ -21,24 +21,24 @@ person has checked the values yet**.
 
 ## What to know before you use them
 
-1. **Papers often do not say whether one or both copies are changed.** They say it for 87 of the 170 changes in these files. For the
-   other 83, `allelicState` is left out, and GPSEA skips such a change. The code below fills it in, if you decide to assume one
+1. **Papers often do not say whether one or both copies are changed.** They say it for 108 of the 180 changes in these files. For the
+   other 72, `allelicState` is left out, and GPSEA skips such a change. The code below fills it in, if you decide to assume one
    changed copy.
 2. **A sign that is not in a file is a sign that the paper does not mention.** The person may still have it. Only `excluded: true`
    means that it was looked for and not found.
-3. **Relatives are not separate evidence.** The 168 people belong to 113 families, and the files do not show who is related.
-   `family_key` in `data/individuals.csv` does.
+3. **Relatives are not separate evidence.** The 178 people belong to 113 families, and the files do not show who is related.
+   `family_key` in `data/individuals.csv` does, and the family trees that papers print are in [a PED file](../docs/genome/README.md).
 4. **Some people may be here twice.** The `summary` in the file says so for 12 of them. The 5 people who are in two papers for
    certain have one file.
 5. **Not everyone is ill.** For 5 people who carry a change without signs, the disease is there with `excluded: true`. For one
    person the paper does not say, and the file has no disease.
-6. **What the authors think of the change is theirs.** `CAUSATIVE` (148 people) means that the paper takes the change as the cause.
+6. **What the authors think of the change is theirs.** `CAUSATIVE` (158 people) means that the paper takes the change as the cause.
    `CANDIDATE` (14 people) means that the paper calls it uncertain or leaves the question open. It is not ClinVar's class, and not ours.
 7. **One disease can have several names here.** CMT type 2E, type 1F and dominant intermediate G are all CMT from an NEFL change, and
    some papers say only "CMT". Each file has the standard name closest to the paper's words, and
    [`disease_map.csv`](../tools/maps/disease_map.csv) shows every choice.
 8. **There is more about most people in `data/`.** Nerve tests, severity scores, how people walk, strength, scans, biopsies and blood
-   tests are not in these files. 34 people have no signs here, because their paper gives none that has a standard name.
+   tests are not in these files. 44 people have no signs here, because their paper gives none that has a standard name.
 
 ## Loading them in GPSEA
 

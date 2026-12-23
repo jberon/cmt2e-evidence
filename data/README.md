@@ -10,6 +10,7 @@ Every table is a plain CSV file. It opens in Excel, and in any statistics progra
 | **one row per person, ready for statistics** | `analysis.csv` | `record_id` |
 | what a paper says about a person, with its own words | `individuals.csv` | `record_id` |
 | families, new (de novo) changes, and whether affected relatives carry the change | `families.csv` | `family_key` |
+| the family trees: who is drawn as affected, who was tested, and who carries the change | `family_trees.csv` | `family_key`, `record_id` |
 | signs and symptoms under standard names | `phenotypes.csv` | `record_id` |
 | nerve tests | `electrophysiology.csv` | `record_id` |
 | severity scores | `scores.csv` | `record_id` |
@@ -17,6 +18,7 @@ Every table is a plain CSV file. It opens in Excel, and in any statistics progra
 | muscle strength | `strength.csv` | `record_id` |
 | MRI of muscles and nerves | `imaging.csv` | `record_id` |
 | biopsies, and blood tests | `biopsies.csv`, `blood_tests.csv` | `record_id` |
+| which figures and videos show people with NEFL changes, their scans or their tissue | `pictures.csv` | `record_ids`, `family_key` |
 | results given only for a group of people | `group_results.csv` | `source_id` |
 | the NEFL changes | `variants.csv`, and counts of everything in `variant_summary.csv` | `variant_id` |
 | which papers report which change, used here or not | `variant_literature.csv` | `variant_id` |
@@ -36,17 +38,18 @@ The same people are also in [`phenopackets/`](../phenopackets/README.md), one fi
 
 1. **`NR` means that the paper does not say.** It never means normal, absent or zero. Hearing is `NR` for most people, so the
    share of people with hearing loss cannot be worked out from this dataset, and neither can most other rates.
-2. **Count people, not rows.** The 173 rows are 168 people. Keep the rows of `analysis.csv` where `count_this_person` is `yes`, or
+2. **Count people, not rows.** The 183 rows are 178 people. Keep the rows of `analysis.csv` where `count_this_person` is `yes`, or
    leave out the 5 rows of `individuals.csv` whose `duplicate_of` starts with `PMC`. Twelve more people may be repeats, and the
    papers do not settle it: `possible_repeat` marks them. To be strict, count without them as well.
-3. **Relatives are not separate evidence.** They share genes, and often one paper. The 168 people belong to 113 families. Use
+3. **Relatives are not separate evidence.** They share genes, and often one paper. The 178 people belong to 113 families. Use
    `family_key` to count each family once.
 4. **Not everyone is ill.** `affected` is `no` for 5 people who carry a change without signs, and `NR` for one whose paper does not
-   say. Decide whether to keep them.
+   say. Decide whether to keep them. Ten of the people who are ill are known only from a filled symbol in a family tree, without an age, a
+   sign or a test. `only_in_family_tree` in `analysis.csv` marks them.
 5. **The number of people with a change does not show how common it is.** It depends on which papers may be reused.
    `published_counts.csv` shows how different the count can be: P22S has 72 people in the 2017 review and 1 here.
 6. **The examination and the nerve test have their own ages.** They can be years apart. In `analysis.csv`, use
-   `age_at_nerve_study_years` beside the nerve results and `age_at_exam_years` beside the rest. It has one of each for a person. The
+   `age_at_nerve_study_years` beside the nerve results and `age_at_exam_years` beside the rest. For each person, `analysis.csv` holds one age at examination and one age at the nerve test. The
    other visits of those who were examined more than once are in `electrophysiology.csv` and `scores.csv`.
 
 ## A first look
@@ -76,7 +79,7 @@ sapply(Filter(function(x) length(x) >= 5, by_change), summary)
 
 ## Columns that need care
 
-**Age when it began.** `age_at_onset_years` holds a printed number, and `onset_text` holds words. 126 of the 168 people have one or
+**Age when it began.** `age_at_onset_years` holds a printed number, and `onset_text` holds words. 126 of the 178 people have one or
 the other. In `analysis.csv`, `onset_min_years` and `onset_max_years` give the range that the words allow: "second decade" becomes 10
 and 19, and never 15.
 
@@ -105,6 +108,23 @@ where the paper calls it sensory or peripheral, and `cerebellar_signs` only wher
 **De novo or inherited.** `families.csv` counts these once for each family, with the paper's words. `inheritance_reported` in
 `individuals.csv` is as printed for each person, so it can hold AD, AR or SPO, short for autosomal dominant, autosomal recessive and
 sporadic. `inheritance_group` in `analysis.csv` puts all wordings into the same few groups.
+
+**Family trees.** One row of `family_trees.csv` is one symbol that a paper draws, and `people` says how many people it stands for. `affected` is what the symbol
+shows. `carries_change` is the result of a test, and `NR` there means that the paper gives none. It never means that the person does not carry the change. The columns that
+start with `drawn` keep what the picture shows, even where the words of the paper say something else, and then `notes` says so. `father` and `mother` hold the number of the parent
+in the same tree, so the whole tree can be put together again. In `individuals.csv`, `read_from_tree` names what comes only from the picture. Ten people are known only from
+there, and it says `whole row` for them. Their class, inheritance, country and disease are what the paper says of the whole family.
+
+To join the trees with `individuals.csv`, use `record_id` and nothing else. 147 of the 201 rows have none, because no other table has those people. To count people,
+add up `people`: the 201 rows stand for 206. Someone whose health the paper does not know is `unknown` here and `NR` in `individuals.csv`. `tested` is `no` for
+36 people in one paper (PMC4367087), whose legend says whom it tested. Other papers draw their trees the same way and do not say it, and then `tested` is `NR`. Where a paper
+calls a change new (de novo) and prints no result for the parents, they are taken as tested and without it, and `result_known_from` says `de novo statement`.
+
+**Families.** To weigh how a change runs in families, use `affected_relatives_with_it` or `meioses` in `families.csv`, not the number of people: they leave out the first person. Families with
+`shared_ancestor` `likely` are related to each other, so they do not count as separate ones. [All of them in one table](../summaries/CURATION.md#how-each-change-runs-in-families).
+
+**Groups.** In `group_results.csv`, `people_are` says whether `people` counts those with an NEFL change or everyone in the group. `overlaps_with` names the rows and papers that share people with it.
+Do not add those together. A standard error (SEM) is much smaller than a standard deviation (SD), so look at `spread_kind` before you compare.
 
 **Country.** In `individuals.csv` it is filled only where the paper gives it for that person or family. `analysis.csv` falls back on the paper's
 country, and `country_known_from` says so.

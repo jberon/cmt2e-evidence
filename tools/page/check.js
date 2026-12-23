@@ -1,5 +1,5 @@
-/* Checking the dataset against the papers, one card at a time. A card is a person, a group of people who were tested, or a laboratory study,
-   and its facts are sentences that are right or wrong. make_page.py puts the cards in a random order that nobody chose, so the first cards
+/* Checking the dataset against the papers. The quick check asks for one fact at a time, with the words of the paper beside it, and is for anyone. A
+   card is a person, a group of people who were tested, a laboratory study or a family tree, and its facts are sentences that are right or wrong. make_page.py puts the cards in a random order that nobody chose, so the first cards
    that anyone does are a random sample. The answers stay in the visitor's browser until they copy or send them. */
 const SHOWN = 10; // facts on a card. A person with more gets a random choice of them.
 
@@ -72,16 +72,23 @@ function studyCard(m) {
   return { title: `A laboratory study: ${m.first_author} ${m.year}`, about: m.evidence_source === 'abstract' ? 'Only the free abstract was read.' : '', open: m.evidence_source === 'abstract' ? 'Open the abstract' : 'Open the paper', source: { name: `${m.first_author} ${m.year}`, title: m.title, url: m.url }, quote: m.quote, at: [m.place], facts, more: ['models'] };
 }
 
+/* A family tree is checked by laying our drawing beside the picture in the paper. */
+function treeCard(key) {
+  const t = D.trees[key];
+  return { title: `A family tree: ${t.name}`, about: `The family has the NEFL change ${t.change}. Compare our drawing with the picture in the paper. The numbers below are the small ones beside the symbols in our drawing.`, open: 'Open the picture in the paper',
+    source: paper(t.paper), at: [[t.figure, t.link]], show: () => pedigree(key, '', true), facts: t.facts.map(([words, at]) => ({ kind: 'family tree', words, at })), more: ['trees'] };
+}
+
 /* The papers that have cards, each with its cards in the random order. */
 function byPaper() {
-  const of = new Map([...D.people.map(p => [p.id, p.paper]), ...D.groups.map(g => [g.cohort_id, g.source_id])]), listed = new Map(Object.entries(D.papers).map(([id, x]) => [x.pmid, id]));
+  const of = new Map([...D.people.map(p => [p.id, p.paper]), ...D.groups.map(g => [g.cohort_id, g.source_id]), ...Object.entries(D.trees).map(([key, t]) => [key, t.paper])]), listed = new Map(Object.entries(D.papers).map(([id, x]) => [x.pmid, id]));
   for (const m of D.models) of.set(m.study_row_id, listed.get(m.pmid) || m.pmid);
   return group(D.cards, id => of.get(id));
 }
 
 function cardOf(id) {
   const p = D.people.find(x => x.id === id), g = D.groups.find(x => x.cohort_id === id), m = D.models.find(x => x.study_row_id === id);
-  return p ? personCard(p) : g ? groupCard(g) : m ? studyCard(m) : null;
+  return p ? personCard(p) : g ? groupCard(g) : m ? studyCard(m) : D.trees[id] ? treeCard(id) : null;
 }
 
 /* The facts to show: all of them, or the first two, the last one and a random choice of the rest. */
@@ -99,7 +106,7 @@ function answers() {
   return given;
 }
 function answer(card, fact, value, note, random) {
-  const all = answers(); (all[card] = all[card] || {})[fact.words] = [value, note, fact.kind, random ? 'random' : 'picked'];
+  const all = answers(); (all[card] = all[card] || {})[fact.words] = [value, note, fact.kind, random === 'quick' ? 'quick' : random ? 'random' : 'picked'];
   try { localStorage.setItem('cmt2e-check', JSON.stringify(all)); } catch { keeps = false; }
 }
 const everyAnswer = () => Object.entries(answers()).flatMap(([card, facts]) => Object.entries(facts).map(([fact, [value, note, kind, order]]) => ({ card, fact, value, note, kind, order })));
@@ -112,15 +119,15 @@ function likely(wrong, n) {
 }
 
 function result() {
-  const all = everyAnswer(), n = tally(all), blind = tally(all.filter(x => x.order === 'random')), sure = blind.right + blind.wrong, cards = uniq(all.map(x => x.card)).length;
+  const all = everyAnswer(), n = tally(all), part = order => tally(all.filter(x => x.order === order)), blind = part('random'), quick = part('quick'), cards = uniq(all.filter(x => x.order !== 'quick').map(x => x.card)).length;
   if (!all.length) return null;
-  const text = () => [`CMT2E evidence ${D.version}, checked against the papers on ${new Date().toISOString().slice(0, 10)}`, `${n.right} right, ${n.wrong} wrong, ${n.unsure} can’t tell, on ${many(cards, 'card')}`, '', 'card,order,kind,fact,answer,note',
+  const range = (x, where) => x.right + x.wrong >= 10 && `${where} fit a share of mistakes between ${likely(x.wrong, x.right + x.wrong).join('% and ')}%. More answers make that range narrower. `;
+  const text = () => [`CMT2E evidence ${D.version}, checked against the papers on ${new Date().toISOString().slice(0, 10)}`, `${n.right} right, ${n.wrong} wrong, ${n.unsure} can’t tell`, '', 'card,order,kind,fact,answer,note',
     ...all.map(x => [x.card, x.order, x.kind, x.fact, x.value, x.note].map(v => `"${(v || '').replace(/"/g, '""')}"`).join(','))].join('\n');
-  const [low, high] = sure ? likely(blind.wrong, sure) : [];
   const told = all.filter(x => x.value !== 'right').map(x => `- ${x.card}: ${x.fact} ${ANSWERS[x.value]}.${x.note ? ` ${x.note}` : ''}`).join('\n').slice(0, 4500);
-  const issue = `${D.repo}/issues/new?title=${encodeURIComponent(`Checked ${many(cards, 'card')}: ${n.right} right, ${n.wrong} wrong`)}&body=${encodeURIComponent(`Version ${D.version}\n\n${told}\n\nAll my answers (use the button “Copy my answers”, then paste them here):\n\n`)}`;
-  return [make('h2', {}, 'Your answers so far'), make('p', {}, `You have checked ${many(all.length, 'fact')} on ${many(cards, 'card')}: ${n.right} right, ${n.wrong} wrong, and ${n.unsure} where you could not tell. `,
-      sure >= 10 && `The cards that came in random order fit a share of mistakes between ${low}% and ${high}% in everything here. More answers make that range narrower.`),
+  const issue = `${D.repo}/issues/new?title=${encodeURIComponent(`Checked ${many(all.length, 'fact')}: ${n.right} right, ${n.wrong} wrong`)}&body=${encodeURIComponent(`Version ${D.version}\n\n${told}\n\nAll my answers (use the button “Copy my answers”, then paste them here):\n\n`)}`;
+  return [make('h2', {}, 'Your answers so far'), make('p', {}, `You have checked ${many(all.length, 'fact')}${cards ? `, some of them on ${many(cards, 'card')}` : ''}: ${n.right} right, ${n.wrong} wrong, and ${n.unsure} where you could not tell. `,
+      range(quick, 'The answers in the quick check'), range(blind, 'The cards that came in random order')),
     make('div', { cls: 'actions' }, copyButton('Copy my answers', text), make('button', { type: 'button', on: { click: () => save('cmt2e-my-answers.csv', [['card', 'order', 'kind', 'fact', 'answer', 'note'], ...everyAnswer().map(x => [x.card, x.order, x.kind, x.fact, x.value, x.note])]) } }, 'Download them (CSV)'),
       make('a', { cls: 'button', href: issue, target: '_blank', rel: 'noopener', title: 'Opens a form on GitHub, where a free account is needed. What you send there is public.' }, 'Send them through GitHub')),
     make('p', { cls: 'soft small' }, keeps ? 'Your answers are kept in this browser only. Nobody sees them until you send them, and what you send through GitHub is public.' : 'This browser does not keep your answers. Copy or download them before you close the page.')];
@@ -136,13 +143,44 @@ function question(id, fact, n, main_, random) {
 }
 
 const SHORTHAND = () => make('details', { cls: 'shorthand' }, make('summary', {}, 'Shorthand that papers use'), make('dl', { cls: 'said' }, [
-  ['F, M', 'female, male'], ['Het, Hom', 'heterozygous (one copy of the gene is changed), homozygous (both are)'], ['AD, AR', 'autosomal dominant, autosomal recessive: how it is inherited'], ['+, −, ND, NA', 'found, not found, not done, not available. Look for a note under the table'],
+  ['F, M', 'female, male'], ['In a family tree', 'squares are men, circles are women, filled means affected, and a line or a cross through a symbol means that the person has died'], ['Het, Hom', 'heterozygous (one copy of the gene is changed), homozygous (both are)'], ['AD, AR', 'autosomal dominant, autosomal recessive: how it is inherited'], ['+, −, ND, NA', 'found, not found, not done, not available. Look for a note under the table'],
   ['MNCV, SNCV', 'how fast a motor or a sensory nerve conducts, in metres per second'], ['CMAP, SNAP', 'how strong the response of a muscle or a sensory nerve is'], ['DTR, LE, UE', 'tendon reflexes, legs, arms'], ['CMTNS, FDS', 'the CMT neuropathy score and the functional disability scale. Higher is worse'],
   ['A gene change', 'E396K, Glu396Lys and p.Glu396Lys are the same. Ala is A, Arg R, Asn N, Asp D, Cys C, Gln Q, Glu E, Gly G, His H, Ile I, Leu L, Lys K, Met M, Phe F, Pro P, Ser S, Thr T, Trp W, Tyr Y, Val V, and a stop is *, X or Ter'],
 ].flatMap(([k, v]) => [make('dt', {}, k), make('dd', {}, v)])));
 
+/* The quick check, a round of questions at a time. make_questions.py chose the facts by a rule and put them in order by chance. */
+const ROUND = 20, SAME = { right: 'Yes, they match', wrong: 'No, they don’t match', unsure: 'I can’t tell' };
+const quickDone = () => D.quick.filter(q => (answers()[q.about] || {})[q.says]).length;
+// The first question without an answer after the last one that has an answer, so that nobody who came in at question 21 is sent back to the start. 0 when every one is answered.
+const quickNext = () => { const done = D.quick.map(q => !!(answers()[q.about] || {})[q.says]); return 1 + done.indexOf(false, done.lastIndexOf(true) + 1) || 1 + done.indexOf(false); };
+const quickAt = n => '#/check?' + new URLSearchParams({ quick: n });
+
+function marked(text, word) {
+  const same = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/[-‐-―−]/g, '[-‐-―−]'), [before, after] = [/^\d/, /\d$/].map(digit => digit.test(word) ? '[0-9]' : '\\p{L}');
+  const k = text.search(new RegExp(`(?<!${before})${same}(?!${after})`, 'iu'));
+  return k < 0 ? text : [text.slice(0, k), make('mark', {}, text.slice(k, k + word.length)), text.slice(k + word.length)];
+}
+
+function quickPage(n) {
+  const q = D.quick[n - 1], fact = { words: q.says, kind: q.kind }, mine = (answers()[q.about] || {})[q.says] || [], prose = q.shown.length === 1 && !q.shown[0][0];
+  const go = () => { location.hash = n % ROUND && n < D.quick.length ? quickAt(n + 1) : '#/check?done=' + n; };
+  const row = k => make('tr', {}, make('th', { scope: 'row' }, q.shown[k][0] || 'No heading'), make('td', {}, q.hits.includes(k) ? marked(q.shown[k][1], q.mark) : q.shown[k][1]));
+  const first = uniq([0, ...q.hits]), rest = q.shown.map((_, k) => k).filter(k => !first.includes(k)), pairs = ks => make('table', { cls: 'pairs' }, make('tbody', {}, ks.map(row)));
+  const why = make('input', { type: 'text', value: mine[1] || '', maxlength: 400, id: 'why' }), more = make('form', { cls: 'why', hidden: true, on: { submit: e => { e.preventDefault(); answer(q.about, fact, more.dataset.value, why.value.trim(), 'quick'); go(); } } }, make('label', { for: 'why' }, 'What is different, or what is unclear? You can leave this empty.'), why, make('button', { cls: 'button main' }, 'Next question'));
+  const pick = value => { answer(q.about, fact, value, why.value.trim(), 'quick'); if (value === 'right') return go(); more.dataset.value = value; more.hidden = false; why.focus(); };
+  return [make('h1', { 'data-title': `Quick check, question ${n}` }, 'Do these two match?'), make('p', { cls: 'soft' }, `Question ${(n - 1) % ROUND + 1} of ${Math.min(ROUND, D.quick.length - ROUND * Math.floor((n - 1) / ROUND))}.${n % ROUND === 1 ? ' You don’t need to know what the medical words mean.' : ''}`),
+    make('div', { cls: 'match' }, make('section', {}, make('h2', {}, 'Our data says'), make('p', { cls: 'says' }, q.says), q.hint && make('p', { cls: 'soft' }, q.hint)),
+      make('section', {}, make('h2', {}, 'The paper says'), prose ? make('blockquote', {}, marked(tidy(q.shown[0][1]), q.mark)) : [pairs(first), rest.length > 0 && make('details', {}, make('summary', {}, 'The rest of this row'), pairs(rest))],
+        make('p', { cls: 'soft small' }, q.who && q.who + ' ', make('a', { href: q.link, target: '_blank', rel: 'noopener' }, 'See it in the paper'), ` (${q.place}).`))),
+    make('div', { cls: 'picks big', role: 'group', 'aria-label': 'Do these two match?' }, Object.entries(SAME).map(([k, words]) => make('button', { type: 'button', cls: 'button' + (mine[0] === k ? ' chosen' : ''), 'aria-pressed': String(mine[0] === k), on: { click: () => pick(k) } }, words))), more,
+    make('p', { cls: 'soft small' }, n > 1 && [link(quickAt(n - 1), 'Back'), ' · '], link('#/check?done=' + (n - 1), 'Stop here'))];
+}
+
 let progress = () => {};
 function checkPage(_, asked) {
+  const quick = Number(asked.get('quick'));
+  if (D.quick[quick - 1]) return quickPage(quick);
+  if (asked.has('done')) return [make('h1', {}, quickNext() ? 'Thank you' : 'That was the last one. Thank you'), result() || make('p', {}, 'You have not answered anything yet.'), quickNext() > 0 && make('div', { cls: 'actions' }, make('a', { cls: 'button main', href: quickAt(quickNext()) }, quickDone() ? 'Go on with the quick check' : 'Start the quick check')), make('p', {}, link('#/check', 'About checking'))];
   const one = asked.get('card'), from = asked.get('paper');
   const papers = byPaper(), list = one ? [one] : from ? papers.get(from) || [] : D.cards;
   const at_ = k => '#/check?' + new URLSearchParams(from ? { paper: from, n: k } : { n: k }), done = id => { const facts = chosen(id, cardOf(id).facts), mine = answers()[id] || {}; return facts.every(f => mine[f.words]); };
@@ -151,22 +189,26 @@ function checkPage(_, asked) {
     const next = 1 + list.findIndex(x => !done(x)), named = ([x, ids]) => { const s = D.papers[x] || cardOf(ids[0]).source; return [x, `${s.name}: ${s.title.length > 80 ? s.title.slice(0, 78) + '…' : s.title}`]; };
     const pick = make('select', { on: { change: e => { if (e.target.value) location.hash = '#/check?' + new URLSearchParams({ paper: e.target.value, n: 1 }); } } }, make('option', { value: '' }, 'Choose a paper'), [...papers].map(named).sort((a, b) => a[1].localeCompare(b[1])).map(([x, words]) => make('option', { value: x }, words)));
     return [make('h1', {}, 'Check it yourself'),
-      make('p', { cls: 'lead' }, 'An AI read these papers. Only a person who opens them can say how often it was wrong. You need no medical knowledge: you compare a short sentence here with the words in the paper.'),
-      make('ol', {}, make('li', {}, 'Each card is about one person, one group of patients or one laboratory study. Open the paper from the card. Most links jump to the right words and highlight them. If nothing is highlighted, look for the table or section that is named under the button.'), make('li', {}, 'For each sentence, choose Right, Wrong or Can’t tell. Can’t tell is a useful answer too.'), make('li', {}, 'Stop whenever you like. Your answers stay in this browser until you copy or send them.')),
+      make('p', { cls: 'lead' }, 'An AI read these papers. Only a person can say how often it copied something wrong.'), make('p', {}, D.human.says),
+      make('h2', {}, 'The quick check, for anyone'), make('p', {}, `You see one sentence from our data and, beside it, the words of the paper. You only say whether the two match. You don’t need to know what the medical words mean, and “I can’t tell” is a good answer too. ${ROUND} questions make a round.`),
+      make('div', { cls: 'actions' }, make('a', { cls: 'button main', href: quickAt(quickNext() || 1) }, quickDone() ? 'Go on with the quick check' : 'Start the quick check')),
+      make('h2', {}, 'Whole cards, for people who know the field'), make('p', {}, 'Each card is about one person, one group of patients, one laboratory study or one family tree. You open the paper from the card, compare every sentence, and choose Right, Wrong or Can’t tell. Most links jump to the right words and highlight them. If nothing is highlighted, look for the table or section that is named beside the button.'),
       make('p', {}, `There are ${list.length} cards, in a random order that nobody chose. So even the first ten say something about all of them.`),
-      make('div', { cls: 'actions' }, make('a', { cls: 'button main', href: at_(next || 1) }, everyAnswer().length ? 'Go on with the next card' : 'Start with the first card')),
+      make('div', { cls: 'actions' }, make('a', { cls: 'button', href: at_(next || 1) }, everyAnswer().some(x => x.order !== 'quick') ? 'Go on with the next card' : 'Start with the first card')),
+      make('p', { cls: 'soft' }, 'Stop whenever you like. Your answers stay in this browser until you copy or send them.'),
       result(),
       make('h2', {}, 'Did you write one of these papers, or do you know one well?'), make('p', {}, 'Then you can check just that one, and your answers are worth the most.'), make('div', { cls: 'tools choose' }, make('label', {}, `One of ${papers.size} papers`, pick))];
   }
   const facts = one ? card.facts : chosen(id, card.facts), [place, to] = card.at[0] || [], state = make('p', { cls: 'soft', role: 'status' }), mine = card.at.map(x => x[1]);
   progress = () => { const left = facts.filter(f => !(answers()[id] || {})[f.words]).length; state.textContent = left ? `${many(left, 'sentence')} left on this card` : 'This card is done. Thank you.'; };
   progress();
+  const asks = [make('h2', { cls: 'asks' }, 'Does the paper say this?'), card.show && make('p', { cls: 'soft small' }, HOW_TO_READ()), SHORTHAND(), facts.map((f, k) => question(id, f, k, mine, !one && !from)), state];
   const page = [make('div', { cls: 'name person', 'data-title': `Check: ${card.title}` }, make('div', {}, make('h1', {}, card.title), card.about && make('p', {}, card.about), make('p', { cls: 'soft small' }, one ? 'All that is recorded here' : `Card ${n} of ${list.length}`, ', ', link(card.more.length > 1 ? at(...card.more) : '#/' + card.more[0], card.more.length > 1 ? 'see the full record' : 'see the table it is from'))),
       make('div', { cls: 'next' }, !one && n > 1 && make('a', { cls: 'button', href: at_(n - 1) }, '‹ Previous'), !one && n < list.length && make('a', { cls: 'button', href: at_(n + 1) }, 'Next ›'))),
     make('div', { cls: 'actions' }, make('a', { cls: 'button main', href: to || card.source.url, target: '_blank', rel: 'noopener' }, card.open), make('span', { cls: 'soft' }, `${card.source.name}${place ? `, ${place}` : ''}. It opens in a new tab.`)),
     /supplementary file/.test(place) && make('p', { cls: 'note' }, 'These words are in a separate file. The button opens the part of the paper that lists its files. Open that file, and search it for the words below.'),
-    card.quote && make('blockquote', {}, tidy(card.quote)),
-    make('h2', { cls: 'asks' }, 'Does the paper say this?'), SHORTHAND(), facts.map((f, k) => question(id, f, k, mine, !one && !from)), state,
+    card.show && /\.s\d+$/.test(to) && make('p', { cls: 'note' }, 'This picture is in a separate file. The button opens the part of the paper that lists its files. Open that file, and look for the family trees.'),
+    card.quote && make('blockquote', {}, tidy(card.quote)), card.show ? make('div', { cls: 'beside' }, card.show(), make('div', {}, asks)) : asks,
     make('div', { cls: 'actions' }, !one && n < list.length && make('a', { cls: 'button main', href: at_(n + 1) }, 'Next card'), link('#/check', one ? 'About checking' : 'Stop and see your answers'))];
   return page;
 }

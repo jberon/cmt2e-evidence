@@ -31,7 +31,7 @@ KW  - NEFL E396K
 KW  - NEFL P440L
 KW  - NEFL Y443N
 KW  - NEFL K467N
-N1  - Holds 38 people of the CMT2E evidence dataset: https://jberon.github.io/cmt2e-evidence/#/people?paper=PMC8830812
+N1  - Holds 40 people of the CMT2E evidence dataset: https://jberon.github.io/cmt2e-evidence/#/people?paper=PMC8830812
 ER  - 
 
 TY  - JOUR
@@ -60,6 +60,36 @@ KW  - NEFL: people described one by one
 KW  - NEFL T88P
 KW  - NEFL D99A
 N1  - Holds 25 people of the CMT2E evidence dataset: https://jberon.github.io/cmt2e-evidence/#/people?paper=32979786
+ER  - 
+
+TY  - JOUR
+AU  - Drew, A. P.
+AU  - Zhu, D.
+AU  - Kidambi, A.
+AU  - Ly, C.
+AU  - Tey, S.
+AU  - Brewer, M. H.
+AU  - Ahmad-Annuar, A.
+AU  - Nicholson, G. A.
+AU  - Kennerson, M. L.
+TI  - Improved inherited peripheral neuropathy genetic diagnosis by whole-exome sequencing
+PY  - 2015
+T2  - Molecular Genetics & Genomic Medicine
+J2  - Mol Genet Genomic Med
+VL  - 3
+IS  - 2
+SP  - 143
+EP  - 154
+DO  - 10.1002/mgg3.126
+AN  - 25802885
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC4367087/
+KW  - NEFL: people described one by one
+KW  - NEFL L97F
+KW  - NEFL Y265C
+KW  - NEFL L268R
+KW  - NEFL L336P
+KW  - NEFL P440L
+N1  - Holds 13 people of the CMT2E evidence dataset: https://jberon.github.io/cmt2e-evidence/#/people?paper=PMC4367087
 ER  - 
 
 TY  - JOUR
@@ -145,7 +175,12 @@ AN  - 20039262
 UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC4439312/
 KW  - NEFL: people described one by one
 KW  - NEFL: laboratory study
+KW  - NEFL V76A
 KW  - NEFL E210*
+KW  - NEFL I213M
+KW  - NEFL D468N
+KW  - NEFL A498T
+KW  - NEFL E527del
 N1  - Holds 6 people of the CMT2E evidence dataset: https://jberon.github.io/cmt2e-evidence/#/people?paper=PMC4439312
 N1  - Laboratory study in the CMT2E evidence dataset. Studied in: altered protein made in cultured cells
 ER  - 
@@ -174,35 +209,6 @@ KW  - NEFL P8R
 KW  - NEFL P22S
 KW  - NEFL E396K
 N1  - Holds 6 people of the CMT2E evidence dataset: https://jberon.github.io/cmt2e-evidence/#/people?paper=PMC3242783
-ER  - 
-
-TY  - JOUR
-AU  - Drew, A. P.
-AU  - Zhu, D.
-AU  - Kidambi, A.
-AU  - Ly, C.
-AU  - Tey, S.
-AU  - Brewer, M. H.
-AU  - Ahmad-Annuar, A.
-AU  - Nicholson, G. A.
-AU  - Kennerson, M. L.
-TI  - Improved inherited peripheral neuropathy genetic diagnosis by whole-exome sequencing
-PY  - 2015
-T2  - Molecular Genetics & Genomic Medicine
-J2  - Mol Genet Genomic Med
-VL  - 3
-IS  - 2
-SP  - 143
-EP  - 154
-DO  - 10.1002/mgg3.126
-AN  - 25802885
-UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC4367087/
-KW  - NEFL: people described one by one
-KW  - NEFL Y265C
-KW  - NEFL L268R
-KW  - NEFL L336P
-KW  - NEFL P440L
-N1  - Holds 5 people of the CMT2E evidence dataset: https://jberon.github.io/cmt2e-evidence/#/people?paper=PMC4367087
 ER  - 
 
 TY  - JOUR
@@ -617,6 +623,7 @@ UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC4994270/
 KW  - NEFL: people described one by one
 KW  - NEFL F104V
 KW  - NEFL E396K
+KW  - NEFL K529E
 N1  - Holds 2 people of the CMT2E evidence dataset: https://jberon.github.io/cmt2e-evidence/#/people?paper=PMC4994270
 ER  - 
 
@@ -2361,7 +2368,7 @@ UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC10690022/
 KW  - NEFL: people only as a group
 KW  - NEFL P22_R23delinsL
 KW  - NEFL E266*
-N1  - In the CMT2E evidence dataset for this: Two new NEFL changes, c.796G>T and c.65_68delinsT, without the number of people
+N1  - In the CMT2E evidence dataset for this: Two people with an NEFL change among 83 with a diagnosis, a number printed only inside Figure 3; two new changes, c.796G>T and c.65_68delinsT
 ER  - 
 
 TY  - JOUR

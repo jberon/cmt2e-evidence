@@ -2,8 +2,8 @@
  "profile": "tabular-data-package",
  "name": "cmt2e-evidence",
  "title": "CMT2E evidence: published people with NEFL changes",
- "description": "168 published people with a change in the gene NEFL (Charcot-Marie-Tooth disease type 2E, also reported as type 1F and as dominant intermediate G), from 50 papers, with the families, nerve results, strength, scores, scans and signs that the papers give for them, and what is published on each change. Read by AI at least twice, with the words behind each person. No person has checked it yet. Not a registry and not medical advice.",
- "version": "0.20.0",
+ "description": "178 published people with a change in the gene NEFL (Charcot-Marie-Tooth disease type 2E, also reported as type 1F and as dominant intermediate G), from 50 papers, with the families, nerve results, strength, scores, scans and signs that the papers give for them, and what is published on each change. Read by AI at least twice, with the words behind each person. A person has compared 60 facts with the papers, and all of them matched. No person has checked a whole row yet. Not a registry and not medical advice.",
+ "version": "0.21.0",
  "created": "2026-12-23T00:00:00Z",
  "homepage": "https://jberon.github.io/cmt2e-evidence/",
  "repository": "https://github.com/jberon/cmt2e-evidence",
@@ -41,9 +41,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 91815,
-   "hash": "sha256:0350a1ce9167e6bc4af29fd105cb9e6dd689a5887a0e1967da2b50a2ef67e785",
-   "rowCount": 173,
+   "bytes": 97756,
+   "hash": "sha256:95a94fbf1a715bb5f3d35769b72200e51f56578b56be76f964b810897e379493",
+   "rowCount": 183,
    "schema": {
     "fields": [
      {
@@ -79,7 +79,12 @@
      {
       "name": "affected",
       "type": "string",
-      "description": "no for carriers whom the paper calls asymptomatic or healthy"
+      "description": "yes, no for carriers whom the paper calls asymptomatic or healthy, or NR for a carrier whose health it does not know"
+     },
+     {
+      "name": "only_in_family_tree",
+      "type": "string",
+      "description": "yes for someone whom only a drawing of the family shows. Then affected comes from the filled symbol, and nothing else is known: no age, no signs and no tests. Leave these people out where that matters"
      },
      {
       "name": "variant_id",
@@ -114,7 +119,7 @@
      {
       "name": "zygosity",
       "type": "string",
-      "description": "heterozygous, homozygous or NR. Filled only where the paper says so"
+      "description": "heterozygous, homozygous or NR. Filled only where the paper says so, in words or in a family tree"
      },
      {
       "name": "second_variant_id",
@@ -430,9 +435,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 211607,
-   "hash": "sha256:3294c98685ae4691f7d03a2b56700fb3279befbe47d8a4fb7799e49f566506ba",
-   "rowCount": 173,
+   "bytes": 221736,
+   "hash": "sha256:8f481c45c4f9e0423ab4326b12c1705fad9b0b87060d8ce3defd4297c5aad094",
+   "rowCount": 183,
    "schema": {
     "fields": [
      {
@@ -463,7 +468,7 @@
      {
       "name": "proband",
       "type": "string",
-      "description": "Whether the person was the first of the family to be studied: yes, no or NR"
+      "description": "Whether the person was the first of the family to be studied: yes, no or NR. Papers call that person the proband, the index patient or the index person, and all three words mean the same here"
      },
      {
       "name": "relationship",
@@ -493,7 +498,7 @@
      {
       "name": "zygosity",
       "type": "string",
-      "description": "heterozygous, homozygous or NR. Filled only where the paper says so"
+      "description": "heterozygous, homozygous or NR. Filled only where the paper says so, in words or in a family tree"
      },
      {
       "name": "inheritance_reported",
@@ -513,7 +518,7 @@
      {
       "name": "affected",
       "type": "string",
-      "description": "no for carriers whom the paper calls asymptomatic or healthy"
+      "description": "yes, no for carriers whom the paper calls asymptomatic or healthy, or NR for a carrier whose health it does not know"
      },
      {
       "name": "sex",
@@ -601,6 +606,11 @@
       "description": "Words copied from the paper, so that the passage can be found. Cells of a table in the paper are joined with semicolons"
      },
      {
+      "name": "read_from_tree",
+      "type": "string",
+      "description": "Which columns of this row come from the family tree in the paper and from no words in it, or whole row where only the tree has the person. NR for everyone else"
+     },
+     {
       "name": "adjudication",
       "type": "string",
       "description": "How each difference was settled. \"Pass A\" and \"pass B\" are the first two readings"
@@ -667,8 +677,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 24025,
-   "hash": "sha256:08354b2eb92d91e94c6c92a8a21ac7a49ec75ab48f386be6da13b3cbaff994a5",
+   "bytes": 32398,
+   "hash": "sha256:60b140505ecebb558c3a64cf2875b4df68e87ce466a4c0276696da661a57e471",
    "rowCount": 113,
    "schema": {
     "fields": [
@@ -705,7 +715,7 @@
      {
       "name": "affected_carriers",
       "type": "integer",
-      "description": "Of those, how many are affected"
+      "description": "Of those, how many are affected and not known to be without the change. One of them was never tested, as the notes of that family say"
      },
      {
       "name": "unaffected_carriers",
@@ -713,14 +723,34 @@
       "description": "Of those, how many carry the change without signs"
      },
      {
-      "name": "affected_carriers_in_paper",
+      "name": "carriers_health_unknown",
       "type": "integer",
-      "description": "How many affected carriers the paper counts, where it counts more than it describes"
+      "description": "How many people carry the change, but the paper does not say whether they are ill"
+     },
+     {
+      "name": "carriers_without_result",
+      "type": "string",
+      "description": "Who in the family tree must carry the change although no result is printed, worked out from the lines of the tree, with the numbers of family_trees.csv. none where there is no such person, NR where there is no family tree"
+     },
+     {
+      "name": "affected_relatives_with_it",
+      "type": "integer",
+      "description": "How many affected relatives carry the change, besides the person through whom the family was found. 0 where the paper describes none. NR where the paper says that the change goes with the disease and gives no number"
+     },
+     {
+      "name": "meioses",
+      "type": "integer",
+      "description": "How many times the change was passed from parent to child between the affected people who are known to carry it, counted along the shortest way in the family tree. The first person is not counted. NR where the relations are not printed, and in families where an affected person has two changed copies"
+     },
+     {
+      "name": "affected_relatives_without_it",
+      "type": "integer",
+      "description": "How many affected relatives were tested and do not carry the change. 0 where the paper or its family tree shows that there is none, NR where nothing is said"
      },
      {
       "name": "unaffected_relatives_without_variant",
       "type": "integer",
-      "description": "How many healthy relatives were tested and do not carry the change, where the paper says so"
+      "description": "How many blood relatives without signs were tested and do not carry the change, where the paper says so or its family tree shows it. Husbands and wives are not counted, nor are the parents of a person in whom the change is new"
      },
      {
       "name": "de_novo",
@@ -728,9 +758,24 @@
       "description": "Whether the change is new in the family: yes (the paper says so), assumed, from a mosaic parent, or NR"
      },
      {
+      "name": "de_novo_basis",
+      "type": "string",
+      "description": "How the paper shows that the change is new: trio sequencing (parents and child read together), both parents tested, relatives tested (it does not say which), the paper only says so, or assumed by the authors"
+     },
+     {
+      "name": "parents_confirmed",
+      "type": "string",
+      "description": "Whether the paper says that tests confirmed the father and the mother as the parents: yes, no (the paper says that they were not confirmed, or classifies the change as if they were not), or NR"
+     },
+     {
       "name": "de_novo_quote",
       "type": "string",
       "description": "The paper's words for that"
+     },
+     {
+      "name": "de_novo_basis_quote",
+      "type": "string",
+      "description": "The words that show how, where they are not the same"
      },
      {
       "name": "segregation",
@@ -753,6 +798,11 @@
       "description": "The paper's words for that"
      },
      {
+      "name": "family_tree",
+      "type": "string",
+      "description": "The figure with the family tree, where the paper prints one. family_trees.csv has everyone in it"
+     },
+     {
       "name": "notes",
       "type": "string",
       "description": "Doubts, contradictions in the paper, and anything else needed to read the row"
@@ -769,6 +819,185 @@
       "reference": {
        "resource": "variants",
        "fields": "variant_id"
+      }
+     },
+     {
+      "fields": "source_id",
+      "reference": {
+       "resource": "sources",
+       "fields": "source_id"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "profile": "tabular-data-resource",
+   "name": "family_trees",
+   "path": "data/family_trees.csv",
+   "title": "One row is one symbol in a family tree that a paper prints. It stands for one person, or for several where people says so",
+   "description": "Read from the papers.",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "bytes": 56152,
+   "hash": "sha256:307bb283bafba3ec8a7d96cc47b31b2da4c48b97692136fc07e4becdf6248fd8",
+   "rowCount": 201,
+   "schema": {
+    "fields": [
+     {
+      "name": "family_key",
+      "type": "string",
+      "description": "The family. Links to families.csv"
+     },
+     {
+      "name": "source_id",
+      "type": "string",
+      "description": "The paper: its PubMed Central ID, or its PubMed ID where it has none. Links to sources.csv"
+     },
+     {
+      "name": "figure",
+      "type": "string",
+      "description": "The figure in the paper"
+     },
+     {
+      "name": "figure_link",
+      "type": "string",
+      "description": "The page where that picture can be seen"
+     },
+     {
+      "name": "person",
+      "type": "integer",
+      "description": "A number given here: from the top row down, and from left to right. father, mother and twin_of use it"
+     },
+     {
+      "name": "generation",
+      "type": "integer",
+      "description": "The row of the tree, counted from the top"
+     },
+     {
+      "name": "place",
+      "type": "integer",
+      "description": "The place in that row, counted from the left"
+     },
+     {
+      "name": "record_id",
+      "type": "string",
+      "description": "The same person in individuals.csv. NR for someone who has no row there"
+     },
+     {
+      "name": "printed_label",
+      "type": "string",
+      "description": "What the paper prints at the symbol as a name or number"
+     },
+     {
+      "name": "relation_to_index",
+      "type": "string",
+      "description": "How the person is related to the index person, worked out from the lines of the tree"
+     },
+     {
+      "name": "index_person",
+      "type": "string",
+      "description": "Whether the family was found through this person: yes where the tree has an arrow or the text says so. NR throughout a tree where neither does"
+     },
+     {
+      "name": "drawn_shape",
+      "type": "string",
+      "description": "square, circle or diamond"
+     },
+     {
+      "name": "drawn_fill",
+      "type": "string",
+      "description": "empty, filled, half filled or question mark"
+     },
+     {
+      "name": "drawn_as_deceased",
+      "type": "string",
+      "description": "yes where the symbol is struck through"
+     },
+     {
+      "name": "people",
+      "type": "integer",
+      "description": "How many people the symbol stands for"
+     },
+     {
+      "name": "sex",
+      "type": "string",
+      "description": "male, female or NR. From the shape, except for one person whom the paper lists as a woman and draws as a man"
+     },
+     {
+      "name": "affected",
+      "type": "string",
+      "description": "What the fill means in this paper: yes, no, suspected or unknown"
+     },
+     {
+      "name": "father",
+      "type": "integer",
+      "description": "The number of the father in this tree. NR where he is not drawn"
+     },
+     {
+      "name": "mother",
+      "type": "integer",
+      "description": "The number of the mother in this tree. NR where she is not drawn"
+     },
+     {
+      "name": "twin_of",
+      "type": "integer",
+      "description": "The number of the twin in this tree"
+     },
+     {
+      "name": "tested",
+      "type": "string",
+      "description": "Whether the person was tested for the change: yes, no, or NR where the paper does not say"
+     },
+     {
+      "name": "genotype_printed",
+      "type": "string",
+      "description": "The result, as the tree prints it"
+     },
+     {
+      "name": "carries_change",
+      "type": "string",
+      "description": "yes, no, or NR where the paper gives no result"
+     },
+     {
+      "name": "copies_of_change",
+      "type": "integer",
+      "description": "How many of the two copies of the gene have the change: 0, 1, 2, or NR where the paper does not say"
+     },
+     {
+      "name": "result_known_from",
+      "type": "string",
+      "description": "tree where the tree prints the result, text where only the words of the paper give it, de novo statement where the paper prints nothing for a parent and only calls the change of the child new, or NR"
+     },
+     {
+      "name": "must_carry",
+      "type": "string",
+      "description": "Whether someone without a printed result must carry the change, because a child and a parent or sibling do: yes, one of the two parents, or NR. A parent can also carry it in some cells only, and then a blood test may miss it"
+     },
+     {
+      "name": "notes",
+      "type": "string",
+      "description": "Doubts, contradictions in the paper, and anything else needed to read the row"
+     }
+    ],
+    "missingValues": [
+     "",
+     "NR"
+    ],
+    "foreignKeys": [
+     {
+      "fields": "record_id",
+      "reference": {
+       "resource": "individuals",
+       "fields": "record_id"
+      }
+     },
+     {
+      "fields": "family_key",
+      "reference": {
+       "resource": "families",
+       "fields": "family_key"
       }
      },
      {
@@ -1291,8 +1520,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 3830,
-   "hash": "sha256:7d3a8f0b6d745dd7fb85fc502ef9507c95da202fcc2425e37bbbc53266c7146a",
+   "bytes": 4036,
+   "hash": "sha256:651ff289e9d1424e64617bbf4c2c0dc23fb8ae35dde8c9af61addc603b43d767",
    "rowCount": 11,
    "schema": {
     "fields": [
@@ -1347,6 +1576,99 @@
       "reference": {
        "resource": "individuals",
        "fields": "record_id"
+      }
+     },
+     {
+      "fields": "source_id",
+      "reference": {
+       "resource": "sources",
+       "fields": "source_id"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "profile": "tabular-data-resource",
+   "name": "pictures",
+   "path": "data/pictures.csv",
+   "title": "One row is one figure or video in a paper that shows people with NEFL changes, their scans, nerve tests or tissue. Only its place is given: the picture itself stays in the paper",
+   "description": "Read from the papers.",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "bytes": 11101,
+   "hash": "sha256:b2048847380d2beea2a82a13b931f20482cfb1ad9dd42e82f0ce5d3aa26b1e77",
+   "rowCount": 23,
+   "schema": {
+    "fields": [
+     {
+      "name": "picture_id",
+      "type": "string",
+      "description": "The picture: the paper's ID plus P and a number"
+     },
+     {
+      "name": "source_id",
+      "type": "string",
+      "description": "The paper: its PubMed Central ID, or its PubMed ID where it has none. Links to sources.csv"
+     },
+     {
+      "name": "picture",
+      "type": "string",
+      "description": "Its name in the paper"
+     },
+     {
+      "name": "picture_link",
+      "type": "string",
+      "description": "Opens the paper at the picture"
+     },
+     {
+      "name": "kind",
+      "type": "string",
+      "description": "photographs, video, MRI of leg muscles, brain MRI, X-ray and CT, nerve biopsy, muscle biopsy, or nerve test curves"
+     },
+     {
+      "name": "shows",
+      "type": "string",
+      "description": "What can be seen in it"
+     },
+     {
+      "name": "record_ids",
+      "type": "string",
+      "description": "The people in it, as numbered in individuals.csv. NR where the paper names only the family, or where the picture is of a group"
+     },
+     {
+      "name": "family_key",
+      "type": "string",
+      "description": "The family, where everyone in it is from one. Links to families.csv"
+     },
+     {
+      "name": "variant_ids",
+      "type": "string",
+      "description": "The NEFL changes that they carry, as in variants.csv. NR for a group whose changes the paper does not list"
+     },
+     {
+      "name": "quote",
+      "type": "string",
+      "description": "Words copied from the paper, so that the passage can be found. Cells of a table in the paper are joined with semicolons"
+     },
+     {
+      "name": "notes",
+      "type": "string",
+      "description": "Doubts, contradictions in the paper, and anything else needed to read the row"
+     }
+    ],
+    "missingValues": [
+     "",
+     "NR"
+    ],
+    "primaryKey": "picture_id",
+    "foreignKeys": [
+     {
+      "fields": "family_key",
+      "reference": {
+       "resource": "families",
+       "fields": "family_key"
       }
      },
      {
@@ -1455,9 +1777,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 19394,
-   "hash": "sha256:4393aaa570457b4c02cb9081e02d70c2cd32a0752b949fffc58c45a382c71cd9",
-   "rowCount": 54,
+   "bytes": 65278,
+   "hash": "sha256:dd6a96a91de981b2a5f6c5d3dd0d2afba90104f7c558e867de3f41a38ca21780",
+   "rowCount": 114,
    "schema": {
     "fields": [
      {
@@ -1473,7 +1795,7 @@
      {
       "name": "read_from",
       "type": "string",
-      "description": "full text, or abstract only where the paper could not be used"
+      "description": "full text; the figure or supplementary table that has the number, where no words in the paper give it; or abstract only, where the paper could not be used"
      },
      {
       "name": "group",
@@ -1488,12 +1810,27 @@
      {
       "name": "people",
       "type": "integer",
-      "description": "How many people the result covers"
+      "description": "How many people the result covers. For a share or a count, the number it was taken from"
+     },
+     {
+      "name": "people_are",
+      "type": "string",
+      "description": "Who those are: with an NEFL change; all patients in the group, with or without an NEFL change; everyone examined, healthy or ill; or not people but nerve biopsies"
+     },
+     {
+      "name": "people_with_change",
+      "type": "integer",
+      "description": "How many of them have an NEFL change"
      },
      {
       "name": "people_listed_here",
       "type": "string",
       "description": "Whether the same people have their own rows in individuals.csv: yes, partly or no. Do not add the group to the people where it is not no"
+     },
+     {
+      "name": "overlaps_with",
+      "type": "string",
+      "description": "Other rows, papers or counts here that hold some or all of the same people. Never add those together"
      },
      {
       "name": "measure",
@@ -1503,7 +1840,7 @@
      {
       "name": "statistic",
       "type": "string",
-      "description": "mean, median, count, range, difference, correlation, or in words"
+      "description": "mean, median, count, share of people, share of voxels (small cubes of a brain scan), proportion, range, difference, correlation, single value, each value (one for every person in the group), or in words"
      },
      {
       "name": "value",
@@ -1518,7 +1855,7 @@
      {
       "name": "spread_kind",
       "type": "string",
-      "description": "What that number is: a standard deviation (SD), a standard error (SEM), or not explained in the paper"
+      "description": "What that number is: a standard deviation (SD), a standard error (SEM), a 95% confidence interval, quartiles, or not explained in the paper"
      },
      {
       "name": "low",
@@ -1557,14 +1894,14 @@
    "profile": "tabular-data-resource",
    "name": "variants",
    "path": "data/variants.csv",
-   "title": "One row is one NEFL change, on transcript NM_006158.5 and protein NP_006149.2. Every change that a person here carries, that a paper found here names, or that ClinVar lists as disease-causing",
+   "title": "One row is one NEFL change, on transcript NM_006158.5 and protein NP_006149.2. Every change that a person here carries, that a paper found here names, or that ClinVar lists as disease-causing. Changes that leave the protein as it is are not listed",
    "description": "Looked up.",
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 54820,
-   "hash": "sha256:b5d83a163d583dcc6eb0aaacbee5f60b381b3c3e381a92ccc908da56f7c4a9b5",
-   "rowCount": 117,
+   "bytes": 57380,
+   "hash": "sha256:1c20d336a31d653b6460a59dd515e8cb0481b12addcbbd169e51018643311ed2",
+   "rowCount": 122,
    "schema": {
     "fields": [
      {
@@ -1734,9 +2071,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 27050,
-   "hash": "sha256:67d96094ff7abe0d343eda61fb7c535643880dee47428b2584d7e13ffdd918b1",
-   "rowCount": 117,
+   "bytes": 28243,
+   "hash": "sha256:d80b750c1d0865d502537cfe5e293f62d0f0a56048fabcc1766d2d39f9993ff8",
+   "rowCount": 122,
    "schema": {
     "fields": [
      {
@@ -1900,9 +2237,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 49837,
-   "hash": "sha256:325f7b7792ba9f69e7dd35616f87a92479873a0162098379b52504232089165c",
-   "rowCount": 285,
+   "bytes": 51807,
+   "hash": "sha256:b0af8234a94034af2ec3513b5963fe205359268209a24c95bfacd2368f2d1246",
+   "rowCount": 292,
    "schema": {
     "fields": [
      {
@@ -2209,8 +2546,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 42321,
-   "hash": "sha256:22e88b12bc8ff34b4a13451f1ae08134e91e58f5f8be70376b505956e2073cfa",
+   "bytes": 42592,
+   "hash": "sha256:893597c450f6d253c2f25fade7e5b1d6b4d18cb012b636d10a75340d1008e6b7",
    "rowCount": 79,
    "schema": {
     "fields": [
@@ -2351,8 +2688,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 77314,
-   "hash": "sha256:52672de043fc208f8caf8ac91781c5f9b45339a9531e131c782bc312eca5b3bd",
+   "bytes": 79698,
+   "hash": "sha256:c068f117546dc7ad5ebc1e7629c3541f9c283b484efe6936af9de6538c4e50f3",
    "rowCount": 90,
    "schema": {
     "fields": [
@@ -2483,8 +2820,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 8706,
-   "hash": "sha256:c5fb75fda7adda5d01b0239bc5a96662e5c3fec072095606d73fb40d174cd5e2",
+   "bytes": 8776,
+   "hash": "sha256:a84a1d97a18a44390661f06c72a3b754c9935e84530ab2453c5d90cf1954918a",
    "rowCount": 18,
    "schema": {
     "fields": [
@@ -2555,9 +2892,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 173862,
-   "hash": "sha256:eb92ce1686a2c4e39cc4e293e0a7caad9aa0ffd1a58d4d699a5f4aa399469b12",
-   "rowCount": 690,
+   "bytes": 190409,
+   "hash": "sha256:36500a17301880691fc7f2ba9984dc6b5f9e88ec51ec11cb9f0e2f8fba464d65",
+   "rowCount": 736,
    "schema": {
     "fields": [
      {
@@ -2596,8 +2933,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 24412,
-   "hash": "sha256:94ddde3194c47fb8401f2e7ce32b173fa2d0db2f66c633706fe03544456a9ad8",
+   "bytes": 24404,
+   "hash": "sha256:d63f665ba7535da3d64add18ae872caf07498680f34472ba71b0d791a87bf0e9",
    "rowCount": 59,
    "schema": {
     "fields": [
@@ -2760,9 +3097,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 19519,
-   "hash": "sha256:e03a8fb986e4dc549a5edd408798a25670477adfa9dbbbc87f60bab7f68963e8",
-   "rowCount": 89,
+   "bytes": 21349,
+   "hash": "sha256:c19abdab1aa3095b69e894592b050f7b3d6741faa81e28a5747c5228d725afcd",
+   "rowCount": 96,
    "schema": {
     "fields": [
      {
@@ -2994,14 +3331,14 @@
    "profile": "tabular-data-resource",
    "name": "third-reading",
    "path": "accuracy/third-reading.csv",
-   "title": "One row is one kind of difference that the third reading found, and what was done",
+   "title": "One row is one kind of difference that the third reading found, or the second reading of the pictures, and what was done",
    "description": "A record of the work.",
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 2801,
-   "hash": "sha256:56363066188806b80d5f4c94e5da1384e35410e6f809df24753330ea0f61d99d",
-   "rowCount": 18,
+   "bytes": 2939,
+   "hash": "sha256:1534bc16cf51801531f30b06853bdda810403ba43db0e51b2d38535b996cd6e4",
+   "rowCount": 19,
    "schema": {
     "fields": [
      {

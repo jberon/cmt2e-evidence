@@ -1,4 +1,4 @@
-"""Write the pages in summaries/ from data/. Run after make_figures.py.
+"""Write the pages in summaries/ from data/. Run after make_figures.py and make_trees.py.
 
 VARIANTS.md    every NEFL change that a paper or ClinVar names, and what is known about it
 PHENOTYPES.md  what each change looks like in the people here
@@ -7,20 +7,22 @@ COHORTS.md     where people with NEFL changes have been found, and how often
 OUTCOMES.md    what has been measured, how it runs with age, and who was examined more than once
 MODELS.md      animals, patient cells and laboratory tests, by change
 LITERATURE.md  every paper, what it holds and why some are left out
+TREES.md       the family trees that papers print, drawn again
 GAPS.md        what is still missing: changes nobody has studied, measures nobody has taken
 
 No page is edited by hand. Counts of people leave out anyone already counted from another paper.
 """
 import collections, os, re, statistics
 from urllib.parse import quote
-from common import ROOT, counted, data, link, many, middle, number, plain, read, save, star, url
+from common import ROOT, by_people, counted, data, link, many, middle, number, plain, read, save, star, url
 from make_analysis import results_for
 from make_figures import WALKS, cells, interval, measured_rows, ruled_out, screened, young
 from make_genome_files import browser
+from make_trees import about, counts, names, numbers, parents, trees
 
 PAGE = 'https://jberon.github.io/cmt2e-evidence/'
 CLINVAR_READ = '23 December 2026'
-WARNING = 'An AI read the papers, and no person has checked these values yet. Open the paper before you rely on one.'
+WARNING = f"An AI read the papers, and a person has checked only {by_people()['facts']} facts so far. Open the paper before you rely on a value."
 REPO_ONLY = ' <!-- not on the web page -->'
 MADE = 'Written by `tools/make_summaries.py` from the files in `data/`. Do not edit by hand.' + REPO_ONLY
 dash = lambda x: '—' if x in ('', 'NR', None) else x
@@ -143,7 +145,9 @@ def variants():
         extra = f" +{s['people_with_it_as_second_change']} beside another change" if s['people_with_it_as_second_change'] != '0' else ''
         rows.append([change(v), v['domain'], s['people'] + (' †' if s['possible_repeats'] != '0' else '') + extra, s['families'], s['unaffected_carriers'], s['papers_not_readable_here'], reviewed(s), clinvar(v), rare(v), laboratory(s)])
     out += table(['Change', 'Part of the protein', 'People here', 'Families', 'Carriers without signs', 'In papers not used', 'In the 2017 review', 'ClinVar', 'In gnomAD', 'Laboratory studies'], rows, ('People here', 'Families', 'Carriers without signs', 'In papers not used'))
+    silent = collections.Counter(p['protein_change'] for p in people_here() if p['only_in_family_tree'] == 'yes')
     out += ['', '† One or more may be the same person as someone else here. [`data/duplicates.csv`](../data/duplicates.csv) says who and why.',
+            f'{word(sum(silent.values())).capitalize()} of the people here are known only from a drawing of their family, with nothing about how ill they are: {", ".join(f"{star(c)} ({n})" for c, n in silent.most_common())}.',
             f'{many(nobody, "person is", "people are")} not in this table, because the paper does not name the change.', '',
             '## Changes that a paper names or counts, with nobody described here', '']
     out += table(['Change', 'Part of the protein', 'Papers not used that report people', 'Papers that only name or count it', 'In the 2017 review', 'ClinVar', 'In gnomAD', 'Laboratory studies'],
@@ -289,6 +293,64 @@ def phenotypes():
 
 
 # ---------------------------------------------------------------- CURATION
+def in_families(V, papers, people):
+    """How each change runs in families, and how it was shown to be new: what someone who weighs a change needs from data/families.csv."""
+    F, kin = data('families'), cells(people, 'family_key'); place = lambda f: (int(V[f['variant_id']]['codon']) if V.get(f['variant_id'], {}).get('codon', 'NR').isdigit() else 999, f['variant_id'], f['family_key'])
+    short, number_ = lambda f: star(V[f['variant_id']]['protein_short']) if f['variant_id'] in V else 'not named', lambda x: {'NR': '—'}.get(x, x)
+    tells = [f for f in F if f['affected_relatives_with_it'] != '0' or f['affected_relatives_without_it'] not in ('0', 'NR') or f['unaffected_carriers'] != '0' or f['carriers_health_unknown'] != '0']
+
+    def remarks(f):
+        notes = []
+        if any(p['zygosity'] == 'homozygous' for p in kin[f['family_key']]): notes.append('recessive: affected people have two changed copies')
+        if f['de_novo'] == 'from a mosaic parent': notes.append('the father has it in some of his cells only, and is mildly affected')
+        if f['de_novo'] == 'yes': notes.append('new in the first person, and then passed on')
+        if f['shared_ancestor'] == 'likely': notes.append('related to other families of this paper through shared ancestors')
+        if f['segregation'] == 'unclear': notes.append('the paper calls it unclear whether the change goes with the disease')
+        if f['segregation'] == 'no': notes.append('the change does not go with the disease here' + (', and the authors say that some carriers may stay well or that another gene may be the cause' if 'another gene may be the cause' in f['notes'] else ''))
+        if f['affected_relatives_with_it'] == 'NR': notes.append('the paper says that it goes with the disease, and gives no number')
+        if f['carriers_health_unknown'] != '0': notes.append(f"{many(int(f['carriers_health_unknown']), 'carrier')} whose health is not known")
+        if f['carriers_without_result'] not in ('none', 'NR'): notes.append('at least one more person must carry it, see [the tree](TREES.md)')
+        return '; '.join(notes) or '—'
+    rows = [[short(f), link(f['source_id'], papers[f['source_id']]) + (f", {f['family_label']}" if f['family_label'] not in ('NR', '') else ''), number_(f['affected_relatives_with_it']), number_(f['meioses']), number_(f['affected_relatives_without_it']), number_(f['unaffected_relatives_without_variant']), f['unaffected_carriers'], remarks(f)] for f in sorted(tells, key=place)]
+    linked = [f for f in tells if f['shared_ancestor'] == 'likely']
+    out = ['## How each change runs in families', '',
+           f'{len(tells)} of the {len(F)} families tell something about whether the change goes with the disease. They are of all changes, not only of those that ClinVar leaves open. This page gives the numbers and no points, because the weight depends on how the disease behaves and on the rest of the evidence.', '',
+           '- [The guidance that ClinGen published in 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10806742/) counts affected relatives who carry the change (code PP1), and not the first person of the family. Where some carriers stay well, it counts affected people only. Families in which two changed copies are needed are counted in another way.',
+           '- [An older method, from 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4908147/), counts how often the change was passed on from parent to child between affected people (meioses).',
+           '- **Families that share ancestors do not count as separate families.** ' + shared_words(linked, papers),
+           f'- No paper here gives the age of a carrier without signs. The disease can begin late in life, so nobody can tell whether these people would have fallen ill later.',
+           '- Papers mostly describe families in which the change goes with the disease. Evidence against a change is printed less often.', '']
+    out += table(['Change', 'Family', 'Affected relatives who carry it', 'Times passed on (meioses)', 'Affected relatives without it', 'Well relatives tested, without it', 'Carriers without signs', 'What to know'], rows, ('Affected relatives who carry it', 'Times passed on (meioses)', 'Affected relatives without it', 'Well relatives tested, without it', 'Carriers without signs'))
+    out += ['', 'The first person of each family is not counted. A dash means that the paper does not say. Quotes are in [`data/families.csv`](../data/families.csv).', '', *not_with_it(V, papers), '',
+            '### New in the child (de novo)', '']
+    new = [f for f in F if f['de_novo'] in ('yes', 'assumed')]; confirmed = sum(f['parents_confirmed'] == 'yes' for f in new)
+    out += [f'The rules give more weight to a new change when tests confirm that the father and the mother are the parents (code PS2) than when they do not (code PM6). Only {confirmed} of these {len(new)} families have a paper that says so. Reading the genes of parents and child together (trio sequencing) usually shows it as well.', '']
+    steps = ('both parents tested', 'trio sequencing', 'relatives tested', 'the paper only says so', 'assumed by the authors')
+    if {f['de_novo_basis'] for f in new} - set(steps): raise SystemExit('in_families(): a new way of showing that a change is new')
+    by = cells(sorted(new, key=place), 'variant_id')
+    out += table(['Change', 'Families', 'How it was shown', 'Parents confirmed by tests', 'Papers'], [[star(V[i]['protein_short']) if i in V else 'not named', len(fs), ', '.join(f'{s}' + (f' ({n})' if len(fs) > 1 else '') for s in steps if (n := sum(f['de_novo_basis'] == s for f in fs))),
+                 ', '.join(f'{w}' + (f' ({n})' if len(fs) > 1 else '') for v, w in (('yes', 'yes'), ('no', 'no'), ('NR', 'not said')) if (n := sum(f['parents_confirmed'] == v for f in fs))), ', '.join(link(s, papers[s]) for s in dict.fromkeys(f['source_id'] for f in fs))] for i, fs in by.items()], ('Families',))
+    return out + ['', '"Relatives tested" means that the paper does not say which relatives.', '']
+
+
+def shared_words(linked, papers):
+    """The families that hang together, and those that the same papers show to be separate."""
+    F = data('families'); (source, change_), = {(f['source_id'], f['variant_id']) for f in linked}; all_ = [f for f in F if (f['source_id'], f['variant_id']) == (source, change_)]
+    apart = [f for f in F if f['shared_ancestor'].startswith('no')]; (other, second), = {(f['source_id'], f['variant_id']) for f in apart}
+    if not all('genealogy linked 10 of the 13' in f['notes'] for f in linked): raise SystemExit('shared_words(): the note about the linked families has changed')
+    V = {v['variant_id']: v['protein_short'] for v in data('variants')}
+    return f"In {link(source, papers[source])}, 10 of the {len(all_)} families with {star(V[change_])} are related, and the paper does not say which. The {word(len(apart))} families with {star(V[second])} in {link(other, papers[other])} are not related, because the DNA around the gene differs."
+
+
+def not_with_it(V, papers):
+    """The changes that a paper names because they did not go with the disease in a family that has no row here."""
+    names_ = {}
+    for r in data('variant_literature'):
+        if re.search(r'did not (segregate|follow the disease)|relative with the disease does not carry it', r['note']): names_.setdefault(r['variant_id'], set()).add(r['source_id'])
+    if not names_: raise SystemExit('not_with_it(): no change is named as not going with the disease')
+    return ['Papers also say of changes that nobody here is listed with that they did **not** go with the disease in a family: ' + ', '.join(f"{star(V[i]['protein_short'])} ({', '.join(link(s, papers[s]) for s in sorted(ss))})" for i, ss in sorted(names_.items(), key=lambda x: int(V[x[0]]['codon']))) + '.']
+
+
 def curation():
     V, S = {v['variant_id']: v for v in data('variants')}, {s['variant_id']: s for s in data('variant_summary')}
     people, fam = [p for p in data('individuals') if counted(p)], cells(data('families'), 'variant_id')
@@ -315,6 +377,7 @@ def curation():
                          ', '.join(new) or '—', ', '.join(x for x in (str(len(seg)) if seg else '', f'{against} against' if against else '') if x) or '—', rare(V[i]),
                          len({m['pmid'] for m in lab[i]}), *(predicted(V[i], p) for p in PROGRAMS), paper_class(by[i]), ', '.join(link(s, papers[s]) for s in sorted({p['source_id'] for p in by[i]}, key=lambda s: papers[s]))])
         out += table(['Change', 'People', 'Families', 'Carriers without signs', 'New in the family (de novo)', 'Goes with the disease (segregation)', 'In gnomAD', 'Laboratory studies', 'AlphaMissense', 'ESM1b', "The papers' own class, by person", 'Papers'], rows, ('People', 'Families', 'Carriers without signs', 'Laboratory studies')) + ['']
+    out += in_families(V, papers, people)
     caught, missed, harmless = judged(); start = caught[0]['codon']
     names = lambda vs: re.sub(r', ([^,]+)$', r' and \1', ', '.join(star(v['protein_short']) for v in vs))
     own = cells(missed, 'alphamissense_class')
@@ -384,7 +447,13 @@ def cohorts():
     twin = lambda c: ', '.join(link(x, papers[x]) for x in c['overlaps_with'].split('; ')) if c['overlaps_with'] != 'NR' else '—'
     out += ['', f'### Other groups ({len(more)})', '', 'Some hold patients who are also in a group above, so do not add these numbers up.', '']
     out += table(head[:-1] + ['Shares patients with', 'Paper'], [row(c)[:-1] + [twin(c), cite(c)] for c in more], ('Tested', 'With an NEFL change'))
-    whole = [g for g in data('group_results') if g['measure'] == 'people with CMT2E in the population']
+    G = data('group_results'); split = [g for g in G if g['measure'] == 'share with an NEFL change']; early, late = (next(g for g in G if g['measure'] == m) for m in ('people with onset by age 20', 'people with onset at age 41 or later'))
+    how_many = lambda g: int(re.match(r'That is (\d+) ', g['notes'])[1]); of = lambda g: percent({'n_nefl': how_many(g), 'n_tested': g['people']})
+    out += ['', '### By the age when the disease began, and by nerve speed', '', f"The paper from Taiwan, {link(split[0]['source_id'], papers[split[0]['source_id']])}, also splits its patients. An NEFL change was most common where the disease began by age 2 ({how_many(split[0])} of {split[0]['people']} people). "
+            f"By nerve speed it was most common in the fastest group, and none was found in the 53 people whose ulnar nerve ran at 15 m/s or less. In Japan, {early['value']} of the {early['people']} people with an NEFL change had fallen ill by age 20, and {late['value']} at 41 or later ({link(early['source_id'], papers[early['source_id']])}).", '']
+    out += table(['Patients with CMT in Taiwan', 'People', 'With an NEFL change', 'Share, with 95% range'], [[g['group'].removeprefix('all patients with CMT and '), g['people'], how_many(g), of(g)] for g in split], ('People', 'With an NEFL change'))
+    if any(of(g).split('%')[0] != g['value'] for g in split): raise SystemExit('cohorts(): a share worked out here is not the one the paper prints')
+    whole = [g for g in G if g['measure'] == 'people with CMT2E in the population']
     if whole:
         everyone, some = whole
         out += ['', '## How common the disease is in a whole population', '',
@@ -489,6 +558,37 @@ def walking_section(people, papers):
     return out + ['', 'Every row, with the words of the paper, is in [`data/walking.csv`](../data/walking.csv).']
 
 
+# In the order of the lists.
+KINDS_OF_PICTURE = ('photographs', 'video', 'MRI of leg muscles', 'brain MRI', 'X-ray and CT', 'nerve biopsy', 'muscle biopsy', 'nerve test curves')
+
+
+def shown_in(picture, people):
+    """The rows of the people in a picture. Where the paper names only the family, everyone here from it."""
+    if picture['record_ids'] != 'NR': return [people[i] for i in picture['record_ids'].split('; ')]
+    return [p for p in people.values() if p['family_key'] == picture['family_key'] != 'NR']
+
+
+def figures(pictures):
+    """How many figures and how many videos a list of pictures holds. "Figures S4 to S6" are three figures."""
+    films = sum(p['kind'] == 'video' for p in pictures); ends = [[int(re.sub(r'\D', '', x)) for x in p['picture'].split(' to ')] for p in pictures if ' to ' in p['picture']]
+    return len(pictures) - films + sum(last - first for first, last in ends), films
+
+
+def pictures_section(people, papers):
+    """Where the papers show people, their scans, nerve tests and tissue."""
+    P, V, S = sorted(data('pictures'), key=lambda p: KINDS_OF_PICTURE.index(p['kind'])), {v['variant_id']: v for v in data('variants')}, {s['source_id']: s for s in data('sources')}
+    still, films = figures(P); whole = {i for p in P for i in p['record_ids'].split('; ')} - {'NR'}
+    def who(p):
+        names = ', '.join(f"[{q['record_id']}]({PAGE}#/person/{q['record_id']})" for q in shown_in(p, people))
+        return names if p['record_ids'] != 'NR' else f'The paper does not say who of these is shown: {names}' if names else 'A group'
+    out = ['## Pictures and videos', '', f'{still} figures and {word(films)} video{"s" if films > 1 else ""} in {len({p["source_id"] for p in P})} papers show people with NEFL changes, their scans, nerve tests or tissue. At least {len(whole)} of the people here are in them. Each link opens the paper at the picture; none is copied here.', '',
+           'The pictures in all the papers used here were looked through for this list. [Family trees](TREES.md) have their own page, and the numbers in charts are with the group results below.', '']
+    out += table(['Kind', 'Change', 'What can be seen', 'People', 'Where', 'Licence of the paper'], [[p['kind'][0].upper() + p['kind'][1:], ', '.join(dict.fromkeys(star(V[i]['protein_short']) for i in p['variant_ids'].split('; '))) if p['variant_ids'] != 'NR' else '—', p['shows'], who(p),
+                 f"[{p['picture']}]({p['picture_link']}), {papers[p['source_id']]}", S[p['source_id']]['license']] for p in P])
+    return out + ['', 'Pictures in the papers without a Creative Commons licence may not be used again without permission. A licence covers the picture and not the wishes of the person in it, so take care with the photographs and the video.'
+                  '  Quotes and notes are in [`data/pictures.csv`](../data/pictures.csv).']
+
+
 def outcomes():
     people = people_here(); ids = {p['record_id']: p for p in people}
     scores, nerves, groups, blood = data('scores'), data('electrophysiology'), data('group_results'), data('blood_tests')
@@ -559,28 +659,40 @@ def outcomes():
     out += table(['Person', 'Change', 'Measured', 'Results'], rows)
     out += ['', 'The average of fat grades is worked out here. The single grades are in [`data/imaging.csv`](../data/imaging.csv).', '', '## Neurofilament light in the blood', '',
             'Neurofilament light is the usual blood marker of nerve damage, and it is the protein that NEFL makes. Whether it rises in CMT2E therefore matters for any trial. **Two reports were found, and they do not agree.**', '']
-    nfl = [g for g in groups if g['measure'] == 'blood neurofilament light']; one = [b for b in blood if b['test'] == 'neurofilament light']
+    nfl, single = ([g for g in groups if g['measure'] == 'blood neurofilament light' and (g['statistic'] == 'each value') == alone] for alone in (False, True)); one = [b for b in blood if b['test'] == 'neurofilament light']
     score = lambda b: m[1].removeprefix('= ') if (m := re.search(r'Z-Score ([=>] [\d.]+)\)', b['quote'].split(' ; ')[1 + one.index(b)])) else 'not printed'
-    out += table(['Paper', 'People', 'NEFL change', 'Result', 'Raised?'], [[link(g['source_id'], papers[g['source_id']]), g['people'], 'not named', f"median {g['value']} {g['unit']} ({g['low']} to {g['high']}) in plasma; 25 healthy people had 7.54 (4.52 to 15.8)", 'no (P = .939)'] for g in nfl] +
+    out += table(['Paper', 'People', 'NEFL change', 'Result', 'Raised?'], [[link(g['source_id'], papers[g['source_id']]), g['people'], 'not named', f"median {g['value']} {g['unit']} ({g['low']} to {g['high']}) in plasma. One by one, from the chart: {', '.join(single[0]['value'].split('; '))}. 25 healthy people had a median of 7.54 (4.52 to 15.8)", 'no (P = .939)'] for g in nfl] +
                  [[link(one[0]['source_id'], papers[one[0]['source_id']]), len(one), ', '.join(dict.fromkeys(star(ids[b['record_id']]['protein_change']) for b in one)), '; '.join(f"{b['value']} {b['unit']} at age {ids[b['record_id']]['age_at_exam_years']} (Z-score {score(b)})" for b in one) + ' in serum', 'yes, for their age, the paper says']], ('People',))
     out += ['', f'Neither can stand for everyone with NEFL disease. The first does not say which changes its nine people carry. The three people in the second are from {word(len({ids[b["record_id"]]["family_key"] for b in one}))} families with one change, L97I, which ClinVar calls uncertain. '
             'The two also used different tests, one on plasma and one on serum, so their numbers cannot be compared. The authors of the first give two possible reasons for the low values: less of the protein in the nerve fibres, or a changed protein that the antibodies in the test no longer recognise.', '',
             'Other blood tests of single people are in [`data/blood_tests.csv`](../data/blood_tests.csv): ' + ', '.join(f'{t} ({len({b["record_id"] for b in bs})})' for t, bs in cells([b for b in blood if b['test'] != 'neurofilament light'], 'test').items()) + '.', '',
             '## Biopsies', '']
     out += table(['Person', 'Change', 'Tissue', 'Age', 'What was seen', 'Paper'], [[f"[{b['record_id']}]({PAGE}#/person/{b['record_id']})", star(ids[b['record_id']]['protein_change']), (b['site'] + ' ' if b['site'] != 'NR' else '') + b['tissue'], dash(b['age_at_biopsy_years']), b['findings'], link(b['source_id'], papers[b['source_id']])] for b in data('biopsies')])
-    out += ['', '## Results given only for a group', '', 'These papers report NEFL as a group, so the people cannot be told apart. A few of them may also be here one by one.', '']
-    def shown(g):
-        if g['statistic'] == 'count': return f"{g['measure']} {g['value']} of {g['people']}"
-        if g['statistic'] == 'in words': return f"{g['measure']}: {g['value']}"
-        spread = '' if g['spread'] == 'NR' or g['spread_kind'] == 'first and third quartile' else f" (95% interval {g['spread']})" if g['spread_kind'].startswith('95%') else f" ± {g['spread']}"
+    out += [''] + pictures_section(ids, papers) + ['', '## Results given only for a group', '', 'These papers report NEFL as a group, so the people cannot be told apart. A few of them may also be here one by one.', '']
+    def value(g):
+        if g['statistic'] == 'count': return f"{g['value']} of {g['people']}" if g['people'] != 'NR' else g['value']
+        if g['statistic'] == 'in words': return g['value']
+        if g['statistic'] == 'each value': return g['value'].replace('; ', ', ')
+        spread = '' if g['spread'] == 'NR' else f" (95% interval {g['spread']})" if g['spread_kind'].startswith('95%') else f" ({g['spread_kind']} {g['spread'].replace('/', ' and ')})" if 'quartile' in g['spread_kind'] else f" ± {g['spread']}" + (' (standard error)' if g['spread_kind'] == 'SEM' else '')
         reach = f"{g['low']} to {g['high']}" if g['low'] != 'NR' else ''
-        number_ = f"{g['value']}{spread}" + (f' ({reach})' if reach else '') if g['value'] != 'NR' else reach
-        return f"{g['measure']} {number_}" + ('' if g['unit'] in ('NR', 'people', 'biopsies') else ' ' + g['unit']) + (f" ({g['statistic']})" if g['statistic'] == 'median' else '')
+        return (f"{g['value']}{spread}" + (f' ({reach})' if reach else '') if g['value'] != 'NR' else reach).replace('-', '−')
+    unit = lambda g: '' if g['unit'] in ('NR', 'people', 'biopsies') or g['statistic'] == 'each value' and g['unit'] == 'points' else g['unit'] if g['unit'].startswith('%') else ' ' + g['unit']
+    series = (r'(?P<what>hearing threshold.*, (?:left|right) ear), (?P<which>.+)', r'(?P<what>people with .+ present), (?P<which>(?:left|right) ear)', r'(?P<what>part of the) (?P<which>\w+) (?P<rest>cerebellar peduncle with .+)', r'(?P<what>ataxia score \(SARA\) against the part of the) (?P<which>\w+) (?P<rest>cerebellar peduncle .+)')
+    def shown(gs):
+        """The results of one group. Those that differ only in the tone, the ear or the place in the brain stand together."""
+        lines = {}
+        for g in gs:
+            m = next((m for s in series if (m := re.fullmatch(s, g['measure']))), None); ends = unit(g) + {'median': ' (median)', 'each value': ' (each person)'}.get(g['statistic'], '')
+            what = ' '.join(x for x in (m['what'], m.groupdict().get('rest')) if x) if m else g['measure']
+            lines.setdefault((what, ends), []).append((m['which'] + ' ' if m else '') + value(g))
+        return '; '.join([f"{what}: {', '.join(values)}{ends}" for (what, ends), values in lines.items()] + ['the paper does not say what its ± stands for'] * any('not explained' in g['spread_kind'] for g in gs))
     whole = collections.defaultdict(list)
-    for g in groups: whole[g['source_id'], g['group'], g['variants']].append(g)
-    out += table(['Group', 'People', 'Results', 'Paper'], [[name + (f' ({star(changes)})' if changes != 'NR' else ''), dash(max((g['people'] for g in gs), key=lambda n: number(n) or 0)), '; '.join(shown(g) for g in gs),
-                 link(source, papers.get(source, source)) + (' (abstract)' if gs[0]['read_from'] != 'full text' else '')] for (source, name, changes), gs in whole.items()], ('People',))
-    out += ['', 'A number after ± is the spread that the paper gives, and numbers in brackets are the lowest and highest. Values are means unless they say median. Wang 2020 and Rossor 2022 each report nine people from the same clinic with the same average age, so they are probably the same nine.']
+    for g in groups:
+        if g['statistic'] != 'share of people' or g['variants'] != 'NR': whole[g['source_id'], g['group'], g['variants']].append(g)
+    named = lambda words: re.sub(r'(PMC\d+|\b\d{8}\b)(?:-G\d+(?: to G\d+)?)?', lambda m: link(m[1], papers[m[1]]), words) if words != 'NR' else '—'
+    seen_in = lambda gs: '' if not (places := [x for x in dict.fromkeys(g['read_from'] for g in gs) if x != 'full text']) else f" ({', '.join(places).replace(' only', '')})"
+    out += table(['Group', 'People', 'Results', 'Paper', 'Holds people who are also in'], [[name + (f' ({star(changes)})' if changes != 'NR' else ''), f'{n:,.0f}' if (n := max(number(g['people']) or 0 for g in gs)) else '—', shown(gs), link(source, papers.get(source, source)) + seen_in(gs), named(gs[0]['overlaps_with'])] for (source, name, changes), gs in whole.items()], ('People',))
+    out += ['', 'A number after ± is the standard deviation, unless the table says otherwise. A standard error is much smaller than a standard deviation, so do not compare the two. Numbers in brackets are the lowest and highest. Averages are means unless they say median. Where a figure is named beside the paper, the numbers were read from that figure.', '', '**Do not add up groups that share people.** The last column names them.']
     out += ['', 'Quotes and notes are in [`data/group_results.csv`](../data/group_results.csv).', '', '## What each measure covers', '',
             f'- **Nerve tests**: {len(nerves):,} results from {len({e["record_id"] for e in nerves})} people, each with nerve, side, place and age where given: [`data/electrophysiology.csv`](../data/electrophysiology.csv).',
             f'- **MRI**: {len(data("imaging")):,} readings from {len({m["record_id"] for m in data("imaging")})} people in one Korean paper: fat in {len({m["structure"] for m in data("imaging") if "grade" in m["unit"]})} muscles of the thigh and calf, and the size of the sciatic nerve or its branches.' if any(m['measure'] == 'cross-sectional area' for m in data('imaging')) else '',
@@ -626,6 +738,88 @@ def models():
     return out
 
 
+# ---------------------------------------------------------------- TREES
+def tested_without_it(people):
+    """The people of a tree who were tested and do not carry the change: the parents of someone in whom it is new, those who married in, and the other relatives."""
+    by, clear = {p['person']: p for p in people}, lambda p: p['carries_change'] == 'no'
+    new = {q for p in people if p['carries_change'] == 'yes' and len(parents(p)) == 2 and all(clear(by[q]) for q in parents(p)) for q in parents(p)}
+    rest = [p for p in people if clear(p) and p['person'] not in new]
+    wed = [p for p in rest if p['relation_to_index'].split()[-1] in ('husband', 'wife', 'partner')]
+    return [by[q] for q in new], wed, [p for p in rest if p not in wed]
+
+
+def about_people(people):
+    """What a tree has to say about single people, each note once, with their numbers in the drawing."""
+    return [[', '.join(p['person'] for p in ps), note] for note, ps in cells([p for p in people if p['notes'] != 'NR'], 'notes').items()]
+
+
+def without_signs(T, N, homes):
+    """What the trees and the other families say about people without signs who carry the change, or must or may do so, and the affected people who do not."""
+    V, by = {v['variant_id']: v['protein_short'] for v in data('variants')}, cells(people_here(), 'family_key'); papers = {s['source_id']: f"{s['first_author']} {s['year']}" for s in data('sources')}
+    lines, name = [], lambda key: f"{star(N[key][1])}, [{N[key][0]}]({T[key][0]['figure_link']})"
+    for key, people in T.items():
+        words = []
+        if any(p['must_carry'] == 'one of the two parents' for p in people):
+            pairs = [p for p in people if p['must_carry'] == 'one of the two parents']; drawn = 'both are drawn without signs' if all(p['affected'] == 'no' for p in pairs) else 'one is drawn as affected' if any(p['affected'] == 'yes' for p in pairs) else 'the paper does not say whether they were ill'
+            words.append(f"one of the parents {pairs[0]['person']} and {pairs[1]['person']} must carry it, in all cells or in some, because more than one of their children does. No result is printed for them, and {drawn}")
+        if sure := [p for p in people if p['must_carry'] == 'yes']:
+            words.append(f"{' and '.join(re.sub(r', ([^,]+)$', r' and \1', ', '.join(p['person'] for p in ps)) + ' must carry it, and ' + {'yes': 'is affected' if len(ps) == 1 else 'are affected', 'no': 'has no signs' if len(ps) == 1 else 'have no signs', 'unknown': 'the paper does not say whether ' + ('this person was' if len(ps) == 1 else 'they were') + ' ill'}[ill_] for ill_, ps in cells(sure, 'affected').items())}")
+        if unsure := [p for p in people if p['carries_change'] == 'yes' and p['affected'] not in ('yes', 'no')]: words.append(f"{unsure[0]['person']} carries it, and the paper says that it is not known whether this person is ill")
+        if open_ := [p['person'] for p in people if p['tested'] == 'yes' and p['carries_change'] == 'NR']:
+            if people[0]['source_id'] != 'PMC3242783': raise SystemExit('without_signs(): the words about a tested person without a printed result are for one paper only')
+            words.append(f"{' and '.join(open_)} were tested, and no result is printed for them. One sentence of the paper can be read as saying that they carry it")
+        if homes[key]['segregation'] == 'unclear': words.append('the paper itself calls it unclear whether the change goes with the disease here')
+        if words: lines.append(f"- {name(key)}: {'; '.join(words)}.")
+    for key, f in homes.items():
+        if key in T or f['unaffected_carriers'] == '0' and f['affected_relatives_without_it'] in ('0', 'NR'): continue
+        n = int(f['unaffected_carriers']); two_ = any(p['zygosity'] == 'homozygous' for p in by[key])
+        lines.append(f"- {star(V[f['variant_id']])}, a family without a printed tree in {link(f['source_id'], papers[f['source_id']])}: " + (f"{many(n, 'relative')} without signs {'carries' if n == 1 else 'carry'} it" + (' in one copy, and the affected people have it in both' if two_ else '') if n else f"{many(int(f['affected_relatives_without_it']), 'affected relative')} was tested and does not carry it") + '.')
+    return lines
+
+
+def family_trees():
+    T, N = trees(), names(); everyone = [p for people in T.values() for p in people]
+    total = lambda ps: sum(int(p['people']) for p in ps)
+    split = {key: tested_without_it(people) for key, people in T.items()}; new, wed, kin = ([p for s in split.values() for p in s[k]] for k in range(3))
+    ill, well = ([p for p in everyone if p['affected'] == k] for k in ('yes', 'no')); unsure = [p for p in everyone if p['affected'] in ('suspected', 'unknown')]
+    carry = lambda ps: total(p for p in ps if p['carries_change'] == 'yes')
+    if any(p['carries_change'] == 'no' for p in ill): raise SystemExit('family_trees(): someone affected does not carry the change, and the text says otherwise')
+    two = [key for key, people in T.items() if any(p['copies_of_change'] == '2' for p in people)]; carriers = [(key, p) for key, people in T.items() for p in people if p['affected'] == 'no' and p['carries_change'] == 'yes']
+    if [key for key, _ in carriers] != two * 2: raise SystemExit('family_trees(): the people without signs who carry the change are no longer the two parents of the recessive family')
+    row = lambda name, ps: [name, carry(ps), total(p for p in ps if p['carries_change'] == 'no'), total(p for p in ps if p['tested'] == 'yes' and p['carries_change'] == 'NR'), total(p for p in ps if p['tested'] == 'no'), total(p for p in ps if p['tested'] == 'NR'), total(ps)]
+    others = [p for p in well if p not in new]; homes = {f['family_key']: f for f in data('families')}
+    related_, dominant_ = (sum(int(homes[key]['affected_relatives_with_it']) for key in keys) for keys in (T, [key for key in T if key not in two]))
+    if related_ != carry(ill) - sum(any(p['affected'] == 'yes' and p['carries_change'] == 'yes' for p in people) for people in T.values()): raise SystemExit('family_trees(): families.csv and the trees do not have the same number of affected relatives')
+    silent = without_signs(T, N, homes); unread, = (s for s in data('sources') if s['supplement'].startswith('not read') and 'family trees' in s['supplement'])
+    out = ['# Family trees', '', f'{len(T)} family trees with an NEFL change are printed in {len({p["source_id"] for p in everyone})} of the papers here. They show {total(everyone)} people, and {total(ill)} of them are affected. All are drawn again here in one style, from [`data/family_trees.csv`](../data/family_trees.csv). '
+           'Nothing is copied from the pictures in the papers, and the name of each tree leads to the original.', '',
+           f'There are more. {link(unread["source_id"], unread["first_author"] + " " + unread["year"])} has family trees in a supplementary file that the open copy lacks, and the papers that could not be used here print others.', '', WARNING, '', '## Who carries the change', '',
+           f'**All {related_} affected relatives with a known result carry the change.** {dominant_} of them are in families where one changed copy is enough, and {related_ - dominant_} in the one family where two are needed. '
+           f'Another {carry(ill) - related_} affected people with a known result are the first person of their family. They were found because they carry the change, so they do not show that it goes with the disease.', '']
+    out += table(['People in the trees', 'Carry the change', 'Tested, do not carry it', 'Tested, result not printed', 'Not tested', 'Paper does not say', 'All'],
+                 [row('Affected', ill), row('Not affected: both parents of someone in whom the change is new *', new), row('Not affected: everyone else', others), row('Suspected of being affected, or not known', unsure)], ('All', 'Carry the change', 'Tested, do not carry it', 'Tested, result not printed', 'Not tested', 'Paper does not say'))
+    out += ['', f'\\* The papers call the change of these {word(sum(bool(s[0]) for s in split.values()))} people new (de novo), and print no result for the parents. So the {total(new)} parents are taken as tested and without it.', '',
+            f'The {total(kin) + total(wed)} others who were tested and do not carry it are {total(kin)} blood relatives and {total(wed)} people who married into the family. The {len(carriers)} people without signs who carry it are the parents in the one recessive family ({star(N[two[0]][1])}). They have one changed copy each, and their affected children have two.', '',
+            '**Not every family fits that picture.** The numbers are those in the drawings below.', '', *silent, '',
+            'Papers seldom test the relatives who are well, and they print the trees of families in which the change goes with the disease. So these trees cannot show how often a carrier stays well.', '', '## The families', '']
+    out += table(['Change', 'Family tree', 'People', 'Affected', 'Affected and known to carry it', 'Blood relatives without signs, tested, do not carry it', 'New in the family (de novo)'],
+                 [[f"[{star(N[key][1])}]({PAGE}#/change/{quote(N[key][1])})", f"[{N[key][0]}]({people[0]['figure_link']})", *counts(people), carry(p for p in people if p['affected'] == 'yes'), total(split[key][2]), f"yes ({homes[key]['de_novo_basis']})" if homes[key]['de_novo'] == 'yes' else '—'] for key, people in T.items()],
+                 ('People', 'Affected', 'Affected and known to carry it', 'Blood relatives without signs, tested, do not carry it'))
+    out += ['', 'To weigh a change by how it runs in families, use the table [How each change runs in families](CURATION.md#how-each-change-runs-in-families). It counts the affected relatives without the first person, and names the families that are related to each other.', '', '## How to read the drawings', '',
+            '- A square is a man, a circle a woman, and a diamond someone whose sex the picture does not show.', '- Filled means affected, and empty means not affected. What a half filled symbol means stands under its tree. A question mark means that it is not known, or only suspected.',
+            '- A line through a symbol means that the person has died. A number inside is how many people it stands for. The arrow points at the person through whom the family was found. A double line joins relatives who had children together.',
+            '- Under a symbol, +/− means one changed copy of the gene, +/+ two, and −/− none. A + alone means that the paper does not say how many. In brackets, the result comes from the words of the paper and not from its picture. “Tested” means that the paper does not print the result.',
+            '- The small number beside a symbol is the number of the person in the table. The blue number under it is the last part of the record of someone who is described here: 26 in a tree of PMC8830812 is PMC8830812-26.', '',
+            f'For programs that read pedigrees, all trees are in one [PED file]({PAGE}genome/nefl-family-trees.ped).', '', '## The trees', '']
+    for change_, keys in cells([{'change': N[key][1], 'key': key} for key in T], 'change').items():
+        out += [f'### {star(change_)}', '']
+        for key in (k['key'] for k in keys):
+            people = T[key]
+            out += [f"[{N[key][0]}]({people[0]['figure_link']}): {about(people)}{REPO_ONLY}", '', f"![Family tree with {star(change_)} from {N[key][0]}](figures/tree-{key}.svg)", '']
+            if notes := about_people(people): out += [f'- {numbers(who)}: {note}{REPO_ONLY}' for who, note in notes] + ['']
+    return out + [MADE]
+
+
 # ---------------------------------------------------------------- LITERATURE
 def shelves():
     """The papers used here, by what they give: people one by one, people only as a group, or nobody with NEFL disease."""
@@ -648,8 +842,8 @@ def where(r):
 def literature():
     S, N = data('sources'), read('screening', 'not-included.csv')
     with_people, gives, nothing = shelves()
-    other = {t: {(r['source_id'] if 'source_id' in r else r['record_id'].rsplit('-', 1)[0]) for r in data(t)} for t in ('electrophysiology', 'scores', 'strength', 'imaging', 'biopsies', 'blood_tests', 'group_results', 'cohorts')}
-    words = {'electrophysiology': 'nerve tests', 'scores': 'scores', 'strength': 'muscle strength', 'imaging': 'MRI', 'biopsies': 'biopsies', 'blood_tests': 'blood tests', 'group_results': 'results for a group', 'cohorts': 'numbers tested'}
+    other = {t: {(r['source_id'] if 'source_id' in r else r['record_id'].rsplit('-', 1)[0]) for r in data(t)} for t in ('electrophysiology', 'scores', 'strength', 'imaging', 'biopsies', 'blood_tests', 'pictures', 'family_trees', 'group_results', 'cohorts')}
+    words = {'electrophysiology': 'nerve tests', 'scores': 'scores', 'strength': 'muscle strength', 'imaging': 'MRI', 'biopsies': 'biopsies', 'blood_tests': 'blood tests', 'pictures': 'pictures', 'family_trees': 'family trees', 'group_results': 'results for a group', 'cohorts': 'numbers tested'}
     title = lambda s: s['title'].replace('|', '/')
     out = ['# The papers', '', f'A reading list for NEFL disease in people: {len(S)} papers used here, and {len(N)} that belong here but could not be used. Laboratory studies are in [MODELS.md](MODELS.md).', '',
            f'The search behind it, and what it may have missed, is in [METHODS.md](../METHODS.md). What was decided about every paper looked at is in [`screening/`](../screening/).', '',
@@ -720,7 +914,7 @@ def gaps():
     return out + ['', MADE]
 
 
-PAGES = {'VARIANTS.md': variants, 'PHENOTYPES.md': phenotypes, 'CURATION.md': curation, 'COHORTS.md': cohorts, 'OUTCOMES.md': outcomes, 'MODELS.md': models, 'LITERATURE.md': literature, 'GAPS.md': gaps}
+PAGES = {'VARIANTS.md': variants, 'PHENOTYPES.md': phenotypes, 'CURATION.md': curation, 'COHORTS.md': cohorts, 'OUTCOMES.md': outcomes, 'MODELS.md': models, 'TREES.md': family_trees, 'LITERATURE.md': literature, 'GAPS.md': gaps}
 
 
 def build(): return {name: '\n'.join(page()).rstrip('\n') + '\n' for name, page in PAGES.items()}

@@ -6,9 +6,10 @@ This page is written by `tools/make_datapackage.py` from `tools/tables.py`. `dat
 
 | Table | One row is | Rows | How it was filled |
 |---|---|---|---|
-| [`data/analysis.csv`](#dataanalysiscsv) | one person, with values grouped so that papers can be compared. Start here for statistics | 173 | worked out by script |
-| [`data/individuals.csv`](#dataindividualscsv) | one person as one paper reports them | 173 | read from the papers |
+| [`data/analysis.csv`](#dataanalysiscsv) | one person, with values grouped so that papers can be compared. Start here for statistics | 183 | worked out by script |
+| [`data/individuals.csv`](#dataindividualscsv) | one person as one paper reports them | 183 | read from the papers |
 | [`data/families.csv`](#datafamiliescsv) | one family. A person whose relatives are not described is a family of one | 113 | read from the papers |
+| [`data/family_trees.csv`](#datafamily_treescsv) | one symbol in a family tree that a paper prints. It stands for one person, or for several where people says so | 201 | read from the papers |
 | [`data/phenotypes.csv`](#dataphenotypescsv) | one sign or symptom of one person, as a term of the Human Phenotype Ontology (HPO) | 1,721 | worked out by script |
 | [`data/strength.csv`](#datastrengthcsv) | the strength of one muscle group of one person, on one side where the paper gives sides | 225 | read from the papers |
 | [`data/walking.csv`](#datawalkingcsv) | one fact about how one person walks | 131 | read from the papers |
@@ -16,28 +17,29 @@ This page is written by `tools/make_datapackage.py` from `tools/tables.py`. `dat
 | [`data/scores.csv`](#datascorescsv) | one severity score of one person | 124 | read from the papers |
 | [`data/imaging.csv`](#dataimagingcsv) | one MRI result: the fat in one muscle, or the area of the sciatic nerve, at one level on one side. A script copied all of them from the supplement of PMC8830812 | 1,110 | read from the papers |
 | [`data/biopsies.csv`](#databiopsiescsv) | one biopsy of one person | 11 | read from the papers |
+| [`data/pictures.csv`](#datapicturescsv) | one figure or video in a paper that shows people with NEFL changes, their scans, nerve tests or tissue. Only its place is given: the picture itself stays in the paper | 23 | read from the papers |
 | [`data/blood_tests.csv`](#datablood_testscsv) | one blood test of one person | 27 | read from the papers |
-| [`data/group_results.csv`](#datagroup_resultscsv) | one result that a paper gives only for a group of people, not for each of them | 54 | read from the papers |
-| [`data/variants.csv`](#datavariantscsv) | one NEFL change, on transcript NM_006158.5 and protein NP_006149.2. Every change that a person here carries, that a paper found here names, or that ClinVar lists as disease-causing | 117 | looked up |
-| [`data/variant_summary.csv`](#datavariant_summarycsv) | one NEFL change, with what every other table holds on it | 117 | worked out by script |
-| [`data/variant_literature.csv`](#datavariant_literaturecsv) | one NEFL change in one publication | 285 | worked out by script |
+| [`data/group_results.csv`](#datagroup_resultscsv) | one result that a paper gives only for a group of people, not for each of them | 114 | read from the papers |
+| [`data/variants.csv`](#datavariantscsv) | one NEFL change, on transcript NM_006158.5 and protein NP_006149.2. Every change that a person here carries, that a paper found here names, or that ClinVar lists as disease-causing. Changes that leave the protein as it is are not listed | 122 | looked up |
+| [`data/variant_summary.csv`](#datavariant_summarycsv) | one NEFL change, with what every other table holds on it | 122 | worked out by script |
+| [`data/variant_literature.csv`](#datavariant_literaturecsv) | one NEFL change in one publication | 292 | worked out by script |
 | [`data/published_counts.csv`](#datapublished_countscsv) | one NEFL change, as counted by Horga and colleagues in 2017 in everything published up to July 2016 | 30 | read from the papers |
 | [`data/models_and_therapies.csv`](#datamodels_and_therapiescsv) | one laboratory study of one NEFL change | 78 | read from the papers |
 | [`data/cohorts.csv`](#datacohortscsv) | one group of people who were tested, and how many of them had an NEFL change | 79 | read from the papers |
 | [`data/sources.csv`](#datasourcescsv) | one paper that was used, and how much of it was read | 90 | read from the papers |
 | [`data/duplicates.csv`](#dataduplicatescsv) | one comparison: are these rows the same person | 18 | read from the papers |
-| [`data/quote_places.csv`](#dataquote_placescsv) | one quote, with the place in the paper where it stands and a link that opens the paper there | 690 | worked out by script |
+| [`data/quote_places.csv`](#dataquote_placescsv) | one quote, with the place in the paper where it stands and a link that opens the paper there | 736 | worked out by script |
 | [`screening/not-included.csv`](#screeningnot-includedcsv) | one paper about people with NEFL changes that could not be used, and why | 59 | read from the papers |
 | [`screening/second-search.csv`](#screeningsecond-searchcsv) | one paper that the second search turned up, and what became of it | 54 | a record of the work |
-| [`screening/variant_mentions.csv`](#screeningvariant_mentionscsv) | one NEFL change that one paper reports or lists, where its people have no rows here | 89 | read from the papers |
+| [`screening/variant_mentions.csv`](#screeningvariant_mentionscsv) | one NEFL change that one paper reports or lists, where its people have no rows here | 96 | read from the papers |
 | [`screening/screened.csv`](#screeningscreenedcsv) | one paper of the first search, with the decision on its title and abstract | 621 | a record of the work |
 | [`screening/second-screen.csv`](#screeningsecond-screencsv) | one of the 62 papers of the first search that were screened a second time, without sight of the first decision | 62 | a record of the work |
-| [`accuracy/third-reading.csv`](#accuracythird-readingcsv) | one kind of difference that the third reading found, and what was done | 18 | a record of the work |
+| [`accuracy/third-reading.csv`](#accuracythird-readingcsv) | one kind of difference that the third reading found, or the second reading of the pictures, and what was done | 19 | a record of the work |
 | [`accuracy/adjudication-log.csv`](#accuracyadjudication-logcsv) | one difference between the first two readings, and how it was settled | 745 | a record of the work |
 
 ## `data/analysis.csv`
 
-One row is one person, with values grouped so that papers can be compared. Start here for statistics. Worked out by script. 173 rows.
+One row is one person, with values grouped so that papers can be compared. Start here for statistics. Worked out by script. 183 rows.
 
 | Column | Holds | Meaning |
 |---|---|---|
@@ -47,14 +49,15 @@ One row is one person, with values grouped so that papers can be compared. Start
 | `family_key` | words | The family. Links to families.csv. People of one family share genes, so count families where that matters |
 | `count_this_person` | words | no for a row that repeats a person who already has a row. Keep only yes to count people once |
 | `possible_repeat` | words | yes where the person may also appear in another row, and the papers do not settle it |
-| `affected` | words | no for carriers whom the paper calls asymptomatic or healthy |
+| `affected` | words | yes, no for carriers whom the paper calls asymptomatic or healthy, or NR for a carrier whose health it does not know |
+| `only_in_family_tree` | words | yes for someone whom only a drawing of the family shows. Then affected comes from the filled symbol, and nothing else is known: no age, no signs and no tests. Leave these people out where that matters |
 | `variant_id` | words | The NEFL change. Links to variants.csv |
 | `protein_change` | words | Short name of the protein change |
 | `dna_change` | words | DNA change on NM_006158.5 |
 | `consequence` | words | missense, nonsense (a stop), frameshift, in-frame deletion or splice site |
 | `protein_region` | words | head (1 to 92), rod (93 to 396) or tail (397 to 543) |
 | `clinvar_class` | words | ClinVar's class for the change, read on 2026-12-23. NR for one change that could not be looked up, because the paper prints a DNA change that is not possible |
-| `zygosity` | words | heterozygous, homozygous or NR. Filled only where the paper says so |
+| `zygosity` | words | heterozygous, homozygous or NR. Filled only where the paper says so, in words or in a family tree |
 | `second_variant_id` | words | A second NEFL change in the same person |
 | `other_genetic_findings` | words | Reported changes in other genes that the paper treats as relevant for this person |
 | `inheritance_group` | words | dominant, recessive, de novo, isolated case and so on, as the paper says it of this person. tools/maps/analysis_groups.csv has the wording behind each group |
@@ -110,7 +113,7 @@ One row is one person, with values grouped so that papers can be compared. Start
 
 ## `data/individuals.csv`
 
-One row is one person as one paper reports them. Read from the papers. 173 rows.
+One row is one person as one paper reports them. Read from the papers. 183 rows.
 
 | Column | Holds | Meaning |
 |---|---|---|
@@ -119,17 +122,17 @@ One row is one person as one paper reports them. Read from the papers. 173 rows.
 | `family_key` | words | The family: the paper's ID plus F and a number. Links to families.csv |
 | `family_id` | words | The paper's own label for the family |
 | `individual_label` | words | The paper's own label for the person |
-| `proband` | words | Whether the person was the first of the family to be studied: yes, no or NR |
+| `proband` | words | Whether the person was the first of the family to be studied: yes, no or NR. Papers call that person the proband, the index patient or the index person, and all three words mean the same here |
 | `relationship` | words | Relationship to another person in the paper |
 | `consanguinity` | words | Whether the parents are related, as printed |
 | `variant_id` | words | The NEFL change. Links to variants.csv |
 | `second_variant_id` | words | A second NEFL change in the same person |
 | `other_genetic_findings` | words | Reported changes in other genes that the paper treats as relevant for this person |
-| `zygosity` | words | heterozygous, homozygous or NR. Filled only where the paper says so |
+| `zygosity` | words | heterozygous, homozygous or NR. Filled only where the paper says so, in words or in a family tree |
 | `inheritance_reported` | words | Inheritance, as stated for this person or family |
 | `variant_classification_reported` | words | The paper's own class for the change, as printed |
 | `classification_normalised` | words | That class in one of six words, from tools/maps/classification_map.csv |
-| `affected` | words | no for carriers whom the paper calls asymptomatic or healthy |
+| `affected` | words | yes, no for carriers whom the paper calls asymptomatic or healthy, or NR for a carrier whose health it does not know |
 | `sex` | words | male, female or NR |
 | `country` | words | Country, only where the paper gives it for this person or family |
 | `ancestry` | words | Ancestry, as printed |
@@ -147,6 +150,7 @@ One row is one person as one paper reports them. Read from the papers. 173 rows.
 | `deceased_age` | whole numbers | Age at death |
 | `notes` | words | Doubts, contradictions in the paper, and anything else needed to read the row |
 | `quote` | words | Words copied from the paper, so that the passage can be found. Cells of a table in the paper are joined with semicolons |
+| `read_from_tree` | words | Which columns of this row come from the family tree in the paper and from no words in it, or whole row where only the tree has the person. NR for everyone else |
 | `adjudication` | words | How each difference was settled. "Pass A" and "pass B" are the first two readings |
 | `verified` | words | Whether a person has checked the row against the paper |
 | `duplicate_of` | words | The row that counts for this person where it is another one, or a note that the person may be the same as someone else here. duplicates.csv has the evidence. NR means that nothing suggests a repeat |
@@ -164,16 +168,58 @@ One row is one family. A person whose relatives are not described is a family of
 | `family_label` | words | The paper's own label for the family |
 | `variant_id` | words | The NEFL change. Links to variants.csv |
 | `people` | whole numbers | How many of its members have a row in individuals.csv |
-| `affected_carriers` | whole numbers | Of those, how many are affected |
+| `affected_carriers` | whole numbers | Of those, how many are affected and not known to be without the change. One of them was never tested, as the notes of that family say |
 | `unaffected_carriers` | whole numbers | Of those, how many carry the change without signs |
-| `affected_carriers_in_paper` | whole numbers | How many affected carriers the paper counts, where it counts more than it describes |
-| `unaffected_relatives_without_variant` | whole numbers | How many healthy relatives were tested and do not carry the change, where the paper says so |
+| `carriers_health_unknown` | whole numbers | How many people carry the change, but the paper does not say whether they are ill |
+| `carriers_without_result` | words | Who in the family tree must carry the change although no result is printed, worked out from the lines of the tree, with the numbers of family_trees.csv. none where there is no such person, NR where there is no family tree |
+| `affected_relatives_with_it` | whole numbers | How many affected relatives carry the change, besides the person through whom the family was found. 0 where the paper describes none. NR where the paper says that the change goes with the disease and gives no number |
+| `meioses` | whole numbers | How many times the change was passed from parent to child between the affected people who are known to carry it, counted along the shortest way in the family tree. The first person is not counted. NR where the relations are not printed, and in families where an affected person has two changed copies |
+| `affected_relatives_without_it` | whole numbers | How many affected relatives were tested and do not carry the change. 0 where the paper or its family tree shows that there is none, NR where nothing is said |
+| `unaffected_relatives_without_variant` | whole numbers | How many blood relatives without signs were tested and do not carry the change, where the paper says so or its family tree shows it. Husbands and wives are not counted, nor are the parents of a person in whom the change is new |
 | `de_novo` | words | Whether the change is new in the family: yes (the paper says so), assumed, from a mosaic parent, or NR |
+| `de_novo_basis` | words | How the paper shows that the change is new: trio sequencing (parents and child read together), both parents tested, relatives tested (it does not say which), the paper only says so, or assumed by the authors |
+| `parents_confirmed` | words | Whether the paper says that tests confirmed the father and the mother as the parents: yes, no (the paper says that they were not confirmed, or classifies the change as if they were not), or NR |
 | `de_novo_quote` | words | The paper's words for that |
+| `de_novo_basis_quote` | words | The words that show how, where they are not the same |
 | `segregation` | words | Whether the change goes with the disease in the family: yes (the paper says so), affected relatives carry it, no, unclear, not tested, or NR |
 | `segregation_quote` | words | The paper's words for that |
 | `shared_ancestor` | words | Whether the families with this change in the paper have it from one shared ancestor: likely (the authors think so for most of these families), no (the DNA around the gene differs between them), or NR |
 | `shared_ancestor_quote` | words | The paper's words for that |
+| `family_tree` | words | The figure with the family tree, where the paper prints one. family_trees.csv has everyone in it |
+| `notes` | words | Doubts, contradictions in the paper, and anything else needed to read the row |
+
+## `data/family_trees.csv`
+
+One row is one symbol in a family tree that a paper prints. It stands for one person, or for several where people says so. Read from the papers. 201 rows.
+
+| Column | Holds | Meaning |
+|---|---|---|
+| `family_key` | words | The family. Links to families.csv |
+| `source_id` | words | The paper: its PubMed Central ID, or its PubMed ID where it has none. Links to sources.csv |
+| `figure` | words | The figure in the paper |
+| `figure_link` | words | The page where that picture can be seen |
+| `person` | whole numbers | A number given here: from the top row down, and from left to right. father, mother and twin_of use it |
+| `generation` | whole numbers | The row of the tree, counted from the top |
+| `place` | whole numbers | The place in that row, counted from the left |
+| `record_id` | words | The same person in individuals.csv. NR for someone who has no row there |
+| `printed_label` | words | What the paper prints at the symbol as a name or number |
+| `relation_to_index` | words | How the person is related to the index person, worked out from the lines of the tree |
+| `index_person` | words | Whether the family was found through this person: yes where the tree has an arrow or the text says so. NR throughout a tree where neither does |
+| `drawn_shape` | words | square, circle or diamond |
+| `drawn_fill` | words | empty, filled, half filled or question mark |
+| `drawn_as_deceased` | words | yes where the symbol is struck through |
+| `people` | whole numbers | How many people the symbol stands for |
+| `sex` | words | male, female or NR. From the shape, except for one person whom the paper lists as a woman and draws as a man |
+| `affected` | words | What the fill means in this paper: yes, no, suspected or unknown |
+| `father` | whole numbers | The number of the father in this tree. NR where he is not drawn |
+| `mother` | whole numbers | The number of the mother in this tree. NR where she is not drawn |
+| `twin_of` | whole numbers | The number of the twin in this tree |
+| `tested` | words | Whether the person was tested for the change: yes, no, or NR where the paper does not say |
+| `genotype_printed` | words | The result, as the tree prints it |
+| `carries_change` | words | yes, no, or NR where the paper gives no result |
+| `copies_of_change` | whole numbers | How many of the two copies of the gene have the change: 0, 1, 2, or NR where the paper does not say |
+| `result_known_from` | words | tree where the tree prints the result, text where only the words of the paper give it, de novo statement where the paper prints nothing for a parent and only calls the change of the child new, or NR |
+| `must_carry` | words | Whether someone without a printed result must carry the change, because a child and a parent or sibling do: yes, one of the two parents, or NR. A parent can also carry it in some cells only, and then a blood test may miss it |
 | `notes` | words | Doubts, contradictions in the paper, and anything else needed to read the row |
 
 ## `data/phenotypes.csv`
@@ -293,6 +339,24 @@ One row is one biopsy of one person. Read from the papers. 11 rows.
 | `quote` | words | Words copied from the paper, so that the passage can be found. Cells of a table in the paper are joined with semicolons |
 | `notes` | words | Doubts, contradictions in the paper, and anything else needed to read the row |
 
+## `data/pictures.csv`
+
+One row is one figure or video in a paper that shows people with NEFL changes, their scans, nerve tests or tissue. Only its place is given: the picture itself stays in the paper. Read from the papers. 23 rows.
+
+| Column | Holds | Meaning |
+|---|---|---|
+| `picture_id` | words | The picture: the paper's ID plus P and a number |
+| `source_id` | words | The paper: its PubMed Central ID, or its PubMed ID where it has none. Links to sources.csv |
+| `picture` | words | Its name in the paper |
+| `picture_link` | words | Opens the paper at the picture |
+| `kind` | words | photographs, video, MRI of leg muscles, brain MRI, X-ray and CT, nerve biopsy, muscle biopsy, or nerve test curves |
+| `shows` | words | What can be seen in it |
+| `record_ids` | words | The people in it, as numbered in individuals.csv. NR where the paper names only the family, or where the picture is of a group |
+| `family_key` | words | The family, where everyone in it is from one. Links to families.csv |
+| `variant_ids` | words | The NEFL changes that they carry, as in variants.csv. NR for a group whose changes the paper does not list |
+| `quote` | words | Words copied from the paper, so that the passage can be found. Cells of a table in the paper are joined with semicolons |
+| `notes` | words | Doubts, contradictions in the paper, and anything else needed to read the row |
+
 ## `data/blood_tests.csv`
 
 One row is one blood test of one person. Read from the papers. 27 rows.
@@ -312,22 +376,25 @@ One row is one blood test of one person. Read from the papers. 27 rows.
 
 ## `data/group_results.csv`
 
-One row is one result that a paper gives only for a group of people, not for each of them. Read from the papers. 54 rows.
+One row is one result that a paper gives only for a group of people, not for each of them. Read from the papers. 114 rows.
 
 | Column | Holds | Meaning |
 |---|---|---|
 | `result_id` | words | The result: the paper's ID plus G and a number |
 | `source_id` | words | The paper. Links to sources.csv, or to screening/not-included.csv where only the abstract was read |
-| `read_from` | words | full text, or abstract only where the paper could not be used |
+| `read_from` | words | full text; the figure or supplementary table that has the number, where no words in the paper give it; or abstract only, where the paper could not be used |
 | `group` | words | Who is in the group |
 | `variants` | words | The NEFL changes they carry, where the paper says |
-| `people` | whole numbers | How many people the result covers |
+| `people` | whole numbers | How many people the result covers. For a share or a count, the number it was taken from |
+| `people_are` | words | Who those are: with an NEFL change; all patients in the group, with or without an NEFL change; everyone examined, healthy or ill; or not people but nerve biopsies |
+| `people_with_change` | whole numbers | How many of them have an NEFL change |
 | `people_listed_here` | words | Whether the same people have their own rows in individuals.csv: yes, partly or no. Do not add the group to the people where it is not no |
+| `overlaps_with` | words | Other rows, papers or counts here that hold some or all of the same people. Never add those together |
 | `measure` | words | What was measured |
-| `statistic` | words | mean, median, count, range, difference, correlation, or in words |
+| `statistic` | words | mean, median, count, share of people, share of voxels (small cubes of a brain scan), proportion, range, difference, correlation, single value, each value (one for every person in the group), or in words |
 | `value` | words | The result |
 | `spread` | words | The number after the ± sign, or the one the paper calls a spread |
-| `spread_kind` | words | What that number is: a standard deviation (SD), a standard error (SEM), or not explained in the paper |
+| `spread_kind` | words | What that number is: a standard deviation (SD), a standard error (SEM), a 95% confidence interval, quartiles, or not explained in the paper |
 | `low` | numbers | Lowest value |
 | `high` | numbers | Highest value |
 | `unit` | words | Unit |
@@ -336,7 +403,7 @@ One row is one result that a paper gives only for a group of people, not for eac
 
 ## `data/variants.csv`
 
-One row is one NEFL change, on transcript NM_006158.5 and protein NP_006149.2. Every change that a person here carries, that a paper found here names, or that ClinVar lists as disease-causing. Looked up. 117 rows.
+One row is one NEFL change, on transcript NM_006158.5 and protein NP_006149.2. Every change that a person here carries, that a paper found here names, or that ClinVar lists as disease-causing. Changes that leave the protein as it is are not listed. Looked up. 122 rows.
 
 | Column | Holds | Meaning |
 |---|---|---|
@@ -373,7 +440,7 @@ One row is one NEFL change, on transcript NM_006158.5 and protein NP_006149.2. E
 
 ## `data/variant_summary.csv`
 
-One row is one NEFL change, with what every other table holds on it. Worked out by script. 117 rows.
+One row is one NEFL change, with what every other table holds on it. Worked out by script. 122 rows.
 
 | Column | Holds | Meaning |
 |---|---|---|
@@ -407,7 +474,7 @@ One row is one NEFL change, with what every other table holds on it. Worked out 
 
 ## `data/variant_literature.csv`
 
-One row is one NEFL change in one publication. Worked out by script. 285 rows.
+One row is one NEFL change in one publication. Worked out by script. 292 rows.
 
 | Column | Holds | Meaning |
 |---|---|---|
@@ -547,7 +614,7 @@ One row is one comparison: are these rows the same person. Read from the papers.
 
 ## `data/quote_places.csv`
 
-One row is one quote, with the place in the paper where it stands and a link that opens the paper there. Worked out by script. 690 rows.
+One row is one quote, with the place in the paper where it stands and a link that opens the paper there. Worked out by script. 736 rows.
 
 | Column | Holds | Meaning |
 |---|---|---|
@@ -596,7 +663,7 @@ One row is one paper that the second search turned up, and what became of it. A 
 
 ## `screening/variant_mentions.csv`
 
-One row is one NEFL change that one paper reports or lists, where its people have no rows here. Read from the papers. 89 rows.
+One row is one NEFL change that one paper reports or lists, where its people have no rows here. Read from the papers. 96 rows.
 
 | Column | Holds | Meaning |
 |---|---|---|
@@ -650,7 +717,7 @@ One row is one of the 62 papers of the first search that were screened a second 
 
 ## `accuracy/third-reading.csv`
 
-One row is one kind of difference that the third reading found, and what was done. A record of the work. 18 rows.
+One row is one kind of difference that the third reading found, or the second reading of the pictures, and what was done. A record of the work. 19 rows.
 
 | Column | Holds | Meaning |
 |---|---|---|

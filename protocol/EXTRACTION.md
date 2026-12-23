@@ -2,7 +2,7 @@
 
 These are the instructions that the AI readers were given for papers about people, word for word. Version 1.0 was used for the first papers and version 1.1 for all the
 others. The `SCHEMA.md` that they mention is [the one from version 0.12.0](https://github.com/jberon/cmt2e-evidence/blob/18bca765ea4ef5c4edca1b58724a32df11ae5e52/SCHEMA.md).
-Today's [SCHEMA.md](../SCHEMA.md) explains the finished tables. Version 1.2, at the end, says what has changed since. The instructions for the other tables are in
+Today's [SCHEMA.md](../SCHEMA.md) explains the finished tables. Versions 1.2 and 1.3, at the end, say what has changed since. The instructions for the other tables are in
 [OTHER_TABLES.md](OTHER_TABLES.md).
 
 ---
@@ -141,3 +141,20 @@ These were added while the readings were being settled and the new tables were b
    - `biopsies.csv`: one row per biopsy, with the findings in the paper's own terms and nothing added.
    - `blood_tests.csv`: one row per test, with the unit and the reference range as printed. `raised` is `yes` only where the paper says so.
    - `group_results.csv`: a result that the paper gives for a group and not for each person, with the kind of average and the kind of spread.
+
+---
+
+## v1.3: rules added for version 0.21.0
+
+These are about what a paper shows only in its pictures. The instructions for reading family trees and pictures are in [OTHER_TABLES.md](OTHER_TABLES.md).
+
+1. **A family tree counts as part of the paper.** Someone who is drawn in a tree with a result that shows the change is a person here, even if no words of the paper mention them. `read_from_tree` says
+   `whole row` for them. Everyone else in the tree is only in `family_trees.csv`.
+2. **A tree fills gaps in the rows of people who are described in words.** It can give the sex, the relation to the index person, and whether one or both copies are changed. `read_from_tree` names the
+   columns that come from it. Where the tree and the words differ, the row follows the words and the notes say so.
+3. **Being drawn as well is not a result.** `carries_change` is `no` only where the paper gives a test result or says so in words. Where it calls a change
+   new (de novo), both parents are taken as tested and without it, and `result_known_from` says `de novo statement`.
+4. **A chart counts as part of the paper** where it shows something about people with NEFL changes that no words give. `read_from` in `group_results.csv` names the figure.
+5. **Printed first, measured second.** A number that is printed in the chart is taken as printed. A number that has to be measured is given only as exactly as the chart allows, the notes say that it was
+   measured, and it must fit every value that the paper prints.
+6. **A picture of tissue, a scan or a person is not interpreted.** `pictures.csv` says where it is and what the paper says it shows.

@@ -4,7 +4,7 @@ The meanings are in tables.py, and the version and its date in CITATION.cff. Run
 datapackage.json holds the size and the fingerprint of each file.
 """
 import csv, hashlib, json, os, re, sys
-from common import ROOT, data, counted, save
+from common import ROOT, by_people, data, counted, save
 from tables import COMMON, TABLES
 
 PAGE, REPO = 'https://jberon.github.io/cmt2e-evidence/', 'https://github.com/jberon/cmt2e-evidence'
@@ -63,7 +63,7 @@ def package(tables):
         'profile': 'tabular-data-package', 'name': 'cmt2e-evidence', 'title': cited('title'),
         'description': f'{people} published people with a change in the gene NEFL (Charcot-Marie-Tooth disease type 2E, also reported as type 1F and as dominant intermediate G), from {papers} papers, '
                        'with the families, nerve results, strength, scores, scans and signs that the papers give for them, and what is published on each change. '
-                       'Read by AI at least twice, with the words behind each person. No person has checked it yet. Not a registry and not medical advice.',
+                       f'Read by AI at least twice, with the words behind each person. {by_people()["short"]} Not a registry and not medical advice.',
         'version': cited('version'), 'created': cited('date-released') + 'T00:00:00Z', 'homepage': PAGE, 'repository': REPO,
         'licenses': [{'name': 'CC-BY-4.0', 'title': 'Creative Commons Attribution 4.0 International', 'path': 'https://creativecommons.org/licenses/by/4.0/'}],
         'contributors': [{'title': 'Joshua Beron', 'role': 'author'}],

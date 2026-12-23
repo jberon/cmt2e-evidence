@@ -4,13 +4,15 @@ Run after make_summaries.py. The parts are in tools/page/: page.html (the frame)
 The pages in summaries/ are shown as they are, so the web page and GitHub never say different things.
 """
 import base64, collections, functools, hashlib, html, json, os, re
-from common import QUOTES, ROOT, coding, counted, data, number, place, read, url
+from common import JULIA, QUOTES, ROOT, SEARCHED_ON, by_people, coding, counted, data, number, place, read, url
+from make_questions import asked
 from make_figures import FIGURES, NARROW, STYLE, cells
-from make_summaries import CLINVAR_READ, NERVES, PAGE, PAGES, PROGRAMS, PUBMED, REPO_ONLY, SIGNS, WALK_HEADS, WARNING, clinvar, judged, nerve_profile, people_here, predicted, rare, review, severity, walk_words
+from make_summaries import CLINVAR_READ, KINDS_OF_PICTURE, NERVES, PAGE, PAGES, PROGRAMS, PUBMED, REPO_ONLY, SIGNS, WALK_HEADS, WARNING, about_people, clinvar, judged, nerve_profile, people_here, predicted, rare, review, severity, shown_in, walk_words
+from make_trees import FIGURES as TREES, names as tree_names, parents, person, trees
 
 REPO = 'https://github.com/jberon/cmt2e-evidence'
 ROUTES = {'VARIANTS.md': ('changes', 'Every change'), 'PHENOTYPES.md': ('phenotypes', 'What each change looks like'), 'OUTCOMES.md': ('measures', 'What has been measured'), 'COHORTS.md': ('groups', 'Where people were tested'),
-          'MODELS.md': ('models', 'Laboratory studies'), 'CURATION.md': ('curators', 'Changes ClinVar leaves open'), 'LITERATURE.md': ('papers', 'The papers'), 'GAPS.md': ('gaps', 'What is still missing')}
+          'TREES.md': ('trees', 'Family trees'), 'MODELS.md': ('models', 'Laboratory studies'), 'CURATION.md': ('curators', 'Changes ClinVar leaves open'), 'LITERATURE.md': ('papers', 'The papers'), 'GAPS.md': ('gaps', 'What is still missing')}
 THREE = dict(zip('ARNDCQEGHILKMFPSTWYV', 'Ala Arg Asn Asp Cys Gln Glu Gly His Ile Leu Lys Met Phe Pro Ser Thr Trp Tyr Val'.split()))
 
 
@@ -117,7 +119,7 @@ def changes():
 # ---------------------------------------------------------------- everything else the page needs
 def people():
     more, out = {p['record_id']: p for p in data('individuals')}, []
-    has = {t: {r['record_id'] for r in data(t)} for t in ('electrophysiology', 'scores', 'walking', 'strength', 'imaging', 'biopsies', 'blood_tests')}
+    has = {t: {r['record_id'] for r in data(t)} for t in ('electrophysiology', 'scores', 'walking', 'strength', 'imaging', 'biopsies', 'blood_tests')} | {'pictures': {i for v in data('pictures') for i in v['record_ids'].split('; ')}}
     for a in data('analysis'):
         p = more[a['record_id']]; twin = p['duplicate_of']
         out.append({'id': a['record_id'], 'paper': a['source_id'], 'change': called(a), 'counted': int(counted(p)),
@@ -132,6 +134,15 @@ def by_person(table, columns):
     out = collections.defaultdict(list)
     for r in data(table): out[r['record_id']].append(['' if r[c] == 'NR' else r[c] for c in columns] + ([where()[r['record_id']][PARTS[table]].index(spot(r))] if table in PARTS else []))
     return out
+
+
+@functools.cache
+def pictures():
+    """Where the papers show people, their scans, nerve tests and tissue. sure is 0 where the paper names only the family or the group."""
+    rows, names = {p['record_id']: p for p in data('individuals')}, {v['variant_id']: v['protein_short'] for v in data('variants')}
+    licence = {s['source_id']: s['license'] for s in data('sources')}
+    return [{'paper': v['source_id'], 'licence': licence[v['source_id']], 'name': v['picture'], 'link': v['picture_link'], 'kind': v['kind'], 'shows': v['shows'], 'sure': int(v['record_ids'] != 'NR'), 'people': [p['record_id'] for p in shown_in(v, rows)],
+             'changes': list(dict.fromkeys(names[i] for i in v['variant_ids'].split('; ') if i != 'NR')), 'note': '' if v['notes'] == 'NR' else v['notes']} for v in sorted(data('pictures'), key=lambda v: KINDS_OF_PICTURE.index(v['kind']))]
 
 
 def comparisons():
@@ -170,14 +181,50 @@ def where():
     return out
 
 
+def listed(words): return words[0] if len(words) == 1 else ', '.join(words[:-1]) + ' and ' + words[-1]
+
+
+def pedigrees():
+    """The family trees: where each is printed, what is said about single people, everyone in words, and what can be checked against the picture."""
+    return {key: {'paper': P[0]['source_id'], 'name': tree_names()[key][0], 'figure': P[0]['figure'], 'change': tree_names()[key][1], 'link': P[0]['figure_link'], 'notes': about_people(P),
+                  'people': [[p['person'], person(p), listed(parents(p)) if parents(p) else '', p['record_id'].replace('NR', '')] for p in P], 'facts': tree_facts(key)} for key, P in trees().items()}
+
+
+def tree_facts(key):
+    """Sentences about a family tree that are right or wrong. Those that do not come from the picture itself have the places in the paper where they do."""
+    family, printed = next(f for f in data('families') if f['family_key'] == key), {p['record_id']: p for p in data('individuals')}
+    out = [['The drawing has the same people as the picture in the paper, in the same places and joined by the same lines.']]
+
+    def add(keep, one, several, at=()):
+        ps = [p for p in trees()[key] if keep(p)]
+        if ps: out.append([(one if len(ps) == 1 else several).format(listed([p['person'] for p in ps])), *at])
+    add(lambda p: p['drawn_fill'] == 'filled', 'Number {} is filled.', 'Numbers {} are filled.')
+    add(lambda p: p['drawn_fill'] == 'half filled', 'Number {} is half filled.', 'Numbers {} are half filled.')
+    add(lambda p: p['drawn_fill'] == 'question mark' or '2?' in p['notes'], 'A question mark stands in number {}.', 'Question marks stand in numbers {}.')
+    for n in ('2', '3'): add(lambda p: p['people'] == n, f'Number {{}} stands for {n} people.', f'Numbers {{}} stand for {n} people each.')
+    add(lambda p: p['index_person'] == 'yes', 'The family was found through number {}' + ('.' if any('no arrow' in p['notes'] for p in trees()[key]) else ', where the arrow is.'), '')
+    add(lambda p: p['drawn_as_deceased'] == 'yes', 'Number {} has died: a line or a cross goes through the symbol.', 'Numbers {} have died: a line or a cross goes through each symbol.')
+    for source, start in (('tree', 'The picture says that'), ('text', 'The words of the paper, not the picture, say that')):
+        for copies, words in (('1', ' in one copy'), ('2', ' in both copies'), ('NR', '')):
+            mine = [p for p in trees()[key] if p['result_known_from'] == source and p['carries_change'] == 'yes' and p['copies_of_change'] == copies]
+            said = [list(dict.fromkeys(place(printed[p['record_id']]) for p in mine if p['record_id'] in printed))] if source == 'text' else []
+            add(lambda p: p in mine, f'{start} number {{}} carries the change{words}.', f'{start} numbers {{}} carry the change{words}.', said)
+        said = [[x for c in ('de_novo_quote', 'segregation_quote') if (x := place(family, c))]] if source == 'text' else []
+        add(lambda p: p['result_known_from'] == source and p['carries_change'] == 'no', f'{start} number {{}} was tested and does not carry the change.', f'{start} numbers {{}} were tested and do not carry the change.', said)
+    add(lambda p: p['result_known_from'] == 'de novo statement', 'The paper calls the change of the child new, so number {} is taken as tested and without it.', 'The paper calls the change of the child new, so numbers {} are taken as tested and without it. No result is printed for them.', [[place(family, 'de_novo_quote')]])
+    add(lambda p: p['tested'] == 'yes' and p['carries_change'] == 'NR', 'Number {} was tested, and the paper does not print the result.', 'Numbers {} were tested, and the paper does not print the results.')
+    add(lambda p: p['tested'] == 'no', 'Number {} was not tested.', 'Numbers {} were not tested.')
+    return out
+
+
 def cards():
-    """What a visitor can check against the papers, in the order to do it: seven people, two groups and one laboratory study at a time. The order
-    comes from a hash of each ID, so nobody chose it, and it stays the same when something is added."""
+    """What a visitor can check against the papers, in the order to do it: seven people, two groups, one laboratory study and one family tree at a
+    time. The order comes from a hash of each ID, so nobody chose it, and it stays the same when something is added."""
     mixed = lambda ids: iter(sorted(ids, key=lambda i: hashlib.sha256(i.encode()).hexdigest()))
-    kinds = mixed(p['record_id'] for p in people_here()), mixed(c['cohort_id'] for c in data('cohorts') if place(c, 'quote_tested') or place(c, 'quote_nefl')), mixed(m['study_row_id'] for m in data('models_and_therapies'))
+    kinds = mixed(p['record_id'] for p in people_here()), mixed(c['cohort_id'] for c in data('cohorts') if place(c, 'quote_tested') or place(c, 'quote_nefl')), mixed(m['study_row_id'] for m in data('models_and_therapies')), mixed(trees())
     out, left = [], True
     while left:
-        left = [i for kind in (0, 1, 0, 0, 2, 0, 0, 1, 0, 0) if (i := next(kinds[kind], None))]
+        left = [i for kind in (0, 1, 0, 3, 0, 2, 0, 0, 1, 0, 0) if (i := next(kinds[kind], None))]
         out += left
     return out
 
@@ -199,16 +246,16 @@ def everything():
     literature = [kept(r, 'variant_id', 'pmid', 'doi') | {'url': url(r['source_id']) or url(r['pmid'])} for r in data('variant_literature') if r['kind'] != 'people here']
     dna = {v['variant_id']: v['protein_short'] if v['protein_short'] != 'NR' else v['cdna_normalised'] for v in data('variants')}
     return {
-        'version': json.load(open(os.path.join(ROOT, 'datapackage.json'), encoding='utf-8'))['version'], 'repo': REPO, 'site': PAGE, 'clinvarRead': CLINVAR_READ, 'pubmed': PUBMED, 'review': dict(zip(('people', 'families', 'here'), review())),
+        'version': json.load(open(os.path.join(ROOT, 'datapackage.json'), encoding='utf-8'))['version'], 'repo': REPO, 'julia': JULIA, 'human': by_people(), 'site': PAGE, 'clinvarRead': CLINVAR_READ, 'searched': SEARCHED_ON, 'pubmed': PUBMED, 'review': dict(zip(('people', 'families', 'here'), review())),
         'changes': changes(), 'people': people(), 'papers': papers(),
         'nerves': by_person('electrophysiology', ('study_number', 'age_at_study_years', 'nerve', 'side', 'measure', 'stimulation_site', 'segment', 'value', 'unit')),
         'scores': by_person('scores', ('scale', 'value', 'visit')), 'walking': walking(), 'strength': by_person('strength', ('limb', 'part', 'side', 'grade', 'scale', 'notes')),
         'imaging': by_person('imaging', ('scan_number', 'age_at_scan_years', 'body_part', 'level', 'structure', 'side', 'measure', 'value', 'unit')),
         'biopsies': by_person('biopsies', ('site', 'tissue', 'age_at_biopsy_years', 'findings', 'quote')), 'blood': by_person('blood_tests', ('test', 'value', 'unit', 'reference_as_printed', 'raised')), 'signs': signs(),
         'families': {f['family_key']: kept(f, 'family_key') | {'change': dna.get(f['variant_id'], 'NR')} | {c.replace('_quote', '_place'): place(f, c) for c in QUOTES['families'] if place(f, c)} for f in data('families')},
-        'literature': literature, 'groups': [kept(c, 'overlaps_with', 'read_from', 'centre', 'period', 'method', 'notes') | {k: place(c, q) for k, q in (('tested_place', 'quote_tested'), ('nefl_place', 'quote_nefl')) if place(c, q)} for c in data('cohorts')], 'cards': cards(),
+        'literature': literature, 'groups': [kept(c, 'overlaps_with', 'read_from', 'centre', 'period', 'method', 'notes') | {k: place(c, q) for k, q in (('tested_place', 'quote_tested'), ('nefl_place', 'quote_nefl')) if place(c, q)} for c in data('cohorts')], 'cards': cards(), 'quick': [{k: v for k, v in q.items() if k != 'value'} for q in asked()['questions']],
         'models': [kept(m, 'pmcid', 'doi', 'journal') | {'change': dna.get(m['variant_id'], 'NR'), 'url': url(m['pmcid']) or url(m['pmid']), 'place': place(m)} for m in data('models_and_therapies')],
-        'compared': comparisons(), 'where': where(), 'results': [name for _, name in NERVES] + ['CMT neuropathy score (CMTNS)'], 'everyone': profile(people_here()), 'columns': [c for c in data('analysis')[0] if c not in LEFT_OUT],
+        'trees': pedigrees(), 'pictures': pictures(), 'compared': comparisons(), 'where': where(), 'results': [name for _, name in NERVES] + ['CMT neuropathy score (CMTNS)'], 'everyone': profile(people_here()), 'columns': [c for c in data('analysis')[0] if c not in LEFT_OUT],
         'mainSigns': SIGNS, 'tested': collections.Counter(x for c in data('cohorts') for x in c['country'].split('; ') if x != 'NR' and not re.match(r'\d|several', x)),
         'cds': coding(),
     }
@@ -237,11 +284,11 @@ def build():
     part = lambda name, mode='r': open(os.path.join(ROOT, 'tools', 'page', name), mode, **({} if 'b' in mode else {'encoding': 'utf-8'})).read()
     font = lambda name: base64.b64encode(part('fonts/' + name, 'rb')).decode()
     views = ''.join(f'<template id="view-{route}">\n{to_html(PAGES[name]())}\n</template>\n' for name, (route, _) in ROUTES.items())
-    figures = ''.join(f'<template id="figure-{name}">{draw(page=True)}</template>\n' for name, draw in FIGURES.items()) + ''.join(f'<template id="figure-{name}-narrow">{draw(page=True, narrow=True)}</template>\n' for name, draw in NARROW.items())
+    figures = ''.join(f'<template id="figure-{name}">{draw(page=True)}</template>\n' for name, draw in (FIGURES | TREES).items()) + ''.join(f'<template id="figure-{name}-narrow">{draw(page=True, narrow=True)}</template>\n' for name, draw in NARROW.items())
     style = part('style.css').replace('__LATIN__', font('atkinson-latin.woff2')).replace('__LATIN_EXT__', font('atkinson-latin-ext.woff2')) + STYLE.replace('system-ui,', 'inherit,system-ui,')
     script = lambda what: json.dumps(what, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     page = part('page.html')
-    for mark, text in (('/*STYLE*/', style), ('<!--VIEWS-->', views), ('<!--FIGURES-->', figures), ('/*DATASET*/', script(described())), ('/*DATA*/', script(everything())), ('/*APP*/', part('app.js').replace('/*CHECK*/', part('check.js')))):
+    for mark, text in (('/*STYLE*/', style), ('<!--WARNING-->', WARNING), ('<!--VIEWS-->', views), ('<!--FIGURES-->', figures), ('/*DATASET*/', script(described())), ('/*DATA*/', script(everything())), ('/*APP*/', part('app.js').replace('/*CHECK*/', part('check.js')))):
         assert page.count(mark) == 1, mark
         page = page.replace(mark, text)
     return page

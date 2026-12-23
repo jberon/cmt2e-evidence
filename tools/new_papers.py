@@ -6,16 +6,15 @@
 It puts the questions in protocol/SCREENING.md to Europe PMC again and leaves out the papers that are on a list here already. In the others it looks
 for NEFL changes in everything that is open: the title and abstract, the full text and the supplementary files. It prints the papers that name one, and
 the papers about NEFL and Charcot-Marie-Tooth disease that do not. They still have to be read, and only then go into the tables. After a search, set
-SEARCHED below to the day of it.
+SEARCHED in common.py to the day of it.
 Needs openpyxl, and pdftotext (part of Poppler) for supplements that are PDF files.
 """
 import bisect, json, os, re, sys, urllib.parse
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
-from common import CODE, ROOT, coding, data, many, read, url
+from common import CODE, ROOT, SEARCHED, coding, data, many, read, url
 from fetch_papers import PMC, READ, files_of, from_xml, get
 
-SEARCHED = '2026-12-22'
 EUROPE_PMC, LARGEST = 'https://www.ebi.ac.uk/europepmc/webservices/rest/search?', 25_000_000
 LETTER = dict(zip('Ala Arg Asn Asp Cys Gln Glu Gly His Ile Leu Lys Met Phe Pro Ser Thr Trp Tyr Val'.split(), 'ARNDCQEGHILKMFPSTWYV'))
 PROTEIN = ''.join(CODE[coding()[i:i + 3]] for i in range(0, len(coding()), 3))

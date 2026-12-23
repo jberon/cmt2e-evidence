@@ -1,9 +1,9 @@
 # Every NEFL change on record
 
-117 changes: 45 carried by people described one by one here, 48 more that a paper names or counts, and 24 that only ClinVar lists as disease-causing.
+122 changes: 45 carried by people described one by one here, 53 more that a paper names or counts, and 24 that only ClinVar lists as disease-causing.
 Each name opens the page for that change on the [web page](https://jberon.github.io/cmt2e-evidence/), with every person, paper and quote. <!-- not on the web page -->
 
-An AI read the papers, and no person has checked these values yet. Open the paper before you rely on one.
+An AI read the papers, and a person has checked only 60 facts so far. Open the paper before you rely on a value.
 
 **On the genome:** open them all in the UCSC Genome Browser, on [GRCh38](https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&position=chr8%3A24950900-24956800&hgct_customText=https%3A%2F%2Fjberon.github.io%2Fcmt2e-evidence%2Fgenome%2Fnefl-changes.hg38.bed) or [GRCh37](https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg19&position=chr8%3A24808413-24814314&hgct_customText=https%3A%2F%2Fjberon.github.io%2Fcmt2e-evidence%2Fgenome%2Fnefl-changes.hg19.bed), or take them as [VCF and BED files](../docs/genome/README.md).
 
@@ -13,7 +13,7 @@ How many there are depends on what is counted. Of the 45, two are carried only b
 
 ## Changes carried by people here
 
-**The number of people here does not show how common a change is.** Only papers that allow reuse could be read in full. The columns "In papers not used" and "In the 2017 review" show how much more there is. That review (Horga and colleagues, [PMC5580821](https://pmc.ncbi.nlm.nih.gov/articles/PMC5580821/)) counted 320 people published up to July 2016. Only 43 of the people here are among them.
+**The number of people here does not show how common a change is.** Only papers that allow reuse could be read in full. The columns "In papers not used" and "In the 2017 review" show how much more there is. That review (Horga and colleagues, [PMC5580821](https://pmc.ncbi.nlm.nih.gov/articles/PMC5580821/)) counted 320 people published up to July 2016. Only 51 of the people here are among them.
 
 | Change | Part of the protein | People here | Families | Carriers without signs | In papers not used | In the 2017 review | ClinVar | In gnomAD | Laboratory studies |
 |---|---|---:|---:|---:|---:|---|---|---|---|
@@ -21,19 +21,19 @@ How many there are depends on what is counted. Of the 45, two are carried only b
 | [N98S](https://jberon.github.io/cmt2e-evidence/#/change/N98S) c.293A>G | rod | 19 † | 18 | 0 | 3 | 12 in 10 families | [Pathogenic or likely pathogenic, 2 stars](https://www.ncbi.nlm.nih.gov/clinvar/variation/41236/) | — | 5 mouse studies, 4 in patient cells, 4 in cells or on protein |
 | [E396K](https://jberon.github.io/cmt2e-evidence/#/change/E396K) c.1186G>A | rod | 19 | 14 | 0 | 7 | 66 in 13 families | [Pathogenic, 2 stars](https://www.ncbi.nlm.nih.gov/clinvar/variation/66671/) | — | 6 mouse studies, 2 in patient cells, 1 in patient tissue, 1 in cells or on protein |
 | [I384F](https://jberon.github.io/cmt2e-evidence/#/change/I384F) c.1150A>T | rod | 12 | 2 | 0 | 1 | 22 in 1 family | [Pathogenic or likely pathogenic, 2 stars](https://www.ncbi.nlm.nih.gov/clinvar/variation/2735143/) | — | 1 in cells or on protein |
-| [P440L](https://jberon.github.io/cmt2e-evidence/#/change/P440L) c.1319C>T | tail | 8 † | 6 | 0 | 2 | 4 in 2 families | [Conflicting, 1 star](https://www.ncbi.nlm.nih.gov/clinvar/variation/155738/) | about 1 in 180,000 (seen 8 times) | 2 in cells or on protein |
+| [P440L](https://jberon.github.io/cmt2e-evidence/#/change/P440L) c.1319C>T | tail | 10 † | 6 | 0 | 2 | 4 in 2 families | [Conflicting, 1 star](https://www.ncbi.nlm.nih.gov/clinvar/variation/155738/) | about 1 in 180,000 (seen 8 times) | 2 in cells or on protein |
 | [P8R](https://jberon.github.io/cmt2e-evidence/#/change/P8R) c.23C>G | head | 7 † | 7 | 0 | 2 | 30 in 7 families | [Pathogenic or likely pathogenic, 2 stars](https://www.ncbi.nlm.nih.gov/clinvar/variation/66688/) | — | 1 mouse study, 1 in patient cells, 7 in cells or on protein |
+| [L312P](https://jberon.github.io/cmt2e-evidence/#/change/L312P) c.935T>C | rod | 7 † | 3 | 0 | 0 | — | [Uncertain significance, 2 stars](https://www.ncbi.nlm.nih.gov/clinvar/variation/2119922/) | — | none found |
 | [E210\*](https://jberon.github.io/cmt2e-evidence/#/change/E210%2A) c.628G>T | rod | 6 | 1 | 2 | 0 | 4 in 1 family | [Pathogenic, 0 stars](https://www.ncbi.nlm.nih.gov/clinvar/variation/29803/) | about 1 in 1,400,000 | 1 in cells or on protein |
+| [Y265C](https://jberon.github.io/cmt2e-evidence/#/change/Y265C) c.794A>G | rod | 6 | 2 | 0 | 0 | 7 in 1 family | [Likely pathogenic, 2 stars](https://www.ncbi.nlm.nih.gov/clinvar/variation/155740/) | — | none found |
+| [L268R](https://jberon.github.io/cmt2e-evidence/#/change/L268R) c.803T>G | rod | 6 | 3 | 0 | 0 | 8 in 1 family | [Likely pathogenic, 1 star](https://www.ncbi.nlm.nih.gov/clinvar/variation/155741/) | — | 1 in cells or on protein |
 | [L94F](https://jberon.github.io/cmt2e-evidence/#/change/L94F) c.280C>T | rod | 5 † | 5 | 0 | 1 | — | [Uncertain significance, 1 star](https://www.ncbi.nlm.nih.gov/clinvar/variation/695005/) | — | none found |
-| [L312P](https://jberon.github.io/cmt2e-evidence/#/change/L312P) c.935T>C | rod | 5 † | 3 | 0 | 0 | — | [Uncertain significance, 2 stars](https://www.ncbi.nlm.nih.gov/clinvar/variation/2119922/) | — | none found |
 | [Y18\*](https://jberon.github.io/cmt2e-evidence/#/change/Y18%2A) (DNA change not certain) | head | 4 | 1 | 0 | 0 | — | cannot be looked up | — | none found |
 | [P22R](https://jberon.github.io/cmt2e-evidence/#/change/P22R) c.65C>G | head | 4 | 1 | 0 | 1 | 5 in 1 family | [listed without a class, 0 stars](https://www.ncbi.nlm.nih.gov/clinvar/variation/41239/) | — | 1 in cells or on protein |
 | [R367\*](https://jberon.github.io/cmt2e-evidence/#/change/R367%2A) c.1099C>T | rod | 4 | 1 | 2 | 0 | — | [Pathogenic or likely pathogenic, 2 stars](https://www.ncbi.nlm.nih.gov/clinvar/variation/1074146/) | about 1 in 77,000 | 2 in patient cells |
 | [R421\*](https://jberon.github.io/cmt2e-evidence/#/change/R421%2A) c.1261C>T | tail | 4 | 1 | 0 | 0 | — | [Pathogenic, 2 stars](https://www.ncbi.nlm.nih.gov/clinvar/variation/192322/) | about 1 in 730,000 | 1 in patient tissue |
 | [L97I](https://jberon.github.io/cmt2e-evidence/#/change/L97I) c.289C>A | rod | 3 | 2 | 0 | 0 | — | [Uncertain significance, 2 stars](https://www.ncbi.nlm.nih.gov/clinvar/variation/575068/) | — | 1 in patient cells |
 | [D99A](https://jberon.github.io/cmt2e-evidence/#/change/D99A) c.296A>C | rod | 3 | 1 | 0 | 0 | — | not in ClinVar | — | none found |
-| [Y265C](https://jberon.github.io/cmt2e-evidence/#/change/Y265C) c.794A>G | rod | 3 | 2 | 0 | 0 | 7 in 1 family | [Likely pathogenic, 2 stars](https://www.ncbi.nlm.nih.gov/clinvar/variation/155740/) | — | none found |
-| [L268R](https://jberon.github.io/cmt2e-evidence/#/change/L268R) c.803T>G | rod | 3 | 3 | 0 | 0 | 8 in 1 family | [Likely pathogenic, 1 star](https://www.ncbi.nlm.nih.gov/clinvar/variation/155741/) | — | 1 in cells or on protein |
 | [P8S](https://jberon.github.io/cmt2e-evidence/#/change/P8S) c.22C>T | head | 2 | 1 | 0 | 1 | — | [Uncertain significance, 2 stars](https://www.ncbi.nlm.nih.gov/clinvar/variation/576990/) | — | none found |
 | [P8Q](https://jberon.github.io/cmt2e-evidence/#/change/P8Q) c.23C>A | head | 2 | 1 | 0 | 0 | 1 in 1 family | [Pathogenic, 1 star](https://www.ncbi.nlm.nih.gov/clinvar/variation/66687/) | — | 1 in cells or on protein |
 | [Y18\*](https://jberon.github.io/cmt2e-evidence/#/change/Y18%2A) c.54C>A | head | 2 † | 2 | 0 | 0 | — | [Likely pathogenic, 1 star](https://www.ncbi.nlm.nih.gov/clinvar/variation/1048599/) | about 1 in 1,400,000 | none found |
@@ -64,6 +64,7 @@ How many there are depends on what is counted. Of the 45, two are carried only b
 | [G532D](https://jberon.github.io/cmt2e-evidence/#/change/G532D) c.1595G>A | tail | 0 +1 beside another change | 0 | 0 | 0 | — | [Uncertain significance, 2 stars](https://www.ncbi.nlm.nih.gov/clinvar/variation/1430698/) | about 1 in 64,000 (seen 22 times) | none found |
 
 † One or more may be the same person as someone else here. [`data/duplicates.csv`](../data/duplicates.csv) says who and why.
+Ten of the people here are known only from a drawing of their family, with nothing about how ill they are: L268R (3), Y265C (3), L312P (2), P440L (2).
 1 person is not in this table, because the paper does not name the change.
 
 ## Changes that a paper names or counts, with nobody described here
@@ -77,8 +78,10 @@ How many there are depends on what is counted. Of the 45, two are carried only b
 | [P22L](https://jberon.github.io/cmt2e-evidence/#/change/P22L) c.65C>T | head | 0 | 1 | — | [Conflicting, 1 star](https://www.ncbi.nlm.nih.gov/clinvar/variation/1275783/) | — | none found |
 | [P22_R23delinsL](https://jberon.github.io/cmt2e-evidence/#/change/P22_R23delinsL) c.65_68delinsT | head | 0 | 1 | — | not in ClinVar | — | none found |
 | [L73V](https://jberon.github.io/cmt2e-evidence/#/change/L73V) c.217C>G | head | 0 | 1 | — | [Uncertain significance, 2 stars](https://www.ncbi.nlm.nih.gov/clinvar/variation/533515/) | about 1 in 61,000 (seen 23 times) | none found |
+| [V76A](https://jberon.github.io/cmt2e-evidence/#/change/V76A) c.227T>C | head | 0 | 1 | — | [Conflicting, 1 star](https://www.ncbi.nlm.nih.gov/clinvar/variation/66686/) | about 1 in 3,800 (seen 371 times) | none found |
 | [E90K](https://jberon.github.io/cmt2e-evidence/#/change/E90K) c.268G>A | head | 1 | 0 | 2 in 2 families | [Pathogenic, 2 stars](https://www.ncbi.nlm.nih.gov/clinvar/variation/66690/) | — | 2 in cells or on protein |
 | [L94P](https://jberon.github.io/cmt2e-evidence/#/change/L94P) c.281T>C | rod | 1 | 0 | 10 in 1 family | [Likely pathogenic, 1 star](https://www.ncbi.nlm.nih.gov/clinvar/variation/14033/) | — | none found |
+| [L97F](https://jberon.github.io/cmt2e-evidence/#/change/L97F) c.289C>T | rod | 0 | 1 | — | [Uncertain significance, 1 star](https://www.ncbi.nlm.nih.gov/clinvar/variation/155739/) | — | none found |
 | [N98Y](https://jberon.github.io/cmt2e-evidence/#/change/N98Y) c.292A>T | rod | 1 | 1 | — | not in ClinVar | — | none found |
 | [N98T](https://jberon.github.io/cmt2e-evidence/#/change/N98T) c.293A>C | rod | 0 | 0 | 1 in 1 family | not in ClinVar | — | none found |
 | [R100C](https://jberon.github.io/cmt2e-evidence/#/change/R100C) c.298C>T | rod | 0 | 1 | — | [Uncertain significance, 1 star](https://www.ncbi.nlm.nih.gov/clinvar/variation/975945/) | about 1 in 140,000 (in genomes, seen 1 time) | none found |
@@ -93,7 +96,7 @@ How many there are depends on what is counted. Of the 45, two are carried only b
 | [E194G](https://jberon.github.io/cmt2e-evidence/#/change/E194G) c.581A>G | rod | 0 | 1 | — | [Uncertain significance, 2 stars](https://www.ncbi.nlm.nih.gov/clinvar/variation/2229617/) | about 1 in 78,000 (seen 18 times) | none found |
 | [E194D](https://jberon.github.io/cmt2e-evidence/#/change/E194D) c.582A>C | rod | 0 | 1 | — | [Benign or likely benign, 2 stars](https://www.ncbi.nlm.nih.gov/clinvar/variation/464927/) | about 1 in 1,800 (seen 776 times) | none found |
 | [A195V](https://jberon.github.io/cmt2e-evidence/#/change/A195V) c.584C>T | rod | 0 | 1 | — | [Benign or likely benign, 2 stars](https://www.ncbi.nlm.nih.gov/clinvar/variation/386660/) | about 1 in 3,800 (seen 365 times) | none found |
-| [I213M](https://jberon.github.io/cmt2e-evidence/#/change/I213M) c.639C>G | rod | 1 | 0 | — | [Conflicting, 1 star](https://www.ncbi.nlm.nih.gov/clinvar/variation/66695/) | about 1 in 1,500 (in genomes, seen 101 times) | 1 in cells or on protein |
+| [I213M](https://jberon.github.io/cmt2e-evidence/#/change/I213M) c.639C>G | rod | 1 | 1 | — | [Conflicting, 1 star](https://www.ncbi.nlm.nih.gov/clinvar/variation/66695/) | about 1 in 1,500 (in genomes, seen 101 times) | 1 in cells or on protein |
 | [K259Rfs\*29](https://jberon.github.io/cmt2e-evidence/#/change/K259Rfs%2A29) c.776del | rod | 0 | 1 | — | not in ClinVar | — | none found |
 | [Y265D](https://jberon.github.io/cmt2e-evidence/#/change/Y265D) c.793T>G | rod | 0 | 1 | — | [Conflicting, 1 star](https://www.ncbi.nlm.nih.gov/clinvar/variation/447763/) | — | none found |
 | [N272K](https://jberon.github.io/cmt2e-evidence/#/change/N272K) c.816C>G | rod | 1 | 0 | — | not in ClinVar | — | 1 in cells or on protein |
@@ -113,10 +116,13 @@ How many there are depends on what is counted. Of the 45, two are carried only b
 | [G426S](https://jberon.github.io/cmt2e-evidence/#/change/G426S) c.1276G>A | tail | 0 | 1 | — | [Uncertain significance, 2 stars](https://www.ncbi.nlm.nih.gov/clinvar/variation/916807/) | about 1 in 52,000 (seen 27 times) | none found |
 | [F439I](https://jberon.github.io/cmt2e-evidence/#/change/F439I) c.1315T>A | tail | 1 | 0 | 1 in 1 family | [Conflicting, 1 star](https://www.ncbi.nlm.nih.gov/clinvar/variation/908821/) | about 1 in 37,000 (in genomes, seen 4 times) | none found |
 | [Q448R](https://jberon.github.io/cmt2e-evidence/#/change/Q448R) c.1343A>G | tail | 0 | 1 | — | [Uncertain significance, 1 star](https://www.ncbi.nlm.nih.gov/clinvar/variation/1403650/) | about 1 in 500,000 (seen 1 time) | none found |
+| [D468N](https://jberon.github.io/cmt2e-evidence/#/change/D468N) c.1402G>A | tail | 0 | 1 | — | [Benign or likely benign, 2 stars](https://www.ncbi.nlm.nih.gov/clinvar/variation/66676/) | about 1 in 690 (seen 2,036 times) | none found |
 | [P470S](https://jberon.github.io/cmt2e-evidence/#/change/P470S) c.1408C>T | tail | 0 | 1 | — | [Conflicting, 1 star](https://www.ncbi.nlm.nih.gov/clinvar/variation/911788/) | about 1 in 16,000 (seen 88 times) | none found |
 | [E488K](https://jberon.github.io/cmt2e-evidence/#/change/E488K) c.1462G>A | tail | 1 | 0 | — | [Uncertain significance, 2 stars](https://www.ncbi.nlm.nih.gov/clinvar/variation/533511/) | about 1 in 150,000 (seen 9 times) | none found |
+| [A498T](https://jberon.github.io/cmt2e-evidence/#/change/A498T) c.1492G>A | tail | 0 | 1 | — | [Uncertain significance, 1 star](https://www.ncbi.nlm.nih.gov/clinvar/variation/66678/) | about 1 in 9,400 (seen 149 times) | none found |
 | [E526K](https://jberon.github.io/cmt2e-evidence/#/change/E526K) c.1576G>A | tail | 0 | 1 | — | [Uncertain significance, 2 stars](https://www.ncbi.nlm.nih.gov/clinvar/variation/2721350/) | about 1 in 1,400,000 | none found |
-| [E527del](https://jberon.github.io/cmt2e-evidence/#/change/E527del) c.1573GAG[2] | tail | 1 | 0 | — | [Benign or likely benign, 2 stars](https://www.ncbi.nlm.nih.gov/clinvar/variation/66681/) | — | none found |
+| [E527del](https://jberon.github.io/cmt2e-evidence/#/change/E527del) c.1573GAG[2] | tail | 1 | 1 | — | [Benign or likely benign, 2 stars](https://www.ncbi.nlm.nih.gov/clinvar/variation/66681/) | — | none found |
+| [K529E](https://jberon.github.io/cmt2e-evidence/#/change/K529E) c.1585A>G | tail | 0 | 1 | — | [Conflicting, 1 star](https://www.ncbi.nlm.nih.gov/clinvar/variation/624316/) | about 1 in 74,000 (seen 19 times) | none found |
 | [Q537R](https://jberon.github.io/cmt2e-evidence/#/change/Q537R) c.1610A>G | tail | 0 | 4 | — | [Conflicting, 1 star](https://www.ncbi.nlm.nih.gov/clinvar/variation/220209/) | about 1 in 1,200 (seen 1,155 times) | none found |
 
 ## Disease-causing in ClinVar, and in no paper found

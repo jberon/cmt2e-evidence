@@ -1,5 +1,44 @@
 # Changes
 
+## 0.21.0 (2026-12-23)
+
+The text of a paper does not hold everything that its pictures show. For this version, all figures of the papers and the supplementary files of the open copies were looked at.
+
+**New**
+
+- **[The family trees](summaries/TREES.md).** 24 trees from 12 papers, with 206 people in them: who is affected, who was tested, and who carries the change. All are drawn again in one style, from the new table
+  `family_trees`. They are also on [a page of their own](https://jberon.github.io/cmt2e-evidence/#/trees), on the pages of the changes and the people, and in [a file for genetics software](docs/genome/README.md).
+- **[How each change runs in families](summaries/CURATION.md#how-each-change-runs-in-families)**, for people who classify variants. For each family: the affected relatives who carry the change, how often
+  it was passed on, who does not fit, which families are related to each other, and how a new change was shown to be new.
+- **Ten more people**, so there are now 178. They are relatives who are drawn with the result of their test, and whom the text does not mention. They carry L312P, P440L, L268R or Y265C.
+- **60 more results for groups of people with NEFL changes**, 20 of them from charts. For Taiwan they show
+  [how often NEFL changes were found by age and by nerve speed](summaries/COHORTS.md#by-the-age-when-the-disease-began-and-by-nerve-speed).
+- **[Where to see people, scans and tissue](summaries/OUTCOMES.md#pictures-and-videos).** The new table `pictures` leads to 22 figures and one video in the papers. None is copied.
+- **Five changes that papers name as harmless or doubtful**: V76A, L97F, D468N, A498T and K529E. There are now 122 changes in `variants`.
+- **More about people who were already here**, from their family trees: the sex of 8, whether one or both copies are changed for 12, and the place in the family for 13.
+- **The first check by a person**, of a small sample of plain facts. [What it shows, and what it does not](accuracy/README.md#checked-by-a-person).
+- **[A quick check](https://jberon.github.io/cmt2e-evidence/#/check) that needs no medical knowledge.** It shows one fact at a time beside the words of the paper, and you say whether the two match. The cards are now for people who know the field.
+- **Family trees [to check](https://jberon.github.io/cmt2e-evidence/#/check).** A card shows a tree as it was drawn here, and a link opens the one in the paper.
+- **[One page for everyone who wants to help](https://jberon.github.io/cmt2e-evidence/#/contribute)**: report a mistake, suggest a paper, ask for a feature, get the form for a new patient, check some of it, or send an email.
+- **New papers are looked for about once a month** from now on. The first search, on 23 December 2026, found none to add.
+- **[Why this was built](https://jberon.github.io/cmt2e-evidence/#/?at=why)**, on the start page and in the README, with an address for questions and corrections.
+- **Easier on a phone.** Buttons and links are larger, and the answers of the quick check stay within reach of the thumb.
+
+**Put right**
+
+- The average ataxia score in PMC8584387 is that of the 8 people with ataxia, and not of all 11 with an NEFL change.
+- `supplement` in `sources` now tells papers without a supplement from papers whose open copy lacks it. There are 13 of those.
+
+**Columns**
+
+- `individuals` has a new column, `read_from_tree`. It says which facts come only from a family tree.
+- `analysis` has a new column, `only_in_family_tree`, which marks the ten people whom only a drawing shows.
+- `families` has nine new columns. `affected_relatives_with_it`, `affected_relatives_without_it`, `meioses`, `carriers_health_unknown` and `carriers_without_result` say how the change runs in the family.
+  `de_novo_basis`, `de_novo_basis_quote` and `parents_confirmed` say how it was shown to be new. `family_tree` names the picture.
+- `group_results` has three new columns, `people_are`, `people_with_change` and `overlaps_with`. They say whom `people` counts, and which other rows hold the same people. In `statistic`, `share` is now
+  `share of people` or `share of voxels`.
+- `families` has lost a column, `affected_carriers_in_paper`. It was filled for two families, and everyone it counted is now here.
+
 ## 0.20.0 (2026-12-23)
 
 **New**

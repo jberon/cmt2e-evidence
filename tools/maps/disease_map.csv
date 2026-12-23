@@ -45,6 +45,7 @@
 "Infantile spasms, epilepsy, apnea","any","MONDO:0018097","infantile spasms","the authors do not say that NEFL is the cause"
 "inherited peripheral neuropathy with hearing loss; Sensori-motor axonal polyneuropathy with hearing loss","any","MONDO:0020127","hereditary peripheral neuropathy","the same or the closest name"
 "inherited peripheral neuropathy with hearing loss; Sensori-motor demyelinating polyneuropathy with hearing loss","any","MONDO:0020127","hereditary peripheral neuropathy","the same or the closest name"
+"IPN","any","MONDO:0020127","hereditary peripheral neuropathy","the paper's short form for inherited peripheral neuropathies"
 "IPN and hearing loss","any","MONDO:0020127","hereditary peripheral neuropathy","the same or the closest name"
 "isolated polyneuropathy","any","MONDO:0001824","polyneuropathy","the same or the closest name"
 "length-dependent sensory and motor axonal neuropathy","any","MONDO:0005244","peripheral neuropathy","the same or the closest name"

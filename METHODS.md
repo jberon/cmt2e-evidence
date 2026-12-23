@@ -2,7 +2,7 @@
 
 All of it was done on 22 and 23 December 2026 with AI models from Anthropic. Claude Sonnet 5.6 made the first two readings.
 Claude Opus, mostly version 5.6, wrote the rules and the scripts and settled the differences. Claude Fable 5.2 made the third
-reading and the last check. No person has checked the result yet.
+reading, the second reading of the pictures, and the check of every sentence. A person has compared 60 facts with the words of the papers so far, and all of them matched.
 
 ## 1. The first search
 
@@ -43,12 +43,15 @@ found in any of them.
 The second search turned up 54 papers. [`screening/second-search.csv`](screening/second-search.csv) says how each was found and what became of
 it: 24 are used, 12 belong here but could not be used, 1 gave a frequency, and 17 had nothing to add.
 
-**What may still be missing:** people who are named only inside a figure; papers not in English, of which three were set aside; conference
-abstracts; and papers behind a subscription whose abstract does not mention NEFL.
+**What may still be missing:** people who are named only in the supplement of a paper whose open copy lacks it, or only inside a figure of a paper that is not
+used here; papers not in English, of which three were set aside; conference abstracts; and papers behind a subscription whose abstract does not mention NEFL.
 
 **To bring it up to date,** [`tools/new_papers.py`](tools/new_papers.py) asks Europe PMC the same questions about the papers that were added since. It leaves out those that are
 on a list here already, and looks for NEFL changes in whatever is open of the others: the title and abstract, the full text and the supplementary files. Tried on the 50 papers
 here that describe people one by one, it finds a change in 49. The other one, PMC12735297, does not say which change the child has.
+
+It is run about once a month. The last search was on 23 December 2026. Europe PMC had added 7 papers since 22 December that could be about NEFL. One is here already, and the other six, read in
+full, name no NEFL change.
 
 ## 3. What happened to the papers
 
@@ -71,6 +74,9 @@ they were found:
 |---|---:|---:|
 | Went forward from the first search (116) | 69 | 47 |
 | Found only by the second search | 21 | 12 |
+
+Three of the 69 had first been set aside, and the second search brought them back. They were read with its papers, so the table in
+section 4 has 66 papers from the first search and 24 from the second.
 
 **The rights rule.** A paper is used only if it has an open licence, or a notice in its PubMed Central copy that it is available for text
 mining. Being free to read is not enough. A paper with neither is left out, and so is one whose publisher reserves text-and-data-mining
@@ -105,7 +111,8 @@ Before this, five of the papers were read twice as a pilot, to test the instruct
 and PMC13100818. They were then read again with the rest, and only the later readings are used.
 
 Supplementary files came from the open copies that the US National Library of Medicine publishes. The `supplement` column in
-`data/sources.csv` says what was done for each paper.
+`data/sources.csv` says what was done for each paper. For 13 papers the open copy lacks the supplement, so it was not read. At least
+two of them hold more about people here: PMC4227917 has nerve results, and PMC8409130 a line for each patient.
 
 One paper, PMC4545408, describes two people who carry a rare NEFL change but whose disease the authors put down to another gene. They
 are named in `data/sources.csv` and are not counted.
@@ -114,7 +121,13 @@ are named in `data/sources.csv` and are not counted.
 papers with people. The people in the other 5 were compared with a separate reading or with a scripted copy of the printed tables. What
 this found is in [accuracy/README.md](accuracy/README.md).
 
-**The last check.** When everything was in place, the dataset was written out as 4,285 short sentences. A script made 175 of them wrong on
+**The pictures.** The text of a paper does not hold everything that its pictures show. So Claude Opus looked at all 247 figures of the
+papers and at the 112 supplementary files of the open copies. They have 24 family trees with an NEFL change, and charts from which
+20 results for groups were read that the text does not give. The trees added ten people: relatives who are drawn with the result of
+their test, and whom the text does not mention. Claude Fable read the trees, the charts and one video again without seeing the first
+reading, and made its own list of the figures that show people with NEFL changes. [accuracy/README.md](accuracy/README.md) says what this found.
+
+**The check of every sentence.** Before the pictures were read, the dataset was written out as 4,285 short sentences. A script made 175 of them wrong on
 purpose, and the stronger model compared all of them with the papers, without knowing which had been changed. It caught 167 of the 175, and called
 22 of the other 4,110 wrong. What it questioned was then settled by Claude Opus against the paper.
 
@@ -134,7 +147,9 @@ reading, and each was checked against the paper. The `agreement` column says whi
 |---|---|
 | `cohorts` | Two separate readings, settled against the paper. Then 64 of the 79 groups were read a third time, blind |
 | `models_and_therapies` | Two separate readings, settled against the abstract or the paper |
-| `strength`, `biopsies`, `blood_tests`, `group_results` | Read once by Claude Opus, then read again, blind, by Claude Fable. Six group results were added after that and read once |
+| `strength`, `biopsies`, `blood_tests`, `group_results` | Read once by Claude Opus, then read again, blind, by Claude Fable. Six group results were read only once |
+| `family_trees` | Read from the pictures by Claude Opus, then read again, blind, by Claude Fable. A script compared them with what the papers say in words. The drawings are made by script from this table |
+| `pictures` | Listed by Claude Opus, then listed again, blind, by Claude Fable |
 | `walking` | For 38 people, worked out by script from the score that they were given (the functional disability scale). For the others, read by Claude Opus. Then Claude Fable read the same 49 papers again, blind |
 | `centre` in `sources` and in `screening/not-included` | Read once by Claude Opus, from the paper, its address lines, or its record in PubMed or at the journal |
 | `families` | Put together by Claude Opus from the readings and the papers, with a quote for each statement |
@@ -161,9 +176,9 @@ On 23 December 2026, PubMed was searched for "CMT2E" and for "NEFL" to see how m
   in the table even where no paper here names them.
 - **Positions on the genome** were worked out from the exons of the transcript, for both builds. The 89 single-letter changes for which ClinVar gives a
   position all agree with it. The files in [`docs/genome/`](docs/genome/README.md) were compared with the reference sequence of both builds (NC_000008.11 and
-  NC_000008.10): each of the 116 changes in them gives the same altered sequence as its name does.
+  NC_000008.10): each of the 121 changes in them gives the same altered sequence as its name does.
 - **Frequencies** are gnomAD's, as dbSNP shows them, or as the European Bioinformatics Institute does where dbSNP has none.
-- **Prediction programs.** The scores of AlphaMissense and ESM1b for the 75 changes of one building block into another were read from ProtVar,
+- **Prediction programs.** The scores of AlphaMissense and ESM1b for the 80 changes of one building block into another were read from ProtVar,
   of the European Bioinformatics Institute, on 23 December 2026. ProtVar uses UniProt P07196, which is letter for letter the same as NP_006149.2.
   How far a score counts as evidence was worked out by script with the limits in Table 1 of PMC12208618. Both programs are shown for every
   change, so that no choice between them is made here.
@@ -173,8 +188,8 @@ On 23 December 2026, PubMed was searched for "CMT2E" and for "NEFL" to see how m
 ## 8. People reported twice
 
 Papers with the same change and an overlapping group or country were compared, and the 18 judgements are in
-[`data/duplicates.csv`](data/duplicates.csv). Five rows are confirmed repeats of a person in another paper, so 173 rows are 168 people.
-Twelve more people may be repeats, which cannot be settled from what is printed, so the true number is between 156 and 168. The first seven judgements were
+[`data/duplicates.csv`](data/duplicates.csv). Five rows are confirmed repeats of a person in another paper, so 183 rows are 178 people.
+Twelve more people may be repeats, which cannot be settled from what is printed, so the true number is between 166 and 178. The first seven judgements were
 made twice, separately, with the same result. The rest were made once.
 
 ## 9. Checks
@@ -186,13 +201,19 @@ in these guides are the numbers in the data. All checks passed for this version,
 [`datapackage.json`](datapackage.json) with the Frictionless tool, and the files in `phenopackets/` with the official checker of that format.
 
 [`tools/make_places.py`](tools/make_places.py) works out where in its paper each quote stands. It makes a link to those words, tries the link on the paper as a browser would, and
-adds the words before or after them where the same words also stand elsewhere. 592 of the 690 different quotes have such a link. The others are in supplementary files or in papers
-outside PubMed Central, and their links lead to the file or the publisher's page. 588 of the links were opened in Chromium, on pages rebuilt from PubMed Central's files in the way
+adds the words before or after them where the same words also stand elsewhere. 633 of the 736 different quotes have such a link. The others are in supplementary files or in papers
+outside PubMed Central, and their links lead to the file or the publisher's page. 621 of the links were opened in Chromium, on pages rebuilt from PubMed Central's files in the way
 PubMed Central lays them out, and every one led to the right words. On PubMed Central's own pages, 132 of 132 links to two papers did so too. If a browser shows no highlight, it still opens the
 right table or section.
 
-The cards of [the checking page](https://jberon.github.io/cmt2e-evidence/#/check) are in the order of a hash (SHA-256) of their IDs, with seven people, two patient groups and one laboratory study in each ten. A person with
+The cards of [the checking page](https://jberon.github.io/cmt2e-evidence/#/check) are in the order of a hash (SHA-256) of their IDs. Of every eleven
+cards, seven are people, two are patient groups, one is a laboratory study and one is a family tree. A person with
 more than ten facts shows ten: the gene change, the next fact, what the paper does not say, and a choice of the rest that also comes from a hash. MRI values are not on the cards.
 
-[`tools/fetch_papers.py`](tools/fetch_papers.py) lets anyone repeat this. With papers freshly downloaded by it, all 2,114 quotes from papers in PubMed Central
-matched. The other 63 come from the four papers that are not there, and matched the copies of the publisher or the university library.
+The quick check on the same page asks about 200 facts, one at a time. [`tools/make_questions.py`](tools/make_questions.py) takes a fact when the paper gives it in a sentence, or in a table where the row or
+column of the person can be shown with its headings, and when the number or word itself stands there. 885 facts fit that rule. They are ages, sex, walking, scores, nerve tests and
+the size of patient groups. The kinds take turns, every paper comes once before one comes again, and a hash decides the rest. So the quick check shows how often plain facts
+were copied wrongly. It says nothing about signs and symptoms, or about what was left out.
+
+[`tools/fetch_papers.py`](tools/fetch_papers.py) lets anyone repeat this. With papers freshly downloaded by it, all 2,219 quotes from papers in PubMed Central
+matched. The other 64 come from the four papers that are not there, and matched the copies of the publisher or the university library.

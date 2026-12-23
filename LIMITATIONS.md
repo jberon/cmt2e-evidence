@@ -2,18 +2,19 @@
 
 Read this before you use any number in it.
 
-1. **No person has checked any row.** AI read the papers, AI settled the differences, and the checks that followed were made by AI
-   or by script. `verified` is `no` on all 173 rows.
+1. **No person has checked a whole row.** AI read the papers, AI settled the differences, and the checks that followed were made by AI
+   or by script. `verified` is `no` on all 183 rows. A person has compared 60 facts with the words of the papers so far, and all of them matched.
+   Those were plain facts, such as an age or a number, and the person is the maker of this dataset and not a clinician.
 
 2. **Readings that agree can still be wrong.** They all come from models of one company, so a mistake that one tends to make,
    another may make too. The later checks found mistakes that two readings had shared: nerve results left out, "no response" stored
    as if nothing was reported, results for all nerves stored as results for the legs, and a wrong detail in 20 of 64 patient
-   groups. The last check, of 4,110 sentences, found 22 wrong, most of them about groups or in notes. A person would probably find more.
+   groups. A later check, of 4,110 sentences, found 22 wrong, most of them about groups or in notes. A person would probably find more.
    [accuracy/README.md](accuracy/README.md) says what was found.
 
 3. **It is only part of what has been published, and thin on the older papers.** A 2017 review counted 320 people published up
-   to July 2016, in 67 families if each person without affected relatives counts as one. This dataset has 43 people of those
-   years, from the review itself or from papers that may be reused, and 125 from later papers. 59 papers that belong here could
+   to July 2016, in 67 families if each person without affected relatives counts as one. This dataset has 51 people of those
+   years, from the review itself or from papers that may be reused, and 127 from later papers. 59 papers that belong here could
    not be used: 38 are behind a subscription and 16 were left out for rights reasons (see 13).
    [Each is listed](screening/not-included.csv). There are surely others that the searches missed.
 
@@ -21,37 +22,39 @@ Read this before you use any number in it.
    people in the 2017 review and 1 here. L268P has 17 there and 1 here.
 
 5. **It is not a count of everyone with CMT2E.** People who were never published are not in it. Some who were may be in it twice:
-   12 are marked as possible repeats, so the number of different people is between 156 and 168. Repeats that the papers give no
+   12 are marked as possible repeats, so the number of different people is between 166 and 178. Repeats that the papers give no
    sign of would not have been caught.
 
 6. **`NR` means that the paper does not say.** An empty hearing field does not mean normal hearing. How often each field is filled,
-   for the 168 people:
+   for the 178 people:
 
    | Field | Filled |
    |---|---:|
-   | sex | 78% |
-   | age when examined | 67% |
-   | inheritance | 64% |
-   | age when it began, as a number | 61% |
-   | type of neuropathy | 57% |
-   | one or two copies changed | 51% |
-   | walking | 49% |
-   | brain or spinal cord | 38% |
-   | hearing | 26% |
-   | ancestry | 15% |
+   | sex | 84% |
+   | inheritance | 66% |
+   | age when examined | 63% |
+   | one or two copies changed | 60% |
+   | age when it began, as a number | 58% |
+   | type of neuropathy | 54% |
+   | walking | 47% |
+   | brain or spinal cord | 36% |
+   | hearing | 25% |
+   | ancestry | 14% |
 
-   So do not calculate a rate from these columns. "Hearing loss in x% of carriers" cannot be worked out from this dataset. 21 people are
-   known by little more than their change: no age, no nerve test and no sign.
+   So do not calculate a rate from these columns. "Hearing loss in x% of carriers" cannot be worked out from this dataset. 31 people are
+   known by little more than their change: no age, no nerve test and no sign. 10 of them are only in a family tree, where a filled
+   symbol is all that says that they are ill. `only_in_family_tree` in `analysis.csv` marks them.
 
-7. **Published people are not typical people.** The unusual and the severe are more likely to be written up. Two papers supply 63
-   of the 168 people, and many of the others are relatives of each other.
+7. **Published people are not typical people.** The unusual and the severe are more likely to be written up. Two papers supply 65
+   of the 178 people, and many of the others are relatives of each other.
 
 8. **For nearly everyone there are results from one examination only.** 8 people were examined more than once with results. A
    difference between younger and older people here does not show how one person changes.
 
-9. **Some detail in the papers is missing here.** Figures and family trees were not read. Supplementary files were read or searched
-   where the open copy has them, and the `supplement` column of `data/sources.csv` says which. The 24 papers of the second
-   search were read for what they say about NEFL, and not from start to finish. In PMC5580821, some "greater than" and "less than"
+9. **Some detail in the papers is missing here.** What a scan, a piece of tissue or a nerve curve looks like is here only where the paper
+   puts it into words, and [`data/pictures.csv`](data/pictures.csv) says where to see it. 13 papers have a supplement that their open copy
+   lacks, so it was not read. The `supplement` column of [`data/sources.csv`](data/sources.csv) names them and says what is in it. The 24 papers of the
+   second search were read for what they say about NEFL, and not from start to finish. In PMC5580821, some "greater than" and "less than"
    signs may have been lost from the CMAP values. Check those against the paper.
 
 10. **Values are as printed**, except in the tables that are worked out from others (see 14). "Childhood" stays a word, and units stay
@@ -90,3 +93,9 @@ Read this before you use any number in it.
 16. **The laboratory studies are a list, not a judgement.** 55 of the 78 entries were read from the abstract alone. Only published work
     is there. A programme that has been announced or funded, but not published, is not in it, and that says nothing about whether
     the work continues.
+
+17. **The family trees cannot show how often someone carries a change and stays well.** Papers print the trees in which the change goes with
+    the disease. Of the 129 people drawn as well, 24 have a known result. For most of the others the paper says that they were not tested,
+    or says nothing. A tree also shows only what the authors knew when they drew it.
+    Some people without signs do carry the change: 5 people here do, and in the tree of the family with P440L one of two parents drawn without
+    signs must. No paper gives the age of any of them, and the disease can begin at 70. [The families that do not fit](summaries/TREES.md#who-carries-the-change).

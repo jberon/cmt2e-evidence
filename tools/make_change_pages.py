@@ -5,10 +5,11 @@ Run after make_datapackage.py. Every number comes from the same functions as the
 """
 import collections, html, json, os, re, shutil, statistics
 from common import ROOT, data, many, middle, number, place, plain, url
-from make_figures import cells
+from make_figures import STYLE, cells
 from make_genome_files import browser, letters
-from make_page import called, changes
-from make_summaries import CLINVAR_READ, NERVES, PAGE, REVIEW, SIGNS, WARNING, ages, kinds, nerve_profile, people_here, severity
+from make_page import called, changes, pictures
+from make_summaries import CLINVAR_READ, NERVES, PAGE, REVIEW, SIGNS, WARNING, about_people, ages, kinds, nerve_profile, people_here, severity
+from make_trees import about, names, numbers, parents, person, tree, trees
 
 HOME, REPO = '../', 'https://github.com/jberon/cmt2e-evidence'
 FOLDER, FONTS = os.path.join(ROOT, 'docs', 'change'), ('atkinson-latin.woff2', 'atkinson-latin-ext.woff2', 'OFL.txt')
@@ -72,9 +73,26 @@ def frame(name, title, about, body):
 '''
 
 
+def drawn(key):
+    """A family tree: the drawing of the web page without what only a program uses, the notes on single people, and everyone in words."""
+    people, svg = trees()[key], re.sub(r'<circle [^>]*class="ring"[^>]*/>| data-[a-z]+="[^"]*"', '', tree(key, page=True))
+    everyone = ''.join(f"<li>{p['person']}. {esc(person(p))}{' Parents: ' + ' and '.join(parents(p)) + '.' if parents(p) else ''}</li>" for p in people)
+    return (f'<figure class="tree"><figcaption>{a(people[0]["figure_link"], names()[key][0])}<span>{about(people)}</span></figcaption><div class="scroll" tabindex="0" role="group" aria-label="Family tree">{svg}</div>'
+            + (f'<ul class="small">{"".join(f"<li>{numbers(who)}: {esc(note)}</li>" for who, note in about_people(people))}</ul>' if about_people(people) else '')
+            + f'<details class="small"><summary>Everyone in this tree, in words</summary><ul>{everyone}</ul></details></figure>')
+
+
 STUDIED = {'mouse model': 'in mice', 'patient cells': 'in patient cells', 'patient tissue': 'in patient tissue', 'cell assay': 'in cells', 'protein assay': 'on the protein alone'}
 FOR_FAMILIES = '''<p class="note">If you or someone close to you has this change: the people here are the ones whom doctors chose to write about, and those are often the unusual or the more severe ones. They do not show how it will go for you.
 Questions about your own results belong with your doctor or a genetic counsellor.</p>'''
+
+
+RELATED = ' (most of them related to each other)'
+
+
+def remark(p):
+    """What sets someone apart from the other people in the list."""
+    return ['only in the family tree'] * (p['only_in_family_tree'] == 'yes') + ['no signs'] * (p['affected'] == 'no') + ['health not known'] * (p['affected'] == 'NR')
 
 
 def opening(c, ps, total):
@@ -102,7 +120,7 @@ def page(c, S, ps, more, labels, papers, families, other, studies, beside):
     out = [f'<div class="name"><div><h1>NEFL {esc(name)}</h1><p>{esc(", ".join(known(c["protein"], *[d for d in dna if d != name])))}</p>',
            f'<p class="soft small">{esc(cap(c["kind"]))}, in the {esc(c["region"])} of the protein, position {c["codon"]} of 543.{" Also printed as " + esc(", ".join(also)) + "." if also else ""}</p></div></div>',
            f'<p class="lead">{opening(c, ps, total)}</p>', f'<div class="actions"><a class="button" href="{html.escape(on_page("change", name))}">Open it on the full web page, with charts and downloads</a></div>', FOR_FAMILIES, '<dl class="facts">']
-    out.append(fact('People described here', many(len(ps), 'person', 'people') if ps else 'nobody', '; '.join(x for x in (f"{many(total('families'), 'family', 'families')}, {many(len({p['source_id'] for p in ps}), 'paper')}" if ps else '', f"{many(total('unaffected_carriers'), 'carrier')} without signs" if total('unaffected_carriers') else '', f"{total('possible_repeats')} may be the same person as another" if total('possible_repeats') else '') if x)))
+    out.append(fact('People described here', many(len(ps), 'person', 'people') if ps else 'nobody', '; '.join(x for x in (f"{many(total('families'), 'family', 'families')}{RELATED if any(f['shared_ancestor'] == 'likely' for f in families) else ''}, {many(len({p['source_id'] for p in ps}), 'paper')}" if ps else '', f"{many(total('unaffected_carriers'), 'carrier')} without signs" if total('unaffected_carriers') else '', f"{total('possible_repeats')} may be the same person as another" if total('possible_repeats') else '') if x)))
     reviewed = total('review_people_to_2016')
     out.append(fact('Everyone published up to July 2016', many(reviewed, 'person', 'people') if reviewed else 'not in that count', ('in ' + many(total('review_families_to_2016'), 'family', 'families') + ', counted by ' if reviewed else 'The count is by ') + a(url(REVIEW), 'Horga 2017')))
     closed = total('papers_not_readable_here'); out.append(fact('Papers we could not use', many(closed, 'more paper') if closed else 'none found', 'They report people with it, and are listed below' if closed else 'that report people with it'))
@@ -117,7 +135,7 @@ def page(c, S, ps, more, labels, papers, families, other, studies, beside):
         lines = [('Age when it began, years', ages), ('Age when examined, years', examined), ('Type of nerve disease', kinds)] + [(label, lambda some, k=k: nerve_profile(some)[k + 1]) for k, (_, label) in enumerate(NERVES)] + [('CMT neuropathy score (CMTNS)', severity), ('Walking', walks)]
         out += ['<h2>What was found</h2>', '<p class="soft">Numbers are medians, with the lowest and the highest in brackets, and n is the number of people behind them. A dash means that no paper says.</p>',
                 table(['Measure', name, 'Everyone here'], [[esc(label), esc(mine), esc(show(everyone))] for label, show in lines if (mine := show(ps)) not in ('—', '')]),
-                '<p class="soft small">Speeds of children under 5 are left out, because nerves are still speeding up at that age. CMTNS runs from 0 to 36, where higher is worse.</p>']
+                *[f'<p class="soft small">{" ".join(said)}</p>' for said in [[words for words, found in (('Speeds of children under 5 are left out, because nerves are still speeding up at that age.', any('speed' in label and show(ps) not in ('—', '') for label, show in lines)), ('CMTNS runs from 0 to 36, where higher is worse.', severity(ps) not in ('—', ''))) if found]] if said]]
         names = collections.Counter(p['disease'] for p in ps if p['disease'] != 'NR').most_common()
         if names: out.append('<p>What the papers call the disease, by the closest standard name: ' + '; '.join(f'{esc(name)} ({n})' for name, n in names) + '.</p>')
         signs = [[esc(sign), n['yes'] or '0', n['no'] or '0', len(ps) - n['yes'] - n['no'] or '0'] for column, sign in SIGNS if (n := collections.Counter(p[column] for p in ps))['yes'] + n['no']]
@@ -130,9 +148,16 @@ def page(c, S, ps, more, labels, papers, families, other, studies, beside):
         began = lambda i: next(iter(known(more[i]['age_at_onset_years'], more[i]['onset_text'])), '')
         cell = lambda x: '' if x == 'NR' else esc(x)
         out += ['<h2>The people</h2>', table(['Person', 'Sex', 'Began at', '>Examined at', 'Type of nerve disease', '>Arm motor speed, m/s', '>CMTNS', 'Walks', 'Country', 'Paper'], [[
-            a(on_page('person', p['record_id']), p['record_id']), cell(p['sex']), esc(began(p['record_id'])), cell(p['age_at_exam_years']), cell(p['neuropathy_group']), speed(p), cell(p['cmtns']), cell(p['walking']), cell(p['country']),
+            a(on_page('person', p['record_id']), p['record_id']) + (f'<br><small>{", ".join(words)}</small>' if (words := remark(p)) else ''), cell(p['sex']), esc(began(p['record_id'])), cell(p['age_at_exam_years']), cell(p['neuropathy_group']), speed(p), cell(p['cmtns']), cell(p['walking']), cell(p['country']),
             a(url(p['source_id']), p['paper']) + (f' “{esc(labels[p["record_id"]])}”' if labels[p['record_id']] != 'NR' else '')] for p in ps]),
             '<p class="soft small">Ages are in years unless the paper’s words say otherwise. Each name leads to everything that the paper says about that person.</p>']
+        seen, ours = [v for v in pictures() if name in v['changes']], {p['record_id'] for p in ps}
+        shown = lambda v: ('' if v['sure'] else 'some of ') + ', '.join(a(on_page('person', i), i) for i in v['people'] if i in ours)
+        if seen: out += ['<h2>Pictures and videos</h2>', '<p class="soft">The papers show these. Each link opens the paper at the picture.</p>', table(['Where', 'Kind', 'What can be seen', 'People with this change', 'Licence of the paper'],
+            [[a(v['link'], v['name']) + ', ' + esc(papers[v['paper']]), esc(cap(v['kind'])), esc(v['shows']) + (f'<div class="soft">{esc(v["note"])}</div>' if v['note'] else ''), shown(v), esc(v['licence'])] for v in seen])]
+        kin = [f['family_key'] for f in families if f['family_key'] in trees()]
+        if kin: out += [f'<h2>Family tree{"s" if len(kin) > 1 else ""}</h2>', '<p class="soft">Squares are men, circles are women, and filled means affected. Under a symbol, +/− means one changed copy of the gene, +/+ two, and −/− none, in brackets where only the words of the paper say so. The blue number is the last part of the person’s record. '
+                        + a(HOME + '#/trees?at=how-to-read-the-drawings', 'How to read the rest') + '</p>', '<div class="trees">' + ''.join(map(drawn, kin)) + '</div>']
         told = [f for f in families if known(f['de_novo_quote'], f['segregation_quote'])]
         if told: out += ['<h2>What the papers say about inheritance</h2>', table(['Family', 'New in the family', 'Goes with the disease', 'What the paper says'], [[
             a(url(f['source_id']), papers[f['source_id']]) + (f', {esc(f["family_label"])}' if f['family_label'] != 'NR' else ''), cell(f['de_novo']), cell(f['segregation']), quoted(f, 'de_novo_quote') + quoted(f, 'segregation_quote')] for f in told])]
@@ -155,7 +180,7 @@ def build():
     families, studies, literature = cells(data('families'), 'variant_id'), cells(data('models_and_therapies'), 'variant_id'), [r for r in data('variant_literature') if r['kind'] not in ('people here', 'laboratory study', 'second change of a person here')]
     labels, out, listed = {i: p['individual_label'] for i, p in more.items()}, {}, []
     for name, c in C.items():
-        ids = [d['id'] for d in c['dna']]; mine = [S[i] for i in ids]; ps = sorted(people.get(name, []), key=lambda p: (p['paper'], p['record_id']))
+        ids = [d['id'] for d in c['dna']]; mine = [S[i] for i in ids]; ps = sorted(people.get(name, []), key=lambda p: (p['paper'], p['source_id'], int(p['record_id'].rsplit('-', 1)[1])))
         beside = [p for p in people_here() if more[p['record_id']]['second_variant_id'] in ids]
         dna = ', '.join(d.get('dna', '') or 'printed as ' + d['printed'] for d in c['dna'] if d.get('dna') != name); full = ', '.join(known(c['protein'], dna)); long = f'{name} ({full})' if full else name
         title, any_ = f"NEFL {', '.join(known(name, c['protein'], dna))}: published people and evidence", lambda column, *no: any(p[column] not in ('NR', '0', *no) for p in ps)
@@ -169,7 +194,7 @@ def build():
         + table(['Change', 'DNA, NM_006158.5', 'Kind', '>People here', '>Families', f'ClinVar, read {CLINVAR_READ}'], [r for _, r in sorted(zip(((c['codon'], n) for n, c in C.items()), listed), key=lambda x: x[0])], lines=True))
     style = open(os.path.join(ROOT, 'tools', 'page', 'style.css'), encoding='utf-8').read()
     for mark, font in (('__LATIN__', FONTS[0]), ('__LATIN_EXT__', FONTS[1])): style = style.replace(f'data:font/woff2;base64,{mark}', font)
-    return out | {'page.css': style}
+    return out | {'page.css': style + STYLE.replace('system-ui,', 'inherit,system-ui,') + '\n'}
 
 
 def sitemap(pages):

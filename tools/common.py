@@ -1,5 +1,5 @@
 """Shared by the scripts in this folder: where the files are, how tables are read and written, and how people are counted."""
-import csv, functools, os, re, statistics
+import collections, csv, datetime, functools, os, re, statistics
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -15,6 +15,24 @@ EXONS, PAIR = ((1044, 24956516), (1170, 24955350), (1489, 24954965), (1632, 2495
 
 
 CODE = dict(zip((a + b + c for a in 'TCAG' for b in 'TCAG' for c in 'TCAG'), 'FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG'))
+
+
+# The fundraiser of Team Julia, linked on the web page and in README.md. It moves to a new address every October: change it here and there.
+JULIA = 'https://give.cmtausa.org/campaign/847294/donate'
+
+# The day of the last search with new_papers.py. The web page, README.md and METHODS.md name it.
+SEARCHED = '2026-12-23'
+SEARCHED_ON = datetime.date.fromisoformat(SEARCHED).strftime('%d %B %Y').lstrip('0')
+
+
+@functools.cache
+def by_people():
+    """The facts that people have compared with the papers, how many matched, and the sentence that says so in the guides and on the pages."""
+    n = collections.Counter(r['answer'] for r in read('accuracy', 'human-check.csv')); facts = sum(n.values())
+    parts = [f"{n['right']} matched", {0: 'none was wrong', 1: '1 was marked as not matching'}.get(n['wrong'], f"{n['wrong']} were marked as not matching")] + ([f"{n['unsure']} could not be judged"] if n['unsure'] else [])
+    how = ', and all of them matched' if n['right'] == facts else f": {', '.join(parts[:-1])}{',' if len(parts) > 2 else ''} and {parts[-1]}"
+    return {'facts': facts, 'right': n['right'], 'wrong': n['wrong'], 'unsure': n['unsure'], 'says': f'A person has compared {facts} facts with the words of the papers so far{how}.',
+            'short': f"A person has compared {facts} facts with the papers, and {'all of them' if n['right'] == facts else n['right']} matched. No person has checked a whole row yet."}
 
 
 @functools.cache
@@ -102,8 +120,8 @@ def many(n, one, more=None):
 
 
 # The columns that hold the words of a paper.
-QUOTES = {t: ('quote',) for t in ('individuals', 'electrophysiology', 'scores', 'biopsies', 'blood_tests', 'strength', 'walking', 'group_results', 'published_counts', 'models_and_therapies')} | {
-    'families': ('de_novo_quote', 'segregation_quote', 'shared_ancestor_quote'), 'cohorts': ('quote_tested', 'quote_nefl')}
+QUOTES = {t: ('quote',) for t in ('individuals', 'electrophysiology', 'scores', 'biopsies', 'blood_tests', 'strength', 'walking', 'group_results', 'published_counts', 'models_and_therapies', 'pictures')} | {
+    'families': ('de_novo_quote', 'de_novo_basis_quote', 'segregation_quote', 'shared_ancestor_quote'), 'cohorts': ('quote_tested', 'quote_nefl')}
 
 
 def read_in(row):

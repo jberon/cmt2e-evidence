@@ -2,7 +2,7 @@
   "id": "PMC4367087-2",
   "subject": {
     "id": "PMC4367087-2",
-    "sex": "UNKNOWN_SEX"
+    "sex": "FEMALE"
   },
   "phenotypicFeatures": [
     {
@@ -184,7 +184,11 @@
                   "clinvar:155740",
                   "dbsnp:rs587777880"
                 ],
-                "moleculeContext": "genomic"
+                "moleculeContext": "genomic",
+                "allelicState": {
+                  "id": "GENO:0000135",
+                  "label": "heterozygous"
+                }
               }
             }
           }
@@ -203,7 +207,7 @@
   ],
   "metaData": {
     "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.20.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC4367087-2 (read by AI; no person has checked it)",
+    "createdBy": "CMT2E evidence 0.21.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC4367087-2 (read by AI; no person has checked the whole record)",
     "resources": [
       {
         "id": "hp",
@@ -220,6 +224,14 @@
         "version": "2026-12-01",
         "namespacePrefix": "MONDO",
         "iriPrefix": "http://purl.obolibrary.org/obo/MONDO_"
+      },
+      {
+        "id": "geno",
+        "name": "Genotype Ontology",
+        "url": "http://purl.obolibrary.org/obo/geno.owl",
+        "version": "2026-02-02",
+        "namespacePrefix": "GENO",
+        "iriPrefix": "http://purl.obolibrary.org/obo/GENO_"
       },
       {
         "id": "hgnc",

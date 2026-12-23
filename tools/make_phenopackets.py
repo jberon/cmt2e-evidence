@@ -122,7 +122,7 @@ def packets():
             'diseases': [] if ill == 'NR' else [{'term': disease, **({'excluded': True} if ill == 'no' else {}), **({'onset': began} if began and ill == 'yes' else {})}]}
         used = {i.split(':')[0] for i in re.findall(r'"(?:id|valueId)": "([A-Z]+:\d+)"', json.dumps(packet))} - {'PMID'}
         packet['metaData'] = {
-            'created': cited('date-released') + 'T00:00:00Z', 'createdBy': f"CMT2E evidence {cited('version')}, {PAGE}#/person/{me} (read by AI; no person has checked it)",
+            'created': cited('date-released') + 'T00:00:00Z', 'createdBy': f"CMT2E evidence {cited('version')}, {PAGE}#/person/{me} (read by AI; no person has checked the whole record)",
             'resources': [dict(zip(('id', 'name', 'url', 'version', 'namespacePrefix', 'iriPrefix'), (*x[:4], prefix, x[4]))) for prefix, x in SOURCES.items() if prefix in used],
             'phenopacketSchemaVersion': '2.0', 'externalReferences': [{'id': paper, 'reference': f"https://pubmed.ncbi.nlm.nih.gov/{s['pmid']}/", 'description': re.sub('<[^>]+>', '', s['title'])}]}
         out[me] = {k: v for k, v in packet.items() if v != []}

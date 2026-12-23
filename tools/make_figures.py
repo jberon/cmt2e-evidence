@@ -16,6 +16,7 @@ EDGED = {'#84b9f3': '#3f7fd0', 'none': GREY, '#fff': GREY}
 STYLE = ('svg.fig{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:13px;background:#fff}'
          f'svg.fig text{{fill:{SOFT}}}svg.fig .ink{{fill:{INK}}}svg.fig .title{{fill:{INK};font-size:17px;font-weight:600}}'
          f'svg.fig .rule{{stroke:{GRID};stroke-width:1}}svg.fig .axis{{stroke:{AXIS};stroke-width:1}}svg.fig .dot{{stroke:#fff;stroke-width:1.5}}'
+         f'svg.fig .number{{font-size:11px}}svg.fig .record{{fill:{BLUE};font-weight:600}}'
          f'svg.fig .limit{{stroke:{SOFT};stroke-width:1.5;stroke-dasharray:6 4}}')
 
 edge = lambda fill: {'style': f'stroke:{EDGED[fill]};stroke-width:1.5'} if fill in EDGED else {}
@@ -24,8 +25,8 @@ edge = lambda fill: {'style': f'stroke:{EDGED[fill]};stroke-width:1.5'} if fill 
 class Drawing:
     """Collects the parts of one SVG. With page=True each mark carries its note for the web page; otherwise it has a title."""
 
-    def __init__(self, width, height, title, about, page):
-        self.width, self.height, self.page, self.parts = width, height, page, []
+    def __init__(self, width, height, title, about, page, sized=False):
+        self.width, self.height, self.page, self.sized, self.parts = width, height, page, sized, []
         self.title, self.about = title, about
         if not page: self.text(0, 16, title, 'title')
 
@@ -44,14 +45,25 @@ class Drawing:
     def svg(self):
         style = '' if self.page else f'<style>{STYLE}</style><rect width="100%" height="100%" fill="#fff"/>'
         pad = 0 if self.page else 16
+        size = f'width="{self.width + 2 * pad:.0f}" height="{self.height + 2 * pad:.0f}" ' + (f'style="--wide:{self.width + 2 * pad:.0f}px" ' if self.page else '') if self.sized else ''  # without a size a drawing is as wide as the page
         return (f'<svg xmlns="http://www.w3.org/2000/svg" class="fig" role="img" aria-label="{escape(self.title + ". " + self.about)}" '
-                f'viewBox="{-pad} {-pad} {self.width + 2 * pad} {self.height + 2 * pad}">{style.replace("<rect ", f"<rect x=\"{-pad}\" y=\"{-pad}\" ")}{"".join(self.parts)}</svg>\n')
+                f'{size}viewBox="{-pad} {-pad} {self.width + 2 * pad:.7g} {self.height + 2 * pad:.7g}">{style.replace("<rect ", f"<rect x=\"{-pad}\" y=\"{-pad}\" ")}{"".join(self.parts)}</svg>\n')
 
 
 def cells(rows, key):
     out = collections.defaultdict(list)
     for r in rows: out[r[key]].append(r)
     return out
+
+
+def apart(wanted, step):
+    """The places nearest to the wanted ones, in the same order and with at least one step between neighbours (least squares)."""
+    blocks = []
+    for i, x in enumerate(wanted):
+        blocks.append([x - i * step, 1])
+        while len(blocks) > 1 and blocks[-2][0] > blocks[-1][0]:
+            v, n = blocks.pop(); blocks[-1] = [(blocks[-1][0] * blocks[-1][1] + v * n) / (blocks[-1][1] + n), blocks[-1][1] + n]
+    return [v + i * step for i, v in enumerate(v for v, n in blocks for _ in range(n))]
 
 
 def began(p):
@@ -71,13 +83,7 @@ def people_by_change(page=False):
     order = sorted(groups, key=lambda c: (codon[c], c))
     W, step, gap = 1160, 26, 9.6
     place = lambda residue: 8 + (residue - .5) / 543 * (W - 16)
-    # Columns sit as near as they can to their place on the protein without touching: least squares with a fixed gap.
-    blocks = []
-    for i, c in enumerate(order):
-        blocks.append([place(codon[c]) - i * step, 1])
-        while len(blocks) > 1 and blocks[-2][0] > blocks[-1][0]:
-            v, n = blocks.pop(); blocks[-1] = [(blocks[-1][0] * blocks[-1][1] + v * n) / (blocks[-1][1] + n), blocks[-1][1] + n]
-    xs = [v + i * step for i, v in enumerate(v for v, n in blocks for _ in range(n))]
+    xs = apart([place(codon[c]) for c in order], step)  # columns sit as near as they can to their place on the protein
     shift = min(0, W - 14 - xs[-1]); xs = [max(12, x + shift) for x in xs]
     for i in range(1, len(xs)): xs[i] = max(xs[i], xs[i - 1] + step)
     top = 62 if not page else 44

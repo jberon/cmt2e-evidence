@@ -2,11 +2,11 @@
 
 78 entries from 47 papers: animals, patient cells, and tests of the altered protein in cells or on its own. A list of what exists, not a judgement of it.
 
-Of the 43 changes in the DNA carried by people here, 22 have at least one such study, and 21 have none that was found. 64 of the 168 people carry one of those 21. [GAPS.md](GAPS.md) lists them.
+Of the 43 changes in the DNA carried by people here, 22 have at least one such study, and 21 have none that was found. 69 of the 178 people carry one of those 21. [GAPS.md](GAPS.md) lists them.
 
 It covers published papers only. Work that a company or charity has announced but not published is not here, and that says nothing about whether the work continues. Most entries were read from the abstract, as the last column says.
 
-An AI read the papers, and no person has checked these values yet. Open the paper before you rely on one.
+An AI read the papers, and a person has checked only 60 facts so far. Open the paper before you rely on a value.
 
 ## How much there is, by change
 
@@ -20,15 +20,15 @@ Each number counts papers, and one paper can stand in more than one column. Chan
 | [Q332P](https://jberon.github.io/cmt2e-evidence/#/change/Q332P) | 1 | 8 | 0 | 0 | 0 | 0 | 7 | 1 | 2 |
 | [P22S](https://jberon.github.io/cmt2e-evidence/#/change/P22S) | 1 | 5 | 2 | 0 | 0 | 0 | 3 | 0 | 2 |
 | [A149V](https://jberon.github.io/cmt2e-evidence/#/change/A149V) | 0 | 4 | 0 | 0 | 0 | 0 | 2 | 2 | 0 |
-| [P440L](https://jberon.github.io/cmt2e-evidence/#/change/P440L) | 8 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
+| [P440L](https://jberon.github.io/cmt2e-evidence/#/change/P440L) | 10 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
 | [R367\*](https://jberon.github.io/cmt2e-evidence/#/change/R367%2A) | 4 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 2 |
 | [L268P](https://jberon.github.io/cmt2e-evidence/#/change/L268P) | 1 | 2 | 0 | 0 | 0 | 0 | 1 | 1 | 0 |
 | [E90K](https://jberon.github.io/cmt2e-evidence/#/change/E90K) | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
 | [I384F](https://jberon.github.io/cmt2e-evidence/#/change/I384F) | 12 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | [E210\*](https://jberon.github.io/cmt2e-evidence/#/change/E210%2A) | 6 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| [L268R](https://jberon.github.io/cmt2e-evidence/#/change/L268R) | 6 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | [P22R](https://jberon.github.io/cmt2e-evidence/#/change/P22R) | 4 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | [R421\*](https://jberon.github.io/cmt2e-evidence/#/change/R421%2A) | 4 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
-| [L268R](https://jberon.github.io/cmt2e-evidence/#/change/L268R) | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | [L97I](https://jberon.github.io/cmt2e-evidence/#/change/L97I) | 3 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | [F104V](https://jberon.github.io/cmt2e-evidence/#/change/F104V) | 2 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | [P22T](https://jberon.github.io/cmt2e-evidence/#/change/P22T) | 2 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 1 |
@@ -190,7 +190,7 @@ Each number counts papers, and one paper can stand in more than one column. Chan
 | Cells | altered protein made in cultured cells and neurons | “P8R, P22S, L268/269P, and P440/441L mutant NFL assembled into heteropolymers in the presence of neurofilament protein M (NFM) alone” The second number is the rat protein. | [Stone 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC7398718/) | abstract |
 | Protein | purified human protein | “some of them (E90K, L268P/R) seriously impaired the early assembly stages” | [Nefedova 2026](https://pubmed.ncbi.nlm.nih.gov/43219847/) | abstract |
 
-### [L268R](https://jberon.github.io/cmt2e-evidence/#/change/L268R) c.803T>G, 3 people here
+### [L268R](https://jberon.github.io/cmt2e-evidence/#/change/L268R) c.803T>G, 6 people here
 
 | Kind | Model | What the paper says | Paper | Read from |
 |---|---|---|---|---|
@@ -249,7 +249,7 @@ Each number counts papers, and one paper can stand in more than one column. Chan
 |---|---|---|---|---|
 | Patient tissue | muscle from two patients, RNA and protein | “mutant transcripts are stable and not undergoing significant nonsense-mediated decay” A shortened protein could not be looked for, because muscle holds so little of the protein. | [Agrawal 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC4227917/) | full text |
 
-### [P440L](https://jberon.github.io/cmt2e-evidence/#/change/P440L) c.1319C>T, 8 people here
+### [P440L](https://jberon.github.io/cmt2e-evidence/#/change/P440L) c.1319C>T, 10 people here
 
 | Kind | Model | What the paper says | Paper | Read from |
 |---|---|---|---|---|

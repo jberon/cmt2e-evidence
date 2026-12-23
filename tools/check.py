@@ -49,19 +49,20 @@ def quotes(name, triples):
 people, nerves, scores, families = data('individuals'), data('electrophysiology'), data('scores'), data('families')
 variants, sources, models, cohorts = data('variants'), data('sources'), data('models_and_therapies'), data('cohorts')
 images, biopsies, groups, counts = data('imaging'), data('biopsies'), data('group_results'), data('published_counts')
-blood, strength, walking = data('blood_tests'), data('strength'), data('walking')
+blood, strength, walking, pictures = data('blood_tests'), data('strength'), data('walking'), data('pictures')
 of = lambda record_id: record_id.rsplit('-', 1)[0]
 quotes('individuals.csv', ((r['source_id'], r['record_id'], r['quote']) for r in people))
 quotes('electrophysiology.csv', ((of(r['record_id']), r['record_id'], r['quote']) for r in nerves))
 quotes('scores.csv', ((of(r['record_id']), r['record_id'], r['quote']) for r in scores))
 # A family can be in more than one paper, and the words can come from any of them.
-quotes('families.csv', ((next((i for i in r['also_reported_in'].split('; ') if text(i) and same(r[c]) in text(i)), r['source_id']), r['family_key'], r[c]) for r in families for c in ('de_novo_quote', 'segregation_quote', 'shared_ancestor_quote')))
+quotes('families.csv', ((next((i for i in r['also_reported_in'].split('; ') if text(i) and same(r[c]) in text(i)), r['source_id']), r['family_key'], r[c]) for r in families for c in ('de_novo_quote', 'de_novo_basis_quote', 'segregation_quote', 'shared_ancestor_quote')))
 quotes('cohorts.csv', ((r['source_id'], r['cohort_id'], r[c]) for r in cohorts for c in ('quote_tested', 'quote_nefl')))
 quotes('group_results.csv', ((r['source_id'], r['result_id'], r['quote']) for r in groups))
 quotes('biopsies.csv', ((r['source_id'], r['record_id'], r['quote']) for r in biopsies))
 quotes('blood_tests.csv', ((r['source_id'], r['record_id'], r['quote']) for r in blood))
 quotes('strength.csv', ((r['source_id'], r['record_id'], r['quote']) for r in strength))
 quotes('walking.csv', ((r['source_id'], r['record_id'], r['quote']) for r in walking))
+quotes('pictures.csv', ((r['source_id'], r['picture_id'], r['quote']) for r in pictures))
 quotes('published_counts.csv', ((r['source_id'], r['variant_id'], r['quote']) for r in counts))
 quotes('models_and_therapies.csv', ((re.search(r'PMC\d+', r['evidence_source'])[0] if 'PMC' in r['evidence_source'] else r['pmid'], r['study_row_id'], r['quote']) for r in models))
 
@@ -72,6 +73,9 @@ by_hand = {(r['source_id'], r['link']) for r in read('tools', 'maps', 'places_by
 check('quote_places.csv has a place for every quote', [q[:70] for papers, q in wanted if not {(i, q) for i in papers} & {(r['source_id'], r['quote']) for r in places}])
 check('quote_places.csv has every place once, and none for words that are not quoted', [q[:70] for (i, q), n in collections.Counter((r['source_id'], r['quote']) for r in places).items() if n > 1 or not any(i in papers and q == words for papers, words in wanted)])
 check('every link to a quote opens its own paper', [r['link'] for r in places if not r['link'].startswith(url(r['source_id'])) and (r['source_id'], r['link']) not in by_hand])
+fetched = {(r['source_id'], r['file']) for r in read('tools', 'maps', 'supplementary_files.csv')}
+check('fetch_papers.py gets every supplementary file in PubMed Central that a quote comes from', [(r['source_id'], m[1]) for r in places
+      if r['source_id'].startswith('PMC') and (m := re.match(r'the supplementary file ([^\s,]+)', r['place'])) and (r['source_id'], m[1]) not in fetched])
 if glob.glob(f'{PAPERS}/xml/*.xml'):
     found = make_places.build()[0]
     check(f'quote_places.csv is what make_places.py finds in the papers ({len(found)} compared)', [(r['source_id'], r['quote'][:70]) for r in found if r not in places])
@@ -79,16 +83,16 @@ if glob.glob(f'{PAPERS}/xml/*.xml'):
 # ---- 2. rows point at rows that exist
 ids, vids, sids = {r['record_id'] for r in people}, {v['variant_id'] for v in variants}, {s['source_id'] for s in sources}
 closed = {r['id'] for r in read('screening', 'not-included.csv')} | {r['pmid'] for r in read('screening', 'not-included.csv')}
-for name, rows in (('electrophysiology', nerves), ('scores', scores), ('imaging', images), ('biopsies', biopsies), ('blood_tests', blood), ('strength', strength), ('walking', walking), ('phenotypes', data('phenotypes'))):
+for name, rows in (('electrophysiology', nerves), ('scores', scores), ('imaging', images), ('biopsies', biopsies), ('blood_tests', blood), ('strength', strength), ('walking', walking), ('phenotypes', data('phenotypes')), ('family_trees', [r for r in data('family_trees') if r['record_id'] != 'NR']), ('pictures', [{'record_id': i} for r in pictures for i in r['record_ids'].split('; ') if i != 'NR'])):
     check(f'{name}.csv: every record_id is a person in individuals.csv', sorted({r['record_id'] for r in rows} - ids))
 check('every variant named in a table is in variants.csv',
       sorted({(n, r[c]) for n, rows, c in (('individuals', people, 'variant_id'), ('individuals', people, 'second_variant_id'), ('families', families, 'variant_id'), ('models_and_therapies', models, 'variant_id'),
               ('published_counts', counts, 'variant_id'), ('variant_mentions', read('screening', 'variant_mentions.csv'), 'variant_id')) for r in rows if r[c] not in vids | {'NR'}}))
 check('every paper named in a table is in sources.csv, or in screening/not-included.csv for an abstract',
-      sorted({(n, r['source_id']) for n, rows in (('individuals', people), ('families', families), ('cohorts', cohorts), ('group_results', groups), ('published_counts', counts), ('imaging', images), ('biopsies', biopsies), ('blood_tests', blood), ('strength', strength), ('walking', walking))
+      sorted({(n, r['source_id']) for n, rows in (('individuals', people), ('families', families), ('cohorts', cohorts), ('group_results', groups), ('published_counts', counts), ('imaging', images), ('biopsies', biopsies), ('blood_tests', blood), ('strength', strength), ('walking', walking), ('family_trees', data('family_trees')), ('pictures', pictures))
               for r in rows if r['source_id'] not in (sids | closed if r.get('read_from') == 'abstract only' else sids)}))
 for name, rows, key in (('individuals', people, 'record_id'), ('families', families, 'family_key'), ('variants', variants, 'variant_id'), ('sources', sources, 'source_id'), ('cohorts', cohorts, 'cohort_id'),
-                        ('models_and_therapies', models, 'study_row_id'), ('group_results', groups, 'result_id')):
+                        ('models_and_therapies', models, 'study_row_id'), ('group_results', groups, 'result_id'), ('pictures', pictures, 'picture_id')):
     check(f'{name}.csv: {key} is unique', [k for k, n in collections.Counter(r[key] for r in rows).items() if n > 1])
 
 # ---- 3. numbers and words are kept apart
@@ -133,8 +137,12 @@ for r in people: kin[r['family_key']].append(r)
 bad = []
 for f in families:
     m = [r for r in kin[f['family_key']] if counted(r)]
-    want = (len(m), sum(r['affected'] == 'yes' for r in m), sum(r['affected'] == 'no' for r in m))
+    untested = sum(p['record_id'] in {r['record_id'] for r in m} and p['affected'] == 'yes' and p['tested'] == 'no' for p in data('family_trees'))
+    want = (len(m), sum(r['affected'] == 'yes' for r in m) - untested, sum(r['affected'] == 'no' for r in m))
     if tuple(map(int, (f['people'], f['affected_carriers'], f['unaffected_carriers']))) != want: bad.append((f['family_key'], want))
+    with_it = number(f['affected_relatives_with_it'])
+    if with_it is not None and (with_it > max(want[1] - 1, 0) or f['de_novo'] == 'NR' and with_it < want[1] - 1 and f['segregation'] not in ('unclear', 'no', 'not tested', 'NR')): bad.append((f['family_key'], 'affected relatives', f['affected_relatives_with_it'], want))
+    if (f['de_novo'] == 'NR') != (f['de_novo_basis'] == 'NR') or f['parents_confirmed'] != 'NR' and f['de_novo_basis'] == 'NR': bad.append((f['family_key'], 'how the change was shown to be new'))
     if any(r['variant_id'] != f['variant_id'] for r in m): bad.append((f['family_key'], 'more than one variant'))
 check('families.csv matches the people in each family', bad + sorted(set(kin) - {f['family_key'] for f in families}))
 check('nobody is a repeat of a repeat, and every confirmed repeat points at a person here', [(r['record_id'], r['duplicate_of']) for r in people if not counted(r) and (r['duplicate_of'] not in ids or not counted(next(p for p in people if p['record_id'] == r['duplicate_of'])))])
@@ -149,6 +157,44 @@ for d in data('duplicates'):
         if not any(marks[i].startswith('possible') for i in compared): bad.append((d['pair'], 'not settled, but no row is marked'))
 check('repeats marked in individuals.csv are the ones that duplicates.csv judges', bad + [(i, m) for i, m in marks.items() if m != 'NR' and i not in (unsettled if m.startswith('possible') else settled)])
 check('no more people have an NEFL change than were tested', [r['cohort_id'] for r in cohorts if number(r['n_nefl']) is not None and number(r['n_tested']) is not None and r['n_nefl_unit'] == r['n_tested_unit'] and float(r['n_nefl']) > float(r['n_tested'])])
+
+# ---- pictures and videos in the papers
+KINDS, person_ = {'photographs', 'video', 'MRI of leg muscles', 'brain MRI', 'X-ray and CT', 'nerve biopsy', 'muscle biopsy', 'nerve test curves'}, {r['record_id']: r for r in people}
+bad = []
+for r in pictures:
+    shown = [person_[i] for i in r['record_ids'].split('; ') if i in person_]; changes, home = r['variant_ids'].split('; '), {p['family_key'] for p in shown}
+    if r['kind'] not in KINDS or not r['picture_link'].startswith(url(r['source_id']) + '#'): bad.append((r['picture_id'], 'kind or link'))
+    if any(p['source_id'] != r['source_id'] for p in shown) or shown and {p['variant_id'] for p in shown} != set(changes) or not set(changes) <= vids | {'NR'}: bad.append((r['picture_id'], 'people or changes'))
+    if r['family_key'] != 'NR' and (r['family_key'] not in {p['family_key'] for p in people} or shown and home != {r['family_key']}) or shown and len(home) == 1 and r['family_key'] == 'NR': bad.append((r['picture_id'], 'family'))
+    if 'biopsy' in r['kind'] and any((p['record_id'], r['kind'].split()[0]) not in {(b['record_id'], b['tissue']) for b in biopsies} for p in shown): bad.append((r['picture_id'], 'a biopsy that biopsies.csv does not have'))
+check('pictures.csv uses the fixed kinds, opens the paper it names, and fits the people, the families, the changes and the biopsies in the other tables', bad)
+
+# ---- the family trees
+from make_genome_files import as_ped
+from make_summaries import tested_without_it
+from make_trees import parents, stand, trees
+DRAWN = {'index_person': {'yes', 'no', 'NR'}, 'drawn_shape': {'square', 'circle', 'diamond'}, 'drawn_fill': {'filled', 'half filled', 'empty', 'question mark'}, 'drawn_as_deceased': {'yes', 'no'}, 'sex': {'male', 'female', 'NR'}, 'affected': {'yes', 'no', 'suspected', 'unknown'},
+         'tested': {'yes', 'no', 'NR'}, 'carries_change': {'yes', 'no', 'NR'}, 'copies_of_change': {'0', '1', '2', 'NR'}, 'result_known_from': {'tree', 'text', 'de novo statement', 'NR'}, 'must_carry': {'yes', 'one of the two parents', 'NR'}}
+T, F = trees(), {f['family_key']: f for f in families}
+drawn = [(key, p, {q['person']: q for q in P}) for key, P in T.items() for p in P]; at_fault = lambda wrong: [(key, p['person']) for key, p, by in drawn if wrong(p, by)]
+check('family_trees.csv uses the fixed words, with one row for each symbol of a tree', at_fault(lambda p, by: any(p[c] not in words for c, words in DRAWN.items())) + [k for k, n in collections.Counter((key, p['person']) for key, p, _ in drawn).items() if n > 1] + [k for k, n in collections.Counter((key, p['generation'], p['place']) for key, p, _ in drawn).items() if n > 1])
+check('every family tree is of a family here, and a link to the figure opens its paper', [key for key, P in T.items() if any(p['source_id'] != F[key]['source_id'] or p['figure'] != F[key]['family_tree'] or not p['figure_link'].startswith((url(p['source_id']), 'https://doi.org/' + next(s['doi'] for s in sources if s['source_id'] == p['source_id']))) for p in P)] + [f['family_key'] for f in families if (f['family_tree'] != 'NR') != (f['family_key'] in T)])
+check('the parents of a person in a tree stand one row higher, the father is not a woman and the mother not a man', at_fault(lambda p, by: any(q not in by or int(by[q]['generation']) != int(p['generation']) - 1 for q in parents(p)) or by.get(p['father'], p)['sex'] == 'female' != p['sex'] or by.get(p['mother'], p)['sex'] == 'male' != p['sex']))
+check('the drawing of a symbol and what is said about the person fit, or a note says why not', at_fault(lambda p, by: p['notes'] == 'NR' and (p['drawn_fill'], p['affected']) not in {('filled', 'yes'), ('empty', 'no'), ('question mark', 'unknown'), ('question mark', 'suspected')} or p['notes'] == 'NR' and {'square': 'male', 'circle': 'female', 'diamond': 'NR'}[p['drawn_shape']] != p['sex']))
+check('a result in a tree has a source, and only someone who was tested has one', at_fault(lambda p, by: (p['carries_change'] == 'NR') != (p['result_known_from'] == 'NR') or p['carries_change'] != 'NR' and p['tested'] != 'yes' or (p['carries_change'] == 'no') != (p['copies_of_change'] == '0') or p['carries_change'] == 'NR' and p['copies_of_change'] != 'NR'))
+check('everyone in a tree who carries the change is a person here, with the same sex, illness and number of copies', at_fault(lambda p, by: p['record_id'] == 'NR' and p['carries_change'] == 'yes') + [(key, p['person'], p['record_id']) for key, p, _ in drawn if (r := person_.get(p['record_id'])) and (
+    r['family_key'] != key or r['sex'] not in (p['sex'], 'NR') or r['affected'] not in (p['affected'], 'NR') or {'heterozygous': '1', 'homozygous': '2'}.get(r['zygosity'], 'NR') not in (p['copies_of_change'], 'NR') and p['tested'] == 'yes')])
+check('everyone here whose family has a tree is in it, and what individuals.csv has from trees is for them', [i for i, r in person_.items() if (r['family_key'] in T or r['read_from_tree'] != 'NR') and not any(p['record_id'] == i for p in T.get(r['family_key'], ()))] + [(i, c) for i, r in person_.items() if r['read_from_tree'] != 'NR' for c in r['read_from_tree'].split('; ') if c != 'whole row' and r.get(c, 'NR') == 'NR'])
+check('families.csv counts the same people as the trees', [(key, F[key]['affected_carriers'], F[key]['unaffected_relatives_without_variant']) for key, P in T.items() if F[key]['affected_carriers'] != str(sum(p['record_id'] != 'NR' and p['affected'] == 'yes' and p['tested'] != 'no' for p in P)) or int(F[key]['unaffected_relatives_without_variant'].replace('NR', '0')) != sum(int(p['people']) for p in tested_without_it(P)[2])])
+bad = []
+for key, P in T.items():   # the line over the children of one couple must not run into that of another
+    x, homes = stand(P), collections.defaultdict(list)
+    for p in P: homes[p['generation'], tuple(parents(p))].append(x[p['person']])
+    spans = [(row, min(own + [middle]), max(own + [middle])) for (row, pair), own in homes.items() if pair for middle in [sum(x[q] for q in pair) / len(pair)]]
+    bad += [(key, a, b) for i, a in enumerate(spans) for b in spans[i + 1:] if a[0] == b[0] and a[1] < b[2] + .2 and b[1] < a[2] + .2]
+check('no line in the drawing of a tree runs into another', bad)
+ped = [line.split('\t') for line in as_ped()[1:]]; sexes = {line[1]: line[4] for line in ped}
+check('the PED file has everyone once, with both parents or none, a man as father and a woman as mother', [k for k, n in collections.Counter(line[1] for line in ped).items() if n > 1] + [line[1] for line in ped if (line[2] == '0') != (line[3] == '0') or line[2] != '0' and (sexes.get(line[2]), sexes.get(line[3])) != ('1', '2')])
 
 # ---- 6. every row says where it came from
 check('every person has a quote', [r['record_id'] for r in people if r['quote'] in ('', 'NR')])
@@ -193,27 +239,29 @@ for table, module, function in (('phenotypes', 'make_phenotypes', 'build'), ('an
     check(f'{table}.csv is what {module}.py builds from the other files', [] if data(table) == fresh(module, function) else [f'run tools/{module}.py'])
 
 for folder, module in (('summaries', 'make_summaries'), ('summaries/figures', 'make_figures')):
-    built = fresh(module)
+    built = fresh(module) | (fresh('make_trees') if folder.endswith('figures') else {})
     def kept(name):
         path = os.path.join(ROOT, folder, name)
         return open(path, encoding='utf-8').read() if os.path.exists(path) else None
     stray = {os.path.basename(p) for p in glob.glob(os.path.join(ROOT, folder, '*.*'))} - set(built)
-    check(f'{folder}/ is what {module}.py builds from data/', [n for n, body in built.items() if kept(n) != body] + sorted(stray))
+    check(f'{folder}/ is what {module}.py' + (' and make_trees.py build' if folder.endswith('figures') else ' builds') + ' from data/', [n for n, body in built.items() if kept(n) != body] + sorted(stray))
 
 kept = lambda name: open(os.path.join(ROOT, name), encoding='utf-8').read()
-import make_change_pages, make_datapackage, make_genome_files, make_page, make_phenopackets, make_reading_list
+import make_change_pages, make_datapackage, make_genome_files, make_page, make_phenopackets, make_questions, make_reading_list
 tables = make_datapackage.describe()
 check('datapackage.json and SCHEMA.md are what make_datapackage.py builds', [n for n, now in (('datapackage.json', json.dumps(make_datapackage.package(tables), indent=1, ensure_ascii=False) + '\n'), ('SCHEMA.md', '\n'.join(make_datapackage.schema(tables)) + '\n')) if kept(n) != now])
+known = {(about, kind, value if '{}' in words else words) for about, _, kind, words, value, _ in make_questions.facts()}
+check('every question of the quick check is about a fact that is still in the data', [q['says'] for q in make_questions.asked()['questions'] if (q['about'], q['kind'], q['value']) not in known])
 page = make_page.build(); part = lambda view: page.split(f'id="view-{view}"')[-1].split('</template>')[0]
 check('docs/index.html is what make_page.py builds', [] if kept('docs/index.html') == page else ['run tools/make_page.py'])
 changes = make_change_pages.build(); there = {os.path.basename(p) for p in glob.glob(os.path.join(ROOT, 'docs', 'change', '*'))}
-check('every link to a part of the web page finds it', [(view, spot) for view, spot in re.findall(r'#/(\w+)\?at=([\w-]+)', page + ''.join(changes.values())) if f'id="{spot}"' not in part(view)])
+check('every link to a part of the web page finds it', [(view, spot) for view, spot in re.findall(r'#/(\w*)\?at=([\w-]+)', page + ''.join(changes.values())) if f'id="{spot}"' not in part(view) and f"id: '{spot}'" not in page])
 check('docs/change/ and docs/sitemap.xml are what make_change_pages.py builds', sorted(there ^ (set(changes) | set(make_change_pages.FONTS))) + [n for n, body in changes.items() if n in there and kept('docs/change/' + n) != body] + (['docs/sitemap.xml'] if kept('docs/sitemap.xml') != make_change_pages.sitemap(changes) else []))
 files = make_genome_files.build(); there_ = {os.path.basename(p) for p in glob.glob(os.path.join(ROOT, make_genome_files.FOLDER, '*'))}
 check('docs/genome/ is what make_genome_files.py builds', sorted(there_ ^ set(files)) + [n for n, body in files.items() if n in there_ and kept(f'{make_genome_files.FOLDER}/{n}') != body])
 known = {('change', n) for n in make_page.changes()} | {('person', p['record_id']) for p in people}
 check('every link in docs/change/ leads to a page that exists', [(n, to) for n, body in changes.items() if n.endswith('.html') for to in map(html.unescape, re.findall(r'href="([^"]*)"', body))
-      if not (to.startswith(('https://', 'data:', '#main')) or to in ('../', './', '../#/about') or to in there or tuple(to.replace('%2A', '*').replace('%3E', '>').removeprefix('../#/').split('/', 1)) in known)])
+      if not (to.startswith(('https://', 'data:', '#main')) or to in ('../', './', '../#/about', '../#/trees?at=how-to-read-the-drawings') or to in there or tuple(to.replace('%2A', '*').replace('%3E', '>').removeprefix('../#/').split('/', 1)) in known)])
 with open(os.path.join(ROOT, 'docs', 'reading-list.ris'), encoding='utf-8', newline='') as f: check('docs/reading-list.ris is what make_reading_list.py builds', [] if f.read() == make_reading_list.build() else ['run tools/make_reading_list.py'])
 listed, bare = {b['id']: b['authors'] for b in read('tools', 'maps', 'bibliography.csv')}, lambda name: re.sub(r'\W', '', unicodedata.normalize('NFKD', name)).lower()
 check('the first author of every paper is the first one in the reading list', [(r['first_author'], names) for table in (data('sources'), data('models_and_therapies'), read('screening', 'not-included.csv')) for r in table

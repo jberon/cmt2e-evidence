@@ -80,10 +80,26 @@ svg circle[data-go]:hover { stroke: var(--ink) !important; stroke-width: 2 !impo
 .key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 15px; color: var(--soft); margin: 8px 0; }
 .key i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; border: 1.5px solid transparent; }
 
+/* family trees */
+.trees { display: flex; flex-wrap: wrap; gap: 0 60px; }
+.trees > section { max-width: 100%; }
+.tree { max-width: 100%; }
+.trees > .tree, .beside > .tree { width: min-content; min-width: min(340px, 100vw - 32px); margin: 16px 0 14px; }
+.beside { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 60px; align-items: start; margin-top: 30px; }
+.beside > .tree { position: sticky; top: 0; margin: 0; padding-top: 6px; }
+.beside .asks { margin-top: 0; }
+.tree .scroll { margin-top: 12px; }
+.tree svg { display: block; max-width: none; }
+@media (max-width: 520px) { .trees > .tree, .beside > .tree { width: 100%; } .tree svg { width: min(var(--wide), max(100%, var(--wide) * .75)); height: auto; } }
+.tree ul { margin-top: 12px; padding-left: 0; list-style: none; }
+.tree details { margin-top: 10px; }
+.ring { display: none; }
+.ring.here { display: inline; fill: none; stroke: var(--stain); stroke-width: 3; }
+
 /* tables */
 .tabled { margin: 14px 0 0; }
 .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 10px; }
-.tools input, .tools select, button, .button { font: inherit; font-size: 16px; color: inherit; background: var(--paper); border: 1px solid var(--edge); border-radius: 7px; padding: 6px 12px; min-height: 38px; }
+.tools input, .tools select, .why input, button, .button { font: inherit; font-size: 16px; color: inherit; background: var(--paper); border: 1px solid var(--edge); border-radius: 7px; padding: 6px 12px; min-height: 38px; }
 .tools input { width: 230px; }
 .tools label, .tools select { max-width: 100%; }
 .filters { align-items: end; }
@@ -162,6 +178,26 @@ h2.asks { margin-bottom: 6px; }
 .fact legend + * { clear: both; }
 .fact .small { margin: 0; }
 .picks { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px; }
+.match { display: grid; gap: 18px; margin-top: 18px; max-width: 1000px; }
+@media (min-width: 820px) { .match { grid-template-columns: 2fr 3fr; } }
+.match section { border: 1px solid var(--line); border-radius: 10px; padding: 14px 20px; min-width: 0; }
+.match h2 { margin: 0 0 8px; font-size: 16px; color: var(--soft); }
+.match blockquote { margin: 0 0 12px; }
+.match .says, .match blockquote, .pairs { font-size: 19px; line-height: 1.5; }
+.match .says { margin: 0; font-weight: 600; }
+.match mark { background: #ffe39a; border-radius: 3px; padding: 0 2px; }
+.pairs { border-collapse: collapse; margin: 0 0 12px; }
+.pairs { width: 100%; table-layout: fixed; }
+.pairs th, .pairs td { text-align: left; vertical-align: top; padding: 6px 14px 6px 0; border-bottom: 1px solid var(--line); overflow-wrap: break-word; }
+.pairs th { width: 46%; }
+.pairs th { font-weight: 400; color: var(--soft); }
+details .pairs { font-size: 16px; }
+.picks.big { padding-top: 22px; }
+.picks.big .button { min-height: 48px; padding-inline: 20px; font-weight: 600; }
+.picks .chosen { border-color: var(--stain); background: var(--pick); }
+.why { display: grid; gap: 8px; max-width: 560px; padding-top: 14px; justify-items: start; }
+.why[hidden] { display: none; }
+.why input { width: 100%; }
 .pick { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 5px 14px 5px 11px; border: 1px solid var(--edge); border-radius: 8px; cursor: pointer; }
 .pick:hover { background: var(--wash); }
 .pick input { width: 18px; height: 18px; margin: 0; accent-color: var(--stain); }
@@ -175,7 +211,7 @@ h2.asks { margin-bottom: 6px; }
 .lead { font-size: 20px; line-height: 1.45; max-width: 62ch; color: #2c3b49; }
 .doors { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 0 44px; margin: 16px 0 0; }
 .doors li { border-top: 1px solid var(--line); padding: 13px 0 14px; margin: 0; }
-.doors a { font-weight: 650; font-size: 18px; }
+.doors li > a { font-weight: 650; font-size: 18px; }
 .doors span { display: block; color: var(--soft); font-size: 16px; }
 
 @media (max-width: 760px) {
@@ -184,6 +220,8 @@ h2.asks { margin-bottom: 6px; }
   .top > div { flex-wrap: wrap; gap: 8px; padding-top: 10px; }
   .small-find { flex: 1 1 100%; }
   .home .small-find { display: none; }
+  .beside { display: block; }
+  .beside > .tree { position: static; margin-bottom: 30px; }
   .said { grid-template-columns: 1fr; }
   .said dt { padding-bottom: 0; }
   .said dd { border: 0; padding-top: 0; }
@@ -194,9 +232,35 @@ h2.asks { margin-bottom: 6px; }
   .tools .count { margin-left: 0; }
   .hint { margin: 10px 0 2px; font-size: 14.5px; color: var(--soft); }
 }
+/* The answers of the quick check stay in reach of the thumb. */
+@media (max-width: 760px) and (min-height: 500px) {
+  .picks.big { display: grid; grid-template-columns: 1fr 1fr; position: sticky; bottom: 0; margin-top: 18px; padding: 12px 0 max(12px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--paper); }
+  .picks.big .button { padding-inline: 8px; justify-content: center; }
+  .picks.big .button:last-child { grid-column: 1 / -1; }
+  .match a, .match summary { scroll-margin-bottom: 150px; }
+}
+/* A finger needs more room than a mouse. */
+@media (pointer: coarse) {
+  .tools input, .tools select, .why input, .find input, button, .button { min-height: 44px; }
+  th button, summary { padding-block: 10px; }
+  .dots li { padding: 0; }
+  .dots a { justify-self: start; padding: 9px 10px 9px 0; }
+}
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media print {
   .top nav, .find, .tools, .actions, .next, .skip, .hint, .caution a { display: none !important; }
   body { font-size: 11pt; } main { padding: 0; } a { color: inherit; }
   table { font-size: 9pt; } tr { break-inside: avoid; }
 }
+
+/* The top of the home page: what it is and the search on the left, why it was built on the right. */
+.hero { display: grid; gap: 28px 48px; }
+@media (min-width: 1060px) { .hero { grid-template-columns: minmax(0, 1fr) minmax(372px, 36%); } }
+.subtitle { font-size: clamp(20px, 2.2vw, 25px); line-height: 1.35; max-width: 34ch; margin: 0 0 16px; color: var(--ink); text-wrap: balance; }
+.holds { margin: 20px 0 0; }
+.hero .actions { margin-top: 14px; }
+.why-built { align-self: start; border: 1px solid var(--line); border-radius: 10px; padding: 18px 22px 8px; background: var(--wash); }
+.why-built h2 { margin: 0 0 8px; font-size: 19px; }
+.why-built p { margin: 0 0 12px; font-size: 16px; }
+.why-built .signed { font-weight: 600; }
+svg.fig{font-family:inherit,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:13px;background:#fff}svg.fig text{fill:#5b6875}svg.fig .ink{fill:#16222e}svg.fig .title{fill:#16222e;font-size:17px;font-weight:600}svg.fig .rule{stroke:#e6e9ec;stroke-width:1}svg.fig .axis{stroke:#bcc4cb;stroke-width:1}svg.fig .dot{stroke:#fff;stroke-width:1.5}svg.fig .number{font-size:11px}svg.fig .record{fill:#2370cd;font-weight:600}svg.fig .limit{stroke:#5b6875;stroke-width:1.5;stroke-dasharray:6 4}

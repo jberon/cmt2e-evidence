@@ -10,7 +10,7 @@ from openpyxl.cell.cell import WriteOnlyCell
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.hyperlink import Hyperlink
-from common import QUOTES, ROOT, place, url
+from common import QUOTES, ROOT, by_people, place, url
 
 package = json.load(open(os.path.join(ROOT, 'datapackage.json'), encoding='utf-8'))
 HEAD, TOP, WRAP = PatternFill('solid', fgColor='1D5FB4'), Alignment(vertical='top'), Alignment(wrap_text=True, vertical='top')
@@ -57,7 +57,7 @@ book = Workbook(write_only=True)
 start = book.create_sheet('Read me'); start.column_dimensions['A'].width = 112
 for text, bold in [
         (package['title'], True), (f"Version {package['version']}, {package['created'][:10]}. {package['homepage']}", False), ('', False),
-        ('An AI read the papers, and no person has checked the values yet. Before you use a value, open the paper and check it.', True),
+        (f"An AI read the papers, and a person has checked only {by_people()['facts']} facts so far. Before you use a value, open the paper and check it.", True),
         ('This is not a patient registry and not medical advice.', False), ('', False),
         ('NR means that the paper does not say. It never means normal, absent or zero.', False),
         ('To count each person once, keep only the rows of the analysis sheet where count_this_person is yes.', False),

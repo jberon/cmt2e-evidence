@@ -2,20 +2,20 @@
 
 For anyone deciding what to study next. Everything here is counted from the papers in this dataset, so a gap means that no paper we may use reports it. It does not mean that nobody has done it.
 
-An AI read the papers, and no person has checked these values yet. Open the paper before you rely on one.
+An AI read the papers, and a person has checked only 60 facts so far. Open the paper before you rely on a value.
 
 ## Changes found in people, with no laboratory study
 
-21 of the 43 changes in the DNA carried by people here have no published study in mice, patient cells or tissue, other cells or on the protein that we found. 64 of the 168 people here carry one of them. The studies that exist sit on a few changes: 21 of the 47 papers in [MODELS.md](MODELS.md) are about N98S or E396K.
+21 of the 43 changes in the DNA carried by people here have no published study in mice, patient cells or tissue, other cells or on the protein that we found. 69 of the 178 people here carry one of them. The studies that exist sit on a few changes: 21 of the 47 papers in [MODELS.md](MODELS.md) are about N98S or E396K.
 
 | Change | Part of the protein | People here | Families | In the 2017 review | ClinVar |
 |---|---|---:|---:|---|---|
 | [T88P](https://jberon.github.io/cmt2e-evidence/#/change/T88P) c.262A>C | head | 23 † | 14 | — | [Conflicting, 1 star](https://www.ncbi.nlm.nih.gov/clinvar/variation/1412326/) |
+| [L312P](https://jberon.github.io/cmt2e-evidence/#/change/L312P) c.935T>C | rod | 7 † | 3 | — | [Uncertain significance, 2 stars](https://www.ncbi.nlm.nih.gov/clinvar/variation/2119922/) |
+| [Y265C](https://jberon.github.io/cmt2e-evidence/#/change/Y265C) c.794A>G | rod | 6 | 2 | 7 in 1 family | [Likely pathogenic, 2 stars](https://www.ncbi.nlm.nih.gov/clinvar/variation/155740/) |
 | [L94F](https://jberon.github.io/cmt2e-evidence/#/change/L94F) c.280C>T | rod | 5 † | 5 | — | [Uncertain significance, 1 star](https://www.ncbi.nlm.nih.gov/clinvar/variation/695005/) |
-| [L312P](https://jberon.github.io/cmt2e-evidence/#/change/L312P) c.935T>C | rod | 5 † | 3 | — | [Uncertain significance, 2 stars](https://www.ncbi.nlm.nih.gov/clinvar/variation/2119922/) |
 | [Y18\*](https://jberon.github.io/cmt2e-evidence/#/change/Y18%2A) (DNA change not certain) | head | 4 | 1 | — | cannot be looked up |
 | [D99A](https://jberon.github.io/cmt2e-evidence/#/change/D99A) c.296A>C | rod | 3 | 1 | — | not in ClinVar |
-| [Y265C](https://jberon.github.io/cmt2e-evidence/#/change/Y265C) c.794A>G | rod | 3 | 2 | 7 in 1 family | [Likely pathogenic, 2 stars](https://www.ncbi.nlm.nih.gov/clinvar/variation/155740/) |
 | [P8S](https://jberon.github.io/cmt2e-evidence/#/change/P8S) c.22C>T | head | 2 | 1 | — | [Uncertain significance, 2 stars](https://www.ncbi.nlm.nih.gov/clinvar/variation/576990/) |
 | [Y18\*](https://jberon.github.io/cmt2e-evidence/#/change/Y18%2A) c.54C>A | head | 2 † | 2 | — | [Likely pathogenic, 1 star](https://www.ncbi.nlm.nih.gov/clinvar/variation/1048599/) |
 | [R23G](https://jberon.github.io/cmt2e-evidence/#/change/R23G) c.67C>G | head | 2 | 1 | — | [Uncertain significance, 2 stars](https://www.ncbi.nlm.nih.gov/clinvar/variation/569562/) |
@@ -36,7 +36,7 @@ An AI read the papers, and no person has checked these values yet. Open the pape
 
 ## Rarely measured in people
 
-Of the 168 people here, this many have each result. [OUTCOMES.md](OUTCOMES.md) has all of them.
+Of the 178 people here, this many have each result. [OUTCOMES.md](OUTCOMES.md) has all of them.
 
 - CMT score for children (CMTPedS): 2
 - Blood neurofilament light: 3
@@ -45,30 +45,31 @@ Of the 168 people here, this many have each result. [OUTCOMES.md](OUTCOMES.md) h
 - Nerve or muscle biopsy: 9
 - Blood creatine kinase: 12
 - Functional disability scale (FDS): 38
+- Hearing, normal or not: 44
 - A walking test in metres or seconds, grip in kilograms, quality of life, and data from wearable sensors: none found. For three people the paper says roughly how far they can walk
 
 No published study was found that follows a group of people with NEFL changes over time and reports them separately.
 
 ## What papers leave out about a person
 
-How many of the 168 people have each of these. Anyone who writes up a new person can add most by giving the ones at the bottom. The last column says what would let others compare the person with those here.
+How many of the 178 people have each of these. Anyone who writes up a new person can add most by giving the ones at the bottom. The last column says what would let others compare the person with those here.
 
 [A form in Excel](https://jberon.github.io/cmt2e-evidence/new-patient.xlsx) asks for all of this, in the same words as the tables here, with the signs and the nerve tests that papers report most. It stays on your computer, and it can go into the supplement of your paper.
 
 | What | People | Share | What makes it useful to others |
 |---|---:|---:|---|
-| Sex | 131 | 78% | For each person, also in a table of many |
-| Age when examined | 112 | 67% | In years, beside each test result |
-| How it was inherited | 108 | 64% | Which relatives were tested, and what each test showed |
-| Age when it began, as a number | 103 | 61% | A number instead of a word such as "childhood", and what came first |
-| Type of nerve disease | 96 | 57% | With the motor speed that it rests on, and in which nerve it was measured |
-| One or two copies changed | 86 | 51% | Also when it is one copy |
-| How the person walks | 83 | 49% | Alone, with which aid, or not at all, and since what age |
-| Brain and spinal cord, normal or not | 64 | 38% | Also when all is normal: reflexes, muscle tone, MRI |
-| Hearing, normal or not | 44 | 26% | Also when it is normal, and how it was tested |
-| Ancestry | 25 | 15% | As the person describes it |
+| Sex | 149 | 84% | For each person, also in a table of many |
+| How it was inherited | 117 | 66% | Which relatives were tested, and what each test showed |
+| Age when examined | 112 | 63% | In years, beside each test result |
+| One or two copies changed | 107 | 60% | Also when it is one copy |
+| Age when it began, as a number | 103 | 58% | A number instead of a word such as "childhood", and what came first |
+| Type of nerve disease | 96 | 54% | With the motor speed that it rests on, and in which nerve it was measured |
+| How the person walks | 83 | 47% | Alone, with which aid, or not at all, and since what age |
+| Brain and spinal cord, normal or not | 64 | 36% | Also when all is normal: reflexes, muscle tone, MRI |
+| Hearing, normal or not | 44 | 25% | Also when it is normal, and how it was tested |
+| Ancestry | 25 | 14% | As the person describes it |
 | Country, for this person | 14 | 8% | Where the person was seen |
-| Results from more than one examination | 8 | 5% | The same tests again, with the age each time |
+| Results from more than one examination | 8 | 4% | The same tests again, with the age each time |
 
 Two more things help:
 

@@ -1,0 +1,20 @@
+name: Request a feature
+description: Something that would make this more useful for your work
+title: "Feature: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Please do not post anything about a patient that is not already published, including your own or a relative's details. Everything here is public.
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do?
+      description: This helps the most. For example compare two gene changes, plan a study, or classify a change.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+      description: A chart, a column, a file format, a filter, or anything else. You can leave this empty.

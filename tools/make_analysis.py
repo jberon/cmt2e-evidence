@@ -146,7 +146,7 @@ def build():
             'family_key': p['family_key'],
             'count_this_person': 'yes' if counted(p) else 'no',
             'possible_repeat': 'yes' if p['duplicate_of'].startswith('possible') else 'no',
-            'affected': p['affected'],
+            'affected': p['affected'], 'only_in_family_tree': 'yes' if p['read_from_tree'] == 'whole row' else 'no',
             'variant_id': p['variant_id'], 'protein_change': v.get('protein_short', 'NR'), 'dna_change': v.get('cdna_normalised', 'NR'),
             'consequence': v.get('consequence', 'NR'), 'protein_region': v.get('domain', 'NR'),
             'clinvar_class': v.get('clinvar_class', 'NR'),
