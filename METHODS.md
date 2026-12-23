@@ -157,6 +157,10 @@ On 23 December 2026, PubMed was searched for "CMT2E" and for "NEFL" to see how m
   position all agree with it. The files in [`docs/genome/`](docs/genome/README.md) were compared with the reference sequence of both builds (NC_000008.11 and
   NC_000008.10): each of the 116 changes in them gives the same altered sequence as its name does.
 - **Frequencies** are gnomAD's, as dbSNP shows them, or as the European Bioinformatics Institute does where dbSNP has none.
+- **Prediction programs.** The scores of AlphaMissense and ESM1b for the 75 changes of one building block into another were read from ProtVar,
+  of the European Bioinformatics Institute, on 23 December 2026. ProtVar uses UniProt P07196, which is letter for letter the same as NP_006149.2.
+  How far a score counts as evidence was worked out by script with the limits in Table 1 of PMC12208618. Both programs are shown for every
+  change, so that no choice between them is made here.
 - **Older names** come from the papers. Mouse and rat positions are one higher than human ones from about position 268 on, and some older human
   papers also count one higher or one lower.
 

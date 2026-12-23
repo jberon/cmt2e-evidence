@@ -66,9 +66,10 @@ Read this before you use any number in it.
     - The father in PMC11949311 is included, although the paper never says outright that he carries the change.
     - One child in PMC12735297 is included although the paper does not name the change.
 
-12. **Classes and frequencies are copies.** They were read from ClinVar, dbSNP and the European Bioinformatics Institute on 23 December
-    2026, and they change. gnomAD itself was not searched, so "no figure found" does not prove that nobody carries a change. No
-    class in any table is this dataset's own opinion.
+12. **Classes, frequencies and predictions are copies.** They were read from ClinVar, dbSNP and the European Bioinformatics Institute on
+    23 December 2026, and they change. gnomAD itself was not searched, so "no figure found" does not prove that nobody carries a change. No
+    class in any table is this dataset's own opinion. A score from a prediction program is a computer's estimate and not a finding in people. Near
+    the start of the protein, such scores give no evidence even for changes that are known to cause disease.
 
 13. **Papers were left out for rights reasons.** A paper is used only if it has an open licence or a notice that allows text
     mining. 16 papers were left out under this rule, although most are free to read. Together they describe more than 80 people,

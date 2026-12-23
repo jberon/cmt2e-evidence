@@ -16,7 +16,7 @@ Or **[download everything as one Excel file](cmt2e-evidence.xlsx)**.
 
 ![Every published person here, by gene change and the age when it began](summaries/figures/people-by-change.svg)
 
-> **Status: version 0.18.0, a pre-release.** AI read the papers. **No person has checked any row against its paper yet**, and
+> **Status: version 0.19.0, a pre-release.** AI read the papers. **No person has checked any row against its paper yet**, and
 > no clinician or geneticist has reviewed the whole. Open the paper before you rely on a value. Corrections are very
 > welcome: [how to report one](CONTRIBUTING.md).
 >
@@ -36,7 +36,8 @@ number of different people is between 156 and 168. Where the papers say so, you 
 Around those people:
 
 - 117 NEFL changes: 93 that papers name, and 24 that only ClinVar lists as disease-causing. Each has ClinVar's class, how
-  rare it is, its place on both versions of the human genome map, and its older names
+  rare it is, its place on both versions of the human genome map, and its older names. The 75 that swap one building block of
+  the protein for another also have the scores of two prediction programs
 - 79 groups of patients who were tested, and how many of them had an NEFL change
 - 78 laboratory studies from 47 papers: mice, patient cells, and tests of the altered protein
 
@@ -52,6 +53,9 @@ Around those people:
   laboratory papers, 21 are about just two changes, N98S and E396K.
 - **More than half are uncertain, disputed or missing in ClinVar**, the public record of what gene changes do. That is 24 of
   the 43, carried by 78 people.
+- **Near the start of the protein, prediction programs give no evidence even for changes that are known to cause disease.** ClinVar
+  lists 16 changes of one building block as disease-causing or likely so. For the 12 from position 90 on, the scores of AlphaMissense
+  and ESM1b both count as evidence for disease. For P8R, P8Q, P8L and P22S, [neither does](summaries/CURATION.md#what-prediction-programs-say).
 - **Much of what a trial would need has hardly been published.** Eight people were examined more than once with results, nine
   had a measured MRI, and three have a printed blood neurofilament value. No study was found that follows a group over time.
 - **NEFL changes are rare among people tested for CMT.** Six countries have a tested group of 150 people or more. In the
@@ -154,11 +158,13 @@ cite the original papers too, because they are the evidence.
 The licence covers this dataset, its guides and its scripts, © 2026 Joshua Beron. It does not cover:
 
 - the short quotes from papers. They stay under the terms of each paper, which are in [`data/sources.csv`](data/sources.csv)
-- the titles of papers, and what comes from ClinVar, dbSNP, gnomAD, UniProt and the Human Phenotype Ontology. Each has its own terms
+- the titles of papers, and what comes from ClinVar, dbSNP, gnomAD, UniProt, AlphaMissense, ESM1b and the Human Phenotype Ontology.
+  Each has its own terms
 - the typeface of the web page, which is under the [SIL Open Font License](tools/page/fonts/OFL.txt)
 
 Made by [Joshua Beron](https://github.com/jberon) with Claude, an AI model from Anthropic. Signs and symptoms use the
 [Human Phenotype Ontology](https://hpo.jax.org), release 2026-12-09. Classes come from
 [ClinVar](https://www.ncbi.nlm.nih.gov/clinvar/), and frequencies from [gnomAD](https://gnomad.broadinstitute.org) by way of
-[dbSNP](https://www.ncbi.nlm.nih.gov/snp/) and the [European Bioinformatics Institute](https://www.ebi.ac.uk/proteins/api/), all read on
-23 December 2026.
+[dbSNP](https://www.ncbi.nlm.nih.gov/snp/) and the [European Bioinformatics Institute](https://www.ebi.ac.uk/proteins/api/). The scores are
+those of [AlphaMissense](https://doi.org/10.1126/science.adg7492) and [ESM1b](https://doi.org/10.1038/s41588-023-01465-0), by way of
+[ProtVar](https://www.ebi.ac.uk/ProtVar/). All were read on 23 December 2026.

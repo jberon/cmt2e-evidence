@@ -422,6 +422,7 @@ function changePage(name, asked) {
       fact('Papers we could not use', closed ? many(closed, 'more paper') : 'none found', closed ? 'They report people with it, and are listed below' : 'that report people with it'),
       fact('ClinVar', says.length ? each(says, d => d.vcv ? link(`https://www.ncbi.nlm.nih.gov/clinvar/variation/${d.vcv}/`, cap(d.class)) : cap(d.class)) : 'Cannot be looked up', `Read ${D.clinvarRead}`),
       fact('In the general population', seen.length ? each(seen, d => d.rare) : 'no figure found', seen.length ? 'Share of chromosomes in gnomAD' : 'That does not prove that nobody has it'),
+      c.predicted.length ? fact('Prediction programs', c.predicted.flatMap((x, j) => j ? [make('br'), x] : [x]), ['PP3 speaks for disease, BP4 against it. ', c.early && 'Near the start of the protein, a score that does not speak for disease says little. ', link('#/curators?at=what-prediction-programs-say', 'What this means')]) : null,
       kin.length ? fact('New in the family (de novo)', fresh.length ? `${fresh.length} of ${many(kin.length, 'family', 'families')}` : 'not reported', [fresh.length ? 'The paper says neither parent has it, or assumes so. ' : '', silent ? `Nothing is said about inheritance in ${silent === kin.length ? (kin.length === 1 ? 'the only family' : 'any family') : `the other ${many(silent, 'family', 'families')}`}` : '']) : null,
       ...origin.map(([paperId, list]) => fact('One shared ancestor', `${list[0].shared_ancestor === 'no' ? 'no' : 'likely'}, in ${many(list.length, 'family', 'families')}`, [`“${tidy(list[0].shared_ancestor_quote)}” `, list[0].shared_ancestor_place ? [cite(paperId), ', ', there(list[0].shared_ancestor_place)] : cite(paperId)])),
       fact('Laboratory studies', lab.length ? many(uniq(studies.map(m => m.pmid)).length, 'paper') : 'none found', lab.map(([n, w]) => `${n} ${w}`).join(', '))),
@@ -542,7 +543,7 @@ function peoplePage(_, asked) {
   const pool = () => D.people.filter(p => (p.counted || state.repeats) && Object.entries(TESTS).every(([k, f]) => !state[k] || f(p, state[k])));
   const refresh = () => {
     const list = pool().sort((a, b) => codon(a) - codon(b) || a.change.localeCompare(b.change) || paper(a.paper).name.localeCompare(paper(b.paper).name)), asks = new URLSearchParams(Object.entries(state).filter(([, v]) => v)).toString();
-    history.replaceState(null, '', '#/people' + (asks ? '?' + asks : '')); remember();
+    history.replaceState(history.state, '', '#/people' + (asks ? '?' + asks : ''));
     count.textContent = state.repeats ? `${many(list.length, 'row')}, people counted twice included` : `${list.length} of ${many(COUNTED.length, 'person', 'people')}`; say(count.textContent);
     table.replaceChildren(list.length ? grid([['Change', p => D.changes[p.change] ? link(at('change', p.change), p.change) : 'not named', { sort: codon }], ...PERSON_COLUMNS], list, { go: p => 'person/' + p.id, filter: false, count: false, label: '', tools: [count,
         make('button', { type: 'button', on: { click: () => save('cmt2e-people.csv', peopleCsv(list)) } }, 'Download these people (CSV)'), list.some(p => D.nerves[p.id]) && make('button', { type: 'button', on: { click: () => save('cmt2e-nerve-tests.csv', nerveCsv(list)) } }, 'Download their nerve tests (CSV)')].filter(Boolean) })
@@ -603,15 +604,15 @@ function sideways(part) {
 // ------------------------------------------------------------------ moving between pages
 const NAV = [['changes', 'Changes'], ['people', 'People'], ['phenotypes', 'What they look like'], ['measures', 'Measures'], ['groups', 'Where tested'], ['models', 'Laboratory'], ['curators', 'Uncertain in ClinVar'], ['gaps', 'Missing'], ['papers', 'Papers'], ['about', 'About']];
 const VIEWS = { '': home, change: changePage, person: personPage, people: peoplePage, search: searchPage, about: aboutPage, check: checkPage };
-const places = new Map(); let current = null, back = false;
-const remember = () => { current = location.hash; };
+/* Each page opened gets a number, kept in the browser's history, so that going back returns to the same place on it. */
+const places = new Map(); let current = null, back = false, count = Date.now();
 
 function render() {
   const [path, query = ''] = location.hash.replace(/^#/, '').split('?'), [, name = '', ...rest] = path.split('/');
   if (name === 'change' && !rest.join('')) { location.replace('#/changes'); return; }
   let id = rest.join('/'); try { id = decodeURIComponent(id); } catch { /* a stray % in the address: use it as it is */ }
   if (current !== null) places.set(current, scrollY);
-  current = location.hash;
+  current = history.state ?? ++count;
   const known = VIEWS[name] || (document.getElementById('view-' + name) ? (_, asked) => summary(name, asked) : () => [make('h1', {}, 'That page does not exist'), make('p', {}, link('#/', 'Go to the front page'), '.')]);
   main.replaceChildren(...known(id, new URLSearchParams(query)).flat(9).filter(Boolean));
   sideways(main);
@@ -623,6 +624,7 @@ function render() {
   document.querySelector('#nav a[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'instant' });
   tip.hidden = true;
   const part = !back && document.getElementById(new URLSearchParams(query).get('at') || ' '), spot = back ? places.get(current) || 0 : 0; back = false;
+  history.replaceState(current, '');
   setTimeout(() => part ? part.scrollIntoView({ behavior: 'instant' }) : scrollTo({ top: spot, behavior: 'instant' }));
 }
 
@@ -631,11 +633,10 @@ finder(document.getElementById('top-find'), false);
 document.getElementById('foot').append(make('p', {}, `Version ${D.version}. Free to use under CC BY 4.0, with credit. `, link(D.repo, 'Files and method on GitHub'), '. ', link('change/', 'A plain page for each change'), ', to print or send. Not medical advice.'));
 document.getElementById('skip').addEventListener('click', () => { main.scrollIntoView(); main.querySelector('h1').focus({ preventScroll: true }); });
 
-addEventListener('popstate', () => { back = true; });
+addEventListener('popstate', e => { back = e.state !== null; });   // a page just opened by a link has no number yet
 addEventListener('hashchange', () => { render(); main.querySelector('h1').focus({ preventScroll: true }); });
 document.addEventListener('click', e => {
-  const link_ = e.target.closest('a'); if (link_ && link_.getAttribute('href')?.startsWith('#')) back = false;
-  const mark = e.target.closest('[data-go]'); if (!mark || link_ || getSelection().toString()) return;
+  const mark = e.target.closest('[data-go]'); if (!mark || e.target.closest('a') || getSelection().toString()) return;
   location.hash = target(mark.dataset.go);
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') tip.hidden = true; if (e.key === 'Enter' && e.target.matches?.('text[data-go]')) location.hash = target(e.target.dataset.go); });

@@ -10,7 +10,7 @@ from make_figures import measured_rows, ruled_out
 from make_page import cards
 from make_phenopackets import packets
 from make_reading_list import references
-from make_summaries import PUBMED, centre_rows, largest_groups, not_studied, people_here, review
+from make_summaries import PUBMED, judged, largest_groups, not_studied, people_here, review
 
 WORD = 'no one two three four five six seven eight nine ten eleven twelve'.split()
 word = lambda n: WORD[n] if n < len(WORD) else f'{n:,}'
@@ -70,7 +70,8 @@ def pieces():
     asked = count(r['judged'] for r in read('accuracy', 'statement-check.csv'))
     quoted = [(read_in(row)[0], row[c]) for table, columns in QUOTES.items() for row in data(table) for c in columns if row[c] not in ('', 'NR')]
     outside = {s['source_id'] for s in sources if s['full_text_source'] != 'PMC XML'}; elsewhere = sum(i in outside for i, _ in quoted)
-    centres, spots = centre_rows(), data('quote_places'); exact = sum(':~:text=' in r['link'] for r in spots)
+    spots = data('quote_places'); exact = sum(':~:text=' in r['link'] for r in spots)
+    caught, missed, _ = judged(); swaps = sum(v['alphamissense'] != 'NR' for v in variants); listed = lambda vs: ', '.join(v['protein_short'] for v in vs[:-1]) + ' and ' + vs[-1]['protein_short']
     f, c, k, r, t = (gold(name) for name in ('family', 'cohort', 'kim', 'prose', 'parsed'))
     return {
         'README.md': [
@@ -80,6 +81,7 @@ def pieces():
             f'[all {len(references())} as one file]', f'compares {len(quoted) - elsewhere:,} of the {len(quoted):,} quotes with them', f'The other {elsewhere} quotes come from {word(len(sources) - from_pmc)} papers that', f'The {len(cards())} cards come in a random order',
             f'{len(nerves):,} nerve test results, {len(scores)} severity scores, {len(strength)} muscle strength grades and {len(imaging):,} MRI measurements',
             f'{len(variants)} NEFL changes: {len(variants) - why_here["ClinVar only"]} that papers name, and {why_here["ClinVar only"]} that only ClinVar lists as disease-causing.', f'{len(cohorts)} groups of patients who were tested', f'{len(studies)} laboratory studies from {lab} papers',
+            f'The {swaps} that swap one building block of the protein for another also have the scores of two', f'ClinVar lists {len(caught + missed)} changes of one building block as disease-causing or likely so. For the {len(caught)} from position {caught[0]["codon"]} on, the scores', f'For {listed(missed)}, [neither does]',
             f'the disease began at about age {round(min(begun("N98S")))} or {round(max(begun("N98S")))}.',
             f'it began at about {statistics.median(begun("T88P")):.0f}, and the paper behind {one_paper} of those {now["T88P"]} people',
             f'That is {len(bare)} of the {len(here)}, carried by {sum(int(s["people"]) for s in bare)} people. Of the {lab} laboratory papers, {famous} are about just two changes',
@@ -120,7 +122,7 @@ def pieces():
             f'It covered {papers - len(sum(REFERENCE.values(), ()))} of the {papers} papers with people. The people in the other {len(sum(REFERENCE.values(), ()))} were compared', f'The {word(result["people added"])} people of the second search', f'Of the {len(nerves):,} nerve results, {agreed["both"]:,} were recorded by both of the first two readings and {agreed["one"]} by one of them. The other {agreed["third"]} come from the third reading',
             f'Then 64 of the {len(cohorts)} groups were read a third time', f'the {len(pairs)} judgements are in', f'{Word(repeats)} rows are confirmed repeats of a person in another paper, so {len(rows)} rows are {P} people. {Word(maybe)} more people may be repeats',
             f'so the true number is {between}.', f'The first {word(both)} judgements were made twice', f'For {scale} people, worked out by script from the score',
-            f'each of the {sum(v["spdi"] != "NR" for v in variants)} changes in them gives', f'how many of the {PUBMED["papers"]} papers with affected people each word finds: {PUBMED["CMT2E"]} and {PUBMED["NEFL"]}.', f'{exact} of the {len(spots)} different quotes have such a link.', f'all {len(quoted) - elsewhere:,} quotes from papers in PubMed Central matched. The other {elsewhere} come from the {word(len(sources) - from_pmc)} papers', f'called {asked["wrong"]} of the other 4,110 wrong'],
+            f'each of the {sum(v["spdi"] != "NR" for v in variants)} changes in them gives', f'for the {swaps} changes of one building block into another', f'how many of the {PUBMED["papers"]} papers with affected people each word finds: {PUBMED["CMT2E"]} and {PUBMED["NEFL"]}.', f'{exact} of the {len(spots)} different quotes have such a link.', f'all {len(quoted) - elsewhere:,} quotes from papers in PubMed Central matched. The other {elsewhere} come from the {word(len(sources) - from_pmc)} papers', f'called {asked["wrong"]} of the other 4,110 wrong'],
         'data/README.md': [
             f'The {len(rows)} rows are {P} people.', f'leave out the {repeats} rows of `individuals.csv`', f'{Word(maybe)} more people may be repeats', f'The {P} people belong to {len(families)} families.',
             f'`affected` is `no` for {sum(p["affected"] == "no" for p in people)} people who carry a change without signs, and `NR` for {word(sum(p["affected"] == "NR" for p in people))} whose', f'P22S has {in_review["P22S"]} people in the 2017 review and {now["P22S"]} here.',
@@ -139,7 +141,7 @@ def pieces():
             f'It called {asked["wrong"]} wrong, and none of those', f'| **All** | **4,110** | **{asked["wrong"]}** | **{asked["not exact"]}** | **53** |', f'**Wrong or not exact, {sum(asked.values())}:**',
             f'(9 people and {repeats - 1} confirmed repeats)', f'| script | {now_in["PMC8830812"]}, including those {c[0]} | {k[0]:,} of {k[1]:,} |'],
         'CHANGELOG.md': [
-            f'[{len(centres)} places in {len({c[0] for c in centres} - {"several countries"})} countries or regions]'],
+            f'`variants` has {word(sum(p in column for column in variants[0] for p in ("alphamissense", "esm1b")))} new columns'],
         'CITATION.cff': [
             f'{P} published people with a change in the gene NEFL (Charcot-Marie-Tooth disease type 2E, also reported as 1F and as dominant intermediate G), from {papers} papers',
             f'Also {len(variants)} NEFL changes, {len(cohorts)} groups of patients who were tested, and {len(studies)} laboratory studies.', 'cff-version: 1.2.0'],
@@ -154,7 +156,7 @@ TOLD = {
         'Claude Sonnet 5.6 made', 'Claude Opus, mostly version 5.6,', 'Claude Fable 5.2 made', 'A second, blind screen of 62 records chosen at random made the same decision on all 62.', 'So on 23 December, scripts looked', '2,270 full texts from a wider search of Europe PMC, with 3,480 records', 'the supplementary files of 502 papers that name NEFL',
         '7,787 open papers about inherited nerve', '4,251 of them had supplementary files. 267 named NEFL in a file, and 21 had an NEFL change beside it', 'are cited by, 114 of the papers already found', 'the 114 papers that ClinVar and UniProt cite',
         'Of the 39 papers with patients in a 2021 review (PMC10174713), 36 had been seen already. Of 28 papers in a 2026 gene list (PMC13856313), 27 had been seen.', 'in about 120 supplementary files larger than 25 MB and in 160 PDF files', 'Tried on the 50 papers here that describe people one by one, it finds a change in 49.',
-        "PubMed Central's own records on 23 December", 'Tables 2 and 3 and supplementary Tables S2 to S4 of PMC8830812, and Table 1 of 32979786', 'a table of the 2017 review', 'the 829 NEFL records in ClinVar', 'The 89 single-letter changes for which ClinVar gives a position', 'from about position 268 on', 'read the same 49 papers again, blind', 'On 23 December 2026, PubMed was searched', '588 of the links were opened in Chromium', '132 of 132 links to two papers', 'a hash (SHA-256) of their IDs',
+        "PubMed Central's own records on 23 December", 'Tables 2 and 3 and supplementary Tables S2 to S4 of PMC8830812, and Table 1 of 32979786', 'a table of the 2017 review', 'the 829 NEFL records in ClinVar', 'The 89 single-letter changes for which ClinVar gives a position', 'from about position 268 on', 'the limits in Table 1 of PMC12208618', 'read the same 49 papers again, blind', 'On 23 December 2026, PubMed was searched', '588 of the links were opened in Chromium', '132 of 132 links to two papers', 'a hash (SHA-256) of their IDs',
         'written out as 4,285 short sentences. A script made 175 of them wrong on purpose', 'It caught 167 of the 175, and'],
     'data/README.md': ['the grade from 0 to 5', 'prints 0 for it, and `value` keeps that 0', 'a 2017 review counted', '"second decade" becomes 10 and 19, and never 15', 'Position 54 is a C', 'Mersiyanova 2000'],
     'phenopackets/README.md': ['Phenopacket format (version 2.0)', 'chromosome 8 of GRCh38', '(GRCh38)', 'type 2E, type 1F and'],
@@ -167,7 +169,7 @@ TOLD = {
     'CHANGELOG.md': [],
 }
 # Digits that are not counts: code, links, IDs, versions, dates, names of changes and diseases, and the numbers of headings and lists.
-NAMES = (r'```.*?```', r'`[^`]*`', r'\]\([^)]*\)', r'PMC\d+(-\d+)?', r'N[CM]_\d+\.\d+', r'\b\d{8}(-\d+)?\b', r'\b\d+\.\d+\.\d+\b', r'\b\d{4}-\d\d-\d\d\b', r'\b(\d{1,2}( and \d{1,2})? )?(December|July) \d{4}\b', r'\b[cp]\.\S+',
+NAMES = (r'```.*?```', r'`[^`]*`', r'\]\([^)]*\)', r'PMC\d+(-\d+)?', r'N[CMP]_\d+\.\d+', r'\b\d{8}(-\d+)?\b', r'\b\d+\.\d+\.\d+\b', r'\b\d{4}-\d\d-\d\d\b', r'\b(\d{1,2}( and \d{1,2})? )?(December|July) \d{4}\b', r'\b[cp]\.\S+',
          r'\b[A-Za-z]+\d+[A-Za-z*]*', r'\btype \d[A-Z]\b', r'(CC[ -]BY[ -]|Python )\d(\.\d)?')
 ORDER = r'(?m)^#* ?\d+\. '
 

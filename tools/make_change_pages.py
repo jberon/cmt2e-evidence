@@ -108,6 +108,7 @@ def page(c, S, ps, more, labels, papers, families, other, studies, beside):
     closed = total('papers_not_readable_here'); out.append(fact('Papers we could not use', many(closed, 'more paper') if closed else 'none found', 'They report people with it, and are listed below' if closed else 'that report people with it'))
     out.append(fact('ClinVar', each(look) if any(d['class'] != 'cannot be looked up' for d in c['dna']) else 'Cannot be looked up', f'Read {CLINVAR_READ}'))
     rare = each(lambda d: esc(d.get('rare', ''))); out.append(fact('In the general population', rare or 'no figure found', 'Share of chromosomes in gnomAD' if rare else 'That does not prove that nobody has it'))
+    if c['predicted']: out.append(fact('Prediction programs', '<br>'.join(map(esc, c['predicted'])), 'PP3 speaks for disease, BP4 against it. ' + ('Near the start of the protein, a score that does not speak for disease says little. ' if c['early'] else '') + a(f'{PAGE}#/curators?at=what-prediction-programs-say', 'What this means')))
     if families: out.append(fact('New in the family (de novo)', f"{fresh} of {many(len(families), 'family', 'families')}" if fresh else 'not reported', 'The paper says neither parent has it, or assumes so' if fresh else ''))
     out += [fact('Laboratory studies', many(len({m['pmid'] for m in studies}), 'paper') if studies else 'none found', esc(', '.join(f'{lab[k]} {where}' for k, where in STUDIED.items() if lab[k]))), '</dl>']
     if ps:

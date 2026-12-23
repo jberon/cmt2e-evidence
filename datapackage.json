@@ -3,7 +3,7 @@
  "name": "cmt2e-evidence",
  "title": "CMT2E evidence: published people with NEFL changes",
  "description": "168 published people with a change in the gene NEFL (Charcot-Marie-Tooth disease type 2E, also reported as type 1F and as dominant intermediate G), from 50 papers, with the families, nerve results, strength, scores, scans and signs that the papers give for them, and what is published on each change. Read by AI at least twice, with the words behind each person. No person has checked it yet. Not a registry and not medical advice.",
- "version": "0.18.0",
+ "version": "0.19.0",
  "created": "2026-12-23T00:00:00Z",
  "homepage": "https://jberon.github.io/cmt2e-evidence/",
  "repository": "https://github.com/jberon/cmt2e-evidence",
@@ -1562,8 +1562,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 48949,
-   "hash": "sha256:f213ba39c07754da792fc641bd9ea9783902995c632d28aeb13251e20a6de5f2",
+   "bytes": 54820,
+   "hash": "sha256:b5d83a163d583dcc6eb0aaacbee5f60b381b3c3e381a92ccc908da56f7c4a9b5",
    "rowCount": 117,
    "schema": {
     "fields": [
@@ -1691,6 +1691,31 @@
       "name": "other_frequencies",
       "type": "string",
       "description": "Frequencies from other population studies"
+     },
+     {
+      "name": "alphamissense",
+      "type": "number",
+      "description": "Score of the prediction program AlphaMissense, from 0 to 1, where higher is more likely to cause disease. Only for a change of one building block into another (missense)"
+     },
+     {
+      "name": "alphamissense_class",
+      "type": "string",
+      "description": "The program's own class for that score: likely pathogenic (above 0.564), likely benign (below 0.34) or ambiguous"
+     },
+     {
+      "name": "alphamissense_evidence",
+      "type": "string",
+      "description": "How far that score counts as evidence when a change is classified: PP3 (for disease) or BP4 (against), each supporting, moderate, three points or strong, or none. Worked out from the score with published thresholds (PMC12208618), which are stricter than the own class of the program. Three points lie between moderate and strong"
+     },
+     {
+      "name": "esm1b",
+      "type": "number",
+      "description": "Score of the prediction program ESM1b. The further below zero, the more likely to cause disease"
+     },
+     {
+      "name": "esm1b_evidence",
+      "type": "string",
+      "description": "The same as alphamissense_evidence, for this score"
      }
     ],
     "missingValues": [

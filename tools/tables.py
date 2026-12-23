@@ -150,7 +150,11 @@ TABLES = {
     'clinvar_id': 'ClinVar record', 'clinvar_submissions': 'How many laboratories or others submitted it to ClinVar',
     'gnomad_exomes_af': "Share of alleles that carry it among gnomAD's exomes (version 4), as dbSNP or EBI shows it. NR means that no figure was found, which does not prove that nobody carries it",
     'gnomad_exomes_alleles': 'How many times it was seen there: the number of alleles that carry it, not of all alleles read', 'gnomad_genomes_af': "The same share, among gnomAD's genomes", 'gnomad_genomes_alleles': 'How many times it was seen there',
-    'other_frequencies': 'Frequencies from other population studies'}),
+    'other_frequencies': 'Frequencies from other population studies',
+    'alphamissense': 'Score of the prediction program AlphaMissense, from 0 to 1, where higher is more likely to cause disease. Only for a change of one building block into another (missense)',
+    'alphamissense_class': "The program's own class for that score: likely pathogenic (above 0.564), likely benign (below 0.34) or ambiguous",
+    'alphamissense_evidence': 'How far that score counts as evidence when a change is classified: PP3 (for disease) or BP4 (against), each supporting, moderate, three points or strong, or none. Worked out from the score with published thresholds (PMC12208618), which are stricter than the own class of the program. Three points lie between moderate and strong',
+    'esm1b': 'Score of the prediction program ESM1b. The further below zero, the more likely to cause disease', 'esm1b_evidence': 'The same as alphamissense_evidence, for this score'}),
 'data/variant_summary.csv': ('one NEFL change, with what every other table holds on it', WORKED_OUT, {
     'protein_change': 'Short name of the protein change', 'dna_change': 'DNA change on NM_006158.5',
     'why_listed': 'people here, second change of a person here, named in a paper, or ClinVar only', 'people': 'People here who carry it as their main change',

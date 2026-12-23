@@ -4,7 +4,7 @@ Every check prints PASS or FAIL with what is at fault. A release needs every one
 The papers' own texts are not in this repository. fetch_papers.py downloads those that PubMed Central has, and says where the other four are.
 A quote whose paper is not in papers/ is reported as SKIPPED, never as a pass."""
 import collections, csv, glob, html, importlib, json, os, re, sys, unicodedata, zipfile
-from common import ABSENT, CODE, EXONS, PAIR, ROOT, coding, counted, data, number, quoted, read, url
+from common import ABSENT, CODE, EXONS, PAIR, ROOT, coding, counted, data, evidence, number, quoted, read, url
 
 PAPERS = os.path.join(ROOT, 'papers')
 fails, skipped = [], 0
@@ -172,6 +172,8 @@ for v in variants:
     n = int(m[1]); start = (n - 1) // 3 * 3; codon = cds[start:start + 3]; new = codon[:(n - 1) % 3] + m[3] + codon[(n - 1) % 3 + 1:]
     if cds[n - 1] != m[2] or f"{CODE[codon]}{start // 3 + 1}{CODE[new]}" != v['protein_change' if 'protein_change' in v else 'protein_short']: bad.append((v['variant_id'], v['protein_short']))
 check('every single-letter DNA change gives the protein change beside it, on NM_006158.5', bad)
+check('every change of one building block has the scores of the prediction programs, and the level of evidence that goes with each', [
+    v['variant_id'] for v in variants if any((number(v[p]) is None) == (v['consequence'] == 'missense') or v[p + '_evidence'] != evidence(p, v[p]) for p in ('alphamissense', 'esm1b'))])
 from make_genome_files import on_37
 bad = []
 for v in variants:
@@ -202,8 +204,10 @@ kept = lambda name: open(os.path.join(ROOT, name), encoding='utf-8').read()
 import make_change_pages, make_datapackage, make_genome_files, make_page, make_phenopackets, make_reading_list
 tables = make_datapackage.describe()
 check('datapackage.json and SCHEMA.md are what make_datapackage.py builds', [n for n, now in (('datapackage.json', json.dumps(make_datapackage.package(tables), indent=1, ensure_ascii=False) + '\n'), ('SCHEMA.md', '\n'.join(make_datapackage.schema(tables)) + '\n')) if kept(n) != now])
-check('docs/index.html is what make_page.py builds', [] if kept('docs/index.html') == make_page.build() else ['run tools/make_page.py'])
+page = make_page.build(); part = lambda view: page.split(f'id="view-{view}"')[-1].split('</template>')[0]
+check('docs/index.html is what make_page.py builds', [] if kept('docs/index.html') == page else ['run tools/make_page.py'])
 changes = make_change_pages.build(); there = {os.path.basename(p) for p in glob.glob(os.path.join(ROOT, 'docs', 'change', '*'))}
+check('every link to a part of the web page finds it', [(view, spot) for view, spot in re.findall(r'#/(\w+)\?at=([\w-]+)', page + ''.join(changes.values())) if f'id="{spot}"' not in part(view)])
 check('docs/change/ and docs/sitemap.xml are what make_change_pages.py builds', sorted(there ^ (set(changes) | set(make_change_pages.FONTS))) + [n for n, body in changes.items() if n in there and kept('docs/change/' + n) != body] + (['docs/sitemap.xml'] if kept('docs/sitemap.xml') != make_change_pages.sitemap(changes) else []))
 files = make_genome_files.build(); there_ = {os.path.basename(p) for p in glob.glob(os.path.join(ROOT, make_genome_files.FOLDER, '*'))}
 check('docs/genome/ is what make_genome_files.py builds', sorted(there_ ^ set(files)) + [n for n, body in files.items() if n in there_ and kept(f'{make_genome_files.FOLDER}/{n}') != body])

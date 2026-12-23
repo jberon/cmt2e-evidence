@@ -1,5 +1,20 @@
 # Changes
 
+## 0.19.0 (2026-12-23)
+
+**New**
+
+- **What two prediction programs say about each change.** For every change that swaps one building block of the protein for another, `variants` has five new columns, with the scores of AlphaMissense and
+  ESM1b and how far each may count as evidence. The page of each change shows them.
+- **A test of the two programs** on the changes that ClinVar has settled, in [the page for people who classify changes](summaries/CURATION.md#what-prediction-programs-say). Near the start of the protein,
+  neither gives evidence even for changes that are known to cause disease, such as P8R and P22S.
+
+**Corrected**
+
+- On the web page, a link to a part of a page now opens at that part. It used to open at the top.
+
+Everything else in the tables is the same as in version 0.18.0.
+
 ## 0.18.0 (2026-12-23)
 
 **New**

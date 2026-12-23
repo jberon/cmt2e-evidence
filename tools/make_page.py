@@ -6,7 +6,7 @@ The pages in summaries/ are shown as they are, so the web page and GitHub never 
 import base64, collections, functools, hashlib, html, json, os, re
 from common import QUOTES, ROOT, coding, counted, data, number, place, read, url
 from make_figures import FIGURES, NARROW, STYLE, cells
-from make_summaries import CLINVAR_READ, NERVES, PAGE, PAGES, PUBMED, REPO_ONLY, SIGNS, WALK_HEADS, WARNING, clinvar, nerve_profile, people_here, rare, review, severity, walk_words
+from make_summaries import CLINVAR_READ, NERVES, PAGE, PAGES, PROGRAMS, PUBMED, REPO_ONLY, SIGNS, WALK_HEADS, WARNING, clinvar, judged, nerve_profile, people_here, predicted, rare, review, severity, walk_words
 
 REPO = 'https://github.com/jberon/cmt2e-evidence'
 ROUTES = {'VARIANTS.md': ('changes', 'Every change'), 'PHENOTYPES.md': ('phenotypes', 'What each change looks like'), 'OUTCOMES.md': ('measures', 'What has been measured'), 'COHORTS.md': ('groups', 'Where people were tested'),
@@ -33,9 +33,9 @@ def inline(text):
     text = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', text)
 
     def anchor(m):
-        words, to = m[1], html.unescape(m[2])
+        words, to = m[1], html.unescape(m[2]); file, _, part = to.partition('#')
         if to == PAGE or to.startswith(PAGE + '#'): to = '#' + to[len(PAGE):].lstrip('#') if '#' in to else '#/'
-        elif to in ROUTES: words, to = ROUTES[to][1] if words == to else words, '#/' + ROUTES[to][0]
+        elif file in ROUTES: words, to = ROUTES[file][1] if words == to else words, '#/' + ROUTES[file][0] + (f'?at={part}' if part else '')
         elif to.startswith('../'): to = f"{REPO}/{'tree' if to.endswith('/') else 'blob'}/main/{to[3:]}"
         return f'<a href="{html.escape(to)}">{words}</a>'
     return re.sub(r'\[([^\]]*)\]\(((?:[^()\s]|\([^()\s]*\))+)\)', anchor, text).replace('\x01', '*')
@@ -98,10 +98,10 @@ def profile(ps):
 
 def changes():
     S = {s['variant_id']: s for s in data('variant_summary')}
-    out, by = {}, cells([p | {'change': called(p)} for p in people_here()], 'change')
+    out, by, start = {}, cells([p | {'change': called(p)} for p in people_here()], 'change'), int(judged()[0][0]['codon'])
     for v in data('variants'):
         s, key = S[v['variant_id']], v['protein_short'] if v['protein_short'] != 'NR' else v['cdna_normalised']
-        c = out.setdefault(key, {'name': key, 'protein': v['protein_normalised'], 'kind': v['consequence'], 'region': v['domain'], 'codon': int(v['codon']), 'find': [], 'dna': [], 'nerves': profile(by[key]) if key in by else []})
+        c = out.setdefault(key, {'name': key, 'protein': v['protein_normalised'], 'kind': v['consequence'], 'region': v['domain'], 'codon': int(v['codon']), 'predicted': [f'{name} {predicted(v, p)}' for p, (name, _) in PROGRAMS.items() if v[p] != 'NR'], 'early': int(v['codon']) < start, 'find': [], 'dna': [], 'nerves': profile(by[key]) if key in by else []})
         c['find'] += [n for n in names(v) if n not in c['find']]
         words = re.match(r'\[(.*?)\]', clinvar(v)); n = lambda column: int(s[column])
         frequencies = [[name, v[f'{column}_af'], v[f'{column}_alleles']] for column, name in (('gnomad_exomes', 'gnomAD exomes'), ('gnomad_genomes', 'gnomAD genomes')) if v[f'{column}_af'] not in ('NR', '')]

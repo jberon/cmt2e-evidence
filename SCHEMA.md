@@ -365,6 +365,11 @@ One row is one NEFL change, on transcript NM_006158.5 and protein NP_006149.2. E
 | `gnomad_genomes_af` | numbers | The same share, among gnomAD's genomes |
 | `gnomad_genomes_alleles` | whole numbers | How many times it was seen there |
 | `other_frequencies` | words | Frequencies from other population studies |
+| `alphamissense` | numbers | Score of the prediction program AlphaMissense, from 0 to 1, where higher is more likely to cause disease. Only for a change of one building block into another (missense) |
+| `alphamissense_class` | words | The program's own class for that score: likely pathogenic (above 0.564), likely benign (below 0.34) or ambiguous |
+| `alphamissense_evidence` | words | How far that score counts as evidence when a change is classified: PP3 (for disease) or BP4 (against), each supporting, moderate, three points or strong, or none. Worked out from the score with published thresholds (PMC12208618), which are stricter than the own class of the program. Three points lie between moderate and strong |
+| `esm1b` | numbers | Score of the prediction program ESM1b. The further below zero, the more likely to cause disease |
+| `esm1b_evidence` | words | The same as alphamissense_evidence, for this score |
 
 ## `data/variant_summary.csv`
 

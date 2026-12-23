@@ -49,6 +49,18 @@ def number(x):
     return float(x) if re.fullmatch(r'-?\d+(\.\d+)?', (x or '').strip()) else None
 
 
+# How far a score of a prediction program counts as evidence for (PP3) or against (BP4) a change that causes disease, as calibrated by Bergquist and
+# colleagues (2025, PMC12208618, Table 1). Each level starts at its score, and a score is rounded as the scores in that table are.
+LEVELS = {'alphamissense': (3, 1, ((.990, 'PP3 strong'), (.972, 'PP3 three points'), (.906, 'PP3 moderate'), (.792, 'PP3 supporting'), (.170, 'none'), (.100, 'BP4 supporting'), (.071, 'BP4 moderate'), (0, 'BP4 three points'))),
+          'esm1b': (1, -1, ((24, 'PP3 strong'), (14, 'PP3 three points'), (12.2, 'PP3 moderate'), (10.7, 'PP3 supporting'), (6.4, 'none'), (3.2, 'BP4 supporting'), (-8.7, 'BP4 moderate'), (-99, 'BP4 three points')))}
+
+
+def evidence(program, score):
+    if number(score) is None: return 'NR'
+    places, sign, levels = LEVELS[program]
+    return next(name for start, name in levels if sign * round(number(score), places) >= start)
+
+
 def plain(x, places=2):
     return 'NR' if x is None else f'{x:.{places}f}'.rstrip('0').rstrip('.') if '.' in f'{x:.{places}f}' else f'{x:.0f}'
 

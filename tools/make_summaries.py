@@ -60,6 +60,27 @@ def rare(v):
     return '—'
 
 
+PROGRAMS = {'alphamissense': ('AlphaMissense', 3), 'esm1b': ('ESM1b', 1)}
+
+
+def predicted(v, program):
+    """The score of a prediction program, and how far it counts as evidence."""
+    level = v[program + '_evidence']
+    return '—' if level == 'NR' else f"{float(v[program]):.{PROGRAMS[program][1]}f} ({'counts neither way' if level == 'none' else level})".replace('-', '−')
+
+
+def judged():
+    """The missense changes that ClinVar has settled, one row for each change of the protein: disease-causing or likely so, first those that both
+    programs give evidence for and then those that neither does, and harmless or likely so. Stops if the programs disagree on one of them."""
+    sure = {v['protein_short']: v for v in data('variants') if v['alphamissense'] != 'NR' and not v['clinvar_class'].startswith('Conflicting')}.values()
+    flags = lambda v: sum(v[p + '_evidence'].startswith('PP3') for p in PROGRAMS)
+    harmful, harmless = ([v for v in sure if kind in v['clinvar_class']] for kind in ('athogenic', 'enign'))
+    caught, missed = ([v for v in harmful if flags(v) == n] for n in (2, 0))
+    if len(caught) + len(missed) != len(harmful) or any(map(flags, harmless)) or max(int(v['codon']) for v in missed) >= int(caught[0]['codon']):
+        raise SystemExit('judged(): what the guides say about the prediction programs is no longer true')
+    return caught, missed, harmless
+
+
 def rank_correlation(pairs):
     """Spearman's: 1 if one always rises with the other, 0 if they are unrelated."""
     def ranks(v):
@@ -292,13 +313,24 @@ def curation():
             seg = [x for x in f if x['segregation'] in ('yes', 'affected relatives carry it')]; against = sum(x['segregation'] == 'no' for x in f)
             rows.append([change(V[i]), str(len(by[i])) + (' †' if any(p['duplicate_of'].startswith('possible') for p in by[i]) else ''), len(f), sum(p['affected'] == 'no' for p in by[i]),
                          ', '.join(new) or '—', ', '.join(x for x in (str(len(seg)) if seg else '', f'{against} against' if against else '') if x) or '—', rare(V[i]),
-                         len({m['pmid'] for m in lab[i]}), paper_class(by[i]), ', '.join(link(s, papers[s]) for s in sorted({p['source_id'] for p in by[i]}, key=lambda s: papers[s]))])
-        out += table(['Change', 'People', 'Families', 'Carriers without signs', 'New in the family (de novo)', 'Goes with the disease (segregation)', 'In gnomAD', 'Laboratory studies', "The papers' own class, by person", 'Papers'], rows, ('People', 'Families', 'Carriers without signs', 'Laboratory studies')) + ['']
-    out += ['## How to read the columns', '',
+                         len({m['pmid'] for m in lab[i]}), *(predicted(V[i], p) for p in PROGRAMS), paper_class(by[i]), ', '.join(link(s, papers[s]) for s in sorted({p['source_id'] for p in by[i]}, key=lambda s: papers[s]))])
+        out += table(['Change', 'People', 'Families', 'Carriers without signs', 'New in the family (de novo)', 'Goes with the disease (segregation)', 'In gnomAD', 'Laboratory studies', 'AlphaMissense', 'ESM1b', "The papers' own class, by person", 'Papers'], rows, ('People', 'Families', 'Carriers without signs', 'Laboratory studies')) + ['']
+    caught, missed, harmless = judged(); start = caught[0]['codon']
+    names = lambda vs: re.sub(r', ([^,]+)$', r' and \1', ', '.join(star(v['protein_short']) for v in vs))
+    own = cells(missed, 'alphamissense_class')
+    out += ['## What prediction programs say', '',
+            'AlphaMissense and ESM1b give a score to every possible change of one building block of a protein. [A study](https://pmc.ncbi.nlm.nih.gov/articles/PMC12208618/) worked out how far each score may count when a change is classified. The levels here follow it, and use the codes of the ACMG rules: PP3 speaks for disease, and BP4 against it. Three points lie between moderate and strong.', '',
+            f'**Near the start of the protein, the programs give no evidence even for changes that are known to cause disease.** ClinVar lists {len(caught + missed)} changes of one building block as disease-causing or likely so. For the {len(caught)} from position {start} on, both scores count as evidence for disease. For the other {word(len(missed))}, {names(missed)}, neither does. So a score that does not speak for disease says little about a change near the start.', '',
+            f'The study sets stricter limits than AlphaMissense itself does. The program\'s own class for {names(own["likely pathogenic"])} is likely pathogenic, for {names(own["ambiguous"])} ambiguous, and for {names(own["likely benign"])} likely benign.', '',
+            f'Neither score speaks for disease in the {word(len(harmless))} changes that ClinVar lists as benign or likely benign, {names(harmless)}. ClinVar\'s own classes may rest in part on programs like these, so this is not an independent test.', '']
+    out += table(['Change', 'Position', 'Part of the protein', 'ClinVar', 'AlphaMissense', 'ESM1b'], [[change(v), v['codon'], v['domain'], clinvar(v), *(predicted(v, p) for p in PROGRAMS)] for v in missed + caught + harmless], ('Position',))
+    out += ['', 'If you use a program for this, choose it before you look, and use the same one for every change. Taking whichever score suits better counts chance as evidence. The scores of all changes are in [`data/variants.csv`](../data/variants.csv).', '',
+            '## How to read the columns', '',
             '- **New in the family (de novo)** counts families in which the paper says that the change arose for the first time in the patient. The quote is in [`data/families.csv`](../data/families.csv).',
             '- **Goes with the disease (segregation)** counts families in which the paper says that affected relatives carry the change, or that it follows the disease in the family. "Against" means that it did not.',
             '- A dash means that no paper here reports it, not that it was looked for and ruled out.',
             '- **In gnomAD** is the share of chromosomes. No figure found is not proof that nobody carries it.',
+            '- **AlphaMissense and ESM1b** are [prediction programs](CURATION.md#what-prediction-programs-say). A dash stands where the change is not one building block for another.',
             '- **The papers\' own class** is what each paper calls the change. "In other words" means that it uses a scale of its own, or says only that the change causes the disease.',
             '- † One or more may be the same person as someone in another paper here. Do not count them as independent before reading [`data/duplicates.csv`](../data/duplicates.csv).',
             '- Papers that could not be used may hold more: see the column "In papers not used" in [VARIANTS.md](VARIANTS.md).', '',
