@@ -4,7 +4,7 @@
 
 **New**
 
-- `docs/index.html`: a page for browsing the people reported with each gene change.
+- [A web page](https://jberon.github.io/cmt2e-evidence/) for browsing the people reported with each gene change.
 - `cmt2e-evidence.xlsx`: every table in one Excel file, with a guide to all the columns.
 - `data/analysis.csv`: one row per person, with grouped values ready for analysis.
 - `data/phenotypes.csv`: signs and symptoms as Human Phenotype Ontology terms, with the full map in `phenotype_map.csv`.

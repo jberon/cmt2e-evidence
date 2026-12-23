@@ -16,8 +16,8 @@ find and read those papers one by one.
 - the short sentence or table row in the paper behind each person and each nerve result, so anyone can check it
 - which gene changes have published treatment research aimed at them, and which have none
 
-**The easiest way in: [download everything as one Excel file](cmt2e-evidence.xlsx).** Or save
-[this page](docs/index.html) and open it in a browser to look people up by gene change.
+**The easiest way in: [browse it by gene change](https://jberon.github.io/cmt2e-evidence/).** Or
+[download everything as one Excel file](cmt2e-evidence.xlsx).
 
 The aim is to save CMT2E researchers time and to show where the gaps are. It is not complete yet, and it
 contains only what is already published: no names and no private medical records. It uses only papers that are
@@ -54,7 +54,7 @@ here, so the number of distinct people is between 152 and 159.
 
 | If you | Open |
 |---|---|
-| have one gene change in mind | [`docs/index.html`](docs/index.html), a page to save and open in a browser: everyone reported with it, and the words in the paper behind each person |
+| have one gene change in mind | [the web page](https://jberon.github.io/cmt2e-evidence/): everyone reported with it, and the words in the paper behind each person |
 | develop or test a treatment, or plan a study | [PHENOTYPES.md](PHENOTYPES.md): age at onset, nerve results, hearing and severity for each of the 17 variants with three or more people |
 | classify variants | [CURATION.md](CURATION.md): the variants with published patients that ClinVar calls uncertain or does not list, with links to the papers |
 | want to know what has been published on one variant | [VARIANTS.md](VARIANTS.md): all 40 on one page |
