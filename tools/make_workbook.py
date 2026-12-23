@@ -1,14 +1,16 @@
 """Write cmt2e-evidence.xlsx: every table in one Excel file, with a guide to the columns.
 
 Run after make_datapackage.py. Needs openpyxl. The CSV files are the dataset; this file is a copy of them for people who work in Excel.
-Numbers are stored as numbers, everything else as text, so Excel never turns a value into a date or a formula. IDs of papers are links.
+Numbers are stored as numbers, everything else as text, so Excel never turns a value into a date or a formula. The IDs of papers are links,
+and so is every quote.
 """
 import csv, json, os, re
 from openpyxl import Workbook
 from openpyxl.cell.cell import WriteOnlyCell
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
-from common import ROOT, url
+from openpyxl.worksheet.hyperlink import Hyperlink
+from common import QUOTES, ROOT, place, url
 
 package = json.load(open(os.path.join(ROOT, 'datapackage.json'), encoding='utf-8'))
 HEAD, TOP, WRAP = PatternFill('solid', fgColor='1D5FB4'), Alignment(vertical='top'), Alignment(wrap_text=True, vertical='top')
@@ -23,6 +25,12 @@ def web(column, value):
     return url(value) if column in ('source_id', 'pmid', 'pmcid') else ''
 
 
+def words(name, row):
+    """The columns of a row that hold a quote, each with the link that opens the paper there. Excel keeps the part after the # apart."""
+    found = {c: place(row, c) for c in QUOTES.get(name, ())}
+    return {c: Hyperlink(ref='', target=at[1].split('#')[0], location=at[1].partition('#')[2] or None, tooltip=f'Open the paper: {at[0]}') for c, at in found.items() if at}
+
+
 def sheet(book, name, header, rows, numbers=(), widths=None):
     ws = book.create_sheet(name)
     ws.freeze_panes = 'B2'
@@ -33,12 +41,12 @@ def sheet(book, name, header, rows, numbers=(), widths=None):
     for c in top: c.font, c.fill, c.alignment = Font(bold=True, color='FFFFFF'), HEAD, WRAP
     ws.append(top)
     for row in rows:
-        cells = []
+        cells, links = [], words(name, dict(zip(header, row)))
         for h, value in zip(header, row):
             if h in numbers and re.fullmatch(r'-?\d+(\.\d+)?', value): cell = WriteOnlyCell(ws, float(value) if '.' in value else int(value))
             else:
                 cell = WriteOnlyCell(ws, value); cell.data_type = 's'
-                if address := web(h, value): cell.hyperlink, cell.font = address, BLUE
+                if address := links.get(h) or web(h, value): cell.hyperlink, cell.font = address, BLUE
             cell.alignment = WRAP if h in wide or widths else TOP
             cells.append(cell)
         ws.append(cells)
@@ -53,6 +61,7 @@ for text, bold in [
         ('This is not a patient registry and not medical advice.', False), ('', False),
         ('NR means that the paper does not say. It never means normal, absent or zero.', False),
         ('To count each person once, keep only the rows of the analysis sheet where count_this_person is yes.', False),
+        ('Blue cells are links. The number of a paper opens that paper, and a quote opens it at those words. Most browsers highlight them.', False),
         ('Do not work out how common a sign is from these sheets. Papers mostly report what they found, not what they looked for and did not find.', False),
         ('Do not work out how common a change is from the number of people here. Only papers that allow reuse could be read. The variant_summary sheet shows how many more are published.', False), ('', False),
         ('Sheets', True), *((f"{r['name']}: one row is {r['title'].removeprefix('One row is ')}.", False) for r in SHEETS), ('column guide: what every column means.', False), ('', False),

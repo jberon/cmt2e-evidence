@@ -4,7 +4,7 @@ They are for people who come from a web search, print a page or send a link. The
 Run after make_datapackage.py. Every number comes from the same functions as the pages in summaries/.
 """
 import collections, html, json, os, re, shutil, statistics
-from common import ROOT, data, many, middle, number, plain, url
+from common import ROOT, data, many, middle, number, place, plain, url
 from make_figures import cells
 from make_page import called, changes
 from make_summaries import CLINVAR_READ, NERVES, PAGE, REVIEW, SIGNS, WARNING, ages, kinds, nerve_profile, people_here, severity
@@ -21,7 +21,11 @@ known = lambda *values: [v for v in values if v not in ('', 'NR', None)]
 
 def a(to, words): return f'<a href="{html.escape(to)}">{esc(words)}</a>' if to else esc(words)
 def on_page(kind, name): return f"{HOME}#/{kind}/{name.replace('*', '%2A').replace('>', '%3E')}"
-def quoted(text): return '<div class="quote">“' + esc(re.sub(r'[\s;|]+$', '', re.sub(r'\s+;\s+', '; ', text))) + '”</div>'
+def quoted(row, column='quote'):
+    """The words of the paper, and a link that opens it there. Nothing if the row has none."""
+    if not known(row[column]): return ''
+    name, to = place(row, column)
+    return '<div class="quote">“' + esc(re.sub(r'[\s;|]+$', '', re.sub(r'\s+;\s+', '; ', row[column]))) + '” ' + a(to, name) + '</div>'
 
 
 def table(columns, rows, lines=False):
@@ -125,11 +129,11 @@ def page(c, S, ps, more, labels, papers, families, other, studies, beside):
             '<p class="soft small">Ages are in years unless the paper’s words say otherwise. Each name leads to everything that the paper says about that person.</p>']
         told = [f for f in families if known(f['de_novo_quote'], f['segregation_quote'])]
         if told: out += ['<h2>What the papers say about inheritance</h2>', table(['Family', 'New in the family', 'Goes with the disease', 'What the paper says'], [[
-            a(url(f['source_id']), papers[f['source_id']]) + (f', {esc(f["family_label"])}' if f['family_label'] != 'NR' else ''), cell(f['de_novo']), cell(f['segregation']), ''.join(quoted(q) for q in known(f['de_novo_quote'], f['segregation_quote']))] for f in told])]
+            a(url(f['source_id']), papers[f['source_id']]) + (f', {esc(f["family_label"])}' if f['family_label'] != 'NR' else ''), cell(f['de_novo']), cell(f['segregation']), quoted(f, 'de_novo_quote') + quoted(f, 'segregation_quote')] for f in told])]
     if beside: out += ['<h2>Carried beside another change</h2>', table(['Person', 'Main change', 'Paper'], [[a(on_page('person', p['record_id']), p['record_id']), a(file_name(called(p)), called(p)), a(url(p['source_id']), p['paper'])] for p in beside])]
     holds = {'people, paper not readable here': 'people, in a paper we could not use', 'counted or named only': 'names or counts it', 'counted in a review': 'a review that counts families'}
     if other: out += ['<h2>Other papers that name it</h2>', table(['Paper', 'What it holds', '>People', '>Families', 'Written as', 'Note'], [[a(url(r['source_id']) or url(r['pmid']), f"{r['first_author']} {r['year']}"), esc(holds.get(r['kind'], r['kind']))] + ['' if r[k] == 'NR' else esc(r[k]) for k in ('people', 'families', 'variant_as_printed', 'note')] for r in other])]
-    if studies: out += ['<h2>Laboratory studies</h2>', table(['Paper', 'Kind', 'What was used', 'What the paper says'], [[a(url(m['pmcid']) or url(m['pmid']), f"{m['first_author']} {m['year']}"), esc(m['study_kind']), esc(m['model']), quoted(m['quote'])] for m in studies])]
+    if studies: out += ['<h2>Laboratory studies</h2>', table(['Paper', 'Kind', 'What was used', 'What the paper says'], [[a(url(m['pmcid']) or url(m['pmid']), f"{m['first_author']} {m['year']}"), esc(m['study_kind']), esc(m['model']), quoted(m)] for m in studies])]
     out.append('<h2>Names and genome positions</h2>')
     for d in c['dna']:
         lines = [('DNA, NM_006158.5', d.get('dna') or f"not certain; the paper prints {d.get('printed')}"), ('Protein, NP_006149.2', c['protein']), ('Also printed as', d.get('also')), ('Genome, GRCh38', d.get('g38')), ('Genome, GRCh37', d.get('g37')), ('SPDI', d.get('spdi')), ('dbSNP', d.get('rs')), ('ClinVar', d.get('vcv') and f"VCV{d['vcv'].zfill(9)}"), ('Note', d.get('note'))]

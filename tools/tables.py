@@ -194,6 +194,10 @@ TABLES = {
     'pair': 'Number of the comparison', 'papers': 'The papers compared', 'variants': 'The NEFL change that both sides carry', 'first_records': 'The rows on one side', 'second_records': 'The rows on the other side',
     'verdict': 'same person, different people, cannot tell, or cannot tell, probably the same person', 'confidence': 'How sure the judgement is: high, medium or low',
     'judged': 'twice where two readings judged it without seeing each other, once where one did', 'evidence': 'What the papers say', 'what_would_settle_it': 'What would decide it'}),
+'data/quote_places.csv': ('one quote, with the place in the paper where it stands and a link that opens the paper there', WORKED_OUT, {
+    'source_id': 'The paper that the quote is from. Links to sources.csv, or to models_and_therapies.csv for a laboratory study of which only the abstract was read', 'quote': 'The quote, exactly as it stands in the other tables. Match on source_id and quote',
+    'place': 'Where it stands: a table, a section of the text, the abstract or a supplementary file',
+    'link': 'Opens the paper there. Where the part after # has :~:text= in it, a current browser also scrolls to the quoted words and highlights them. The words of a supplementary file cannot be opened that way, so those links lead to the list of files'}),
 'screening/not-included.csv': ('one paper about people with NEFL changes that could not be used, and why', READ, {
     'id': 'The paper: its PubMed Central ID, its PubMed ID or another key. The pmid column links it to screened.csv, which uses the PubMed ID for some of them', 'status': 'subscription only, excluded on rights grounds, supplement not reached, preprint or thesis, or not online',
     'nefl_people': 'What its abstract or another paper says about the people in it', 'nefl_changes': 'The NEFL changes in it, where known', 'changes_named_in': 'Where that is known from', 'note': 'Anything else'}),

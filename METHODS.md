@@ -163,5 +163,14 @@ numbers and the counts, the genetic code and the genome positions. It also check
 in these guides are the numbers in the data. All checks passed for this version, with the papers' texts in place. The tables were also validated against
 [`datapackage.json`](datapackage.json) with the Frictionless tool, and the files in `phenopackets/` with the official checker of that format.
 
+[`tools/make_places.py`](tools/make_places.py) works out where in its paper each quote stands. It makes a link to those words, tries the link on the paper as a browser would, and
+adds the words before or after them where the same words also stand elsewhere. 591 of the 689 different quotes have such a link. The others are in supplementary files or in papers
+outside PubMed Central, and their links lead to the file or the publisher's page. 587 of the links were opened in Chromium, on pages rebuilt from PubMed Central's files in the way
+PubMed Central lays them out, and every one led to the right words. On PubMed Central's own pages, 132 of 132 links to two papers did so too. If a browser shows no highlight, it still opens the
+right table or section.
+
+The cards of [the checking page](https://jberon.github.io/cmt2e-evidence/#/check) are in the order of a hash (SHA-256) of their IDs, with seven people, two patient groups and one laboratory study in each ten. A person with
+more than ten facts shows ten: the gene change, the next fact, what the paper does not say, and a choice of the rest that also comes from a hash. MRI values are not on the cards.
+
 [`tools/fetch_papers.py`](tools/fetch_papers.py) lets anyone repeat this. With papers freshly downloaded by it, all 2,112 quotes from papers in PubMed Central
 matched. The other 63 come from the four papers that are not there, and matched the copies of the publisher or the university library.

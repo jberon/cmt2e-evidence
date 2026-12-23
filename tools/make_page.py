@@ -1,10 +1,10 @@
 """Write docs/index.html, the whole dataset as one web page. It loads nothing from anywhere else, so it also works offline.
 
-Run after make_summaries.py. The parts are in tools/page/: page.html (the frame), style.css, app.js and the typeface.
+Run after make_summaries.py. The parts are in tools/page/: page.html (the frame), style.css, app.js, check.js and the typeface.
 The pages in summaries/ are shown as they are, so the web page and GitHub never say different things.
 """
-import base64, collections, html, json, os, re
-from common import ROOT, counted, data, number, read, url
+import base64, collections, functools, hashlib, html, json, os, re
+from common import QUOTES, ROOT, counted, data, number, place, read, url
 from make_figures import FIGURES, NARROW, STYLE, cells
 from make_summaries import CLINVAR_READ, NERVES, PAGE, PAGES, PUBMED, REPO_ONLY, SIGNS, WALK_HEADS, WARNING, clinvar, nerve_profile, people_here, rare, review, severity, walk_words
 
@@ -128,8 +128,9 @@ def people():
 
 
 def by_person(table, columns):
+    """The rows of each person. The last item of a row that has a quote is which of the places in where() the quote is in."""
     out = collections.defaultdict(list)
-    for r in data(table): out[r['record_id']].append(['' if r[c] == 'NR' else r[c] for c in columns])
+    for r in data(table): out[r['record_id']].append(['' if r[c] == 'NR' else r[c] for c in columns] + ([where()[r['record_id']][PARTS[table]].index(spot(r))] if table in PARTS else []))
     return out
 
 
@@ -144,9 +145,40 @@ def comparisons():
 
 
 def walking():
-    """For each person: what is known, in a few words, then the words of the paper and the note."""
+    """For each person: what is known, in a few words, then the words of the paper, the note, and which of the places in where() it is from."""
     out = collections.defaultdict(list)
-    for w in data('walking'): out[w['record_id']].append([WALK_HEADS[w['fact']], walk_words(w) + (f" ({w['as_printed']})" if w['known_from'] == 'FDS' else ''), w['quote'] if w['known_from'] != 'FDS' else '', '' if w['notes'] == 'NR' else w['notes']])
+    for w in data('walking'): out[w['record_id']].append([WALK_HEADS[w['fact']], walk_words(w) + (f" ({w['as_printed']})" if w['known_from'] == 'FDS' else ''), w['quote'] if w['known_from'] != 'FDS' else '', '' if w['notes'] == 'NR' else w['notes'], where()[w['record_id']]['walking'].index(spot(w))])
+    return out
+
+
+PARTS = {'individuals': 'person', 'electrophysiology': 'nerves', 'scores': 'scores', 'strength': 'strength', 'walking': 'walking', 'biopsies': 'biopsies', 'blood_tests': 'blood'}
+
+
+def spot(row):
+    """A place in a paper: what it is called, and the part of the link after the paper's address."""
+    name, to = place(row)
+    return [name, to.removeprefix(url(row['record_id'].rsplit('-', 1)[0]))]
+
+
+@functools.cache
+def where():
+    """For each person and each part of the record: the places in the paper, in order."""
+    out = collections.defaultdict(dict)
+    for table, part in PARTS.items():
+        for r in data(table):
+            if spot(r) not in out[r['record_id']].setdefault(part, []): out[r['record_id']][part].append(spot(r))
+    return out
+
+
+def cards():
+    """What a visitor can check against the papers, in the order to do it: seven people, two groups and one laboratory study at a time. The order
+    comes from a hash of each ID, so nobody chose it, and it stays the same when something is added."""
+    mixed = lambda ids: iter(sorted(ids, key=lambda i: hashlib.sha256(i.encode()).hexdigest()))
+    kinds = mixed(p['record_id'] for p in people_here()), mixed(c['cohort_id'] for c in data('cohorts') if place(c, 'quote_tested') or place(c, 'quote_nefl')), mixed(m['study_row_id'] for m in data('models_and_therapies'))
+    out, left = [], True
+    while left:
+        left = [i for kind in (0, 1, 0, 0, 2, 0, 0, 1, 0, 0) if (i := next(kinds[kind], None))]
+        out += left
     return out
 
 
@@ -173,9 +205,10 @@ def everything():
         'scores': by_person('scores', ('scale', 'value', 'visit')), 'walking': walking(), 'strength': by_person('strength', ('limb', 'part', 'side', 'grade', 'scale', 'notes')),
         'imaging': by_person('imaging', ('scan_number', 'age_at_scan_years', 'body_part', 'level', 'structure', 'side', 'measure', 'value', 'unit')),
         'biopsies': by_person('biopsies', ('site', 'tissue', 'age_at_biopsy_years', 'findings', 'quote')), 'blood': by_person('blood_tests', ('test', 'value', 'unit', 'reference_as_printed', 'raised')), 'signs': signs(),
-        'families': {f['family_key']: kept(f, 'family_key') | {'change': dna.get(f['variant_id'], 'NR')} for f in data('families')},
-        'literature': literature, 'models': [kept(m, 'study_row_id', 'pmcid', 'doi', 'journal') | {'change': dna.get(m['variant_id'], 'NR'), 'url': url(m['pmcid']) or url(m['pmid'])} for m in data('models_and_therapies')],
-        'compared': comparisons(), 'results': [name for _, name in NERVES] + ['CMT neuropathy score (CMTNS)'], 'everyone': profile(people_here()), 'columns': [c for c in data('analysis')[0] if c not in LEFT_OUT],
+        'families': {f['family_key']: kept(f, 'family_key') | {'change': dna.get(f['variant_id'], 'NR')} | {c.replace('_quote', '_place'): place(f, c) for c in QUOTES['families'] if place(f, c)} for f in data('families')},
+        'literature': literature, 'groups': [kept(c, 'overlaps_with', 'read_from', 'centre', 'period', 'method', 'notes') | {k: place(c, q) for k, q in (('tested_place', 'quote_tested'), ('nefl_place', 'quote_nefl')) if place(c, q)} for c in data('cohorts')], 'cards': cards(),
+        'models': [kept(m, 'pmcid', 'doi', 'journal') | {'change': dna.get(m['variant_id'], 'NR'), 'url': url(m['pmcid']) or url(m['pmid']), 'place': place(m)} for m in data('models_and_therapies')],
+        'compared': comparisons(), 'where': where(), 'results': [name for _, name in NERVES] + ['CMT neuropathy score (CMTNS)'], 'everyone': profile(people_here()), 'columns': [c for c in data('analysis')[0] if c not in LEFT_OUT],
         'mainSigns': SIGNS, 'tested': collections.Counter(x for c in data('cohorts') for x in c['country'].split('; ') if x != 'NR' and not re.match(r'\d|several', x)),
         'cds': re.sub(r'\s', '', open(os.path.join(ROOT, 'tools', 'maps', 'NM_006158.5_cds.txt')).read().split('\n', 1)[1]),
     }
@@ -207,7 +240,7 @@ def build():
     style = part('style.css').replace('__LATIN__', font('atkinson-latin.woff2')).replace('__LATIN_EXT__', font('atkinson-latin-ext.woff2')) + STYLE.replace('system-ui,', 'inherit,system-ui,')
     script = lambda what: json.dumps(what, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     page = part('page.html')
-    for mark, text in (('/*STYLE*/', style), ('<!--VIEWS-->', views), ('<!--FIGURES-->', figures), ('/*DATASET*/', script(described())), ('/*DATA*/', script(everything())), ('/*APP*/', part('app.js'))):
+    for mark, text in (('/*STYLE*/', style), ('<!--VIEWS-->', views), ('<!--FIGURES-->', figures), ('/*DATASET*/', script(described())), ('/*DATA*/', script(everything())), ('/*APP*/', part('app.js').replace('/*CHECK*/', part('check.js')))):
         assert page.count(mark) == 1, mark
         page = page.replace(mark, text)
     return page

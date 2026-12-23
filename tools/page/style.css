@@ -140,12 +140,36 @@ summary:hover { color: var(--deep); text-decoration: underline; }
 /* a person */
 .said { display: grid; grid-template-columns: minmax(150px, 230px) 1fr; margin: 10px 0 0; }
 .said + .quote { margin-top: 10px; }
+.sourced { color: inherit; text-decoration: underline dotted; text-decoration-color: var(--stain); }
+.sourced:hover { color: var(--stain); }
 .said dt, .said dd { padding: 8px 0; border-top: 1px solid var(--hair); margin: 0; }
 .said dt { color: var(--soft); padding-right: 18px; }
 .said dd { max-width: 76ch; }
 ul.columns { margin: 0; columns: 2 300px; column-gap: 40px; }
 ul.columns li { margin: 0 0 4px; break-inside: avoid; }
 blockquote { margin: 14px 0; padding: 2px 0 2px 18px; border-left: 4px solid #a9c8ea; max-width: 76ch; white-space: pre-line; }
+
+/* checking against the papers */
+.button.main { background: var(--stain); border-color: var(--stain); color: #fff; font-weight: 600; }
+.button.main:hover { background: var(--deep); }
+.actions > span, .actions > a:not(.button) { align-self: center; }
+.choose label { flex: 1 1 100%; max-width: 760px; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+h2.asks { margin-bottom: 6px; }
+.shorthand { margin: 0 0 12px; }
+.shorthand summary { font-weight: 400; font-size: 16px; }
+.fact { border: 0; border-top: 1px solid var(--line); margin: 0; padding: 14px 0 16px; min-width: 0; max-width: 82ch; }
+.fact legend { float: left; width: 100%; padding: 0; font-size: 18px; line-height: 1.4; overflow-wrap: anywhere; }
+.fact legend + * { clear: both; }
+.fact .small { margin: 0; }
+.picks { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px; }
+.pick { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 5px 14px 5px 11px; border: 1px solid var(--edge); border-radius: 8px; cursor: pointer; }
+.pick:hover { background: var(--wash); }
+.pick input { width: 18px; height: 18px; margin: 0; accent-color: var(--stain); }
+.pick:has(:checked) { border-color: var(--stain); background: var(--pick); font-weight: 600; }
+.pick.wrong:has(:checked) { border-color: var(--warn); background: var(--warn-wash); }
+.pick.wrong input { accent-color: var(--warn); }
+.fact input[type=text] { font: inherit; width: 100%; margin-top: 10px; padding: 7px 12px; border: 1.5px solid var(--edge); border-radius: 8px; }
+.fact input[hidden] { display: none; }
 
 /* the front page */
 .lead { font-size: 20px; line-height: 1.45; max-width: 62ch; color: #2c3b49; }

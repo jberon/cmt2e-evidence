@@ -3,7 +3,7 @@
  "name": "cmt2e-evidence",
  "title": "CMT2E evidence: published people with NEFL changes",
  "description": "168 published people with a change in the gene NEFL (Charcot-Marie-Tooth disease type 2E, also reported as type 1F and as dominant intermediate G), from 50 papers, with the families, nerve results, strength, scores, scans and signs that the papers give for them, and what is published on each change. Read by AI at least twice, with the words behind each person. No person has checked it yet. Not a registry and not medical advice.",
- "version": "0.14.0",
+ "version": "0.15.0",
  "created": "2026-12-23T00:00:00Z",
  "homepage": "https://jberon.github.io/cmt2e-evidence/",
  "repository": "https://github.com/jberon/cmt2e-evidence",
@@ -415,8 +415,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 223391,
-   "hash": "sha256:494a7623cb91a70f8070a02df7e4da544792d43f0ba329b8309c2703f349986c",
+   "bytes": 223387,
+   "hash": "sha256:590e7d59b20bc5b114c1d42e19957d25fe9a8d07859fb1475f0db9effe63c66c",
    "rowCount": 173,
    "schema": {
     "fields": [
@@ -775,8 +775,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 147077,
-   "hash": "sha256:77e1fd637d4f2dfb31e91e56d6d9513b592fe2e7bbc7a00d309a697d9c6b6e18",
+   "bytes": 147076,
+   "hash": "sha256:f8ae9774c6280967de72e99784c172dfba27d64c703e720c1cdd778f36d74635",
    "rowCount": 1429,
    "schema": {
     "fields": [
@@ -1014,8 +1014,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 243579,
-   "hash": "sha256:4ceef1013a9aec5f7b5e355ed673c308c9cd6ea9149affdf32918620c882e5ad",
+   "bytes": 243389,
+   "hash": "sha256:b10d1fba46fbad3c4365c8ee187fa0bb18ff8d1ab11772368fe0c0622448ae26",
    "rowCount": 1133,
    "schema": {
     "fields": [
@@ -2169,8 +2169,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 41420,
-   "hash": "sha256:4847b858b49da9498dd995afc1ee7995b057a0c28d64a6c082a10df8837aef27",
+   "bytes": 41410,
+   "hash": "sha256:c8d5f736a7763c28676289114173e46345088a109c8b08e07f1b482f7c05c57b",
    "rowCount": 79,
    "schema": {
     "fields": [
@@ -2311,8 +2311,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 70150,
-   "hash": "sha256:b03f6e2498a3c9b726f1a3a8f75a112aa0320f62174a34f58d3960ee4712523d",
+   "bytes": 70176,
+   "hash": "sha256:4aaf145480b7461a2a6a8480d491c79a252cba70052ce07361916fb6e6e23961",
    "rowCount": 90,
    "schema": {
     "fields": [
@@ -2494,6 +2494,47 @@
      "NR"
     ],
     "primaryKey": "pair"
+   }
+  },
+  {
+   "profile": "tabular-data-resource",
+   "name": "quote_places",
+   "path": "data/quote_places.csv",
+   "title": "One row is one quote, with the place in the paper where it stands and a link that opens the paper there",
+   "description": "Worked out by script.",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "bytes": 173290,
+   "hash": "sha256:749baac9bae940a9dc07121c1335f9ddd887dba6fc095d52e2b85da3358ff170",
+   "rowCount": 689,
+   "schema": {
+    "fields": [
+     {
+      "name": "source_id",
+      "type": "string",
+      "description": "The paper that the quote is from. Links to sources.csv, or to models_and_therapies.csv for a laboratory study of which only the abstract was read"
+     },
+     {
+      "name": "quote",
+      "type": "string",
+      "description": "The quote, exactly as it stands in the other tables. Match on source_id and quote"
+     },
+     {
+      "name": "place",
+      "type": "string",
+      "description": "Where it stands: a table, a section of the text, the abstract or a supplementary file"
+     },
+     {
+      "name": "link",
+      "type": "string",
+      "description": "Opens the paper there. Where the part after # has :~:text= in it, a current browser also scrolls to the quoted words and highlights them. The words of a supplementary file cannot be opened that way, so those links lead to the list of files"
+     }
+    ],
+    "missingValues": [
+     "",
+     "NR"
+    ]
    }
   },
   {

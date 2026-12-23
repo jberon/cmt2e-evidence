@@ -25,6 +25,7 @@ Every table is a plain CSV file. It opens in Excel, and in any statistics progra
 | who was tested, where, and how many had an NEFL change | `cohorts.csv` | `source_id` |
 | the papers, and the terms for reusing each | `sources.csv` | `source_id` |
 | whether two papers describe the same person | `duplicates.csv` | in the text |
+| where in its paper each quote stands, with a link that opens it there | `quote_places.csv` | `source_id` and the quote |
 
 A `record_id` is the paper's ID plus a number: `PMC6859411-1` is the first person in PMC6859411. An ID that starts with `PMC` is
 a PubMed Central ID. One with only digits is a PubMed ID.
@@ -120,7 +121,8 @@ than human ones: E397K in the mouse is E396K here.
 **How sure a row is.** `agreement` and `adjudication` show how the readings compared, and `verified` whether a person has checked the row. It is `no`
 everywhere so far.
 
-**The words behind a value.** `quote` holds them. MRI values have none, but `table_in_paper` names the table they were copied from. Rows
+**The words behind a value.** `quote` holds them, and `quote_places.csv` says where in the paper they stand. Its links open the paper at those words, and in the Excel
+file the quotes themselves are links. MRI values have none, but `table_in_paper` names the table they were copied from. Rows
 of `cohorts.csv` and `group_results.csv` that were read only from an abstract have none either.
 
 **Where `NR` says something else.** In `duplicate_of` it means that nothing suggests a repeat, in `second_variant_id` that no second NEFL change

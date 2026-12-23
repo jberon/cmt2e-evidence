@@ -4,7 +4,7 @@ Every check prints PASS or FAIL with what is at fault. A release needs every one
 The papers' own texts are not in this repository. fetch_papers.py downloads those that PubMed Central has, and says where the other four are.
 A quote whose paper is not in papers/ is reported as SKIPPED, never as a pass."""
 import collections, csv, glob, html, importlib, json, os, re, sys, unicodedata, zipfile
-from common import ABSENT, EXONS, PAIR, ROOT, counted, data, number, read
+from common import ABSENT, EXONS, PAIR, ROOT, counted, data, number, quoted, read, url
 
 PAPERS = os.path.join(ROOT, 'papers')
 fails, skipped = [], 0
@@ -64,6 +64,17 @@ quotes('strength.csv', ((r['source_id'], r['record_id'], r['quote']) for r in st
 quotes('walking.csv', ((r['source_id'], r['record_id'], r['quote']) for r in walking))
 quotes('published_counts.csv', ((r['source_id'], r['variant_id'], r['quote']) for r in counts))
 quotes('models_and_therapies.csv', ((re.search(r'PMC\d+', r['evidence_source'])[0] if 'PMC' in r['evidence_source'] else r['pmid'], r['study_row_id'], r['quote']) for r in models))
+
+# quote_places.csv says where each of them stands
+import make_places
+places, wanted = data('quote_places'), quoted()
+by_hand = {(r['source_id'], r['link']) for r in read('tools', 'maps', 'places_by_hand.csv')}
+check('quote_places.csv has a place for every quote', [q[:70] for papers, q in wanted if not {(i, q) for i in papers} & {(r['source_id'], r['quote']) for r in places}])
+check('quote_places.csv has every place once, and none for words that are not quoted', [q[:70] for (i, q), n in collections.Counter((r['source_id'], r['quote']) for r in places).items() if n > 1 or not any(i in papers and q == words for papers, words in wanted)])
+check('every link to a quote opens its own paper', [r['link'] for r in places if not r['link'].startswith(url(r['source_id'])) and (r['source_id'], r['link']) not in by_hand])
+if glob.glob(f'{PAPERS}/xml/*.xml'):
+    found = make_places.build()[0]
+    check(f'quote_places.csv is what make_places.py finds in the papers ({len(found)} compared)', [(r['source_id'], r['quote'][:70]) for r in found if r not in places])
 
 # ---- 2. rows point at rows that exist
 ids, vids, sids = {r['record_id'] for r in people}, {v['variant_id'] for v in variants}, {s['source_id'] for s in sources}

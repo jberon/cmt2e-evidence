@@ -1,5 +1,5 @@
 """Shared by the scripts in this folder: where the files are, how tables are read and written, and how people are counted."""
-import csv, os, re, statistics
+import csv, functools, os, re, statistics
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -78,3 +78,28 @@ def star(x):
 
 def many(n, one, more=None):
     return f'{n:,} {one if n == 1 else more or one + "s"}'
+
+
+# The columns that hold the words of a paper.
+QUOTES = {t: ('quote',) for t in ('individuals', 'electrophysiology', 'scores', 'biopsies', 'blood_tests', 'strength', 'walking', 'group_results', 'published_counts', 'models_and_therapies')} | {
+    'families': ('de_novo_quote', 'segregation_quote', 'shared_ancestor_quote'), 'cohorts': ('quote_tested', 'quote_nefl')}
+
+
+def read_in(row):
+    """The papers that the quotes of a row can come from. For a family that is any paper that describes it."""
+    if 'evidence_source' in row: return (re.search(r'PMC\d+', row['evidence_source'])[0] if 'PMC' in row['evidence_source'] else row['pmid'],)
+    return (row.get('source_id') or row['record_id'].rsplit('-', 1)[0], *(i for i in row.get('also_reported_in', 'NR').split('; ') if i != 'NR'))
+
+
+def quoted():
+    """Every quote in the tables, once: (the papers that it can come from, the quote)."""
+    return list(dict.fromkeys((read_in(r), r[c]) for table, columns in QUOTES.items() for r in data(table) for c in columns if r[c].strip() not in ('', 'NR')))
+
+
+@functools.cache
+def places(): return {(r['source_id'], r['quote']): (r['place'], r['link']) for r in data('quote_places')}
+
+
+def place(row, column='quote'):
+    """Where a quote of a row stands in its paper, as (place, link). Nothing if the row has no quote there."""
+    return next((places()[i, row[column]] for i in read_in(row) if (i, row[column]) in places()), None)

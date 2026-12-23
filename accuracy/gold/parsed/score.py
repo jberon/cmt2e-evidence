@@ -11,7 +11,8 @@ gold=list(csv.DictReader(open(os.path.join(H,'32979786-table1.csv'))))
 ind={r['record_id']: r for r in csv.DictReader(open(os.path.join(ROOT,'data','individuals.csv')))
      if r['source_id']=='32979786'}
 SEX={'F':'female','M':'male'}
-DASH=str.maketrans({'\u2010':'-','\u2011':'-','\u2012':'-','\u2013':'-','\u2014':'-','\u2212':'-'})
+DASH=str.maketrans({'\u2010':'-','\u2011':'-','\u2012':'-','\u2013':'-','\u2014':'-','\u2212':'-',
+    '\u00fe':'+'})   # the PDF holds two of its plus signs as þ
 def norm(s): return re.sub(r'\s+',' ',(s or '').strip().translate(DASH).lower())
 rows=[]; ok=wrong=miss=0
 def cmp(pid, field, want, got, note=''):

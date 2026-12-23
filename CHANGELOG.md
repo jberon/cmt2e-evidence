@@ -1,5 +1,23 @@
 # Changes
 
+## 0.15.0 (2026-12-23)
+
+**New**
+
+- **Quotes open the paper at the right spot.** 591 of the 689 different quotes open their paper at those exact words, and current browsers highlight them. The others lead to the
+  supplementary file that holds them or to the publisher's page. On the web page the links stand beside the values. In the Excel file the quotes themselves are links. The new
+  table [`quote_places`](data/quote_places.csv) lists them all.
+- **Anyone can check the dataset, without medical knowledge.** [The checking page](https://jberon.github.io/cmt2e-evidence/#/check) shows one card at a time, such as a person,
+  with short sentences that are right or wrong. The 310 cards come in a random order, so the answers show how often the dataset is wrong. Someone who wrote one of the papers can check
+  just that one.
+- [`tools/fetch_papers.py`](tools/fetch_papers.py) also keeps each paper as PubMed Central has it, which [`tools/make_places.py`](tools/make_places.py) needs to make the links.
+- [SCHEMA.md](SCHEMA.md) explains all 429 columns of the 28 tables.
+
+**Mistakes in version 0.14.0, now put right**
+
+- Two plus signs of one person (32979786-6) were stored as "þ", which is how the PDF holds them.
+- One quote ran on into the notes under a table (PMC9480926), and one was cut in the middle of a word (37170966).
+
 ## 0.14.0 (2026-12-23)
 
 **New**

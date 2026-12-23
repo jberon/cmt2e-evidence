@@ -1,4 +1,4 @@
-"""Download the papers behind the quotes, so that check.py can compare every quote with its paper on your own computer:
+"""Download the papers behind the quotes, so that check.py can compare the quotes with them on your own computer:
 
     python3 tools/fetch_papers.py
     python3 tools/check.py
@@ -69,7 +69,7 @@ READ = {'docx': from_word, 'xlsx': from_excel, 'pdf': from_pdf, 'zip': from_zip}
 
 def keep(folder, name, text):
     os.makedirs(os.path.join(PAPERS, folder), exist_ok=True)
-    with open(os.path.join(PAPERS, folder, name + '.txt'), 'w', encoding='utf-8') as f: f.write(text)
+    with open(os.path.join(PAPERS, folder, name), 'w', encoding='utf-8') as f: f.write(text)
 
 
 def paper(pmcid, supplements):
@@ -81,15 +81,16 @@ def paper(pmcid, supplements):
         name = key.split('/', 1)[1]
         try:
             body = get(PMC + urllib.parse.quote(key))
-            if key.endswith('.xml'): keep('full', pmcid, from_xml(ET.fromstring(body)))
-            else: keep('supplementary', f'{pmcid}__{name}', READ[name.rsplit('.', 1)[-1].lower()](body))
+            if key.endswith('.xml'):   # make_places.py needs the paper as it came, to find where on the page a quote stands
+                keep('full', f'{pmcid}.txt', from_xml(ET.fromstring(body))); keep('xml', f'{pmcid}.xml', body.decode())
+            else: keep('supplementary', f'{pmcid}__{name}.txt', READ[name.rsplit('.', 1)[-1].lower()](body))
         except (OSError, SystemError, ET.ParseError) as problem: failed.append(f'{name} of {pmcid}: {problem}')
     return failed + [f'{name} of {pmcid}: it is not in PubMed Central any more' for name in supplements if not any(k.endswith('/' + name) for k in keys)]
 
 
 def abstracts(pmids):
     for a in ET.fromstring(get(PUBMED + ','.join(pmids))).iter('PubmedArticle'):
-        keep('abstracts', a.findtext('.//PMID'), '\n'.join(' '.join(''.join(x.itertext()).split()) for x in a.iter() if x.tag in ('ArticleTitle', 'AbstractText')))
+        keep('abstracts', a.findtext('.//PMID') + '.txt', '\n'.join(' '.join(''.join(x.itertext()).split()) for x in a.iter() if x.tag in ('ArticleTitle', 'AbstractText')))
 
 
 if __name__ == '__main__':

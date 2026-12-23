@@ -31,7 +31,13 @@ const narrow = () => matchMedia('(max-width: 760px)').matches;
 const cite = id => paper(id).url ? link(paper(id).url, paper(id).name) : paper(id).name;
 const say = words => { document.getElementById('said').textContent = words; };
 const tidy = quote => quote.replace(/\s+;\s+/g, '; ').replace(/[\s;|]+$/, ''); // table cells are joined with " ; " in the data
-const inQuotes = quote => make('div', { cls: 'quote' }, `“${tidy(quote)}”`);
+// A place in a paper, as a link. Most of them open the paper at the quoted words, which the browser then highlights.
+const there = ([place, to]) => link(to, place);
+/* A part of a person's record. Where all of it is from one place in the paper, that stands below it. Where it is from several, each value is a link to its own. */
+const spots = (id, part) => ((D.where[id] || {})[part] || []).map(([place, to]) => [place, /^https?:/.test(to) ? to : (paper(id.replace(/-\d+$/, '')).url || '') + to]);
+const inPaper = (id, part) => { const all = spots(id, part); return all.length > 0 && make('p', { cls: 'soft small' }, all.length > 1 ? 'Each value is a link to its own words in the paper.' : ['In the paper: ', there(all[0])]); };
+const sourced = (id, part, k, value) => { const all = spots(id, part); return all.length > 1 ? make('a', { cls: 'sourced', href: all[k][1], title: `In the paper: ${all[k][0]}` }, value) : value; };
+const inQuotes = (quote, place) => make('div', { cls: 'quote' }, `“${tidy(quote)}”`, place && [' ', there(place)]);
 
 function group(list, key) {
   const out = new Map();
@@ -350,7 +356,7 @@ function peopleCsv(list) {
   return [['record_id', 'paper', 'source_id', 'counted', 'possible_repeat', ...D.columns, ...words], ...list.map(p => [p.id, paper(p.paper).name, p.paper, p.counted ? 'yes' : 'no', p.repeat ? 'yes' : 'no', ...D.columns.map(k => p.analysis[k] ?? 'NR'), ...words.map(k => tidy(p.printed[k] ?? 'NR'))])];
 }
 function nerveCsv(list) {
-  return [['record_id', 'change', 'study_number', 'age_at_study_years', 'nerve', 'side', 'measure', 'stimulation_site', 'segment', 'value', 'unit'], ...list.flatMap(p => (D.nerves[p.id] || []).map(e => [p.id, p.change, ...e]))];
+  return [['record_id', 'change', 'study_number', 'age_at_study_years', 'nerve', 'side', 'measure', 'stimulation_site', 'segment', 'value', 'unit'], ...list.flatMap(p => (D.nerves[p.id] || []).map(e => [p.id, p.change, ...e.slice(0, 9)]))];
 }
 const pmids = list => uniq(list.map(id => paper(id).pmid).filter(Boolean));
 const REPEAT = { sure: 'This person is also in another paper here, and is counted there.', maybe: 'This may be the same person as someone else here. The papers do not say enough to tell.' };
@@ -413,7 +419,7 @@ function changePage(name, asked) {
       fact('ClinVar', says.length ? each(says, d => d.vcv ? link(`https://www.ncbi.nlm.nih.gov/clinvar/variation/${d.vcv}/`, cap(d.class)) : cap(d.class)) : 'Cannot be looked up', `Read ${D.clinvarRead}`),
       fact('In the general population', seen.length ? each(seen, d => d.rare) : 'no figure found', seen.length ? 'Share of chromosomes in gnomAD' : 'That does not prove that nobody has it'),
       kin.length ? fact('New in the family (de novo)', fresh.length ? `${fresh.length} of ${many(kin.length, 'family', 'families')}` : 'not reported', [fresh.length ? 'The paper says neither parent has it, or assumes so. ' : '', silent ? `Nothing is said about inheritance in ${silent === kin.length ? (kin.length === 1 ? 'the only family' : 'any family') : `the other ${many(silent, 'family', 'families')}`}` : '']) : null,
-      ...origin.map(([paperId, list]) => fact('One shared ancestor', `${list[0].shared_ancestor === 'no' ? 'no' : 'likely'}, in ${many(list.length, 'family', 'families')}`, [`“${tidy(list[0].shared_ancestor_quote)}” `, cite(paperId)])),
+      ...origin.map(([paperId, list]) => fact('One shared ancestor', `${list[0].shared_ancestor === 'no' ? 'no' : 'likely'}, in ${many(list.length, 'family', 'families')}`, [`“${tidy(list[0].shared_ancestor_quote)}” `, list[0].shared_ancestor_place ? [cite(paperId), ', ', there(list[0].shared_ancestor_place)] : cite(paperId)])),
       fact('Laboratory studies', lab.length ? many(uniq(studies.map(m => m.pmid)).length, 'paper') : 'none found', lab.map(([n, w]) => `${n} ${w}`).join(', '))),
     ...c.dna.filter(d => d.note).map(d => make('p', { cls: 'note' }, `${d.dna || d.printed}: ${d.note}`)),
   ];
@@ -435,12 +441,12 @@ function changePage(name, asked) {
     out.push(make('h2', {}, 'The people'), names.length > 0 && make('p', {}, 'What the papers call the disease, by the closest standard name: ', names.flatMap(([name, n], j) => [j ? '; ' : '', link(`#/people?${new URLSearchParams({ change: c.name, disease: name })}`, name), ` (${n})`]), '.'), grid(PERSON_COLUMNS, [...mine].sort((a, b) => b.counted - a.counted || paper(a.paper).name.localeCompare(paper(b.paper).name)), { go: p => 'person/' + p.id, label: '', filter: false, count: false }), COLUMNS_NOTE());
     if (mine.some(p => !p.counted)) out.push(make('p', { cls: 'soft small' }, `Not counted, because the same person is in another paper: ${mine.filter(p => !p.counted).map(p => p.id).join(', ')}.`));
     const signs = signTables(counted); if (signs) out.push(make('h2', {}, 'Signs that the papers report'), signs);
-    if (told.length) out.push(make('h2', {}, 'What the papers say about inheritance'), grid([['Family', ([, f]) => [cite(f.source_id), f.family_label ? `, ${f.family_label}` : '']], ['People here', ([, f]) => f.people, { n: true }], ['Carriers without signs', ([, f]) => f.unaffected_carriers, { n: true }], ['New in the family (de novo)', ([, f]) => f.de_novo], ['Goes with the disease (segregation)', ([, f]) => f.segregation], ['What the paper says', ([, f]) => [f.de_novo_quote, f.segregation_quote].filter(Boolean).map(inQuotes), { cls: 'quote long' }]], told, { name: file('families'), filter: false, count: false }),
+    if (told.length) out.push(make('h2', {}, 'What the papers say about inheritance'), grid([['Family', ([, f]) => [cite(f.source_id), f.family_label ? `, ${f.family_label}` : '']], ['People here', ([, f]) => f.people, { n: true }], ['Carriers without signs', ([, f]) => f.unaffected_carriers, { n: true }], ['New in the family (de novo)', ([, f]) => f.de_novo], ['Goes with the disease (segregation)', ([, f]) => f.segregation], ['What the paper says', ([, f]) => [f.de_novo_quote && inQuotes(f.de_novo_quote, f.de_novo_place), f.segregation_quote && inQuotes(f.segregation_quote, f.segregation_place)], { cls: 'quote long' }]], told, { name: file('families'), filter: false, count: false }),
       silent > 0 && make('p', { cls: 'soft small' }, `For the other ${many(silent, 'family', 'families')} with this change, the papers say neither whether it was new nor whether affected relatives carry it.`));
   }
   if (beside.length) out.push(make('h2', {}, 'Carried beside another change'), grid([['Person', p => link(at('person', p.id), p.id)], ['Main change', p => link(at('change', p.change), p.change)], ['Paper', p => cite(p.paper)]], beside, { bare: true }));
   if (other.length) out.push(make('h2', {}, 'Other papers that name it'), grid([['Paper', r => r.url ? link(r.url, `${r.first_author} ${r.year}`) : `${r.first_author} ${r.year}`], ['What it holds', r => ({ 'people, paper not readable here': 'people, in a paper we could not use', 'counted or named only': 'names or counts it', 'counted in a review': 'a review that counts families' })[r.kind] || r.kind], ['People', r => r.people, { n: true }], ['Families', r => r.families, { n: true }], ['Written as', r => r.variant_as_printed], ['Note', r => r.note, { cls: 'soft' }]], other, { name: file('papers'), filter: false, count: false }));
-  if (studies.length) out.push(make('h2', {}, 'Laboratory studies'), grid([['Paper', m => link(m.url, `${m.first_author} ${m.year}`)], ['Kind', m => m.study_kind], ['What was used', m => m.model], ['Treatment or drug tested', m => /^none/.test(m.intervention_tested) ? '' : m.intervention_tested], ['What the paper says', m => [`“${tidy(m.quote)}”`, m.notes && make('div', { cls: 'soft' }, m.notes)], { cls: 'quote long' }]], studies, { name: file('laboratory'), filter: false, count: false }));
+  if (studies.length) out.push(make('h2', {}, 'Laboratory studies'), grid([['Paper', m => link(m.url, `${m.first_author} ${m.year}`)], ['Kind', m => m.study_kind], ['What was used', m => m.model], ['Treatment or drug tested', m => /^none/.test(m.intervention_tested) ? '' : m.intervention_tested], ['What the paper says', m => [`“${tidy(m.quote)}” `, there(m.place), m.notes && make('div', { cls: 'soft' }, m.notes)], { cls: 'quote long' }]], studies, { name: file('laboratory'), filter: false, count: false }));
   return out;
 }
 
@@ -468,6 +474,7 @@ function personPage(id) {
   const also = list => list.flatMap((t, j) => [j ? ', ' : '', link(at('person', t), t)]);
   const rows = list => make('dl', { cls: 'said' }, list.filter(x => x[1] && x[1].length !== 0).flatMap(([k, v]) => [make('dt', {}, k), make('dd', {}, v)]));
   const parts = s => s && (s.split('; ').length > 2 ? make('ul', { cls: 'columns' }, s.split('; ').map(x => make('li', {}, x))) : s);
+  const start = spots(id, 'person')[0], exact = start && start[1].includes(':~:text=');
   const second = r.second_variant_id && CHANGES.find(x => x.dna.some(d => d.id === r.second_variant_id));
   const issue = `${D.repo}/issues/new?title=${encodeURIComponent(`Possible mistake in ${p.id}`)}&body=${encodeURIComponent(`Record: ${p.id} (${p.change}, ${source.name})\nWhat looks wrong:\nWhat the paper says (page or table):\n`)}`;
   const out = [
@@ -475,25 +482,25 @@ function personPage(id) {
       make('p', {}, `${[!c && 'The paper does not name the NEFL change', dna && dna !== p.change && dna, a.zygosity, r.affected === 'no' && 'no signs of the disease'].filter(Boolean).join(', ')}${r.individual_label ? `. The paper calls this person “${r.individual_label}”.` : ''}`.replace(/^\. /, '')), make('p', { cls: 'soft small' }, `Record ${p.id}`)),
       make('div', { cls: 'next' }, same[i - 1] && make('a', { cls: 'button', href: at('person', same[i - 1].id) }, '‹ Previous'), same[i + 1] && make('a', { cls: 'button', href: at('person', same[i + 1].id) }, 'Next ›'))),
     self.length > 0 && make('p', { cls: 'note' }, p.repeat === 'sure' ? REPEAT.sure : compared.some(d => d.verdict === 'same person') ? 'This person is also in another paper here, and is counted only once.' : REPEAT.maybe, ' See ', also(uniq(self)), '.'),
-    make('div', { cls: 'actions' }, source.url && make('a', { cls: 'button', href: source.url }, 'Open the paper'), make('a', { cls: 'button', href: issue, title: 'Opens a form on GitHub, where a free account is needed' }, 'Report a mistake'), copyButton('Copy link', () => `${location.origin}${location.pathname}${at('person', p.id)}`)),
+    make('div', { cls: 'actions' }, source.url && make('a', { cls: 'button', href: exact ? start[1] : source.url }, exact ? 'Open the paper at this person' : 'Open the paper'), make('a', { cls: 'button', href: issue, title: 'Opens a form on GitHub, where a free account is needed' }, 'Report a mistake'), p.counted && make('a', { cls: 'button', href: '#/check?card=' + p.id }, 'Check this record'), copyButton('Copy link', () => `${location.origin}${location.pathname}${at('person', p.id)}`)),
     make('h2', {}, 'The person and the disease'),
     rows([['Sex', a.sex], ['Country', a.country && `${a.country}${a.country_known_from === 'person' ? '' : ' (where the paper’s patients come from)'}`], ['Ancestry', r.ancestry], ['Age when it began', began(p) && (num(began(p)) !== null ? `${began(p)} years` : began(p))], ['First sign', r.first_symptom], ['Age when examined', r.age_at_exam_years && `${r.age_at_exam_years} years`], ['Age when last seen', r.age_at_last_followup_years && `${r.age_at_last_followup_years} years`], ['Age at death', r.deceased_age],
       ['Diagnosis in the paper', r.phenotype_reported], ['Type of nerve disease', r.neuropathy_type_reported], ['Walking', !D.walking[id] && r.ambulation], ['Hearing', r.hearing_loss], ['Brain and spinal cord', r.cns_involvement], ['MRI of the brain', a.brain_mri], ['What was found', parts(r.features)], ['Note', r.notes]]),
     make('h2', {}, 'The gene and the family'),
     rows([['NEFL change', c ? [link(at('change', p.change), p.change), dna && dna !== p.change ? `, ${dna}` : ''] : 'not named'], ['Copies changed', r.zygosity], ['Second NEFL change', second && link(at('change', second.name), second.name)], ['Other genes', r.other_genetic_findings], ['Inheritance in the paper', r.inheritance_reported], ['What the paper calls the change', r.variant_classification_reported && `${r.variant_classification_reported}${known ? ` (meaning ${r.classification_normalised})` : ''}`], ['Parents related', r.consanguinity], ['Place in the family', [r.proband === 'yes' ? 'first person seen in the family' : '', r.relationship].filter(Boolean).join(', ')],
-      ['New in the family (de novo)', kin.de_novo && [kin.de_novo, kin.de_novo_quote && inQuotes(kin.de_novo_quote)]], ['Goes with the disease (segregation)', kin.segregation && [kin.segregation, kin.segregation_quote && inQuotes(kin.segregation_quote)]], ['One shared ancestor with other families', kin.shared_ancestor && [kin.shared_ancestor, kin.shared_ancestor_quote && inQuotes(kin.shared_ancestor_quote)]], ['About the family', kin.notes], ['Relatives here', family.flatMap((f, j) => [j ? ', ' : '', link(at('person', f.id), f.printed.individual_label || f.id)])]]),
+      ['New in the family (de novo)', kin.de_novo && [kin.de_novo, kin.de_novo_quote && inQuotes(kin.de_novo_quote, kin.de_novo_place)]], ['Goes with the disease (segregation)', kin.segregation && [kin.segregation, kin.segregation_quote && inQuotes(kin.segregation_quote, kin.segregation_place)]], ['One shared ancestor with other families', kin.shared_ancestor && [kin.shared_ancestor, kin.shared_ancestor_quote && inQuotes(kin.shared_ancestor_quote, kin.shared_ancestor_place)]], ['About the family', kin.notes], ['Relatives here', family.flatMap((f, j) => [j ? ', ' : '', link(at('person', f.id), f.printed.individual_label || f.id)])]]),
   ];
-  const scores = D.scores[id]; if (scores) out.push(make('h2', {}, 'Scores'), rows(scores.map(([scale, value, visit]) => [scale, value + (visit ? ` (${visit})` : '')])));
-  const walks = D.walking[id]; if (walks) out.push(make('h2', {}, 'Walking'), rows(walks.map(([what, words, , note]) => [what, [cap(words), note && make('div', { cls: 'soft small' }, note)]])), ...uniq(walks.map(w => w[2]).filter(Boolean)).map(inQuotes));
-  if (D.nerves[id]) out.push(make('h2', {}, 'Nerve tests'), ...nerveTables(D.nerves[id]));
-  if (D.strength[id]) out.push(make('h2', {}, 'Muscle strength'), make('p', { cls: 'soft' }, D.strength[id].some(s => s[4].startsWith('steps')) ? 'The paper gives steps that it defines by grades from 0 to 5.' : 'From 0 (no movement) to 5 (normal).'), pivot(D.strength[id].map(([limb, part, side, grade, , note]) => [`${limb}, ${part}`, side || 'side not given', grade + (note ? ' *' : '')]), 'Muscles'), ...uniq(D.strength[id].map(s => s[5]).filter(Boolean)).map(n => make('p', { cls: 'soft small' }, '* ' + n)));
+  const scores = D.scores[id]; if (scores) out.push(make('h2', {}, 'Scores'), rows(scores.map(([scale, value, visit, k]) => [scale, [sourced(id, 'scores', k, value), visit ? ` (${visit})` : '']])), inPaper(id, 'scores'));
+  const walks = D.walking[id]; if (walks) out.push(make('h2', {}, 'Walking'), rows(walks.map(([what, words, , note, k]) => [what, [sourced(id, 'walking', k, cap(words)), note && make('div', { cls: 'soft small' }, note)]])), ...uniq(walks.map(w => w[2]).filter(Boolean)).map(q => inQuotes(q)), inPaper(id, 'walking'));
+  if (D.nerves[id]) out.push(make('h2', {}, 'Nerve tests'), ...nerveTables(D.nerves[id], id), inPaper(id, 'nerves'));
+  if (D.strength[id]) out.push(make('h2', {}, 'Muscle strength'), make('p', { cls: 'soft' }, D.strength[id].some(s => s[4].startsWith('steps')) ? 'The paper gives steps that it defines by grades from 0 to 5.' : 'From 0 (no movement) to 5 (normal).'), pivot(D.strength[id].map(([limb, part, side, grade, , note, k]) => [`${limb}, ${part}`, side || 'side not given', sourced(id, 'strength', k, grade + (note ? ' *' : ''))]), 'Muscles'), ...uniq(D.strength[id].map(s => s[5]).filter(Boolean)).map(n => make('p', { cls: 'soft small' }, '* ' + n)), inPaper(id, 'strength'));
   if (D.imaging[id]) for (const [scan, list] of group(D.imaging[id], x => x[0])) out.push(make('h2', {}, `MRI${list[0][1] ? ` at age ${list[0][1]}` : ''}`), ...[...group(list, x => `${cap(x[2])}: ${x[6]}${x[8] && x[8] !== 'grade' ? ', ' + x[8] : ''}`)].flatMap(([title, some]) => [make('h3', {}, title), pivot(some.map(x => [x[4], `${x[3]}, ${x[5]}`, x[7]]), 'Structure')]));
-  if (D.biopsies[id]) out.push(make('h2', {}, 'Biopsies'), rows(D.biopsies[id].map(([site, tissue, age, found, quote]) => [cap([site, tissue].filter(Boolean).join(' ')) + (age ? `, age ${age}` : ''), [found, inQuotes(quote)]])));
-  if (D.blood[id]) out.push(make('h2', {}, 'Blood tests'), rows(D.blood[id].map(([test, value, unit, normal, raised]) => [cap(test), [[value, unit].filter(Boolean).join(' '), normal ? ` (normal ${normal})` : '', raised === 'yes' ? ', raised' : raised === 'no' ? ', not raised' : '']])));
+  if (D.biopsies[id]) out.push(make('h2', {}, 'Biopsies'), rows(D.biopsies[id].map(([site, tissue, age, found, quote, k]) => [cap([site, tissue].filter(Boolean).join(' ')) + (age ? `, age ${age}` : ''), [found, inQuotes(quote, spots(id, 'biopsies')[k])]])));
+  if (D.blood[id]) out.push(make('h2', {}, 'Blood tests'), rows(D.blood[id].map(([test, value, unit, normal, raised, k]) => [cap(test), [sourced(id, 'blood', k, [value, unit].filter(Boolean).join(' ') || 'result not given'), normal ? ` (normal ${normal})` : '', raised === 'yes' ? ', raised' : raised === 'no' ? ', not raised' : '']])), inPaper(id, 'blood'));
   if (D.signs[id]) out.push(make('h2', {}, 'Signs in standard terms'), rows([['Has', signChips(id, 'present')], ['Said not to have', signChips(id, 'absent')]]), p.counted && make('p', { cls: 'soft small' }, 'For genetics software, the signs, the disease and the gene change are also in ', link(`${D.repo}/blob/main/phenopackets/${id}.json`, 'a Phenopacket file'), '.'));
   if (compared.length) out.push(make('h2', {}, 'Is this person also someone else here?'), ...compared.map(d => make('div', {}, make('h3', {}, `${d.papers}: ${d.verdict}`), make('p', {}, d.evidence), d.settle && make('p', {}, `What would settle it: ${d.settle.charAt(0).toLowerCase() + d.settle.slice(1)}.`), make('p', { cls: 'soft small' }, 'Compared with ', also(d.others), '.'))));
-  out.push(make('h2', {}, 'Where it says so'), r.quote && make('blockquote', {}, tidy(r.quote)), make('p', {}, source.url ? link(source.url, `${source.name}: ${source.title}`) : source.name, source.journal ? ` ${source.journal}.` : ''),
-    make('p', { cls: 'soft small' }, 'The quote places this person in the paper. Two separate AI readings were compared, and differences were settled against the text. No person has checked this record.'));
+  out.push(make('h2', {}, 'Where it says so'), r.quote && make('blockquote', {}, tidy(r.quote)), inPaper(id, 'person'), make('p', {}, source.url ? link(source.url, `${source.name}: ${source.title}`) : source.name, source.journal ? ` ${source.journal}.` : ''),
+    make('p', { cls: 'soft small' }, 'The quote places this person in the paper. Most links under “In the paper” open it at the exact words and highlight them. Two separate AI readings were compared, and differences were settled against the text. No person has checked this record.'));
   return out;
 }
 const signChips = (id, status) => D.signs[id].filter(s => s[2] === status).flatMap(([hp, label], j) => [j ? ', ' : '', make('a', { href: `https://hpo.jax.org/browse/term/${hp}`, title: hp }, label)]);
@@ -501,18 +508,18 @@ const signChips = (id, status) => D.signs[id].filter(s => s[2] === status).flatM
 /* rows: [row name, column name, value] */
 function pivot(cells, corner) {
   const columns = uniq(cells.map(c => c[1])), lines = [...group(cells, c => c[0])];
-  return grid([[corner, ([name]) => cap(name)], ...columns.map(col => [cap(col), ([, list]) => list.filter(c => c[1] === col).map(c => c[2]).join(', '), { n: true }])], lines, { bare: true });
+  return grid([[corner, ([name]) => cap(name)], ...columns.map(col => [cap(col), ([, list]) => list.filter(c => c[1] === col).flatMap((c, j) => [j ? ', ' : '', c[2]]), { n: true }])], lines, { bare: true });
 }
 
-function nerveTables(list) {
+const SILENT = /^(a|nr \((no response|non-reactive)\)|- \(absent\))$/i; // the ways a paper prints that a nerve gave no response
+function nerveTables(list, id) {
   const SHORT = { 'motor nerve conduction velocity': 'Motor speed', 'sensory nerve conduction velocity': 'Sensory speed', CMAP: 'Motor response (CMAP)', SNAP: 'Sensory response (SNAP)', 'distal latency': 'Delay at the end (distal latency)' };
-  const ORDER = Object.values(SHORT);
+  const ORDER = Object.values(SHORT), place = x => (ORDER.findIndex(o => x.startsWith(o)) + 99) % 99, head = ([, , , , measure, , , , unit]) => (SHORT[measure] || cap(measure.replace(/^other[:,] /, ''))) + (unit ? ', ' + unit : '');
+  const cell = ([, , , , , site, segment, value, , k]) => [sourced(id, 'nerves', k, SILENT.test(value) ? 'no response' : value), site || segment ? make('span', { cls: 'soft' }, ' ' + [site, segment].filter(Boolean).join(', ')) : ''];
   return [...group(list, e => e[0])].flatMap(([, some], j, all) => {
-    const age = uniq(some.map(e => e[1]).filter(Boolean)), columns = uniq(some.map(e => `${SHORT[e[4]] || cap(e[4].replace(/^other[:,] /, ''))}${e[8] ? ', ' + e[8] : ''}`));
-    columns.sort((x, y) => (ORDER.findIndex(o => x.startsWith(o)) + 99) % 99 - (ORDER.findIndex(o => y.startsWith(o)) + 99) % 99);
-    const lines = [...group(some, e => [e[2], e[3]].filter(Boolean).join(', '))];
+    const age = uniq(some.map(e => e[1]).filter(Boolean)), columns = uniq(some.map(head)).sort((x, y) => place(x) - place(y)), lines = [...group(some, e => [e[2], e[3]].filter(Boolean).join(', '))];
     return [all.length > 1 || age.length ? make('h3', {}, `${all.length > 1 ? `Test ${j + 1}` : 'Tested'}${age.length ? ` at age ${age.join(' and ')}` : ', age not given'}`) : '',
-      grid([['Nerve', ([name]) => cap(name)], ...columns.map(col => [col, ([, es]) => es.filter(e => `${SHORT[e[4]] || cap(e[4].replace(/^other[:,] /, ''))}${e[8] ? ', ' + e[8] : ''}` === col).map(e => /^(a|nr \(no response\)|- \(absent\))$/i.test(e[7]) ? 'no response' : e[7]).map((v, k, vs) => { const e = es.filter(x => `${SHORT[x[4]] || cap(x[4].replace(/^other[:,] /, ''))}${x[8] ? ', ' + x[8] : ''}` === col)[k], where = [e[5], e[6]].filter(Boolean).join(', '); return [k ? '; ' : '', v, where ? make('span', { cls: 'soft' }, ` ${where}`) : '']; }), { n: true }])], lines, { bare: true })];
+      grid([['Nerve', ([name]) => cap(name)], ...columns.map(col => [col, ([, es]) => es.filter(e => head(e) === col).map((e, k) => [k ? '; ' : '', cell(e)]), { n: true }])], lines, { bare: true })];
   });
 }
 
@@ -564,6 +571,7 @@ function aboutPage() {
     make('h2', {}, 'If you or someone close to you has CMT2E'), make('p', {}, 'The people here are the ones whom doctors chose to write about, and those are often the unusual or the more severe ones. They do not show how the disease will go for you or your family. Questions about your own results belong with your doctor or a genetic counsellor.'),
     make('h2', {}, 'Download it'), downloads(' '), make('p', {}, 'Every column is explained in ', link(`${D.repo}/blob/main/SCHEMA.md`, 'SCHEMA.md'), '. The changes before each version are in ', link(`${D.repo}/blob/main/CHANGELOG.md`, 'CHANGELOG.md'), '.'),
     make('h2', {}, 'How to cite it'), make('blockquote', {}, CITE()), copyButton('Copy the citation', CITE), make('p', {}, 'Please cite the papers too. They did the work with patients.'),
+    make('h2', {}, 'Help to check it'), make('p', {}, 'You need no medical knowledge for ', link('#/check', 'checking some of it yourself'), '. The page shows one card at a time, and you say whether the paper says the same. If you wrote one of the papers, you can check just that one.'),
     make('h2', {}, 'Found a mistake?'), make('p', {}, 'Every person has a “Report a mistake” button. You can also ', link(`${D.repo}/issues`, 'open an issue on GitHub'), '. Papers that are missing are welcome there too. Both need a free GitHub account.'),
     make('h2', {}, 'Reuse'), make('p', {}, 'The dataset is free to use, share and change under ', link('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0'), ', with credit. The short quotes belong to their papers. The typeface is Atkinson Hyperlegible Next, made by the Braille Institute, under the SIL Open Font License.')];
 }
@@ -583,9 +591,11 @@ function sideways(part) {
   for (const box of part.querySelectorAll('.scroll')) if (narrow() && box.scrollWidth > box.clientWidth + 8 && !box.previousElementSibling?.matches('.hint')) box.before(make('p', { cls: 'hint' }, 'Swipe sideways to see the rest'));
 }
 
+// ------------------------------------------------------------------ checking it against the papers
+/*CHECK*/
 // ------------------------------------------------------------------ moving between pages
 const NAV = [['changes', 'Changes'], ['people', 'People'], ['phenotypes', 'What they look like'], ['measures', 'Measures'], ['groups', 'Where tested'], ['models', 'Laboratory'], ['curators', 'Uncertain in ClinVar'], ['gaps', 'Missing'], ['papers', 'Papers'], ['about', 'About']];
-const VIEWS = { '': home, change: changePage, person: personPage, people: peoplePage, search: searchPage, about: aboutPage };
+const VIEWS = { '': home, change: changePage, person: personPage, people: peoplePage, search: searchPage, about: aboutPage, check: checkPage };
 const places = new Map(); let current = null, back = false;
 const remember = () => { current = location.hash; };
 

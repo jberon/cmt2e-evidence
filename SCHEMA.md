@@ -26,6 +26,7 @@ This page is written by `tools/make_datapackage.py` from `tools/tables.py`. `dat
 | [`data/cohorts.csv`](#datacohortscsv) | one group of people who were tested, and how many of them had an NEFL change | 79 | read from the papers |
 | [`data/sources.csv`](#datasourcescsv) | one paper that was used, and how much of it was read | 90 | read from the papers |
 | [`data/duplicates.csv`](#dataduplicatescsv) | one comparison: are these rows the same person | 18 | read from the papers |
+| [`data/quote_places.csv`](#dataquote_placescsv) | one quote, with the place in the paper where it stands and a link that opens the paper there | 689 | worked out by script |
 | [`screening/not-included.csv`](#screeningnot-includedcsv) | one paper about people with NEFL changes that could not be used, and why | 59 | read from the papers |
 | [`screening/second-search.csv`](#screeningsecond-searchcsv) | one paper that the second search turned up, and what became of it | 54 | a record of the work |
 | [`screening/variant_mentions.csv`](#screeningvariant_mentionscsv) | one NEFL change that one paper reports or lists, where its people have no rows here | 89 | read from the papers |
@@ -533,6 +534,17 @@ One row is one comparison: are these rows the same person. Read from the papers.
 | `judged` | words | twice where two readings judged it without seeing each other, once where one did |
 | `evidence` | words | What the papers say |
 | `what_would_settle_it` | words | What would decide it |
+
+## `data/quote_places.csv`
+
+One row is one quote, with the place in the paper where it stands and a link that opens the paper there. Worked out by script. 689 rows.
+
+| Column | Holds | Meaning |
+|---|---|---|
+| `source_id` | words | The paper that the quote is from. Links to sources.csv, or to models_and_therapies.csv for a laboratory study of which only the abstract was read |
+| `quote` | words | The quote, exactly as it stands in the other tables. Match on source_id and quote |
+| `place` | words | Where it stands: a table, a section of the text, the abstract or a supplementary file |
+| `link` | words | Opens the paper there. Where the part after # has :~:text= in it, a current browser also scrolls to the quoted words and highlights them. The words of a supplementary file cannot be opened that way, so those links lead to the list of files |
 
 ## `screening/not-included.csv`
 
