@@ -312,4 +312,8 @@ check('every link in the guides and pages to a file here leads to one',
 
 if skipped: print(f'SKIP  {skipped:,} quotes not compared: their papers are not in papers/')
 print('\nRESULT:', f'{len(fails)} check(s) failed' if fails else 'all checks pass' + (' (quote check incomplete, see SKIP above)' if skipped else ''))
+# The video on the start page keeps the numbers of the version it was made for. Where the data have moved on, this says so, and no check fails.
+now = guides.filmed(); moved = [r for r in read('tools', 'maps', 'video.csv') if str(now[r['what']]) != r['as_filmed']]
+if moved: print('NOTE   the video on the start page', 'needs a new cut:' if any(r['how'] == 'spoken' for r in moved) else 'has small numbers that are out of date, which can wait for its next cut:',
+                '; '.join(f"{r['what']}: {r['as_filmed']} in the video, {now[r['what']]} now" for r in moved))
 sys.exit(1 if fails else 0)

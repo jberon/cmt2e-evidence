@@ -25,6 +25,22 @@ def gold(name):
     return [int(x) for x in re.findall(r'\b\d+\b', subprocess.run([sys.executable, script], capture_output=True, text=True, check=True).stdout)]
 
 
+def begun(change):
+    """The ages when it began in the people with a change, where the paper prints a single age."""
+    return [float(p['onset_min_years']) for p in people_here() if p['protein_change'] == change and p['onset_min_years'] == p['onset_max_years'] != 'NR']
+
+
+def filmed():
+    """What the video on the web page says or shows, worked out from the data as they are now. maps/video.csv has it as it was filmed."""
+    (carried, bare), n98s, t88p = not_studied(), begun('N98S'), begun('T88P'); yes = lambda x: 'yes' if x else 'no'
+    return {'people': len(people_here()), 'papers that describe them': len({r['source_id'] for r in data('individuals')}),
+            'N98S usually starts by age two': yes(sum(age <= 2 for age in n98s) > len(n98s) / 2), 'T88P starts closer to fifty': yes(45 <= statistics.median(t88p) <= 55),
+            'about half of the changes have no laboratory study': yes(.4 <= len(bare) / len(carried) <= .6),
+            'people with N98S': sum(p['protein_change'] == 'N98S' for p in people_here()), 'changes that people carry': len(carried), 'of these, without a laboratory study': len(bare),
+            'changes on record': len(data('variants')), 'family trees': len({t['family_key'] for t in data('family_trees')}), 'laboratory studies': len(data('models_and_therapies')),
+            'facts checked by a person': by_people()['facts']}
+
+
 def pieces():
     rows, people, sources, families = data('individuals'), people_here(), data('sources'), data('families')
     nerves, scores, strength, imaging, cohorts, studies = (data(t) for t in ('electrophysiology', 'scores', 'strength', 'imaging', 'cohorts', 'models_and_therapies'))
@@ -39,7 +55,6 @@ def pieces():
     here, bare = not_studied()
     lab, famous = len({m['pmid'] for m in studies}), len({m['pmid'] for m in studies if m['protein'] in ('p.N98S', 'p.E396K')})
     unsettled = [s for s in here if s['clinvar_class'].startswith(('Uncertain', 'Conflicting', 'not in', 'listed', 'NR'))]
-    begun = lambda change: [float(p['onset_min_years']) for p in people if p['protein_change'] == change and p['onset_min_years'] == p['onset_max_years'] != 'NR']
     one_paper = max(count(p['source_id'] for p in people if p['protein_change'] == 'T88P').values())
     measured = dict(measured_rows()[0]); again = measured['Examined more than once, with results']
     _, large, shares, open_ = largest_groups(); after = sum(ruled_out(c) == 'commoner causes' for c in large)
