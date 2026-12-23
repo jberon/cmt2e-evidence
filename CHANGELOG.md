@@ -16,7 +16,7 @@ The text of a paper does not hold everything that its pictures show. For this ve
 - **[Where to see people, scans and tissue](summaries/OUTCOMES.md#pictures-and-videos).** The new table `pictures` leads to 22 figures and one video in the papers. None is copied.
 - **Five changes that papers name as harmless or doubtful**: V76A, L97F, D468N, A498T and K529E. There are now 122 changes in `variants`.
 - **More about people who were already here**, from their family trees: the sex of 8, whether one or both copies are changed for 12, and the place in the family for 13.
-- **[A one-minute video](https://jberon.github.io/cmt2e-evidence/video/cmt2e-evidence.mp4)** that says in plain words what this is. It is near the top of the web page too.
+- **[A one-minute video](https://jberon.github.io/cmt2e-evidence/video/cmt2e-evidence.mp4)** that says in plain words what this is. It is at the top of the web page too, where “Why I built this” was. That is now under “About”.
 - **The first check by a person**, of a small sample of plain facts. [What it shows, and what it does not](accuracy/README.md#checked-by-a-person).
 - **[A quick check](https://jberon.github.io/cmt2e-evidence/#/check) that needs no medical knowledge.** It shows one fact at a time beside the words of the paper, and you say whether the two match. The cards are now for people who know the field.
 - **Family trees [to check](https://jberon.github.io/cmt2e-evidence/#/check).** A card shows a tree as it was drawn here, and a link opens the one in the paper.

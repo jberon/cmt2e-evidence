@@ -406,7 +406,7 @@ function film() {
     box.classList.add('open'); box.firstChild.replaceWith(video); video.focus();
     video.play()?.catch(() => {}); // if the browser says no, the controls are there
   };
-  box.append(make('button', { type: 'button', cls: 'film-start', on: { click: play } }, make('span', { cls: 'film-picture' }, make('img', { src: 'video/first-picture.jpg', alt: '', width: 640, height: 360 })), make('span', {}, make('strong', {}, 'Watch the one-minute video'), make('span', { cls: 'soft' }, 'What this is and why it helps, in plain words'))),
+  box.append(make('button', { type: 'button', cls: 'film-start', on: { click: play } }, make('span', { cls: 'film-picture' }, make('img', { src: 'video/first-picture.jpg', alt: '', width: 960, height: 540 })), make('span', {}, make('strong', {}, 'Watch the one-minute video'), make('span', { cls: 'soft' }, 'What this is and why it helps, in plain words'))),
     make('div', { cls: 'film-notes' }, make('p', { cls: 'soft' }, `The numbers are those of version ${FILMED}.`), make('details', {}, make('summary', {}, 'Read it instead'), SPOKEN.map(words => make('p', {}, words)))));
   return box;
 }
@@ -429,9 +429,9 @@ function home() {
   ];
   return [make('div', { cls: 'hero' }, make('div', {}, make('h1', {}, 'CMT2E evidence'), make('p', { cls: 'subtitle' }, 'Every published patient and gene change we could include, in one place'),
     make('p', {}, 'Some changes in the NEFL gene cause Charcot-Marie-Tooth disease type 2E, which papers also call type 1F or dominant intermediate G. Look one up to see everyone published with it, what was measured, and the paper behind every value.'),
-    film(), form, make('p', { cls: 'soft' }, 'For example ', example('N98S', at('change', 'N98S')), ', ', example('c.1186G>A', at('change', 'E396K')), ', ', example('E397K', at('change', 'E396K')), ', ', example('Japan'), ', ', example('hearing'), ' or ', example('Horga'), '.'),
+    ), film(), make('div', { cls: 'looking' }, form, make('p', { cls: 'soft' }, 'For example ', example('N98S', at('change', 'N98S')), ', ', example('c.1186G>A', at('change', 'E396K')), ', ', example('E397K', at('change', 'E396K')), ', ', example('Japan'), ', ', example('hearing'), ' or ', example('Horga'), '.'),
     make('p', { cls: 'holds' }, ...[[COUNTED.length, ` people from ${papersWith} papers, `], [every.length, ' gene changes, '], [Object.keys(D.trees).length, ' family trees and '], [D.models.length, ' laboratory studies.']].flatMap(([n, words]) => [make('strong', {}, String(n)), words])),
-    make('div', { cls: 'actions' }, make('a', { cls: 'button', href: EXCEL }, 'Download everything (Excel)'), make('a', { cls: 'button', href: '#/changes' }, 'See every change'), make('a', { cls: 'button', href: '#/about?at=cite' }, 'How to cite it'))), whyBuilt()),
+    make('div', { cls: 'actions' }, make('a', { cls: 'button', href: EXCEL }, 'Download everything (Excel)'), make('a', { cls: 'button', href: '#/changes' }, 'See every change'), make('a', { cls: 'button', href: '#/about?at=cite' }, 'How to cite it')))),
     figure('people-by-change'),
     make('p', {}, `These are ${COUNTED.length} people from ${papersWith} papers, with ${every.filter(d => d.people).length} different changes of the DNA that alter the protein in ${SEEN.length} ways. ${unnamed ? `The chart leaves out ${unnamed === 1 ? 'one of them' : unnamed + ' of them'}, whose paper does not name the change. ` : ''}Only papers that allow reuse could be read, so the number of dots does not show how common a change is.`),
     make('h2', {}, 'What is here'), make('ul', { cls: 'doors' }, doors.map(([to, name, words]) => make('li', {}, link('#/' + to, name), make('span', {}, words)))),
@@ -633,6 +633,7 @@ function searchPage(_, asked) {
 const CITE = () => `Beron J. CMT2E evidence: published people with NEFL changes (version ${D.version}) [data set]. 2026. ${D.repo}`;
 function aboutPage() {
   return [make('h1', {}, 'About this page'),
+    whyBuilt(),
     make('p', { cls: 'lead' }, `What has been published about people with NEFL changes is spread over more than a hundred papers, and it is hard to find by name. A PubMed search for “CMT2E” finds only ${D.pubmed.CMT2E} of the ${D.pubmed.papers} papers behind the people with signs here, and one for “NEFL” finds ${D.pubmed.NEFL}. This page puts it in one place, one row for each person, with the paper behind every value.`),
     make('h2', {}, 'How it was made'), make('p', {}, `AI models read every paper with people in it twice, separately, and settled the differences against the paper. Then everyone had one more check: a third reading by a stronger model, or a comparison with a separate copy of the printed tables. The exception is ${COUNTED.filter(p => p.printed.read_from_tree === 'whole row').length} people who are only in family trees, which two different models read separately. Scripts check that every quote stands word for word in its paper.`),
     make('p', {}, 'More on ', link(`${D.repo}/blob/main/METHODS.md`, 'how it was made'), ' and ', link(`${D.repo}/blob/main/accuracy/README.md`, 'what the checks found'), '.'),
@@ -714,7 +715,7 @@ function render() {
 document.getElementById('nav').append(...NAV.map(([to, words]) => make('li', {}, link('#/' + to, words))));
 finder(document.getElementById('top-find'), false);
 document.getElementById('foot').append(make('p', {}, `Version ${D.version}. Free to use under CC BY 4.0, `, link('#/about?at=cite', 'with credit'), '. ', link(D.repo, 'Files and method on GitHub'), '. ', link('change/', 'A plain page for each change'), ', to print or send. Not medical advice.'),
-  make('p', {}, link('#/contribute', 'Contribute'), ': report a mistake, suggest a paper or ask for a feature. ', link('#/?at=why', 'Why I built this')));
+  make('p', {}, link('#/contribute', 'Contribute'), ': report a mistake, suggest a paper or ask for a feature. ', link('#/about?at=why', 'Why I built this')));
 document.getElementById('skip').addEventListener('click', () => { main.scrollIntoView(); main.querySelector('h1').focus({ preventScroll: true }); });
 
 addEventListener('popstate', e => { back = e.state !== null; });   // a page just opened by a link has no number yet

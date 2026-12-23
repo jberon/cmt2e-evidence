@@ -253,27 +253,34 @@ details .pairs { font-size: 16px; }
   table { font-size: 9pt; } tr { break-inside: avoid; }
 }
 
-/* The top of the home page: what it is and the search on the left, why it was built on the right. */
-.hero { display: grid; gap: 28px 48px; }
-@media (min-width: 1060px) { .hero { grid-template-columns: minmax(0, 1fr) minmax(372px, 36%); } }
+/* The top of the home page: what it is and the search on the left, the video on the right. On a phone the video comes between them. */
+.hero { display: grid; gap: 0 48px; }
+.hero > :first-child > :last-child { margin-bottom: 0; }
+@media (min-width: 1060px) {
+  .hero { grid-template: "said film" auto "looking film" 1fr / minmax(0, 1fr) minmax(372px, 38%); }
+  .hero .film { grid-area: film; margin: 8px 0 0; }
+  .hero .looking { grid-area: looking; }
+}
 .subtitle { font-size: clamp(20px, 2.2vw, 25px); line-height: 1.35; max-width: 34ch; margin: 0 0 16px; color: var(--ink); text-wrap: balance; }
 .holds { margin: 20px 0 0; }
 .hero .actions { margin-top: 14px; }
-.why-built { align-self: start; border: 1px solid var(--line); border-radius: 10px; padding: 18px 22px 8px; background: var(--wash); }
+.why-built { max-width: 66ch; margin: 0 0 28px; border: 1px solid var(--line); border-radius: 10px; padding: 18px 22px 8px; background: var(--wash); }
 .why-built h2 { margin: 0 0 8px; font-size: 19px; }
 .why-built p { margin: 0 0 12px; font-size: 16px; }
 .why-built .signed { font-weight: 600; }
 
-/* The video: a small picture until someone starts it, so that the search stays near the top. */
-.film { margin: 0 0 20px; }
-.film-start { gap: 16px; padding: 8px; width: 100%; max-width: 480px; text-align: left; line-height: 1.35; }
+/* The video: a picture until someone starts it. */
+.film { margin: 18px 0 6px; max-width: 560px; }
+.film-start { display: block; width: 100%; padding: 0; overflow: hidden; text-align: left; line-height: 1.35; border-color: var(--line); border-radius: 10px; }
+.film-start > span:last-child { display: block; padding: 11px 16px 13px; }
 .film-start strong, .film-start .soft { display: block; }
 .film-start .soft { font-size: 15.5px; }
-.film-picture { position: relative; flex: 0 0 116px; }
-.film-picture img { display: block; width: 100%; height: auto; border-radius: 4px; }
-.film-picture::after { content: ""; position: absolute; inset: 0; margin: auto; width: 34px; height: 34px; border-radius: 50%; background: var(--stain); }
-.film-picture::before { content: ""; position: absolute; z-index: 1; inset: 0; margin: auto; width: 11px; height: 14px; translate: 1.5px 0; background: #fff; clip-path: polygon(0 0, 100% 50%, 0 100%); }
-.film video { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--wash); }
+.film-picture { display: block; position: relative; }
+.film-picture img { display: block; width: 100%; height: auto; }
+.film-picture::after { content: ""; position: absolute; left: 16px; bottom: 16px; width: 56px; height: 56px; border-radius: 50%; background: var(--stain); }
+.film-picture::before { content: ""; position: absolute; z-index: 1; left: 37px; bottom: 32px; width: 18px; height: 24px; background: #fff; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+@media (max-width: 400px) { .film-picture::after { left: 12px; bottom: 10px; width: 44px; height: 44px; } .film-picture::before { left: 28px; bottom: 23px; width: 14px; height: 18px; } }
+.film video { display: block; width: 100%; height: auto; border-radius: 10px; background: var(--wash); }
 .film-notes { display: flex; flex-wrap: wrap; gap: 0 18px; align-items: baseline; font-size: 15.5px; }
 .film-notes > * { margin: 6px 0 0; }
 .film-notes details[open] { flex-basis: 100%; }
