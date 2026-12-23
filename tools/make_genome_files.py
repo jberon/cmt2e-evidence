@@ -77,7 +77,7 @@ def browser(build, first=None, last=None):
 
 def igv(build):
     first, last = AREA[build]
-    return f"https://igv.org/app/?genome={build}&locus=chr8%3A{first}-{last}&file={quote(f'{PAGE}genome/nefl-changes.{BUILDS[build][0]}.vcf', safe='')}"
+    return f"https://igv.org/app/?genome={build}&locus=chr8%3A{first}-{last}&file={quote(f'{PAGE}genome/nefl-changes.{build}.bed', safe='')}"
 
 
 def guide():
@@ -86,7 +86,7 @@ def guide():
             '| | GRCh38 (hg38) | GRCh37 (hg19) |', '|---|---|---|',
             f"| Look at them in the UCSC Genome Browser | [open]({browser('hg38')}) | [open]({browser('hg19')}) |", f"| Look at them in IGV, in the browser | [open]({igv('hg38')}) | [open]({igv('hg19')}) |",
             '| VCF, for programs that work with variants | [`nefl-changes.GRCh38.vcf`](nefl-changes.GRCh38.vcf) | [`nefl-changes.GRCh37.vcf`](nefl-changes.GRCh37.vcf) |', '| BED, for genome browsers | [`nefl-changes.hg38.bed`](nefl-changes.hg38.bed) | [`nefl-changes.hg19.bed`](nefl-changes.hg19.bed) |', '',
-            f'A blue mark is a change that people here carry ({many(sum(int(s["people"]) > 0 for _, s, _ in rows), "change")}). A grey one is only named in a paper or in ClinVar. In the UCSC Genome Browser, a click on a mark leads to the page of that change.', '',
+            f'A blue mark is a change that people here carry ({many(sum(int(s["people"]) > 0 for _, s, _ in rows), "change")}). A grey one is only named in a paper or in ClinVar. In the UCSC Genome Browser, click on a mark and then on the name after "Outside Link" for the page of that change.', '',
             '- NEFL runs backwards on chromosome 8. So the letters in the files are the paired ones, and c.293A>G stands there as T>C.', '- `PEOPLE` in the VCF files is the number of published people here. It does not show how common a change is.', '- Chromosome 8 is `chr8` in the VCF for GRCh38 and `8` in the one for GRCh37, as in the files of gnomAD.',
             '- Where some letters are lost or added, the VCF puts the change as far to the left as it can stand, which is the rule for such files.', '', 'Written by `tools/make_genome_files.py` from the files in `data/`. Do not edit by hand.']
 
