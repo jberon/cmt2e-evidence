@@ -1,0 +1,418 @@
+{
+  "id": "PMC13033916-1",
+  "subject": {
+    "id": "PMC13033916-1",
+    "alternateIds": [
+      "I-1"
+    ],
+    "timeAtLastEncounter": {
+      "age": {
+        "iso8601duration": "P31Y"
+      }
+    },
+    "sex": "MALE"
+  },
+  "phenotypicFeatures": [
+    {
+      "type": {
+        "id": "HP:0030319",
+        "label": "Weakness of facial musculature"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "facial weakness Mild asymmetrical"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0001284",
+        "label": "Areflexia"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "reflexes UL/LL A/A (absent)"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0002495",
+        "label": "Impaired vibratory sensation"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "vibration UL/LL ↓, Wrists/↓, Knees"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0002378",
+        "label": "Hand tremor"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "tremor in both hands and in voice"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0008944",
+        "label": "Distal lower limb amyotrophy"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "muscle atrophy below the knees and in proximal and distal upper limb muscles"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0030237",
+        "label": "Hand muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "FDI and APB (R/L): 0/0"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0009027",
+        "label": "Foot dorsiflexor weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "Foot dorsiflexion (R/L): 0/0"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0001761",
+        "label": "Pes cavus"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "Additional features: Hand and facial tremor, pes cavus, left equinovarus foot"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0001762",
+        "label": "Talipes equinovarus"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "Additional features: Hand and facial tremor, pes cavus, left equinovarus foot"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0002359",
+        "label": "Frequent falls"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "gait difficulties and frequent falls"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0001288",
+        "label": "Gait disturbance"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "gait difficulties and frequent falls"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0008997",
+        "label": "Proximal upper limb muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "symmetrical proximal (MRC 3/5) and distal (0/5) upper limb weakness"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0007328",
+        "label": "Impaired pain sensation"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "pain or temperature UL/LL Normal/Normal"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0001270",
+        "label": "Motor delay"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "normal neurodevelopmental milestones"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0001249",
+        "label": "Intellectual disability"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "Mental development: Normal"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0002505",
+        "label": "Loss of ambulation"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "unilateral support"
+          }
+        }
+      ]
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "PMC13033916-1",
+      "progressStatus": "SOLVED",
+      "diagnosis": {
+        "disease": {
+          "id": "MONDO:0018995",
+          "label": "Charcot-Marie-Tooth disease type 4"
+        },
+        "genomicInterpretations": [
+          {
+            "subjectOrBiosampleId": "PMC13033916-1",
+            "interpretationStatus": "CAUSATIVE",
+            "variantInterpretation": {
+              "acmgPathogenicityClassification": "PATHOGENIC",
+              "therapeuticActionability": "UNKNOWN_ACTIONABILITY",
+              "variationDescriptor": {
+                "id": "NEFL:c.54G>C",
+                "label": "NEFL Y18*",
+                "geneContext": {
+                  "valueId": "HGNC:7739",
+                  "symbol": "NEFL"
+                },
+                "expressions": [
+                  {
+                    "syntax": "hgvs.p",
+                    "value": "NP_006149.2:p.Tyr18*"
+                  }
+                ],
+                "moleculeContext": "genomic",
+                "allelicState": {
+                  "id": "GENO:0000136",
+                  "label": "homozygous"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "summary": "The paper calls the illness: early-onset autosomal recessive demyelinating CMT; demyelinating neuropathy with temporal dispersion. It calls the change: pathogenic (class 5) according to ACMG criteria."
+    }
+  ],
+  "diseases": [
+    {
+      "term": {
+        "id": "MONDO:0018995",
+        "label": "Charcot-Marie-Tooth disease type 4"
+      },
+      "onset": {
+        "age": {
+          "iso8601duration": "P7Y"
+        }
+      }
+    }
+  ],
+  "metaData": {
+    "created": "2026-12-23T00:00:00Z",
+    "createdBy": "CMT2E evidence 0.14.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC13033916-1 (read by AI; no person has checked it)",
+    "resources": [
+      {
+        "id": "hp",
+        "name": "Human Phenotype Ontology",
+        "url": "http://purl.obolibrary.org/obo/hp.owl",
+        "version": "2026-12-09",
+        "namespacePrefix": "HP",
+        "iriPrefix": "http://purl.obolibrary.org/obo/HP_"
+      },
+      {
+        "id": "mondo",
+        "name": "Mondo Disease Ontology",
+        "url": "http://purl.obolibrary.org/obo/mondo.owl",
+        "version": "2026-12-01",
+        "namespacePrefix": "MONDO",
+        "iriPrefix": "http://purl.obolibrary.org/obo/MONDO_"
+      },
+      {
+        "id": "geno",
+        "name": "Genotype Ontology",
+        "url": "http://purl.obolibrary.org/obo/geno.owl",
+        "version": "2026-02-02",
+        "namespacePrefix": "GENO",
+        "iriPrefix": "http://purl.obolibrary.org/obo/GENO_"
+      },
+      {
+        "id": "hgnc",
+        "name": "HUGO Gene Nomenclature Committee",
+        "url": "https://www.genenames.org",
+        "version": "read 2026-12-23",
+        "namespacePrefix": "HGNC",
+        "iriPrefix": "https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/HGNC:"
+      },
+      {
+        "id": "eco",
+        "name": "Evidence and Conclusion Ontology",
+        "url": "http://purl.obolibrary.org/obo/eco.owl",
+        "version": "2026-12-15",
+        "namespacePrefix": "ECO",
+        "iriPrefix": "http://purl.obolibrary.org/obo/ECO_"
+      }
+    ],
+    "phenopacketSchemaVersion": "2.0",
+    "externalReferences": [
+      {
+        "id": "PMID:41906391",
+        "reference": "https://pubmed.ncbi.nlm.nih.gov/41906391/",
+        "description": "Biallelic Nonsense Variants in NEFL May Cause a Non‐Length‐Dependent Neuropathy With Temporal Dispersion on Nerve Conduction Studies"
+      }
+    ]
+  }
+}

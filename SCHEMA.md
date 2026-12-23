@@ -9,8 +9,9 @@ This page is written by `tools/make_datapackage.py` from `tools/tables.py`. `dat
 | [`data/analysis.csv`](#dataanalysiscsv) | one person, with values grouped so that papers can be compared. Start here for statistics | 173 | worked out by script |
 | [`data/individuals.csv`](#dataindividualscsv) | one person as one paper reports them | 173 | read from the papers |
 | [`data/families.csv`](#datafamiliescsv) | one family. A person whose relatives are not described is a family of one | 113 | read from the papers |
-| [`data/phenotypes.csv`](#dataphenotypescsv) | one sign or symptom of one person, as a term of the Human Phenotype Ontology (HPO) | 1,355 | worked out by script |
+| [`data/phenotypes.csv`](#dataphenotypescsv) | one sign or symptom of one person, as a term of the Human Phenotype Ontology (HPO) | 1,429 | worked out by script |
 | [`data/strength.csv`](#datastrengthcsv) | the strength of one muscle group of one person, on one side where the paper gives sides | 225 | read from the papers |
+| [`data/walking.csv`](#datawalkingcsv) | one fact about how one person walks | 131 | read from the papers |
 | [`data/electrophysiology.csv`](#dataelectrophysiologycsv) | one nerve finding of one person | 1,133 | read from the papers |
 | [`data/scores.csv`](#datascorescsv) | one severity score of one person | 124 | read from the papers |
 | [`data/imaging.csv`](#dataimagingcsv) | one MRI result: the fat in one muscle, or the area of the sciatic nerve, at one level on one side. A script copied all of them from the supplement of PMC8830812 | 1,110 | read from the papers |
@@ -65,6 +66,8 @@ One row is one person, with values grouped so that papers can be compared. Start
 | `onset_max_years` | numbers | Oldest age that the paper's words allow. "Second decade" becomes 10 and 19, never 15 |
 | `age_at_exam_years` | whole numbers | Age when examined |
 | `years_from_onset_to_exam` | numbers | Age when examined minus age when it began, where both are numbers |
+| `disease` | words | The standard name closest to what the paper calls the disease, from tools/maps/disease_map.csv. NR for a person without signs |
+| `disease_id` | words | Its number in OMIM, for the three names that OMIM has for disease from NEFL changes, or in the Mondo disease list |
 | `neuropathy_group` | words | axonal, demyelinating, intermediate or mixed, as the paper calls it |
 | `nerve_studies` | whole numbers | How many times the paper gives nerve results for the person |
 | `nerve_study_used` | whole numbers | Which of them the next seven columns come from: the one with the most of the six results, and the earliest of those |
@@ -79,6 +82,8 @@ One row is one person, with values grouped so that papers can be compared. Start
 | `cmtns_version` | words | Which version the score is: CMTNS (the first) or CMTNSv2. They are not the same scale |
 | `fds` | whole numbers | Functional Disability Scale, 0 to 8, where higher is worse |
 | `other_scores` | words | Any other severity score, with its name |
+| `walking` | words | How the person walks: without an aid, with braces, with an aid, aid not stated, or wheelchair or bed. From walking.csv |
+| `walking_age_years` | whole numbers | Age at which that was so |
 | `distal_arm_weakness` | words | Weakness in the hands: none, grade 4, below grade 4, or reaches the upper arm or thigh. The weakest muscle decides. From strength.csv |
 | `distal_leg_weakness` | words | Weakness at the ankles and in the feet, in the same steps. From strength.csv |
 | `muscle_mri` | words | yes where imaging.csv has results for the person |
@@ -92,7 +97,7 @@ One row is one person, with values grouped so that papers can be compared. Start
 | `pyramidal_signs` | words | Upper motor neuron signs, such as spasticity or a Babinski sign: yes, no, conflicting, or NR where the paper does not say |
 | `cognitive_or_learning_problem` | words | Cognitive or learning problem: yes, no, conflicting, or NR where the paper does not say |
 | `motor_delay` | words | Late motor milestones, such as walking: yes, no, conflicting, or NR where the paper does not say |
-| `loss_of_ambulation` | words | Can no longer walk, or never could: yes, no, conflicting, or NR where the paper does not say |
+| `loss_of_ambulation` | words | Can no longer walk, or never could: yes, no, conflicting, or NR where the paper does not say. walking has more |
 | `facial_weakness` | words | Weak face muscles: yes, no, conflicting, or NR where the paper does not say |
 | `sensory_ataxia` | words | yes where the paper calls the ataxia sensory or peripheral. NR where it does not say |
 | `cerebellar_signs` | words | Signs of cerebellar disease on examination, in those words: yes, no, conflicting, or NR where the paper does not say |
@@ -169,7 +174,7 @@ One row is one family. A person whose relatives are not described is a family of
 
 ## `data/phenotypes.csv`
 
-One row is one sign or symptom of one person, as a term of the Human Phenotype Ontology (HPO). Worked out by script. 1,355 rows.
+One row is one sign or symptom of one person, as a term of the Human Phenotype Ontology (HPO). Worked out by script. 1,429 rows.
 
 | Column | Holds | Meaning |
 |---|---|---|
@@ -177,8 +182,8 @@ One row is one sign or symptom of one person, as a term of the Human Phenotype O
 | `hpo_id` | words | HPO term |
 | `hpo_label` | words | Name of the term, release 2026-12-09. HPO keeps sensory ataxia apart from Ataxia. Most papers do not say which kind they saw, and then Ataxia stands here |
 | `status` | words | present, absent, or conflicting where one paper says both |
-| `field` | words | The column of individuals.csv that the wording came from |
-| `wording` | words | The wording in that column. tools/maps/phenotype_map.csv links wordings to terms |
+| `field` | words | The column of individuals.csv that the wording came from, or walking.csv |
+| `wording` | words | The wording there. tools/maps/phenotype_map.csv links wordings to terms |
 
 ## `data/strength.csv`
 
@@ -195,6 +200,23 @@ One row is the strength of one muscle group of one person, on one side where the
 | `grade` | words | The grade, as printed |
 | `weakness` | words | Both scales in the same words: none, grade 4, below grade 4, or reaches the upper arm or thigh |
 | `age_at_exam_years` | whole numbers | Age when examined |
+| `quote` | words | Words copied from the paper, so that the passage can be found. Cells of a table in the paper are joined with semicolons |
+| `notes` | words | Doubts, contradictions in the paper, and anything else needed to read the row |
+
+## `data/walking.csv`
+
+One row is one fact about how one person walks. Read from the papers. 131 rows.
+
+| Column | Holds | Meaning |
+|---|---|---|
+| `record_id` | words | The person: the paper's ID plus a number. Links to individuals.csv |
+| `source_id` | words | The paper: its PubMed Central ID, or its PubMed ID where it has none. Links to sources.csv |
+| `fact` | words | how they walk (one row at most for each person), first steps, braces, an aid since, a wheelchair since, or foot or ankle surgery |
+| `value` | words | For how they walk: without an aid, with braces, with an aid (a cane, crutches, a walker or another person), aid not stated, or wheelchair or bed. The functional disability scale (FDS) gives the first for 0 to 3, the third for 4 to 6 and the last for 7 and 8. It does not say who wears braces |
+| `age_years` | numbers | Age at which this was so, as a number. For first steps, months are turned into years |
+| `age_as_printed` | words | The age in the paper's words |
+| `known_from` | words | FDS where it comes from that score, or words |
+| `as_printed` | words | The score, or the paper's words for this fact |
 | `quote` | words | Words copied from the paper, so that the passage can be found. Cells of a table in the paper are joined with semicolons |
 | `notes` | words | Doubts, contradictions in the paper, and anything else needed to read the row |
 

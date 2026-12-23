@@ -27,6 +27,59 @@ Each of these people has one score, and they carry different changes. This does 
 
 Higher is worse on every scale. Values are in [`data/scores.csv`](../data/scores.csv), with the eleven parts of the children's score for one child.
 
+## Walking
+
+![How people walk, by age](figures/walking.svg)
+
+How a person walks was found for 83 people. For 38 of them it comes from the functional disability scale (FDS), and for the others from the words of the paper.
+
+| Age | People | Without an aid | With braces | With an aid | Aid not stated | Wheelchair or bed |
+|---|---:|---:|---:|---:|---:|---:|
+| under 10 | 4 | 3 | 1 | 0 | 0 | 0 |
+| 10 to 19 | 14 | 2 | 4 | 3 | 5 | 0 |
+| 20 to 39 | 21 | 10 | 1 | 5 | 3 | 2 |
+| 40 or over | 39 | 10 | 0 | 6 | 11 | 12 |
+| not given | 5 | 0 | 1 | 0 | 4 | 0 |
+
+An aid is a cane, crutches, a walker, or the arm of another person. The FDS does not record braces, so some people in the first group may wear them. Where the aid is not stated, the paper says only that the person walks, or describes the gait.
+
+**This is not the course of the disease in one person.** Each person was seen at one age, and people of one family are alike: the 12 people of 40 or over who use a wheelchair or stay in bed come from eight families.
+
+### When walking changed
+
+Everything that a paper dates, or only mentions, for one person.
+
+| Person | Change | First steps | Braces | An aid since | Wheelchair, or no longer walks, since | Foot or ankle surgery |
+|---|---|---|---|---|---|---|
+| [PMC13033916-1](https://jberon.github.io/cmt2e-evidence/#/person/PMC13033916-1) | Y18\* | — | — | support on one side, by the age of 27 | — | — |
+| [PMC13033916-5](https://jberon.github.io/cmt2e-evidence/#/person/PMC13033916-5) | E266\* | 2.5 years | since the age of two | support on both sides, since the age of two | — | — |
+| [PMC6859411-2](https://jberon.github.io/cmt2e-evidence/#/person/PMC6859411-2) | Y265C | — | — | — | — | 43 years |
+| [PMC8830812-2](https://jberon.github.io/cmt2e-evidence/#/person/PMC8830812-2) | E396K | late, no age given | — | — | — | — |
+| [PMC8830812-3](https://jberon.github.io/cmt2e-evidence/#/person/PMC8830812-3) | P22R | late, no age given | — | — | — | — |
+| [PMC8830812-9](https://jberon.github.io/cmt2e-evidence/#/person/PMC8830812-9) | P8L | late, no age given | — | — | — | — |
+| [PMC8830812-10](https://jberon.github.io/cmt2e-evidence/#/person/PMC8830812-10) | E396K | late, no age given | — | — | — | — |
+| [PMC8830812-11](https://jberon.github.io/cmt2e-evidence/#/person/PMC8830812-11) | E396K | late, no age given | — | — | — | — |
+| [PMC3170533-1](https://jberon.github.io/cmt2e-evidence/#/person/PMC3170533-1) | N98S | 25 m | — | — | — | — |
+| [PMC10789325-1](https://jberon.github.io/cmt2e-evidence/#/person/PMC10789325-1) | N98S | — | worn at 13 | — | — | — |
+| [PMC10789325-2](https://jberon.github.io/cmt2e-evidence/#/person/PMC10789325-2) | L94F | — | worn at 6 | — | — | — |
+| [PMC10789325-3](https://jberon.github.io/cmt2e-evidence/#/person/PMC10789325-3) | L94F | — | worn at 21 | — | — | — |
+| [PMC11091643-2](https://jberon.github.io/cmt2e-evidence/#/person/PMC11091643-2) | P8S | 21 months | — | — | — | 11 years |
+| [PMC4227917-1](https://jberon.github.io/cmt2e-evidence/#/person/PMC4227917-1) | R421\* | — | — | — | From mid-50s | age not given |
+| [PMC4227917-2](https://jberon.github.io/cmt2e-evidence/#/person/PMC4227917-2) | R421\* | never walked | — | — | From early childhood | age not given |
+| [PMC4227917-3](https://jberon.github.io/cmt2e-evidence/#/person/PMC4227917-3) | R421\* | before 2 y | — | — | From high school | age not given |
+| [PMC4227917-4](https://jberon.github.io/cmt2e-evidence/#/person/PMC4227917-4) | R421\* | — | — | — | From early adolescence | age not given |
+| [PMC4439312-1](https://jberon.github.io/cmt2e-evidence/#/person/PMC4439312-1) | E210\* | — | — | — | — | age not given |
+| [PMC4439312-2](https://jberon.github.io/cmt2e-evidence/#/person/PMC4439312-2) | E210\* | — | worn at 17 | — | — | none |
+| [PMC4439312-3](https://jberon.github.io/cmt2e-evidence/#/person/PMC4439312-3) | E210\* | — | worn at 16 | — | — | age not given |
+| [PMC4439312-4](https://jberon.github.io/cmt2e-evidence/#/person/PMC4439312-4) | E210\* | late, no age given | worn at 13 | — | — | age not given |
+| [PMC4877039-1](https://jberon.github.io/cmt2e-evidence/#/person/PMC4877039-1) | N98S | 3 years | adolescence and early adulthood | electric scooter, 4-5 years ago | — | By the age of 8 years |
+| [PMC4877039-2](https://jberon.github.io/cmt2e-evidence/#/person/PMC4877039-2) | N98S | 19 months | — | — | — | 7 years |
+| [PMC5991776-1](https://jberon.github.io/cmt2e-evidence/#/person/PMC5991776-1) | R367\* | 20 months | — | — | 25 years | age not given |
+| [PMC5991776-2](https://jberon.github.io/cmt2e-evidence/#/person/PMC5991776-2) | R367\* | — | — | — | — | age not given |
+| [PMC13438984-1](https://jberon.github.io/cmt2e-evidence/#/person/PMC13438984-1) | E396K | — | age not given | — | — | age not given |
+
+Every row, with the words of the paper, is in [`data/walking.csv`](../data/walking.csv).
+
 ## Muscle strength
 
 Doctors grade strength from 0 (no movement) to 5 (normal). Grades were found for 65 people, more than have any single severity score. This table takes the weakest muscle of the hands, and of the feet and ankles.

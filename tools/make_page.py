@@ -6,12 +6,16 @@ The pages in summaries/ are shown as they are, so the web page and GitHub never 
 import base64, collections, html, json, os, re
 from common import ROOT, counted, data, number, read, url
 from make_figures import FIGURES, NARROW, STYLE, cells
-from make_summaries import CLINVAR_READ, NERVES, PAGE, PAGES, REPO_ONLY, SIGNS, WARNING, clinvar, nerve_profile, people_here, rare, review, severity
+from make_summaries import CLINVAR_READ, NERVES, PAGE, PAGES, PUBMED, REPO_ONLY, SIGNS, WALK_HEADS, WARNING, clinvar, nerve_profile, people_here, rare, review, severity, walk_words
 
 REPO = 'https://github.com/jberon/cmt2e-evidence'
 ROUTES = {'VARIANTS.md': ('changes', 'Every change'), 'PHENOTYPES.md': ('phenotypes', 'What each change looks like'), 'OUTCOMES.md': ('measures', 'What has been measured'), 'COHORTS.md': ('groups', 'Where people were tested'),
           'MODELS.md': ('models', 'Laboratory studies'), 'CURATION.md': ('curators', 'Changes ClinVar leaves open'), 'LITERATURE.md': ('papers', 'The papers'), 'GAPS.md': ('gaps', 'What is still missing')}
 THREE = dict(zip('ARNDCQEGHILKMFPSTWYV', 'Ala Arg Asn Asp Cys Gln Glu Gly His Ile Leu Lys Met Phe Pro Ser Thr Trp Tyr Val'.split()))
+
+
+# The three names that OMIM has for disease from changes in NEFL.
+DISEASES = {'607684': 'Charcot-Marie-Tooth disease, axonal, type 2E', '607734': 'Charcot-Marie-Tooth disease, demyelinating, type 1F', '617882': 'Charcot-Marie-Tooth disease, dominant intermediate G'}
 
 
 LEFT_OUT = ('record_id', 'source_id', 'paper', 'count_this_person', 'possible_repeat')  # the page has these under other names
@@ -30,7 +34,7 @@ def inline(text):
 
     def anchor(m):
         words, to = m[1], html.unescape(m[2])
-        if to.startswith(PAGE): to = '#' + to[len(PAGE):].lstrip('#') if '#' in to else '#/'
+        if to == PAGE or to.startswith(PAGE + '#'): to = '#' + to[len(PAGE):].lstrip('#') if '#' in to else '#/'
         elif to in ROUTES: words, to = ROUTES[to][1] if words == to else words, '#/' + ROUTES[to][0]
         elif to.startswith('../'): to = f"{REPO}/{'tree' if to.endswith('/') else 'blob'}/main/{to[3:]}"
         return f'<a href="{html.escape(to)}">{words}</a>'
@@ -113,7 +117,7 @@ def changes():
 # ---------------------------------------------------------------- everything else the page needs
 def people():
     more, out = {p['record_id']: p for p in data('individuals')}, []
-    has = {t: {r['record_id'] for r in data(t)} for t in ('electrophysiology', 'scores', 'strength', 'imaging', 'biopsies', 'blood_tests')}
+    has = {t: {r['record_id'] for r in data(t)} for t in ('electrophysiology', 'scores', 'walking', 'strength', 'imaging', 'biopsies', 'blood_tests')}
     for a in data('analysis'):
         p = more[a['record_id']]; twin = p['duplicate_of']
         out.append({'id': a['record_id'], 'paper': a['source_id'], 'change': called(a), 'counted': int(counted(p)),
@@ -139,6 +143,13 @@ def comparisons():
     return out
 
 
+def walking():
+    """For each person: what is known, in a few words, then the words of the paper and the note."""
+    out = collections.defaultdict(list)
+    for w in data('walking'): out[w['record_id']].append([WALK_HEADS[w['fact']], walk_words(w) + (f" ({w['as_printed']})" if w['known_from'] == 'FDS' else ''), w['quote'] if w['known_from'] != 'FDS' else '', '' if w['notes'] == 'NR' else w['notes']])
+    return out
+
+
 def signs():
     out = collections.defaultdict(list)
     for r in data('phenotypes'): out[r['record_id']].append([r['hpo_id'], r['hpo_label'], r['status'], r['wording']])
@@ -156,10 +167,10 @@ def everything():
     literature = [kept(r, 'variant_id', 'pmid', 'doi') | {'url': url(r['source_id']) or url(r['pmid'])} for r in data('variant_literature') if r['kind'] != 'people here']
     dna = {v['variant_id']: v['protein_short'] if v['protein_short'] != 'NR' else v['cdna_normalised'] for v in data('variants')}
     return {
-        'version': json.load(open(os.path.join(ROOT, 'datapackage.json'), encoding='utf-8'))['version'], 'repo': REPO, 'clinvarRead': CLINVAR_READ, 'review': dict(zip(('people', 'families', 'here'), review())),
+        'version': json.load(open(os.path.join(ROOT, 'datapackage.json'), encoding='utf-8'))['version'], 'repo': REPO, 'clinvarRead': CLINVAR_READ, 'pubmed': PUBMED, 'review': dict(zip(('people', 'families', 'here'), review())),
         'changes': changes(), 'people': people(), 'papers': papers(),
         'nerves': by_person('electrophysiology', ('study_number', 'age_at_study_years', 'nerve', 'side', 'measure', 'stimulation_site', 'segment', 'value', 'unit')),
-        'scores': by_person('scores', ('scale', 'value', 'visit')), 'strength': by_person('strength', ('limb', 'part', 'side', 'grade', 'scale', 'notes')),
+        'scores': by_person('scores', ('scale', 'value', 'visit')), 'walking': walking(), 'strength': by_person('strength', ('limb', 'part', 'side', 'grade', 'scale', 'notes')),
         'imaging': by_person('imaging', ('scan_number', 'age_at_scan_years', 'body_part', 'level', 'structure', 'side', 'measure', 'value', 'unit')),
         'biopsies': by_person('biopsies', ('site', 'tissue', 'age_at_biopsy_years', 'findings', 'quote')), 'blood': by_person('blood_tests', ('test', 'value', 'unit', 'reference_as_printed', 'raised')), 'signs': signs(),
         'families': {f['family_key']: kept(f, 'family_key') | {'change': dna.get(f['variant_id'], 'NR')} for f in data('families')},
@@ -170,14 +181,33 @@ def everything():
     }
 
 
+def described():
+    """The dataset in the form that Google Dataset Search and other catalogues read (schema.org)."""
+    package = json.load(open(os.path.join(ROOT, 'datapackage.json'), encoding='utf-8'))
+    raw = f"{REPO.replace('github.com', 'raw.githubusercontent.com')}/main/"
+    download = lambda name, kind, path: {'@type': 'DataDownload', 'name': name, 'encodingFormat': kind, 'contentUrl': raw + path}
+    return {
+        '@context': 'https://schema.org/', '@type': 'Dataset', 'name': package['title'], 'alternateName': ['CMT2E evidence', package['name']], 'description': package['description'],
+        'url': PAGE, 'sameAs': REPO, 'version': package['version'], 'dateModified': package['created'][:10], 'license': package['licenses'][0]['path'], 'isAccessibleForFree': True,
+        'creator': {'@type': 'Person', 'name': package['contributors'][0]['title'], 'url': 'https://github.com/jberon'}, 'keywords': package['keywords'],
+        'about': [{'@type': 'Gene', 'name': 'NEFL', 'sameAs': 'https://identifiers.org/hgnc:7739'}] + [{'@type': 'MedicalCondition', 'name': name, 'sameAs': f'https://omim.org/entry/{number}'} for number, name in DISEASES.items()],
+        'measurementTechnique': 'Published papers read by AI models, each paper with people in it at least twice, with the words of the paper kept beside each person',
+        'variableMeasured': ['gene change', 'age when the disease began', 'nerve conduction', 'CMT neuropathy score', 'walking and walking aids', 'muscle strength', 'signs and symptoms (Human Phenotype Ontology)', 'muscle and nerve MRI', 'nerve and muscle biopsy', 'family and inheritance'],
+        'distribution': [download('Every table in one Excel file', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'cmt2e-evidence.xlsx')] + [download(r['title'], 'text/csv', r['path']) for r in package['resources'] if r['path'].startswith('data/')]
+                        + [{**download('One Phenopacket for each person (GA4GH, version 2.0)', 'application/zip', ''), 'contentUrl': PAGE + 'phenopackets.zip'}, {**download('The papers, as a reading list', 'application/x-research-info-systems', ''), 'contentUrl': PAGE + 'reading-list.ris'}],
+        'isBasedOn': [url(s['source_id']) for s in data('sources')],
+    }
+
+
 def build():
     part = lambda name, mode='r': open(os.path.join(ROOT, 'tools', 'page', name), mode, **({} if 'b' in mode else {'encoding': 'utf-8'})).read()
     font = lambda name: base64.b64encode(part('fonts/' + name, 'rb')).decode()
     views = ''.join(f'<template id="view-{route}">\n{to_html(PAGES[name]())}\n</template>\n' for name, (route, _) in ROUTES.items())
     figures = ''.join(f'<template id="figure-{name}">{draw(page=True)}</template>\n' for name, draw in FIGURES.items()) + ''.join(f'<template id="figure-{name}-narrow">{draw(page=True, narrow=True)}</template>\n' for name, draw in NARROW.items())
     style = part('style.css').replace('__LATIN__', font('atkinson-latin.woff2')).replace('__LATIN_EXT__', font('atkinson-latin-ext.woff2')) + STYLE.replace('system-ui,', 'inherit,system-ui,')
+    script = lambda what: json.dumps(what, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     page = part('page.html')
-    for mark, text in (('/*STYLE*/', style), ('<!--VIEWS-->', views), ('<!--FIGURES-->', figures), ('/*DATA*/', json.dumps(everything(), ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')), ('/*APP*/', part('app.js'))):
+    for mark, text in (('/*STYLE*/', style), ('<!--VIEWS-->', views), ('<!--FIGURES-->', figures), ('/*DATASET*/', script(described())), ('/*DATA*/', script(everything())), ('/*APP*/', part('app.js'))):
         assert page.count(mark) == 1, mark
         page = page.replace(mark, text)
     return page

@@ -13,6 +13,7 @@ Every table is a plain CSV file. It opens in Excel, and in any statistics progra
 | signs and symptoms under standard names | `phenotypes.csv` | `record_id` |
 | nerve tests | `electrophysiology.csv` | `record_id` |
 | severity scores | `scores.csv` | `record_id` |
+| how people walk, and at what age | `walking.csv` | `record_id` |
 | muscle strength | `strength.csv` | `record_id` |
 | MRI of muscles and nerves | `imaging.csv` | `record_id` |
 | biopsies, and blood tests | `biopsies.csv`, `blood_tests.csv` | `record_id` |
@@ -27,6 +28,8 @@ Every table is a plain CSV file. It opens in Excel, and in any statistics progra
 
 A `record_id` is the paper's ID plus a number: `PMC6859411-1` is the first person in PMC6859411. An ID that starts with `PMC` is
 a PubMed Central ID. One with only digits is a PubMed ID.
+
+The same people are also in [`phenopackets/`](../phenopackets/README.md), one file for each, for software that reads that format.
 
 ## Six things to know first
 
@@ -81,6 +84,14 @@ stored as `NR (no response)`, so that it cannot be mistaken for "the paper does 
 
 **Severity.** `cmtns` in `analysis.csv` mixes two versions of the score, and `cmtns_version` says which. Do not average across them without a
 reason.
+
+**Walking.** `walking.csv` has one row for each fact: how the person walks, or the age at the first steps, at the first use of braces, an aid or a
+wheelchair, or at surgery of the foot. In `analysis.csv`, `walking` puts how the person walks into five groups, and `walking_age_years` is the age at which that was so. `aid not stated` means that the paper
+says the person walks, or walks badly, but not whether they use an aid. For 38 people it comes from the functional disability scale, and `known_from` says so.
+
+**The name of the disease.** `phenotype_reported` in `individuals.csv` is what the paper says. `disease` in `analysis.csv` is the standard name closest to it, and
+`disease_id` its number in OMIM or Mondo. CMT type 2E, type 1F and dominant intermediate G are three names for CMT from an NEFL change, so do not take them as three
+diseases.
 
 **Strength.** Some papers print the grade from 0 to 5, and others give only categories, such as ++. `weakness` puts both into the same
 four steps.

@@ -1,0 +1,253 @@
+{
+  "id": "PMC12811135-3",
+  "subject": {
+    "id": "PMC12811135-3",
+    "alternateIds": [
+      "CMT30"
+    ],
+    "sex": "MALE"
+  },
+  "phenotypicFeatures": [
+    {
+      "type": {
+        "id": "HP:0000407",
+        "label": "Sensorineural hearing impairment"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:40494860",
+            "description": "Left mild SNHL"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0001288",
+        "label": "Gait disturbance"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:40494860",
+            "description": "Walking difficulty"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0002460",
+        "label": "Distal muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:40494860",
+            "description": "Distal weakness (LE, UE)"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0003401",
+        "label": "Paresthesia"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:40494860",
+            "description": "Distal paresthesia (LE)"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0001761",
+        "label": "Pes cavus"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:40494860",
+            "description": "Pes cavus"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0002505",
+        "label": "Loss of ambulation"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:40494860",
+            "description": "Walking difficulty"
+          }
+        }
+      ]
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "PMC12811135-3",
+      "progressStatus": "SOLVED",
+      "diagnosis": {
+        "disease": {
+          "id": "OMIM:607734",
+          "label": "Charcot-Marie-Tooth disease, demyelinating, type 1F"
+        },
+        "genomicInterpretations": [
+          {
+            "subjectOrBiosampleId": "PMC12811135-3",
+            "interpretationStatus": "CAUSATIVE",
+            "variantInterpretation": {
+              "acmgPathogenicityClassification": "PATHOGENIC",
+              "therapeuticActionability": "UNKNOWN_ACTIONABILITY",
+              "variationDescriptor": {
+                "id": "NEFL:c.293A>G",
+                "label": "NEFL N98S",
+                "geneContext": {
+                  "valueId": "HGNC:7739",
+                  "symbol": "NEFL"
+                },
+                "expressions": [
+                  {
+                    "syntax": "hgvs.c",
+                    "value": "NM_006158.5:c.293A>G"
+                  },
+                  {
+                    "syntax": "hgvs.p",
+                    "value": "NP_006149.2:p.Asn98Ser"
+                  },
+                  {
+                    "syntax": "hgvs.g",
+                    "value": "NC_000008.11:g.24956223T>C"
+                  },
+                  {
+                    "syntax": "spdi",
+                    "value": "NC_000008.11:24956222:T:C"
+                  }
+                ],
+                "vcfRecord": {
+                  "genomeAssembly": "hg38",
+                  "chrom": "chr8",
+                  "pos": "24956223",
+                  "ref": "T",
+                  "alt": "C"
+                },
+                "xrefs": [
+                  "clinvar:41236",
+                  "dbsnp:rs58982919"
+                ],
+                "moleculeContext": "genomic",
+                "allelicState": {
+                  "id": "GENO:0000135",
+                  "label": "heterozygous"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "summary": "The paper calls the illness: CMT1F. It calls the change: Pathogenic. This may be the same person as someone else in the dataset; see data/duplicates.csv."
+    }
+  ],
+  "diseases": [
+    {
+      "term": {
+        "id": "OMIM:607734",
+        "label": "Charcot-Marie-Tooth disease, demyelinating, type 1F"
+      },
+      "onset": {
+        "age": {
+          "iso8601duration": "P1Y3M"
+        }
+      }
+    }
+  ],
+  "metaData": {
+    "created": "2026-12-23T00:00:00Z",
+    "createdBy": "CMT2E evidence 0.14.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC12811135-3 (read by AI; no person has checked it)",
+    "resources": [
+      {
+        "id": "hp",
+        "name": "Human Phenotype Ontology",
+        "url": "http://purl.obolibrary.org/obo/hp.owl",
+        "version": "2026-12-09",
+        "namespacePrefix": "HP",
+        "iriPrefix": "http://purl.obolibrary.org/obo/HP_"
+      },
+      {
+        "id": "omim",
+        "name": "Online Mendelian Inheritance in Man",
+        "url": "https://www.omim.org",
+        "version": "read 2026-12-23",
+        "namespacePrefix": "OMIM",
+        "iriPrefix": "https://www.omim.org/entry/"
+      },
+      {
+        "id": "geno",
+        "name": "Genotype Ontology",
+        "url": "http://purl.obolibrary.org/obo/geno.owl",
+        "version": "2026-02-02",
+        "namespacePrefix": "GENO",
+        "iriPrefix": "http://purl.obolibrary.org/obo/GENO_"
+      },
+      {
+        "id": "hgnc",
+        "name": "HUGO Gene Nomenclature Committee",
+        "url": "https://www.genenames.org",
+        "version": "read 2026-12-23",
+        "namespacePrefix": "HGNC",
+        "iriPrefix": "https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/HGNC:"
+      },
+      {
+        "id": "eco",
+        "name": "Evidence and Conclusion Ontology",
+        "url": "http://purl.obolibrary.org/obo/eco.owl",
+        "version": "2026-12-15",
+        "namespacePrefix": "ECO",
+        "iriPrefix": "http://purl.obolibrary.org/obo/ECO_"
+      }
+    ],
+    "phenopacketSchemaVersion": "2.0",
+    "externalReferences": [
+      {
+        "id": "PMID:40494860",
+        "reference": "https://pubmed.ncbi.nlm.nih.gov/40494860/",
+        "description": "Next-generation sequencing for pediatric-onset neuromuscular disorders unresolved by conventional diagnostic methods"
+      }
+    ]
+  }
+}

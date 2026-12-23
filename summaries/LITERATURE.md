@@ -4,6 +4,8 @@ A reading list for NEFL disease in people: 90 papers used here, and 59 that belo
 
 The search behind it, and what it may have missed, is in [METHODS.md](../METHODS.md). What was decided about every paper looked at is in [`screening/`](../screening/).
 
+To keep these papers and the laboratory studies in Zotero, EndNote or another program, [download them as a reading list](https://jberon.github.io/cmt2e-evidence/reading-list.ris). Each comes with keywords for how it is used here and which changes it names.
+
 ## Papers with people described one by one (50)
 
 | Paper | People | Country | Also holds | Title |
@@ -33,7 +35,7 @@ The search behind it, and what it may have missed, is in [METHODS.md](../METHODS
 | [Wang 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11043192/) | 2 | China | numbers tested | Clinical and genetic architecture of a large cohort with auditory neuropathy |
 | [Abolhassani 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10876633/) | 2 | Iran | numbers tested | Clinical application of next generation sequencing for Mendelian disease diagnosis in the Iranian population |
 | [Cakar 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC11707620/) | 2 | Türkiye | nerve tests, scores, numbers tested | Delineating the genetic landscape of Charcot–Marie–tooth disease in Türkiye: Distinct distribution, rare phenotypes, and novel variants |
-| [Trong 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC11949311/) | 2 | Vietnam | nerve tests, muscle strength, numbers tested | Genetic landscape of Charcot–Marie–Tooth disease in Vietnam: A prospective multicenter study |
+| [Nghia 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC11949311/) | 2 | Vietnam | nerve tests, muscle strength, numbers tested | Genetic landscape of Charcot–Marie–Tooth disease in Vietnam: A prospective multicenter study |
 | [Baets 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3170533/) | 1 | several countries | nerve tests, numbers tested | Genetic spectrum of hereditary neuropathies with onset in the first year of life |
 | [Østern 2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC3849068/) | 1 | Norway | numbers tested | Diagnostic laboratory testing for Charcot Marie Tooth disease (CMT): the spectrum of gene defects in Norwegian patients with CMT and its implications for future genetic test strategies |
 | [Østern 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC3900263/) | 1 | Norway | — | Segregation analysis in families with Charcot-Marie-Tooth disease allows reclassification of putative disease causing mutations |

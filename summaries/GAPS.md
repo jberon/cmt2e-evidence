@@ -45,7 +45,7 @@ Of the 168 people here, this many have each result. [OUTCOMES.md](OUTCOMES.md) h
 - Nerve or muscle biopsy: 9
 - Blood creatine kinase: 12
 - Functional disability scale (FDS): 38
-- Walking distance or speed, grip in kilograms, quality of life, and data from wearable sensors: none found
+- A walking test in metres or seconds, grip in kilograms, quality of life, and data from wearable sensors: none found. For three people the paper says roughly how far they can walk
 
 No published study was found that follows a group of people with NEFL changes over time and reports them separately.
 
@@ -61,9 +61,9 @@ How many of the 168 people have each of these. Anyone who writes up a new person
 | Age when it began, as a number | 103 | 61% |
 | Type of nerve disease | 96 | 57% |
 | One or two copies changed | 86 | 51% |
+| How the person walks | 83 | 49% |
 | Brain and spinal cord, normal or not | 64 | 38% |
 | Hearing, normal or not | 44 | 26% |
-| Walking | 32 | 19% |
 | Ancestry | 25 | 15% |
 | Country, for this person | 14 | 8% |
 | Results from more than one examination | 8 | 5% |

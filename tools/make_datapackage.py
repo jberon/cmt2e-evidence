@@ -61,12 +61,13 @@ def package(tables):
                           'bytes': len(body), 'hash': 'sha256:' + hashlib.sha256(body).hexdigest(), 'rowCount': t['rows'], 'schema': schema})
     return {
         'profile': 'tabular-data-package', 'name': 'cmt2e-evidence', 'title': cited('title'),
-        'description': f'{people} published people with a reported NEFL change, from {papers} papers, with the families, nerve results, strength, scores, scans and signs that the papers give for them, '
-                       'and what is published on each change. Read by AI at least twice, with the words behind each person. No person has checked it yet. Not a registry and not medical advice.',
+        'description': f'{people} published people with a change in the gene NEFL (Charcot-Marie-Tooth disease type 2E, also reported as type 1F and as dominant intermediate G), from {papers} papers, '
+                       'with the families, nerve results, strength, scores, scans and signs that the papers give for them, and what is published on each change. '
+                       'Read by AI at least twice, with the words behind each person. No person has checked it yet. Not a registry and not medical advice.',
         'version': cited('version'), 'created': cited('date-released') + 'T00:00:00Z', 'homepage': PAGE, 'repository': REPO,
         'licenses': [{'name': 'CC-BY-4.0', 'title': 'Creative Commons Attribution 4.0 International', 'path': 'https://creativecommons.org/licenses/by/4.0/'}],
         'contributors': [{'title': 'Joshua Beron', 'role': 'author'}],
-        'keywords': ['CMT2E', 'CMT1F', 'NEFL', 'Charcot-Marie-Tooth', 'neurofilament light', 'rare disease', 'variant curation'],
+        'keywords': ['CMT2E', 'CMT1F', 'CMTDIG', 'NEFL', 'Charcot-Marie-Tooth', 'neurofilament light', 'rare disease', 'variant curation'],
         'reference_transcript': 'NM_006158.5 (MANE Select); protein NP_006149.2', 'resources': resources}
 
 

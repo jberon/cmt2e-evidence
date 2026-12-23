@@ -1,0 +1,119 @@
+{
+  "id": "PMC3242783-6",
+  "subject": {
+    "id": "PMC3242783-6",
+    "alternateIds": [
+      "9"
+    ],
+    "timeAtLastEncounter": {
+      "age": {
+        "iso8601duration": "P60Y"
+      }
+    },
+    "sex": "FEMALE"
+  },
+  "interpretations": [
+    {
+      "id": "PMC3242783-6",
+      "progressStatus": "SOLVED",
+      "diagnosis": {
+        "disease": {
+          "id": "OMIM:607684",
+          "label": "Charcot-Marie-Tooth disease, axonal, type 2E"
+        },
+        "genomicInterpretations": [
+          {
+            "subjectOrBiosampleId": "PMC3242783-6",
+            "interpretationStatus": "CAUSATIVE",
+            "variantInterpretation": {
+              "acmgPathogenicityClassification": "NOT_PROVIDED",
+              "therapeuticActionability": "UNKNOWN_ACTIONABILITY",
+              "variationDescriptor": {
+                "id": "NEFL:c.1186G>A",
+                "label": "NEFL E396K",
+                "geneContext": {
+                  "valueId": "HGNC:7739",
+                  "symbol": "NEFL"
+                },
+                "expressions": [
+                  {
+                    "syntax": "hgvs.c",
+                    "value": "NM_006158.5:c.1186G>A"
+                  },
+                  {
+                    "syntax": "hgvs.p",
+                    "value": "NP_006149.2:p.Glu396Lys"
+                  },
+                  {
+                    "syntax": "hgvs.g",
+                    "value": "NC_000008.11:g.24953779C>T"
+                  },
+                  {
+                    "syntax": "spdi",
+                    "value": "NC_000008.11:24953778:C:T"
+                  }
+                ],
+                "vcfRecord": {
+                  "genomeAssembly": "hg38",
+                  "chrom": "chr8",
+                  "pos": "24953779",
+                  "ref": "C",
+                  "alt": "T"
+                },
+                "xrefs": [
+                  "clinvar:66671",
+                  "dbsnp:rs62636503"
+                ],
+                "moleculeContext": "genomic"
+              }
+            }
+          }
+        ]
+      },
+      "summary": "The paper calls the illness: CMT2E."
+    }
+  ],
+  "diseases": [
+    {
+      "term": {
+        "id": "OMIM:607684",
+        "label": "Charcot-Marie-Tooth disease, axonal, type 2E"
+      },
+      "onset": {
+        "age": {
+          "iso8601duration": "P40Y"
+        }
+      }
+    }
+  ],
+  "metaData": {
+    "created": "2026-12-23T00:00:00Z",
+    "createdBy": "CMT2E evidence 0.14.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC3242783-6 (read by AI; no person has checked it)",
+    "resources": [
+      {
+        "id": "omim",
+        "name": "Online Mendelian Inheritance in Man",
+        "url": "https://www.omim.org",
+        "version": "read 2026-12-23",
+        "namespacePrefix": "OMIM",
+        "iriPrefix": "https://www.omim.org/entry/"
+      },
+      {
+        "id": "hgnc",
+        "name": "HUGO Gene Nomenclature Committee",
+        "url": "https://www.genenames.org",
+        "version": "read 2026-12-23",
+        "namespacePrefix": "HGNC",
+        "iriPrefix": "https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/HGNC:"
+      }
+    ],
+    "phenopacketSchemaVersion": "2.0",
+    "externalReferences": [
+      {
+        "id": "PMID:22206013",
+        "reference": "https://pubmed.ncbi.nlm.nih.gov/22206013/",
+        "description": "The mutational spectrum in a cohort of Charcot-Marie-Tooth disease type 2 among the Han Chinese in Taiwan"
+      }
+    ]
+  }
+}

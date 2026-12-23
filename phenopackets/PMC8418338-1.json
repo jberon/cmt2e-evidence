@@ -1,0 +1,106 @@
+{
+  "id": "PMC8418338-1",
+  "subject": {
+    "id": "PMC8418338-1",
+    "sex": "FEMALE"
+  },
+  "interpretations": [
+    {
+      "id": "PMC8418338-1",
+      "progressStatus": "SOLVED",
+      "diagnosis": {
+        "disease": {
+          "id": "OMIM:607684",
+          "label": "Charcot-Marie-Tooth disease, axonal, type 2E"
+        },
+        "genomicInterpretations": [
+          {
+            "subjectOrBiosampleId": "PMC8418338-1",
+            "interpretationStatus": "CAUSATIVE",
+            "variantInterpretation": {
+              "acmgPathogenicityClassification": "NOT_PROVIDED",
+              "therapeuticActionability": "UNKNOWN_ACTIONABILITY",
+              "variationDescriptor": {
+                "id": "NEFL:c.22_23delinsAG",
+                "label": "NEFL P8R",
+                "geneContext": {
+                  "valueId": "HGNC:7739",
+                  "symbol": "NEFL"
+                },
+                "expressions": [
+                  {
+                    "syntax": "hgvs.c",
+                    "value": "NM_006158.5:c.22_23delinsAG"
+                  },
+                  {
+                    "syntax": "hgvs.p",
+                    "value": "NP_006149.2:p.Pro8Arg"
+                  },
+                  {
+                    "syntax": "hgvs.g",
+                    "value": "NC_000008.11:g.24956493_24956494delinsCT"
+                  },
+                  {
+                    "syntax": "spdi",
+                    "value": "NC_000008.11:24956492:GG:CT"
+                  }
+                ],
+                "vcfRecord": {
+                  "genomeAssembly": "hg38",
+                  "chrom": "chr8",
+                  "pos": "24956493",
+                  "ref": "GG",
+                  "alt": "CT"
+                },
+                "xrefs": [
+                  "clinvar:14030",
+                  "dbsnp:rs60261494"
+                ],
+                "moleculeContext": "genomic"
+              }
+            }
+          }
+        ]
+      },
+      "summary": "The paper calls the illness: CMT2E; CMT2 patient; axonal CMT."
+    }
+  ],
+  "diseases": [
+    {
+      "term": {
+        "id": "OMIM:607684",
+        "label": "Charcot-Marie-Tooth disease, axonal, type 2E"
+      }
+    }
+  ],
+  "metaData": {
+    "created": "2026-12-23T00:00:00Z",
+    "createdBy": "CMT2E evidence 0.14.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC8418338-1 (read by AI; no person has checked it)",
+    "resources": [
+      {
+        "id": "omim",
+        "name": "Online Mendelian Inheritance in Man",
+        "url": "https://www.omim.org",
+        "version": "read 2026-12-23",
+        "namespacePrefix": "OMIM",
+        "iriPrefix": "https://www.omim.org/entry/"
+      },
+      {
+        "id": "hgnc",
+        "name": "HUGO Gene Nomenclature Committee",
+        "url": "https://www.genenames.org",
+        "version": "read 2026-12-23",
+        "namespacePrefix": "HGNC",
+        "iriPrefix": "https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/HGNC:"
+      }
+    ],
+    "phenopacketSchemaVersion": "2.0",
+    "externalReferences": [
+      {
+        "id": "PMID:34128983",
+        "reference": "https://pubmed.ncbi.nlm.nih.gov/34128983/",
+        "description": "Induced pluripotent stem cell-derived motor neurons of CMT type 2 patients reveal progressive mitochondrial dysfunction"
+      }
+    ]
+  }
+}

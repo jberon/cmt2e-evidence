@@ -36,6 +36,34 @@ The other 24 altered proteins have one or two people each. [VARIANTS.md](VARIANT
 
 T88P stands apart. Most of its people come from [one Dutch paper](https://pubmed.ncbi.nlm.nih.gov/32979786/) that describes mainly hereditary spastic paraplegia, from 13 families. Twelve of them have shared ancestors or come from the same region, which suggests that the change has one origin.
 
+## What the papers call the disease
+
+The disease from NEFL changes goes by many names. Of the 162 people with signs, the standard name closest to the paper's words is CMT type 2E for 16, type 1F for 18 and dominant intermediate G for 25, the three names that OMIM has for this disease. It is hereditary spastic paraplegia for 22, and CMT without one of those types for 27.
+
+**These people are hard to find by name.** They come from 47 papers. On 23 December 2026, a search of PubMed for "CMT2E" found 3 of the 47, and one for "NEFL" found 28.
+
+| Name | People | Families | Mostly in people with |
+|---|---:|---:|---|
+| Charcot-Marie-Tooth disease | 27 | 24 | N98S 9, L97I 3, L94F 3, P8Q 2, D343del 2, P8R 1 |
+| Charcot-Marie-Tooth disease, dominant intermediate G | 25 | 9 | I384F 12, E396K 8, L312P 4, N98S 1 |
+| hereditary spastic paraplegia | 22 | 15 | T88P 19, D99A 3 |
+| Charcot-Marie-Tooth disease, demyelinating, type 1F | 18 | 13 | P22R 4, E396K 3, P22T 2, R367\* 2, L94F 2, N98S 2 |
+| Charcot-Marie-Tooth disease, axonal, type 2E | 16 | 14 | P440L 3, E396K 3, P8R 3, Y265C 2, N98S 2, L333P 1 |
+| Charcot-Marie-Tooth disease type 2 | 12 | 12 | L268R 3, P8R 2, R23G 1, L333P 1, P22S 1, Y265C 1 |
+| hereditary peripheral neuropathy | 7 | 6 | N98S 3, E90G 2, F104V 1, E396K 1 |
+| Charcot-Marie-Tooth disease type 1 | 6 | 6 | P440L 2, N98S 2, P8R 2 |
+| Charcot-Marie-Tooth disease type 4 | 6 | 3 | Y18\* 5, E266\* 1 |
+| peripheral neuropathy | 5 | 4 | P8S 2, E396K 2, F104V 1 |
+| Charcot-Marie-Tooth disease type 2B5 | 4 | 1 | E210\* 4 |
+| neuromuscular disease | 4 | 1 | R421\* 4 |
+| polyneuropathy | 4 | 2 | T88P 4 |
+| auditory neuropathy | 2 | 2 | P440L 1, L254Ffs\*34 1 |
+| distal hereditary motor neuropathy | 2 | 2 | E396K 1, M193I 1 |
+| hereditary sensory and autonomic neuropathy | 1 | 1 | Q332del 1 |
+| infantile spasms | 1 | 1 | A102S 1 |
+
+[`tools/maps/disease_map.csv`](../tools/maps/disease_map.csv) shows the words of each paper and the name chosen for them.
+
 ## Nerve tests, by gene change
 
 All results of one person come from one examination. 77 of the 168 people have at least one of these six results.
@@ -104,9 +132,9 @@ How many of the 168 people have each sign, how many are said not to, and how man
 | Tremor | 25 | 2 | 141 | N98S 4, P22R 4, Y18\* 3, E396K 3 |
 | Pyramidal signs | 24 | 11 | 133 | T88P 20, D99A 3, Y265C 1 |
 | Scoliosis | 16 | 4 | 148 | R421\* 4, E396K 3, I384F 2, N98S 2 |
+| Can no longer walk, or never could | 14 | 69 | 85 | R421\* 4, P22R 3, E396K 2, N98S 2 |
 | Facial weakness | 10 | 3 | 155 | Y18\* 4, R421\* 4, E266\* 1, Y265C 1 |
-| Cognitive or learning problem | 9 | 6 | 153 | R367\* 2, E266\* 1, P22R 1, E396K 1 |
-| Can no longer walk, or never could | 7 | 8 | 153 | R421\* 4, I384F 1, R367\* 1, N98S 1 |
+| Cognitive or learning problem | 9 | 14 | 145 | R367\* 2, E266\* 1, P22R 1, E396K 1 |
 | Positive Romberg test | 7 | 0 | 161 | N98S 3, L97I 1, Y265C 1, P8R 1 |
 | Cerebellar atrophy on MRI | 5 | 20 | 143 | N98S 2, T88P 2, L312P 1 |
 | Cerebellar signs | 4 | 3 | 161 | N98S 3, P440L 1 |

@@ -1,0 +1,106 @@
+{
+  "id": "PMC3900263-1",
+  "subject": {
+    "id": "PMC3900263-1",
+    "sex": "UNKNOWN_SEX"
+  },
+  "interpretations": [
+    {
+      "id": "PMC3900263-1",
+      "progressStatus": "COMPLETED",
+      "diagnosis": {
+        "disease": {
+          "id": "MONDO:0015626",
+          "label": "Charcot-Marie-Tooth disease"
+        },
+        "genomicInterpretations": [
+          {
+            "subjectOrBiosampleId": "PMC3900263-1",
+            "interpretationStatus": "CANDIDATE",
+            "variantInterpretation": {
+              "acmgPathogenicityClassification": "UNCERTAIN_SIGNIFICANCE",
+              "therapeuticActionability": "UNKNOWN_ACTIONABILITY",
+              "variationDescriptor": {
+                "id": "NEFL:c.1027_1029del",
+                "label": "NEFL D343del",
+                "geneContext": {
+                  "valueId": "HGNC:7739",
+                  "symbol": "NEFL"
+                },
+                "expressions": [
+                  {
+                    "syntax": "hgvs.c",
+                    "value": "NM_006158.5:c.1027_1029del"
+                  },
+                  {
+                    "syntax": "hgvs.p",
+                    "value": "NP_006149.2:p.Asp343del"
+                  },
+                  {
+                    "syntax": "hgvs.g",
+                    "value": "NC_000008.11:g.24955488_24955490del"
+                  },
+                  {
+                    "syntax": "spdi",
+                    "value": "NC_000008.11:24955486:GTCG:G"
+                  }
+                ],
+                "vcfRecord": {
+                  "genomeAssembly": "hg38",
+                  "chrom": "chr8",
+                  "pos": "24955486",
+                  "ref": "TGTC",
+                  "alt": "T"
+                },
+                "xrefs": [
+                  "clinvar:930434",
+                  "dbsnp:rs1803033172"
+                ],
+                "moleculeContext": "genomic"
+              }
+            }
+          }
+        ]
+      },
+      "summary": "The paper calls the illness: affected relative. It calls the change: 3."
+    }
+  ],
+  "diseases": [
+    {
+      "term": {
+        "id": "MONDO:0015626",
+        "label": "Charcot-Marie-Tooth disease"
+      }
+    }
+  ],
+  "metaData": {
+    "created": "2026-12-23T00:00:00Z",
+    "createdBy": "CMT2E evidence 0.14.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC3900263-1 (read by AI; no person has checked it)",
+    "resources": [
+      {
+        "id": "mondo",
+        "name": "Mondo Disease Ontology",
+        "url": "http://purl.obolibrary.org/obo/mondo.owl",
+        "version": "2026-12-01",
+        "namespacePrefix": "MONDO",
+        "iriPrefix": "http://purl.obolibrary.org/obo/MONDO_"
+      },
+      {
+        "id": "hgnc",
+        "name": "HUGO Gene Nomenclature Committee",
+        "url": "https://www.genenames.org",
+        "version": "read 2026-12-23",
+        "namespacePrefix": "HGNC",
+        "iriPrefix": "https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/HGNC:"
+      }
+    ],
+    "phenopacketSchemaVersion": "2.0",
+    "externalReferences": [
+      {
+        "id": "PMID:24444136",
+        "reference": "https://pubmed.ncbi.nlm.nih.gov/24444136/",
+        "description": "Segregation analysis in families with Charcot-Marie-Tooth disease allows reclassification of putative disease causing mutations"
+      }
+    ]
+  }
+}

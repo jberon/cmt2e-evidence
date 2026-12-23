@@ -1,0 +1,122 @@
+{
+  "id": "PMC4439312-6",
+  "subject": {
+    "id": "PMC4439312-6",
+    "alternateIds": [
+      "I-2"
+    ],
+    "sex": "UNKNOWN_SEX"
+  },
+  "interpretations": [
+    {
+      "id": "PMC4439312-6",
+      "progressStatus": "UNKNOWN_PROGRESS",
+      "diagnosis": {
+        "disease": {
+          "id": "MONDO:0016454",
+          "label": "Charcot-Marie-Tooth disease type 2B5"
+        },
+        "genomicInterpretations": [
+          {
+            "subjectOrBiosampleId": "PMC4439312-6",
+            "interpretationStatus": "UNKNOWN_STATUS",
+            "variantInterpretation": {
+              "acmgPathogenicityClassification": "NOT_PROVIDED",
+              "therapeuticActionability": "UNKNOWN_ACTIONABILITY",
+              "variationDescriptor": {
+                "id": "NEFL:c.628G>T",
+                "label": "NEFL E210*",
+                "geneContext": {
+                  "valueId": "HGNC:7739",
+                  "symbol": "NEFL"
+                },
+                "expressions": [
+                  {
+                    "syntax": "hgvs.c",
+                    "value": "NM_006158.5:c.628G>T"
+                  },
+                  {
+                    "syntax": "hgvs.p",
+                    "value": "NP_006149.2:p.Glu210*"
+                  },
+                  {
+                    "syntax": "hgvs.g",
+                    "value": "NC_000008.11:g.24955888C>A"
+                  },
+                  {
+                    "syntax": "spdi",
+                    "value": "NC_000008.11:24955887:C:A"
+                  }
+                ],
+                "vcfRecord": {
+                  "genomeAssembly": "hg38",
+                  "chrom": "chr8",
+                  "pos": "24955888",
+                  "ref": "C",
+                  "alt": "A"
+                },
+                "xrefs": [
+                  "clinvar:29803",
+                  "dbsnp:rs199422214"
+                ],
+                "moleculeContext": "genomic",
+                "allelicState": {
+                  "id": "GENO:0000135",
+                  "label": "heterozygous"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "summary": "The paper calls the illness: asymptomatic heterozygous carrier; asymptomatic carrier, with normal neurological examination. This person carries the change without signs of the disease."
+    }
+  ],
+  "diseases": [
+    {
+      "term": {
+        "id": "MONDO:0016454",
+        "label": "Charcot-Marie-Tooth disease type 2B5"
+      },
+      "excluded": true
+    }
+  ],
+  "metaData": {
+    "created": "2026-12-23T00:00:00Z",
+    "createdBy": "CMT2E evidence 0.14.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC4439312-6 (read by AI; no person has checked it)",
+    "resources": [
+      {
+        "id": "mondo",
+        "name": "Mondo Disease Ontology",
+        "url": "http://purl.obolibrary.org/obo/mondo.owl",
+        "version": "2026-12-01",
+        "namespacePrefix": "MONDO",
+        "iriPrefix": "http://purl.obolibrary.org/obo/MONDO_"
+      },
+      {
+        "id": "geno",
+        "name": "Genotype Ontology",
+        "url": "http://purl.obolibrary.org/obo/geno.owl",
+        "version": "2026-02-02",
+        "namespacePrefix": "GENO",
+        "iriPrefix": "http://purl.obolibrary.org/obo/GENO_"
+      },
+      {
+        "id": "hgnc",
+        "name": "HUGO Gene Nomenclature Committee",
+        "url": "https://www.genenames.org",
+        "version": "read 2026-12-23",
+        "namespacePrefix": "HGNC",
+        "iriPrefix": "https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/HGNC:"
+      }
+    ],
+    "phenopacketSchemaVersion": "2.0",
+    "externalReferences": [
+      {
+        "id": "PMID:20039262",
+        "reference": "https://pubmed.ncbi.nlm.nih.gov/20039262/",
+        "description": "A novel recessive Nefl mutation causes a severe, early-onset axonal neuropathy."
+      }
+    ]
+  }
+}

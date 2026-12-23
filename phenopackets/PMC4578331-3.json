@@ -1,0 +1,106 @@
+{
+  "id": "PMC4578331-3",
+  "subject": {
+    "id": "PMC4578331-3",
+    "sex": "UNKNOWN_SEX"
+  },
+  "interpretations": [
+    {
+      "id": "PMC4578331-3",
+      "progressStatus": "SOLVED",
+      "diagnosis": {
+        "disease": {
+          "id": "MONDO:0019011",
+          "label": "Charcot-Marie-Tooth disease type 1"
+        },
+        "genomicInterpretations": [
+          {
+            "subjectOrBiosampleId": "PMC4578331-3",
+            "interpretationStatus": "CAUSATIVE",
+            "variantInterpretation": {
+              "acmgPathogenicityClassification": "PATHOGENIC",
+              "therapeuticActionability": "UNKNOWN_ACTIONABILITY",
+              "variationDescriptor": {
+                "id": "NEFL:c.293A>G",
+                "label": "NEFL N98S",
+                "geneContext": {
+                  "valueId": "HGNC:7739",
+                  "symbol": "NEFL"
+                },
+                "expressions": [
+                  {
+                    "syntax": "hgvs.c",
+                    "value": "NM_006158.5:c.293A>G"
+                  },
+                  {
+                    "syntax": "hgvs.p",
+                    "value": "NP_006149.2:p.Asn98Ser"
+                  },
+                  {
+                    "syntax": "hgvs.g",
+                    "value": "NC_000008.11:g.24956223T>C"
+                  },
+                  {
+                    "syntax": "spdi",
+                    "value": "NC_000008.11:24956222:T:C"
+                  }
+                ],
+                "vcfRecord": {
+                  "genomeAssembly": "hg38",
+                  "chrom": "chr8",
+                  "pos": "24956223",
+                  "ref": "T",
+                  "alt": "C"
+                },
+                "xrefs": [
+                  "clinvar:41236",
+                  "dbsnp:rs58982919"
+                ],
+                "moleculeContext": "genomic"
+              }
+            }
+          }
+        ]
+      },
+      "summary": "The paper calls the illness: CMT1. It calls the change: Clearly pathogenic variants (Class 5)."
+    }
+  ],
+  "diseases": [
+    {
+      "term": {
+        "id": "MONDO:0019011",
+        "label": "Charcot-Marie-Tooth disease type 1"
+      }
+    }
+  ],
+  "metaData": {
+    "created": "2026-12-23T00:00:00Z",
+    "createdBy": "CMT2E evidence 0.14.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC4578331-3 (read by AI; no person has checked it)",
+    "resources": [
+      {
+        "id": "mondo",
+        "name": "Mondo Disease Ontology",
+        "url": "http://purl.obolibrary.org/obo/mondo.owl",
+        "version": "2026-12-01",
+        "namespacePrefix": "MONDO",
+        "iriPrefix": "http://purl.obolibrary.org/obo/MONDO_"
+      },
+      {
+        "id": "hgnc",
+        "name": "HUGO Gene Nomenclature Committee",
+        "url": "https://www.genenames.org",
+        "version": "read 2026-12-23",
+        "namespacePrefix": "HGNC",
+        "iriPrefix": "https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/HGNC:"
+      }
+    ],
+    "phenopacketSchemaVersion": "2.0",
+    "externalReferences": [
+      {
+        "id": "PMID:26392352",
+        "reference": "https://pubmed.ncbi.nlm.nih.gov/26392352/",
+        "description": "Application of targeted multi-gene panel testing for the diagnosis of inherited peripheral neuropathy provides a high diagnostic yield with unexpected phenotype-genotype variability"
+      }
+    ]
+  }
+}

@@ -65,6 +65,7 @@ Every difference was then checked against the paper by Claude Opus. [`third-read
 | 3 | 225 strength grades, 48 group results and 27 blood tests | No difference |
 | 3 | Nerve and muscle biopsies | **Three biopsies had been missed** |
 | 3 | 64 groups of patients who were tested | **A wrong detail in 20 of them**, such as how many were tested, or whether everyone counted had been tested for NEFL |
+| 4 | How people walk, in the 49 papers with people other than PMC8830812 | All 80 facts were found again with the same value. **Eight had been left out**, and one age was wrong |
 
 Everything it found is fixed. The groups in `cohorts.csv` had already been read twice, so expect more mistakes there than elsewhere.
 

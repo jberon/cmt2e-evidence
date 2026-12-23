@@ -34,9 +34,9 @@ Read this before you use any number in it.
    | age when it began, as a number | 61% |
    | type of neuropathy | 57% |
    | one or two copies changed | 51% |
+   | walking | 49% |
    | brain or spinal cord | 38% |
    | hearing | 26% |
-   | walking | 19% |
    | ancestry | 15% |
 
    So do not calculate a rate from these columns. "Hearing loss in x% of carriers" cannot be worked out from this dataset. 21 people are
@@ -76,7 +76,7 @@ Read this before you use any number in it.
     from their full texts was then removed, except how many people each one describes.
 
 14. **`analysis.csv` and `phenotypes.csv` involve choices.** They group the papers' wording and give signs standard names, so some
-    detail is lost. An AI made the choices, and they can be corrected in [`tools/maps/`](tools/maps/). 349 of the 1,011 wordings have
+    detail is lost. An AI made the choices, and they can be corrected in [`tools/maps/`](tools/maps/). 350 of the 1,011 wordings have
     no standard name, because they are normal results, details of a test, or too vague. A sign with no row was not reported, which is
     not the same as absent.
 

@@ -1,0 +1,114 @@
+{
+  "id": "PMC8830812-38",
+  "subject": {
+    "id": "PMC8830812-38",
+    "alternateIds": [
+      "FC930-1"
+    ],
+    "timeAtLastEncounter": {
+      "age": {
+        "iso8601duration": "P63Y"
+      }
+    },
+    "sex": "UNKNOWN_SEX"
+  },
+  "interpretations": [
+    {
+      "id": "PMC8830812-38",
+      "progressStatus": "SOLVED",
+      "diagnosis": {
+        "disease": {
+          "id": "OMIM:607684",
+          "label": "Charcot-Marie-Tooth disease, axonal, type 2E"
+        },
+        "genomicInterpretations": [
+          {
+            "subjectOrBiosampleId": "PMC8830812-38",
+            "interpretationStatus": "CAUSATIVE",
+            "variantInterpretation": {
+              "acmgPathogenicityClassification": "NOT_PROVIDED",
+              "therapeuticActionability": "UNKNOWN_ACTIONABILITY",
+              "variationDescriptor": {
+                "id": "NEFL:c.1319C>T",
+                "label": "NEFL P440L",
+                "geneContext": {
+                  "valueId": "HGNC:7739",
+                  "symbol": "NEFL"
+                },
+                "expressions": [
+                  {
+                    "syntax": "hgvs.c",
+                    "value": "NM_006158.5:c.1319C>T"
+                  },
+                  {
+                    "syntax": "hgvs.p",
+                    "value": "NP_006149.2:p.Pro440Leu"
+                  },
+                  {
+                    "syntax": "hgvs.g",
+                    "value": "NC_000008.11:g.24953646G>A"
+                  },
+                  {
+                    "syntax": "spdi",
+                    "value": "NC_000008.11:24953645:G:A"
+                  }
+                ],
+                "vcfRecord": {
+                  "genomeAssembly": "hg38",
+                  "chrom": "chr8",
+                  "pos": "24953646",
+                  "ref": "G",
+                  "alt": "A"
+                },
+                "xrefs": [
+                  "clinvar:155738",
+                  "dbsnp:rs587777882"
+                ],
+                "moleculeContext": "genomic"
+              }
+            }
+          }
+        ]
+      },
+      "summary": "The paper calls the illness: CMT2E. This may be the same person as someone else in the dataset; see data/duplicates.csv."
+    }
+  ],
+  "diseases": [
+    {
+      "term": {
+        "id": "OMIM:607684",
+        "label": "Charcot-Marie-Tooth disease, axonal, type 2E"
+      }
+    }
+  ],
+  "metaData": {
+    "created": "2026-12-23T00:00:00Z",
+    "createdBy": "CMT2E evidence 0.14.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC8830812-38 (read by AI; no person has checked it)",
+    "resources": [
+      {
+        "id": "omim",
+        "name": "Online Mendelian Inheritance in Man",
+        "url": "https://www.omim.org",
+        "version": "read 2026-12-23",
+        "namespacePrefix": "OMIM",
+        "iriPrefix": "https://www.omim.org/entry/"
+      },
+      {
+        "id": "hgnc",
+        "name": "HUGO Gene Nomenclature Committee",
+        "url": "https://www.genenames.org",
+        "version": "read 2026-12-23",
+        "namespacePrefix": "HGNC",
+        "iriPrefix": "https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/HGNC:"
+      }
+    ],
+    "phenopacketSchemaVersion": "2.0",
+    "externalReferences": [
+      {
+        "id": "PMID:35044100",
+        "reference": "https://pubmed.ncbi.nlm.nih.gov/35044100/",
+        "description": "Phenotypic heterogeneity in patients with NEFL‐related Charcot–Marie–Tooth disease"
+      }
+    ]
+  }
+}

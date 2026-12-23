@@ -121,6 +121,7 @@ reading, and each was checked against the paper. The `agreement` column says whi
 | `cohorts` | Two separate readings, settled against the paper. Then 64 of the 79 groups were read a third time, blind |
 | `models_and_therapies` | Two separate readings, settled against the abstract or the paper |
 | `strength`, `biopsies`, `blood_tests`, `group_results` | Read once by Claude Opus, then read again, blind, by Claude Fable. Four group results were added after that and read once |
+| `walking` | For 38 people, worked out by script from the score that they were given (the functional disability scale). For the others, read by Claude Opus. Then Claude Fable read the same 49 papers again, blind |
 | `families` | Put together by Claude Opus from the readings and the papers, with a quote for each statement |
 | `imaging` | Copied by script from the supplementary tables of PMC8830812 |
 | `published_counts` | Copied from a table of the 2017 review by Horga and colleagues (PMC5580821) |
@@ -129,7 +130,11 @@ reading, and each was checked against the paper. The `agreement` column says whi
 
 `phenotypes.csv` gives each wording of a sign or symptom its Human Phenotype Ontology term (release 2026-12-09), from
 [`tools/maps/phenotype_map.csv`](tools/maps/phenotype_map.csv). `analysis.csv` groups wording with
-[`tools/maps/analysis_groups.csv`](tools/maps/analysis_groups.csv). Claude Opus made both lists. Neither table adds a reading of a paper.
+[`tools/maps/analysis_groups.csv`](tools/maps/analysis_groups.csv), and the `disease` column has the standard name closest to the paper's words, from
+[`tools/maps/disease_map.csv`](tools/maps/disease_map.csv). Claude Opus made these lists. Neither table adds a reading of a paper.
+The files in [`phenopackets/`](phenopackets/README.md) are made from the same tables.
+
+On 23 December 2026, PubMed was searched for "CMT2E" and for "NEFL" to see how many of the 47 papers with affected people each word finds: 3 and 28.
 
 ## 7. The NEFL changes
 
@@ -152,7 +157,11 @@ made twice, separately, with the same result. The rest were made once.
 
 ## 9. Checks
 
-[`tools/check.py`](tools/check.py) runs the release checks. It compares every quote with its paper, letter by letter. It checks the links between tables, the fixed words, the
+[`tools/check.py`](tools/check.py) runs the release checks. It compares every quote with its paper, letter by letter. Spaces, kinds of
+hyphen and the marks between table cells are left out of the comparison, because they depend on how a file is turned into text. It checks the links between tables, the fixed words, the
 numbers and the counts, the genetic code and the genome positions. It also checks that every page, chart and file made from the tables is up to date, and that the numbers
 in these guides are the numbers in the data. All checks passed for this version, with the papers' texts in place. The tables were also validated against
-[`datapackage.json`](datapackage.json) with the Frictionless tool.
+[`datapackage.json`](datapackage.json) with the Frictionless tool, and the files in `phenopackets/` with the official checker of that format.
+
+[`tools/fetch_papers.py`](tools/fetch_papers.py) lets anyone repeat this. With papers freshly downloaded by it, all 2,112 quotes from papers in PubMed Central
+matched. The other 63 come from the four papers that are not there, and matched the copies of the publisher or the university library.

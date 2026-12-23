@@ -2,8 +2,8 @@
  "profile": "tabular-data-package",
  "name": "cmt2e-evidence",
  "title": "CMT2E evidence: published people with NEFL changes",
- "description": "168 published people with a reported NEFL change, from 50 papers, with the families, nerve results, strength, scores, scans and signs that the papers give for them, and what is published on each change. Read by AI at least twice, with the words behind each person. No person has checked it yet. Not a registry and not medical advice.",
- "version": "0.13.0",
+ "description": "168 published people with a change in the gene NEFL (Charcot-Marie-Tooth disease type 2E, also reported as type 1F and as dominant intermediate G), from 50 papers, with the families, nerve results, strength, scores, scans and signs that the papers give for them, and what is published on each change. Read by AI at least twice, with the words behind each person. No person has checked it yet. Not a registry and not medical advice.",
+ "version": "0.14.0",
  "created": "2026-12-23T00:00:00Z",
  "homepage": "https://jberon.github.io/cmt2e-evidence/",
  "repository": "https://github.com/jberon/cmt2e-evidence",
@@ -23,6 +23,7 @@
  "keywords": [
   "CMT2E",
   "CMT1F",
+  "CMTDIG",
   "NEFL",
   "Charcot-Marie-Tooth",
   "neurofilament light",
@@ -40,8 +41,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 76313,
-   "hash": "sha256:dc7e42a8fe6f80278d6936a1458fe16a48ffc4ec144906d040b0acca893cb892",
+   "bytes": 88248,
+   "hash": "sha256:f70f0280956cf499eb91912b0eb0baf07e5ada6d06dc349758aeb6b48a18539f",
    "rowCount": 173,
    "schema": {
     "fields": [
@@ -176,6 +177,16 @@
       "description": "Age when examined minus age when it began, where both are numbers"
      },
      {
+      "name": "disease",
+      "type": "string",
+      "description": "The standard name closest to what the paper calls the disease, from tools/maps/disease_map.csv. NR for a person without signs"
+     },
+     {
+      "name": "disease_id",
+      "type": "string",
+      "description": "Its number in OMIM, for the three names that OMIM has for disease from NEFL changes, or in the Mondo disease list"
+     },
+     {
       "name": "neuropathy_group",
       "type": "string",
       "description": "axonal, demyelinating, intermediate or mixed, as the paper calls it"
@@ -246,6 +257,16 @@
       "description": "Any other severity score, with its name"
      },
      {
+      "name": "walking",
+      "type": "string",
+      "description": "How the person walks: without an aid, with braces, with an aid, aid not stated, or wheelchair or bed. From walking.csv"
+     },
+     {
+      "name": "walking_age_years",
+      "type": "integer",
+      "description": "Age at which that was so"
+     },
+     {
       "name": "distal_arm_weakness",
       "type": "string",
       "description": "Weakness in the hands: none, grade 4, below grade 4, or reaches the upper arm or thigh. The weakest muscle decides. From strength.csv"
@@ -313,7 +334,7 @@
      {
       "name": "loss_of_ambulation",
       "type": "string",
-      "description": "Can no longer walk, or never could: yes, no, conflicting, or NR where the paper does not say"
+      "description": "Can no longer walk, or never could: yes, no, conflicting, or NR where the paper does not say. walking has more"
      },
      {
       "name": "facial_weakness",
@@ -754,9 +775,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 139444,
-   "hash": "sha256:427e23299864a212cee44fcda28b8b2ec740aa3f27859e9722124e4ff6437065",
-   "rowCount": 1355,
+   "bytes": 147077,
+   "hash": "sha256:77e1fd637d4f2dfb31e91e56d6d9513b592fe2e7bbc7a00d309a697d9c6b6e18",
+   "rowCount": 1429,
    "schema": {
     "fields": [
      {
@@ -782,12 +803,12 @@
      {
       "name": "field",
       "type": "string",
-      "description": "The column of individuals.csv that the wording came from"
+      "description": "The column of individuals.csv that the wording came from, or walking.csv"
      },
      {
       "name": "wording",
       "type": "string",
-      "description": "The wording in that column. tools/maps/phenotype_map.csv links wordings to terms"
+      "description": "The wording there. tools/maps/phenotype_map.csv links wordings to terms"
      }
     ],
     "missingValues": [
@@ -863,6 +884,93 @@
       "name": "age_at_exam_years",
       "type": "integer",
       "description": "Age when examined"
+     },
+     {
+      "name": "quote",
+      "type": "string",
+      "description": "Words copied from the paper, so that the passage can be found. Cells of a table in the paper are joined with semicolons"
+     },
+     {
+      "name": "notes",
+      "type": "string",
+      "description": "Doubts, contradictions in the paper, and anything else needed to read the row"
+     }
+    ],
+    "missingValues": [
+     "",
+     "NR"
+    ],
+    "foreignKeys": [
+     {
+      "fields": "record_id",
+      "reference": {
+       "resource": "individuals",
+       "fields": "record_id"
+      }
+     },
+     {
+      "fields": "source_id",
+      "reference": {
+       "resource": "sources",
+       "fields": "source_id"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "profile": "tabular-data-resource",
+   "name": "walking",
+   "path": "data/walking.csv",
+   "title": "One row is one fact about how one person walks",
+   "description": "Read from the papers.",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "bytes": 31735,
+   "hash": "sha256:4852d063097de9ad3b123373ce328b7db8d1998f96cd51682d0300b6bd4fc01c",
+   "rowCount": 131,
+   "schema": {
+    "fields": [
+     {
+      "name": "record_id",
+      "type": "string",
+      "description": "The person: the paper's ID plus a number. Links to individuals.csv"
+     },
+     {
+      "name": "source_id",
+      "type": "string",
+      "description": "The paper: its PubMed Central ID, or its PubMed ID where it has none. Links to sources.csv"
+     },
+     {
+      "name": "fact",
+      "type": "string",
+      "description": "how they walk (one row at most for each person), first steps, braces, an aid since, a wheelchair since, or foot or ankle surgery"
+     },
+     {
+      "name": "value",
+      "type": "string",
+      "description": "For how they walk: without an aid, with braces, with an aid (a cane, crutches, a walker or another person), aid not stated, or wheelchair or bed. The functional disability scale (FDS) gives the first for 0 to 3, the third for 4 to 6 and the last for 7 and 8. It does not say who wears braces"
+     },
+     {
+      "name": "age_years",
+      "type": "number",
+      "description": "Age at which this was so, as a number. For first steps, months are turned into years"
+     },
+     {
+      "name": "age_as_printed",
+      "type": "string",
+      "description": "The age in the paper's words"
+     },
+     {
+      "name": "known_from",
+      "type": "string",
+      "description": "FDS where it comes from that score, or words"
+     },
+     {
+      "name": "as_printed",
+      "type": "string",
+      "description": "The score, or the paper's words for this fact"
      },
      {
       "name": "quote",
@@ -1752,8 +1860,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 49282,
-   "hash": "sha256:fe97d361facc1164ea1dbca2debd3e7edd582d5c72b6ca51fdfbba6cf3cb5e22",
+   "bytes": 49824,
+   "hash": "sha256:4f0530aa16a7cf4c014d7651d0d17eff7708e4f1c6f2d13f92d1379032efa1b4",
    "rowCount": 285,
    "schema": {
     "fields": [
@@ -2204,7 +2312,7 @@
    "mediatype": "text/csv",
    "encoding": "utf-8",
    "bytes": 70150,
-   "hash": "sha256:0044f20e459695e78ae1bc13917f843064bcfabfc9e58ce82b6f473c4a49fe36",
+   "hash": "sha256:b03f6e2498a3c9b726f1a3a8f75a112aa0320f62174a34f58d3960ee4712523d",
    "rowCount": 90,
    "schema": {
     "fields": [

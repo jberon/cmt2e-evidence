@@ -16,7 +16,7 @@ Or **[download everything as one Excel file](cmt2e-evidence.xlsx)**.
 
 ![Every published person here, by gene change and the age when it began](summaries/figures/people-by-change.svg)
 
-> **Status: version 0.13.0, a pre-release.** AI read the papers. **No person has checked any row against its paper yet**, and
+> **Status: version 0.14.0, a pre-release.** AI read the papers. **No person has checked any row against its paper yet**, and
 > no clinician or geneticist has reviewed the whole. Open the paper before you rely on a value. Corrections are very
 > welcome: [how to report one](CONTRIBUTING.md).
 >
@@ -29,6 +29,7 @@ Or **[download everything as one Excel file](cmt2e-evidence.xlsx)**.
 number of different people is between 156 and 168. Where the papers say so, you will find:
 
 - the age when it began, the family, and whether the change was new (de novo) or inherited
+- how 83 of them walk, and at what age: without an aid, with braces, with an aid, or in a wheelchair
 - 1,133 nerve test results, 124 severity scores, 225 muscle strength grades and 1,110 MRI measurements of muscles and nerves
 - signs and symptoms, biopsies and blood tests
 
@@ -44,6 +45,9 @@ Around those people:
 - **One gene, very different diseases.** With the change N98S, the disease began at about age 1 or 2. With T88P, the largest
   group here, it began at about 50, and the paper behind 22 of those 23 people describes mainly hereditary spastic
   paraplegia, a stiffness of the legs, and not typical CMT.
+- **A search for "CMT2E" finds hardly any of these papers.** The 162 people with signs of the disease come from 47 papers. A search of
+  PubMed for "CMT2E" finds 3 of the 47, and one for "NEFL" finds 28. The disease also goes by many names. The standard name closest to
+  the paper's words is type 2E for 16 people, type 1F for 18, dominant intermediate G for 25 and hereditary spastic paraplegia for 22.
 - **For half of the changes, no laboratory study was found.** That is 21 of the 43, carried by 64 people. Of the 47
   laboratory papers, 21 are about just two changes, N98S and E396K.
 - **More than half are uncertain, disputed or missing in ClinVar**, the public record of what gene changes do. That is 24 of
@@ -58,14 +62,15 @@ Around those people:
 
 | If you | Open |
 |---|---|
-| have one gene change in mind | [the web page](https://jberon.github.io/cmt2e-evidence/): everyone reported with it, and the words behind each result |
+| have one gene change in mind | [the web page](https://jberon.github.io/cmt2e-evidence/): everyone reported with it, and the words behind each result. There is also [a plain page for each change](https://jberon.github.io/cmt2e-evidence/change/), to print or send |
 | plan a study or a trial | [what has been measured](summaries/OUTCOMES.md), [what each change looks like](summaries/PHENOTYPES.md) and [where people were found](summaries/COHORTS.md) |
 | develop or test a treatment | [models and laboratory studies](summaries/MODELS.md) |
 | are choosing what to study next | [what is still missing](summaries/GAPS.md) |
 | classify gene changes | [the evidence for every change that ClinVar leaves open](summaries/CURATION.md) |
 | look for a change under an old name | [every change on record](summaries/VARIANTS.md) |
-| want a reading list | [the papers](summaries/LITERATURE.md), used and not used |
+| want a reading list | [the papers](summaries/LITERATURE.md), used and not used, or [all 183 as one file](docs/reading-list.ris) for Zotero or EndNote |
 | want to run your own analysis | [`data/analysis.csv`](data/analysis.csv), one row per person, after [how to read the data](data/README.md) |
+| use genetics software | [a Phenopacket file for each person](phenopackets/README.md), the format that programs for rare diseases read |
 | write software | [`datapackage.json`](datapackage.json), which describes every table and column in the Frictionless Data format |
 
 ## How far to trust it
@@ -76,6 +81,7 @@ Around those people:
 | Did the readings agree? | They found the same people and the same changes, and no number differed where both had one. They missed some results and gave some the wrong label. Those that were found are fixed, and [listed](accuracy/README.md) |
 | Is that the same as being right? | No. All the readers are models from one company, so they can share a mistake |
 | Has a person checked it? | Not yet |
+| Can I check it myself? | Yes. The words of the paper stand beside each person and nearly every result. Two commands download the open papers and compare every quote with them, [as shown below](#check-it-yourself) |
 | Is it complete? | No. A 2017 review counted 320 people published up to July 2016. This dataset has only 43 of those years, from the review itself or from papers that may be reused, and 125 from later papers. [The 59 papers that belong here but could not be used](screening/not-included.csv) are listed with the reason |
 | How current is it? | The searches were run on 22 and 23 December 2026. [CHANGELOG.md](CHANGELOG.md) says what each version added |
 | How long did it take? | Two days, 22 and 23 December 2026. That is fast for so many papers, and one more reason to check a value before you use it |
@@ -105,6 +111,8 @@ genetic counsellor. Please do not post anything about your own health here: ever
 |---|---|
 | [`data/`](data/) | the tables, as plain CSV files. [SCHEMA.md](SCHEMA.md) explains every column |
 | [`summaries/`](summaries/) | the pages listed above, and the charts. All are made from the tables |
+| [`phenopackets/`](phenopackets/) | one file per person, for genetics software |
+| [`docs/`](docs/) | the web page, the plain page for each change, and the reading list |
 | [`screening/`](screening/) | every paper that was looked at, and what was decided |
 | [`accuracy/`](accuracy/) | the checks, and what they found |
 | [`protocol/`](protocol/) | the instructions that the AI readers were given |
@@ -113,14 +121,18 @@ genetic counsellor. Please do not post anything about your own health here: ever
 ## Check it yourself
 
 ```
+python3 tools/fetch_papers.py
 python3 tools/check.py
 ```
 
-`sh tools/build.sh` rebuilds every file that is worked out from the others and then runs the same checks. The Excel file needs
-`openpyxl`. Everything else needs only Python 3.
+The first command downloads the papers from the open data of PubMed Central into a folder called `papers/`. It takes a few minutes. The
+second compares all 2,175 quotes with them, letter by letter, and runs every other check. Four of the papers are not in PubMed Central.
+Their quotes are skipped, and the script says where to find them.
 
-The papers' texts are not shared here, so the check that compares each quote with its paper is skipped, unless you put your own
-copies in a folder called `papers/`.
+`sh tools/build.sh` rebuilds every file that is worked out from the others and then runs the same checks. You need Python 3, the package
+`openpyxl` for Excel files, and `pdftotext` for four supplements that are PDF files.
+
+The papers' texts are not shared here, because each has its own licence.
 
 ## Licence and citation
 

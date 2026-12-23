@@ -9,6 +9,11 @@ ABSENT = {'a', 'nr (no response)', 'nr (non-reactive)', 'no response', 'absent',
           'no conduction', 'not reproducible', '0'}
 
 
+# The exons of NM_006158.5 on chromosome 8, build GRCh38: the last coding base of each, and what to take a coding position from to get
+# the place on the chromosome. The gene runs backwards, so the chromosome has the paired letter.
+EXONS, PAIR = ((1044, 24956516), (1170, 24955350), (1489, 24954965), (1632, 24954442)), dict(zip('ACGT', 'TGCA'))
+
+
 def read(*path):
     with open(os.path.join(ROOT, *path), newline='', encoding='utf-8') as f:
         return list(csv.DictReader(f))
@@ -42,6 +47,12 @@ def plain(x, places=2):
 def counted(person):
     """False for a row that repeats a person who already has a row from another paper."""
     return not person['duplicate_of'].startswith('PMC')
+
+
+def diseases():
+    """For each person, the row of maps/disease_map.csv with the standard name closest to what the paper calls the disease."""
+    names = {(m['source_id'], m['phenotype_reported']): m for m in read('tools', 'maps', 'disease_map.csv')}
+    return {p['record_id']: names.get(('any', p['phenotype_reported'])) or names[p['source_id'], p['phenotype_reported']] for p in data('individuals')}
 
 
 def middle(values, places=1):

@@ -7,7 +7,7 @@ All nerve results in a row come from one study of that person, so the age beside
 was studied more than once, it is the study with the most of the six results, and the earliest of those.
 """
 import collections, re, statistics, sys
-from common import counted, data, number, plain, read, write
+from common import counted, data, diseases, number, plain, read, write
 
 # A sign counts as present if any of its terms is present, and as absent only if a term is absent and none is present.
 SIGNS = {
@@ -18,7 +18,7 @@ SIGNS = {
     'ataxia': ('Ataxia', 'Gait ataxia', 'Limb ataxia', 'Sensory ataxia', 'Truncal ataxia'),
     'romberg_sign': ('Positive Romberg sign',),
     'pyramidal_signs': ('Babinski sign', 'Lower limb spasticity', 'Upper motor neuron dysfunction', 'Abnormal pyramidal sign'),
-    'cognitive_or_learning_problem': ('Cognitive impairment', 'Mild intellectual disability', 'Dementia', 'Memory impairment', 'Specific learning disability'),
+    'cognitive_or_learning_problem': ('Cognitive impairment', 'Intellectual disability', 'Mild intellectual disability', 'Dementia', 'Memory impairment', 'Specific learning disability'),
     'motor_delay': ('Motor delay', 'Delayed gross motor development', 'Delayed ability to walk', 'Inability to walk'),
     'loss_of_ambulation': ('Loss of ambulation', 'Inability to walk'),
     'facial_weakness': ('Weakness of facial musculature',),
@@ -92,6 +92,7 @@ def build():
     for s in data('phenotypes'): signs[s['record_id'], s['hpo_label']].append(s['status'])
     scanned = {i['record_id'] for i in data('imaging')}
     biopsied = {b['record_id'] for b in data('biopsies')}
+    walks, called = {w['record_id']: w for w in data('walking') if w['fact'] == 'how they walk'}, diseases()
 
     def nerve_study(person):
         """The study number, the age at it and the six results."""
@@ -143,10 +144,12 @@ def build():
             'onset_max_years': plain(onset) if onset is not None else words['onset_max_years'],
             'age_at_exam_years': p['age_at_exam_years'],
             'years_from_onset_to_exam': plain(exam - onset) if onset is not None and exam is not None else 'NR',
+            **{c: called[i][k] if p['affected'] == 'yes' else 'NR' for c, k in (('disease', 'disease_label'), ('disease_id', 'disease_id'))},
             'neuropathy_group': groups['neuropathy_type_reported', p['neuropathy_type_reported']]['group'],
             'nerve_studies': str(len({e['study_number'] for e in nerves[i]})), 'nerve_study_used': used, 'age_at_nerve_study_years': age_at_study,
             **results,
             'cmtns': severity, 'cmtns_version': version, 'fds': score(i, 'FDS')[0], 'other_scores': '; '.join(others) or 'NR',
+            'walking': walks.get(i, {}).get('value', 'NR'), 'walking_age_years': walks.get(i, {}).get('age_years', 'NR'),
             **{c: max((w for part in parts for w in strength[i, limb, part]), key=WEAKER.index, default='NR') for c, (limb, parts) in STRENGTH.items()},
             'muscle_mri': 'yes' if i in scanned else 'no', 'biopsy': 'yes' if i in biopsied else 'no',
         }

@@ -1,6 +1,6 @@
 'use strict';
 /* The web page of the CMT2E evidence dataset. The data sits in the page itself (#data); nothing is fetched.
-   Addresses: #/change/N98S, #/person/PMC5580821-2, #/people?sign=Tremor, #/changes, #/measures, #/search?q=... */
+   Addresses: #/change/N98S, #/person/PMC5580821-2, #/people?sign=Tremor, #/changes, #/measures, #/measures?at=walking, #/search?q=... */
 
 const D = JSON.parse(document.getElementById('data').textContent);
 const main = document.getElementById('main'), tip = document.getElementById('tip');
@@ -88,6 +88,8 @@ for (const [name, n] of COUNTRIES) enter('Country', name, many(n, 'person', 'peo
 for (const [name, n] of Object.entries(D.tested)) enter('Patient group', name, many(n, 'group of patients', 'groups of patients'), `#/groups?find=${encodeURIComponent(name)}`, [name, ...(OTHER_NAMES[name] || [])], 50 + n);
 const ALSO = { hearing_loss: ['deafness'], pes_cavus: ['pes cavus', 'high arched feet'], motor_delay: ['delayed walking', 'delayed milestones'], pyramidal_signs: ['spasticity', 'upper motor neuron signs'], loss_of_ambulation: ['wheelchair'], cognitive_or_learning_problem: ['intellectual disability', 'learning difficulty'], ataxia: ['unsteady gait'], cerebellar_signs: ['cerebellar ataxia', 'cerebellum'], romberg_sign: ['Romberg sign'] };
 for (const [key, name] of D.mainSigns) { const n = COUNTED.filter(p => hasSign(p, key)).length; enter('Sign', name, `${many(n, 'person', 'people')}, however the paper words it`, `#/people?sign=${key}`, [name, key, ...(ALSO[key] || [])], 100 + n); }
+const DISEASES = listOf(p => [p.analysis.disease].filter(Boolean));
+for (const [name, n] of DISEASES) enter('Disease', name, `the closest standard name for ${many(n, 'person', 'people')}`, `#/people?disease=${encodeURIComponent(name)}`, [name, ...(/spastic/.test(name) ? ['HSP'] : [])], 60 + n);
 for (const [name, n] of SIGNS) enter('Sign', name, `${many(n, 'person', 'people')} under this standard term (HPO)`, `#/people?sign=${encodeURIComponent(name)}`, [name], 40 + n);
 /* [name, what it is, where it is, other words for it] */
 const TOPICS = [
@@ -99,6 +101,7 @@ const TOPICS = [
   ['CMTNS', 'CMT neuropathy score', '#/people?has=scores', ['severity']], ['Scores', 'CMTNS, FDS, CMTPedS and others', '#/measures', ['FDS', 'functional disability scale', 'CMTPedS', 'ONLS', 'outcome measures', 'natural history', 'progression', 'follow-up']],
   ['Blood tests', 'neurofilament light and creatine kinase', '#/measures', ['neurofilament light in blood', 'NfL', 'serum', 'plasma', 'creatine kinase', 'CK', 'biomarker']],
   ['MRI of the legs', 'muscle fat and nerve size', '#/people?has=imaging', ['muscle MRI', 'fat fraction']], ['MRI of the brain', `what it showed, in ${many(COUNTED.filter(p => p.analysis.brain_mri && p.analysis.brain_mri !== 'not done').length, 'person', 'people')}`, '#/phenotypes', ['brain MRI', 'cerebellar atrophy', 'white matter']],
+  ['Walking', 'aids, braces, wheelchair and first steps, by age', '#/measures?at=walking', ['gait', 'ambulation', 'ambulatory', 'wheelchair', 'braces', 'orthoses', 'orthotics', 'ankle foot orthosis', 'AFO', 'walking aid', 'cane', 'crutches', 'walker', 'foot surgery']], ['People with walking described', 'one row each', '#/people?has=walking'],
   ['Muscle strength', 'MRC grades', '#/people?has=strength'], ['Biopsy', 'nerve and muscle', '#/people?has=biopsies', ['sural nerve biopsy', 'muscle biopsy', 'onion bulbs']],
   ['Laboratory studies', 'mice, patient cells and the altered protein', '#/models', ['mouse models', 'animal model', 'knock-in mouse', 'iPSC', 'stem cells', 'motor neurons', 'treatment', 'therapy', 'gene editing', 'CRISPR', 'antisense', 'gene therapy']],
   ['How common NEFL changes are', 'among people tested for CMT', '#/groups', ['prevalence', 'frequency', 'epidemiology', 'cohorts', 'yield']],
@@ -174,8 +177,8 @@ function notFound(text) {
 
 function finder(form, big, text = '') {
   const id = big ? 'find-big' : 'find-top';
-  const input = make('input', { type: 'search', id, autocomplete: 'off', spellcheck: 'false', role: 'combobox', 'aria-expanded': 'false', 'aria-controls': id + '-hits', 'aria-autocomplete': 'list', 'aria-label': 'Look up a gene change, person, country, sign or paper', placeholder: big ? 'Change, country, sign or author' : 'Look up a change', value: text });
-  const list = make('ul', { cls: 'hits', role: 'listbox', id: id + '-hits', hidden: true });
+  const input = make('input', { type: 'search', id, autocomplete: 'off', spellcheck: 'false', role: 'combobox', 'aria-expanded': 'false', 'aria-controls': id + '-hits', 'aria-autocomplete': 'list', 'aria-label': big ? 'Look up a gene change, person, country, sign or paper' : 'Look up a change', placeholder: big ? 'Change, country, sign or author' : 'Look up a change', value: text });
+  const list = make('div', { cls: 'hits', role: 'listbox', id: id + '-hits', hidden: true });
   let hits = [], chosen = -1;
   const close = () => { list.hidden = true; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); chosen = -1; };
   const choose = i => {
@@ -186,8 +189,8 @@ function finder(form, big, text = '') {
   const show = () => {
     const text = input.value; if (!text.trim()) return close();
     hits = search(text).slice(0, 9);
-    list.replaceChildren(...(hits.length ? hits.map((e, i) => make('li', { role: 'option', id: `${id}-${i}`, 'aria-selected': 'false', on: { mousedown: ev => { ev.preventDefault(); open(goTo(e, text)); } } }, make('b', {}, e.label), make('span', {}, `${e.kind === 'Change' ? '' : e.kind + ': '}${e.detail}`))) : [make('li', { cls: 'none', on: { mousedown: ev => { if (!ev.target.closest('a')) ev.preventDefault(); }, click: ev => { if (ev.target.closest('a')) { input.value = ''; close(); } } } }, notFound(text))]));
-    list.hidden = false; input.setAttribute('aria-expanded', 'true'); chosen = -1;
+    list.replaceChildren(...(hits.length ? hits.map((e, i) => make('div', { role: 'option', id: `${id}-${i}`, 'aria-selected': 'false', on: { mousedown: ev => { ev.preventDefault(); open(goTo(e, text)); } } }, make('b', {}, e.label), make('span', {}, `${e.kind === 'Change' ? '' : e.kind + ': '}${e.detail}`))) : [make('div', { cls: 'none', on: { mousedown: ev => { if (!ev.target.closest('a')) ev.preventDefault(); }, click: ev => { if (ev.target.closest('a')) { input.value = ''; close(); } } } }, notFound(text))]));
+    list.setAttribute('role', hits.length ? 'listbox' : 'note'); list.hidden = false; input.setAttribute('aria-expanded', String(hits.length > 0)); chosen = -1;
     say(hits.length ? many(hits.length, 'suggestion') : 'Nothing matches');
   };
   input.addEventListener('input', show); input.addEventListener('focus', () => { if (input.value) show(); });
@@ -201,7 +204,7 @@ function finder(form, big, text = '') {
     const all = search(text), first = chosen >= 0 ? hits[chosen] : all.length === 1 || (all[0] && all[0].exact && !(all[1] && all[1].exact)) ? all[0] : null;
     first ? open(goTo(first, text)) : open(`#/search?q=${encodeURIComponent(text)}`);
   });
-  form.replaceChildren(input, list);
+  form.setAttribute('aria-label', big ? 'Look up anything here' : 'Look up a change, from any page'); form.replaceChildren(input, list);
   return form;
 }
 
@@ -215,7 +218,9 @@ function figure(name) {
 }
 
 function alive(svg) {
-  for (const t of svg.querySelectorAll('text[data-go]')) { t.setAttribute('tabindex', '0'); t.setAttribute('role', 'link'); }
+  const links = svg.querySelectorAll('text[data-go]');
+  for (const t of links) { t.setAttribute('tabindex', '0'); t.setAttribute('role', 'link'); }
+  if (links.length) { svg.setAttribute('role', 'group'); for (const t of svg.querySelectorAll('text:not([data-go])')) t.setAttribute('aria-hidden', 'true'); }
   return svg;
 }
 const target = go => { const [page, ...rest] = go.split('/'); return rest.length ? at(page, rest.join('/')) : '#/' + ({ cohorts: 'groups' }[page] || page); };
@@ -236,7 +241,7 @@ function strand(change) {
   }
   for (const c of CHANGES) if (c !== change) {
     const n = sum(c.dna, d => d.people);
-    add('rect', { x: x(c.codon) - (small ? .8 : 1.5), y: n ? 26 : 32, width: small ? 1.6 : 3, height: n ? 24 : 12, fill: n ? '#5e97d8' : '#8f9ca8', rx: small ? .8 : 1.5 });
+    add('rect', { x: x(c.codon) - (small ? .8 : 1.5), y: n ? 26 : 32, width: small ? 1.6 : 3, height: n ? 24 : 12, fill: n ? '#2f74c8' : '#6d7b88', rx: small ? .8 : 1.5 });
     add('rect', { x: x(c.codon) - 4, y: 22, width: 8, height: 32, fill: 'transparent', 'data-go': 'change/' + c.name, 'data-tip': `${c.name}: ${n ? many(n, 'person', 'people') : 'nobody described here'}` });
   }
   const here = x(change.codon), side = here < 60 ? 'start' : here > W - 60 ? 'end' : 'middle';
@@ -259,25 +264,32 @@ function against(title, unit, note, low, high, step, value, mine) {
   add('line', { x1: 0, y1: base + 4, x2: W, y2: base + 4, class: 'axis' });
   add('text', { x: 6, y: base + bars.length * 9 + 42 }, unit);
   const words = d => `${d.p.change}: ${d.v[0] === d.v[1] ? d.v[0] : d.v.join(' to ')}. ${paper(d.p.paper).name}, ${d.p.id}`;
-  for (const d of placed.sort((a, b) => own.has(a.p) - own.has(b.p))) add('circle', { cx: d.cx, cy: base - radius - d.level * gap, r: own.has(d.p) ? radius * 1.2 : radius, fill: own.has(d.p) ? '#1d5fb4' : '#cfd8e0', stroke: '#fff', 'stroke-width': 1, 'data-go': 'person/' + d.p.id, 'data-tip': words(d) });
+  for (const d of placed.sort((a, b) => own.has(a.p) - own.has(b.p))) add('circle', { cx: d.cx, cy: base - radius - d.level * gap, r: own.has(d.p) ? radius * 1.25 : radius * .8, fill: own.has(d.p) ? '#1d5fb4' : '#8896a4', stroke: '#fff', 'stroke-width': 1, 'data-go': 'person/' + d.p.id, 'data-tip': words(d) });
   bars.forEach((d, i) => add('line', { x1: X(d.v[0]), y1: base + 11 + i * 9, x2: Math.max(X(d.v[1]), X(d.v[0]) + 4), y2: base + 11 + i * 9, stroke: '#1d5fb4', 'stroke-width': 4, 'stroke-linecap': 'round', 'data-go': 'person/' + d.p.id, 'data-tip': words(d) }));
   svg.style.minWidth = '0';
   return make('figure', {}, make('figcaption', {}, title, make('span', {}, `Blue is this change (${dots + bars.length}). Grey is everyone else whose value is given as a number.${bars.length ? ' A bar is an age given only as a range.' : ''}${note}`)), svg);
 }
 
-const ONSET = { 'under 2': ['#092a5a', 'before age 2'], '2 to 9': ['#1c5ab0', 'at 2 to 9'], '10 to 19': ['#3f8ae0', 'at 10 to 19'], '20 or over': ['#84b9f3', 'at 20 or later'] };
+const ONSET = { 'under 2': ['#092a5a', 'before age 2'], '2 to 9': ['#1c5ab0', 'at 2 to 9'], '10 to 19': ['#3f8ae0', 'at 10 to 19'], '20 or over': ['#84b9f3;border-color:#3f7fd0', 'at 20 or later'] };
 /* The main chart for narrow screens: the same dots, one line for each change. */
 function dotList() {
-  const dot = g => make('i', { style: ONSET[g] ? `background:${ONSET[g][0]}` : 'border-color:#a3adb6' }), rank = Object.keys(ONSET);
+  const inWords = c => { const ps = COUNTED.filter(p => p.change === c.name), n = g => ps.filter(p => (p.analysis.onset_group || '') === g).length; return `${many(ps.length, 'person', 'people')}: ` + [...rank, ''].filter(n).map(g => `${n(g)} ${ONSET[g] ? 'began ' + ONSET[g][1] : 'with no age given'}`).join(', '); };
+  const dot = g => make('i', { style: ONSET[g] ? `background:${ONSET[g][0]}` : 'border-color:#8896a4' }), rank = Object.keys(ONSET);
   return make('figure', {}, make('figcaption', {}, 'Every published person here, by gene change and the age when it began', make('span', {}, 'In order along the protein. Each dot is one person.')),
     make('p', { cls: 'key' }, [...rank, ''].map(g => make('span', {}, dot(g), ONSET[g] ? 'Began ' + ONSET[g][1] : 'Age not given'))),
-    make('ul', { cls: 'dots' }, SEEN.map(c => make('li', {}, link(at('change', c.name), c.name), make('span', {}, COUNTED.filter(p => p.change === c.name).map(p => p.analysis.onset_group || '').sort((a, b) => (rank.indexOf(a) + 9) % 9 - (rank.indexOf(b) + 9) % 9 || 0).map(dot))))));
+    make('ul', { cls: 'dots' }, SEEN.map(c => make('li', {}, link(at('change', c.name), c.name), make('span', {}, make('span', { cls: 'unseen' }, inWords(c)), COUNTED.filter(p => p.change === c.name).map(p => p.analysis.onset_group || '').sort((a, b) => (rank.indexOf(a) + 9) % 9 - (rank.indexOf(b) + 9) % 9 || 0).map(dot))))));
 }
 
 // ------------------------------------------------------------------ tables
+/* The first cell of a row says who or what the row is about. Screen readers then say it beside every other cell. */
+function named(table) {
+  for (const row of table.tBodies[0].rows) { const td = row.cells[0]; if (!td || td.tagName === 'TH') continue; const th = make('th', { scope: 'row' }); for (const a of td.attributes) th.setAttribute(a.name, a.value); th.append(...td.childNodes); td.replaceWith(th); }
+  return table;
+}
+
 /* Adds sorting to a table, and a box to filter it and a button to download it when it is long. */
 function dress(table, { name = 'cmt2e-table', filter = true, find = '', count: counts = true, tools = [], rows = null, download = null, label = 'Download (CSV)' } = {}) {
-  const heads = [...table.tHead.rows[0].cells], body = table.tBodies[0]; table.style.setProperty('--columns', heads.length);
+  named(table); const heads = [...table.tHead.rows[0].cells], body = table.tBodies[0]; table.style.setProperty('--columns', heads.length);
   const key = td => { const own = td.dataset.sort, t = (own ?? td.textContent.trim()).replace(/(\d),(?=\d{3})/g, '$1'), n = t.match(/^[<>~]?\s*(-?\d+(\.\d+)?)/), share = t.match(/^about 1 in (\d+)/); return own === '' || t === '—' || t === '' ? null : share ? 1 / Number(share[1]) : t === 'not seen' ? 0 : n ? Number(n[1]) : t.toLowerCase(); };
   heads.forEach((th, i) => {
     const b = make('button', { type: 'button' }, ...th.childNodes); th.replaceChildren(b);
@@ -294,7 +306,7 @@ function dress(table, { name = 'cmt2e-table', filter = true, find = '', count: c
   const asText = () => [heads.map(h => h.textContent), ...[...body.rows].filter(r => !r.hidden).map(r => [...r.cells].map(c => c.dataset.text ?? c.textContent.trim()))];
   const bar = [...tools];
   if (filter && (total > 8 || find)) {
-    const input = make('input', { type: 'search', placeholder: 'Filter this table', 'aria-label': 'Filter this table', on: { input: e => { const words = e.target.value.toLowerCase().split(/\s+/).filter(Boolean); for (const r of body.rows) { const t = r.textContent.toLowerCase(); r.hidden = !words.every(w => t.includes(w)); } recount(); } } });
+    const input = make('input', { type: 'search', placeholder: 'Filter this table', 'aria-label': 'Filter this table', on: { input: e => { const words = e.target.value.toLowerCase().split(/\s+/).filter(Boolean); for (const r of body.rows) { const t = r.textContent.toLowerCase(); r.hidden = !words.every(w => t.includes(w)); } recount(); say(count.textContent); } } });
     bar.unshift(input);
     if (find) { input.value = find; input.dispatchEvent(new Event('input')); }
   }
@@ -309,7 +321,7 @@ function dress(table, { name = 'cmt2e-table', filter = true, find = '', count: c
 function grid(columns, rows, options = {}) {
   const table = make('table', {}, make('thead', {}, make('tr', {}, columns.map(([h, , o = {}]) => make('th', { cls: o.n ? 'n' : null, scope: 'col' }, h)))),
     make('tbody', {}, rows.map(r => make('tr', { 'data-go': options.go ? options.go(r) : null }, columns.map(([, f, o = {}]) => { const c = f(r); return make('td', { cls: [o.n ? 'n' : '', o.cls || ''].join(' ').trim() || null, 'data-sort': o.sort ? o.sort(r) ?? '' : null }, c === '' || c === null || c === undefined || (Array.isArray(c) && !c.length) ? '—' : c); })))));
-  return options.bare ? make('div', { cls: 'scroll fit' }, table) : dress(table, options);
+  return options.bare ? make('div', { cls: 'scroll fit' }, named(table)) : dress(table, options);
 }
 
 // ------------------------------------------------------------------ what is shown about a person
@@ -318,7 +330,7 @@ const range = p => p.analysis.onset_min_years === undefined ? null : [Number(p.a
 const child = p => [p.analysis.age_at_nerve_study_years, p.analysis.age_at_exam_years].some(a => num(a) !== null && num(a) < 5);
 /* Motor speed in the arm: the median nerve, or the ulnar nerve when only that one was tested. */
 const speed = p => num(p.analysis.median_motor_velocity_m_s) ?? (num(p.analysis.ulnar_motor_velocity_m_s) === null ? '' : `${p.analysis.ulnar_motor_velocity_m_s} (ulnar)`);
-const HAS = { electrophysiology: 'nerve tests', scores: 'scores', strength: 'strength', imaging: 'MRI', biopsies: 'biopsy', blood_tests: 'blood tests' };
+const HAS = { electrophysiology: 'nerve tests', scores: 'scores', walking: 'walking', strength: 'strength', imaging: 'MRI', biopsies: 'biopsy', blood_tests: 'blood tests' };
 const PERSON_COLUMNS = [
   ['Person', p => link(at('person', p.id), p.id), { cls: 'whole' }],
   ['Sex', p => p.analysis.sex],
@@ -327,8 +339,9 @@ const PERSON_COLUMNS = [
   ['Type of nerve disease', p => p.analysis.neuropathy_group],
   ['Arm motor speed, m/s', p => speed(p), { n: true }],
   ['CMTNS', p => p.analysis.cmtns && p.analysis.cmtns + (p.analysis.cmtns_version === 'CMTNSv2' ? '' : ' *'), { n: true }],
+  ['Walks', p => p.analysis.walking],
   ['Country', p => p.analysis.country && make('span', { cls: p.analysis.country_known_from === 'person' ? null : 'soft' }, p.analysis.country)],
-  ['Also holds', p => p.has.map(h => HAS[h]).join(', ')],
+  ['Also holds', p => p.has.filter(h => h !== 'walking').map(h => HAS[h]).join(', ')],
   ['Paper', p => [cite(p.paper), p.printed.individual_label && make('span', { cls: 'soft' }, ` “${p.printed.individual_label}”`)], { sort: p => paper(p.paper).name }],
 ];
 const COLUMNS_NOTE = () => make('p', { cls: 'soft small' }, 'Ages are in years unless the paper’s words say otherwise. A country in grey is where the paper’s patients come from; the paper does not give it for this person. The words in quotes are what the paper calls the person. CMTNS is the CMT neuropathy score, from 0 to 36, where higher is worse. A star marks its first version, or a paper that does not name the version. A dash means that the paper does not say.');
@@ -350,7 +363,7 @@ function home() {
     ['changes', 'Every change on record', `${every.length} changes, ${every.filter(d => d.why === 'ClinVar only').length} of them only in ClinVar: people, families, ClinVar’s class, how rare each is, and older names`],
     ['people', 'People', `Filter the ${COUNTED.length} people by change, sign, age, country or what was measured, and download them`],
     ['phenotypes', 'What each change looks like', 'Age when it began, nerve tests, severity and other signs, change by change'],
-    ['measures', 'What has been measured', 'Scores, strength, MRI, blood and biopsies, and what they showed'],
+    ['measures', 'What has been measured', 'How people walk, scores, strength, MRI, blood and biopsies, and what they showed'],
     ['groups', 'Where people were tested', 'How often an NEFL change turns up in people tested for CMT, country by country'],
     ['models', 'Laboratory studies', `${many(uniq(D.models.map(m => m.pmid)).length, 'paper')} with mice, patient cells or the altered protein`],
     ['curators', 'Changes ClinVar leaves open', 'The published evidence for each, gathered for people who classify variants'],
@@ -366,7 +379,7 @@ function home() {
     make('h2', {}, 'Take it with you'), downloads()];
 }
 
-const downloads = cited => make('div', { cls: 'actions' }, make('a', { cls: 'button', href: `${D.repo}/raw/main/cmt2e-evidence.xlsx` }, 'Everything in one Excel file'), make('a', { cls: 'button', href: `${D.repo}/archive/refs/heads/main.zip` }, 'Everything as CSV files (zip)'), cited || make('a', { cls: 'button', href: '#/about' }, 'How to cite it'));
+const downloads = cited => make('div', { cls: 'actions' }, make('a', { cls: 'button', href: `${D.repo}/raw/main/cmt2e-evidence.xlsx` }, 'Everything in one Excel file'), make('a', { cls: 'button', href: `${D.repo}/archive/refs/heads/main.zip` }, 'Everything as CSV files (zip)'), make('a', { cls: 'button', href: 'reading-list.ris', download: 'cmt2e-reading-list.ris' }, 'The papers, for Zotero or EndNote'), make('a', { cls: 'button', href: 'phenopackets.zip' }, 'Phenopackets (zip)'), cited || make('a', { cls: 'button', href: '#/about' }, 'How to cite it'));
 
 const namesOf = (c, d) => [
   ['DNA, NM_006158.5', d.dna || `not certain; the paper prints ${d.printed}`], ['Protein, NP_006149.2', c.protein !== 'NR' && c.protein], ['Also printed as', d.also], ['Genome, GRCh38', d.g38], ['Genome, GRCh37', d.g37], ['SPDI', d.spdi],
@@ -405,9 +418,11 @@ function changePage(name, asked) {
     ...c.dna.filter(d => d.note).map(d => make('p', { cls: 'note' }, `${d.dna || d.printed}: ${d.note}`)),
   ];
   const file = kind => `NEFL-${c.name.replace(/\*/g, 'ter').replace(/\W+/g, '_')}-${kind}`;
+  const plainPage = make('a', { cls: 'button', href: `change/${c.name.replace(/\*/g, 'ter').replace(/\W+/g, '_')}.html` }, 'Plain page to print or send');
   if (counted.length) out.push(make('div', { cls: 'actions' }, make('button', { type: 'button', on: { click: () => save(file('people') + '.csv', peopleCsv(mine)) } }, 'Download these people (CSV)'),
     mine.some(p => D.nerves[p.id]) && make('button', { type: 'button', on: { click: () => save(file('nerve-tests') + '.csv', nerveCsv(mine)) } }, 'Download their nerve tests (CSV)'),
-    copyButton('Copy PubMed numbers', () => pmids([...papers, ...other.map(r => r.source_id)]).join(', '))));
+    copyButton('Copy PubMed numbers', () => pmids([...papers, ...other.map(r => r.source_id)]).join(', ')), plainPage));
+  else out.push(make('div', { cls: 'actions' }, plainPage));
   out.push(make('details', { cls: 'names' }, make('summary', {}, 'Names and genome positions'), c.dna.map(d => make('dl', { cls: 'said' }, namesOf(c, d).flatMap(([k, v]) => [make('dt', {}, k), make('dd', {}, v)])))));
   if (spot.length) out.push(make('h2', {}, `Other changes at position ${c.codon}`), make('ul', { cls: 'chips' }, spot.map(x => make('li', {}, link(at('change', x.name), `${x.name}${sum(x.dna, d => d.people) ? ', ' + many(sum(x.dna, d => d.people), 'person', 'people') : ''}`)))));
   if (counted.length) {
@@ -416,7 +431,8 @@ function changePage(name, asked) {
     if (c.nerves.length) out.push(make('h2', {}, 'Nerve tests and severity'), make('p', { cls: 'soft' }, `${c.nerves[0] ? `${many(c.nerves[0], 'person', 'people')} with this change ${c.nerves[0] === 1 ? 'has' : 'have'} a nerve test here. ` : ''}Numbers are medians, with the lowest and the highest in brackets.`),
       grid([['Result', r => r[0]], [c.name, r => r[1] === '—' ? '' : r[1]], ['Everyone here', r => r[2]]], D.results.map((name, k) => [name, c.nerves[k + 1], D.everyone[k + 1]]), { bare: true }),
       make('p', { cls: 'soft small' }, 'Speeds of children under 5 are left out. CMTNS runs from 0 to 36, where higher is worse. Papers that do not name its version are counted with the first.'));
-    out.push(make('h2', {}, 'The people'), grid(PERSON_COLUMNS, [...mine].sort((a, b) => b.counted - a.counted || paper(a.paper).name.localeCompare(paper(b.paper).name)), { go: p => 'person/' + p.id, label: '', filter: false, count: false }), COLUMNS_NOTE());
+    const names = listOf(p => p.change === c.name ? [p.analysis.disease].filter(Boolean) : []);
+    out.push(make('h2', {}, 'The people'), names.length > 0 && make('p', {}, 'What the papers call the disease, by the closest standard name: ', names.flatMap(([name, n], j) => [j ? '; ' : '', link(`#/people?${new URLSearchParams({ change: c.name, disease: name })}`, name), ` (${n})`]), '.'), grid(PERSON_COLUMNS, [...mine].sort((a, b) => b.counted - a.counted || paper(a.paper).name.localeCompare(paper(b.paper).name)), { go: p => 'person/' + p.id, label: '', filter: false, count: false }), COLUMNS_NOTE());
     if (mine.some(p => !p.counted)) out.push(make('p', { cls: 'soft small' }, `Not counted, because the same person is in another paper: ${mine.filter(p => !p.counted).map(p => p.id).join(', ')}.`));
     const signs = signTables(counted); if (signs) out.push(make('h2', {}, 'Signs that the papers report'), signs);
     if (told.length) out.push(make('h2', {}, 'What the papers say about inheritance'), grid([['Family', ([, f]) => [cite(f.source_id), f.family_label ? `, ${f.family_label}` : '']], ['People here', ([, f]) => f.people, { n: true }], ['Carriers without signs', ([, f]) => f.unaffected_carriers, { n: true }], ['New in the family (de novo)', ([, f]) => f.de_novo], ['Goes with the disease (segregation)', ([, f]) => f.segregation], ['What the paper says', ([, f]) => [f.de_novo_quote, f.segregation_quote].filter(Boolean).map(inQuotes), { cls: 'quote long' }]], told, { name: file('families'), filter: false, count: false }),
@@ -462,18 +478,19 @@ function personPage(id) {
     make('div', { cls: 'actions' }, source.url && make('a', { cls: 'button', href: source.url }, 'Open the paper'), make('a', { cls: 'button', href: issue, title: 'Opens a form on GitHub, where a free account is needed' }, 'Report a mistake'), copyButton('Copy link', () => `${location.origin}${location.pathname}${at('person', p.id)}`)),
     make('h2', {}, 'The person and the disease'),
     rows([['Sex', a.sex], ['Country', a.country && `${a.country}${a.country_known_from === 'person' ? '' : ' (where the paper’s patients come from)'}`], ['Ancestry', r.ancestry], ['Age when it began', began(p) && (num(began(p)) !== null ? `${began(p)} years` : began(p))], ['First sign', r.first_symptom], ['Age when examined', r.age_at_exam_years && `${r.age_at_exam_years} years`], ['Age when last seen', r.age_at_last_followup_years && `${r.age_at_last_followup_years} years`], ['Age at death', r.deceased_age],
-      ['Diagnosis in the paper', r.phenotype_reported], ['Type of nerve disease', r.neuropathy_type_reported], ['Walking', r.ambulation], ['Hearing', r.hearing_loss], ['Brain and spinal cord', r.cns_involvement], ['MRI of the brain', a.brain_mri], ['What was found', parts(r.features)], ['Note', r.notes]]),
+      ['Diagnosis in the paper', r.phenotype_reported], ['Type of nerve disease', r.neuropathy_type_reported], ['Walking', !D.walking[id] && r.ambulation], ['Hearing', r.hearing_loss], ['Brain and spinal cord', r.cns_involvement], ['MRI of the brain', a.brain_mri], ['What was found', parts(r.features)], ['Note', r.notes]]),
     make('h2', {}, 'The gene and the family'),
     rows([['NEFL change', c ? [link(at('change', p.change), p.change), dna && dna !== p.change ? `, ${dna}` : ''] : 'not named'], ['Copies changed', r.zygosity], ['Second NEFL change', second && link(at('change', second.name), second.name)], ['Other genes', r.other_genetic_findings], ['Inheritance in the paper', r.inheritance_reported], ['What the paper calls the change', r.variant_classification_reported && `${r.variant_classification_reported}${known ? ` (meaning ${r.classification_normalised})` : ''}`], ['Parents related', r.consanguinity], ['Place in the family', [r.proband === 'yes' ? 'first person seen in the family' : '', r.relationship].filter(Boolean).join(', ')],
       ['New in the family (de novo)', kin.de_novo && [kin.de_novo, kin.de_novo_quote && inQuotes(kin.de_novo_quote)]], ['Goes with the disease (segregation)', kin.segregation && [kin.segregation, kin.segregation_quote && inQuotes(kin.segregation_quote)]], ['One shared ancestor with other families', kin.shared_ancestor && [kin.shared_ancestor, kin.shared_ancestor_quote && inQuotes(kin.shared_ancestor_quote)]], ['About the family', kin.notes], ['Relatives here', family.flatMap((f, j) => [j ? ', ' : '', link(at('person', f.id), f.printed.individual_label || f.id)])]]),
   ];
   const scores = D.scores[id]; if (scores) out.push(make('h2', {}, 'Scores'), rows(scores.map(([scale, value, visit]) => [scale, value + (visit ? ` (${visit})` : '')])));
+  const walks = D.walking[id]; if (walks) out.push(make('h2', {}, 'Walking'), rows(walks.map(([what, words, , note]) => [what, [cap(words), note && make('div', { cls: 'soft small' }, note)]])), ...uniq(walks.map(w => w[2]).filter(Boolean)).map(inQuotes));
   if (D.nerves[id]) out.push(make('h2', {}, 'Nerve tests'), ...nerveTables(D.nerves[id]));
   if (D.strength[id]) out.push(make('h2', {}, 'Muscle strength'), make('p', { cls: 'soft' }, D.strength[id].some(s => s[4].startsWith('steps')) ? 'The paper gives steps that it defines by grades from 0 to 5.' : 'From 0 (no movement) to 5 (normal).'), pivot(D.strength[id].map(([limb, part, side, grade, , note]) => [`${limb}, ${part}`, side || 'side not given', grade + (note ? ' *' : '')]), 'Muscles'), ...uniq(D.strength[id].map(s => s[5]).filter(Boolean)).map(n => make('p', { cls: 'soft small' }, '* ' + n)));
   if (D.imaging[id]) for (const [scan, list] of group(D.imaging[id], x => x[0])) out.push(make('h2', {}, `MRI${list[0][1] ? ` at age ${list[0][1]}` : ''}`), ...[...group(list, x => `${cap(x[2])}: ${x[6]}${x[8] && x[8] !== 'grade' ? ', ' + x[8] : ''}`)].flatMap(([title, some]) => [make('h3', {}, title), pivot(some.map(x => [x[4], `${x[3]}, ${x[5]}`, x[7]]), 'Structure')]));
   if (D.biopsies[id]) out.push(make('h2', {}, 'Biopsies'), rows(D.biopsies[id].map(([site, tissue, age, found, quote]) => [cap([site, tissue].filter(Boolean).join(' ')) + (age ? `, age ${age}` : ''), [found, inQuotes(quote)]])));
   if (D.blood[id]) out.push(make('h2', {}, 'Blood tests'), rows(D.blood[id].map(([test, value, unit, normal, raised]) => [cap(test), [[value, unit].filter(Boolean).join(' '), normal ? ` (normal ${normal})` : '', raised === 'yes' ? ', raised' : raised === 'no' ? ', not raised' : '']])));
-  if (D.signs[id]) out.push(make('h2', {}, 'Signs in standard terms'), rows([['Has', signChips(id, 'present')], ['Said not to have', signChips(id, 'absent')]]));
+  if (D.signs[id]) out.push(make('h2', {}, 'Signs in standard terms'), rows([['Has', signChips(id, 'present')], ['Said not to have', signChips(id, 'absent')]]), p.counted && make('p', { cls: 'soft small' }, 'For genetics software, the signs, the disease and the gene change are also in ', link(`${D.repo}/blob/main/phenopackets/${id}.json`, 'a Phenopacket file'), '.'));
   if (compared.length) out.push(make('h2', {}, 'Is this person also someone else here?'), ...compared.map(d => make('div', {}, make('h3', {}, `${d.papers}: ${d.verdict}`), make('p', {}, d.evidence), d.settle && make('p', {}, `What would settle it: ${d.settle.charAt(0).toLowerCase() + d.settle.slice(1)}.`), make('p', { cls: 'soft small' }, 'Compared with ', also(d.others), '.'))));
   out.push(make('h2', {}, 'Where it says so'), r.quote && make('blockquote', {}, tidy(r.quote)), make('p', {}, source.url ? link(source.url, `${source.name}: ${source.title}`) : source.name, source.journal ? ` ${source.journal}.` : ''),
     make('p', { cls: 'soft small' }, 'The quote places this person in the paper. Two separate AI readings were compared, and differences were settled against the text. No person has checked this record.'));
@@ -501,10 +518,10 @@ function nerveTables(list) {
 
 const codon = p => (D.changes[p.change] || { codon: 999 }).codon;
 function peoplePage(_, asked) {
-  const state = Object.fromEntries(['q', 'change', 'sign', 'type', 'onset', 'country', 'has', 'sex', 'paper', 'denovo', 'repeats'].map(k => [k, asked.get(k) || '']));
+  const state = Object.fromEntries(['q', 'change', 'sign', 'disease', 'type', 'onset', 'walks', 'country', 'has', 'sex', 'paper', 'denovo', 'repeats'].map(k => [k, asked.get(k) || '']));
   const words = new Map(), TESTS = {
     q: (p, v) => v.toLowerCase().split(/\s+/).every(w => (words.get(p) || words.set(p, JSON.stringify([p.id, p.change, p.printed, paper(p.paper).name, p.analysis, (D.changes[p.change] || {}).find, (p.analysis.country || '').split('; ').map(x => OTHER_NAMES[x])]).toLowerCase()).get(p)).includes(w)),
-    change: (p, v) => p.change === v, sign: hasSign, type: (p, v) => p.analysis.neuropathy_group === v, onset: (p, v) => (p.analysis.onset_group || 'not given') === v,
+    change: (p, v) => p.change === v, sign: hasSign, type: (p, v) => p.analysis.neuropathy_group === v, disease: (p, v) => p.analysis.disease === v, onset: (p, v) => (p.analysis.onset_group || 'not given') === v, walks: (p, v) => p.analysis.walking === v,
     country: (p, v) => (p.analysis.country || '').split('; ').includes(v), has: (p, v) => p.has.includes(v), sex: (p, v) => p.analysis.sex === v, paper: (p, v) => p.paper === v, denovo: (p, v) => (D.families[p.analysis.family_key] || {}).de_novo === v,
   };
   const table = make('div'), count = make('strong');
@@ -523,7 +540,7 @@ function peoplePage(_, asked) {
   const counted = (list, name = x => x) => list.map(([v, n]) => [v, `${name(v)} (${n})`]);
   const text = make('input', { type: 'search', value: state.q, placeholder: 'Any word in the record', on: { input: e => { state.q = e.target.value.trim(); refresh(); } } });
   const one = f => listOf(p => [f(p)].filter(Boolean));
-  const bar = make('div', { cls: 'tools filters' }, make('label', {}, 'Word', text), pick('change', 'Change', counted(listOf(p => D.changes[p.change] ? [p.change] : []))), pick('sign', 'Sign', [['Main signs, however the paper words them', counted(D.mainSigns.map(([k]) => [k, COUNTED.filter(p => hasSign(p, k)).length]).sort((a, b) => b[1] - a[1]), k => GROUPED[k])], ['Every sign, in standard terms (HPO)', counted(SIGNS)]]), pick('onset', 'Began', [...Object.keys(ONSET), 'not given'].map(k => [k, `${ONSET[k] ? ONSET[k][1].replace('before age', 'before').replace(/^at /, '') : k} (${COUNTED.filter(p => (p.analysis.onset_group || 'not given') === k).length})`])), pick('type', 'Type of nerve disease', counted(one(p => p.analysis.neuropathy_group))), pick('has', 'Has results for', counted(listOf(p => p.has), h => HAS[h])), pick('country', 'Country', counted(COUNTRIES)), pick('sex', 'Sex', counted(one(p => p.analysis.sex))), pick('denovo', 'New in the family', counted(one(p => (D.families[p.analysis.family_key] || {}).de_novo))),
+  const bar = make('div', { cls: 'tools filters' }, make('label', {}, 'Word', text), pick('change', 'Change', counted(listOf(p => D.changes[p.change] ? [p.change] : []))), pick('sign', 'Sign', [['Main signs, however the paper words them', counted(D.mainSigns.map(([k]) => [k, COUNTED.filter(p => hasSign(p, k)).length]).sort((a, b) => b[1] - a[1]), k => GROUPED[k])], ['Every sign, in standard terms (HPO)', counted(SIGNS)]]), pick('onset', 'Began', [...Object.keys(ONSET), 'not given'].map(k => [k, `${ONSET[k] ? ONSET[k][1].replace('before age', 'before').replace(/^at /, '') : k} (${COUNTED.filter(p => (p.analysis.onset_group || 'not given') === k).length})`])), pick('disease', 'Name of the disease', counted(DISEASES)), pick('type', 'Type of nerve disease', counted(one(p => p.analysis.neuropathy_group))), pick('walks', 'Walks', counted(one(p => p.analysis.walking))), pick('has', 'Has results for', counted(listOf(p => p.has), h => HAS[h])), pick('country', 'Country', counted(COUNTRIES)), pick('sex', 'Sex', counted(one(p => p.analysis.sex))), pick('denovo', 'New in the family', counted(one(p => (D.families[p.analysis.family_key] || {}).de_novo))),
     pick('repeats', 'People counted twice', [['yes', 'shown']], 'left out'), make('button', { type: 'button', on: { click: () => { location.hash = '#/people'; if (location.hash === '#/people') render(); } } }, 'Clear'));
   setTimeout(refresh);
   return [make('h1', {}, 'People'), make('p', { cls: 'lead' }, 'Everyone described one by one, with one row each. Choose a row to see all that the paper says about that person.'),
@@ -540,7 +557,7 @@ function searchPage(_, asked) {
 const CITE = () => `Beron J. CMT2E evidence: published people with NEFL changes (version ${D.version}) [data set]. 2026. ${D.repo}`;
 function aboutPage() {
   return [make('h1', {}, 'About this page'),
-    make('p', { cls: 'lead' }, 'What has been published about people with NEFL changes is spread over more than a hundred papers. This page puts it in one place, one row for each person, with the paper behind every value.'),
+    make('p', { cls: 'lead' }, `What has been published about people with NEFL changes is spread over more than a hundred papers, and it is hard to find by name. A PubMed search for “CMT2E” finds only ${D.pubmed.CMT2E} of the ${D.pubmed.papers} papers behind the people with signs here, and one for “NEFL” finds ${D.pubmed.NEFL}. This page puts it in one place, one row for each person, with the paper behind every value.`),
     make('h2', {}, 'How it was made'), make('p', {}, 'AI models read every paper with people in it twice, separately, and settled the differences against the paper. Then everyone here had one more check: a third reading by a stronger model, or a comparison with a separate copy of the printed tables. Scripts check that every quote stands word for word in its paper.'),
     make('p', {}, 'More on ', link(`${D.repo}/blob/main/METHODS.md`, 'how it was made'), ' and ', link(`${D.repo}/blob/main/accuracy/README.md`, 'what the checks found'), '.'),
     make('h2', {}, 'What to be careful about'), make('ul', {}, make('li', {}, make('strong', {}, 'No person has checked the values yet.'), ' Open the paper before you rely on one.'), make('li', {}, `It is only part of what has been published. A 2017 review counted ${D.review.people} people up to July 2016. Only ${D.review.here} of the people here come from papers of those years or from that review, because most of the older papers are not open for reuse. `, link('#/papers', 'They are listed'), '.'), make('li', {}, 'Papers pick unusual patients, and relatives are related cases. The numbers here are not rates.'), make('li', {}, 'A dash means that the paper does not say. It never means no.'), make('li', {}, 'This is not medical advice, and it does not say whether a change causes disease.'), make('li', {}, 'More in ', link(`${D.repo}/blob/main/LIMITATIONS.md`, 'LIMITATIONS.md'), '.')),
@@ -562,6 +579,7 @@ function summary(route, asked) {
 
 /* On a narrow screen a table can run off the side without showing it. */
 function sideways(part) {
+  for (const box of part.querySelectorAll('.scroll')) if (box.scrollWidth > box.clientWidth + 1 && !box.querySelector('a, button')) { box.tabIndex = 0; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Table, scrolls sideways'); }
   for (const box of part.querySelectorAll('.scroll')) if (narrow() && box.scrollWidth > box.clientWidth + 8 && !box.previousElementSibling?.matches('.hint')) box.before(make('p', { cls: 'hint' }, 'Swipe sideways to see the rest'));
 }
 
@@ -587,13 +605,13 @@ function render() {
   for (const a of document.querySelectorAll('#nav a')) a.getAttribute('href') === '#/' + ({ change: 'changes', person: 'people' }[name] || name) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   document.querySelector('#nav a[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'instant' });
   tip.hidden = true;
-  const spot = back ? places.get(current) || 0 : 0; back = false;
-  setTimeout(() => scrollTo({ top: spot, behavior: 'instant' }));
+  const part = !back && document.getElementById(new URLSearchParams(query).get('at') || ' '), spot = back ? places.get(current) || 0 : 0; back = false;
+  setTimeout(() => part ? part.scrollIntoView({ behavior: 'instant' }) : scrollTo({ top: spot, behavior: 'instant' }));
 }
 
 document.getElementById('nav').append(...NAV.map(([to, words]) => make('li', {}, link('#/' + to, words))));
 finder(document.getElementById('top-find'), false);
-document.getElementById('foot').append(make('p', {}, `Version ${D.version}. Free to use under CC BY 4.0, with credit. `, link(D.repo, 'Files and method on GitHub'), '. Not medical advice.'));
+document.getElementById('foot').append(make('p', {}, `Version ${D.version}. Free to use under CC BY 4.0, with credit. `, link(D.repo, 'Files and method on GitHub'), '. ', link('change/', 'A plain page for each change'), ', to print or send. Not medical advice.'));
 document.getElementById('skip').addEventListener('click', () => { main.scrollIntoView(); main.querySelector('h1').focus({ preventScroll: true }); });
 
 addEventListener('popstate', () => { back = true; });
@@ -603,7 +621,7 @@ document.addEventListener('click', e => {
   const mark = e.target.closest('[data-go]'); if (!mark || link_ || getSelection().toString()) return;
   location.hash = target(mark.dataset.go);
 });
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches?.('text[data-go]')) location.hash = target(e.target.dataset.go); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') tip.hidden = true; if (e.key === 'Enter' && e.target.matches?.('text[data-go]')) location.hash = target(e.target.dataset.go); });
 document.addEventListener('pointerover', e => {
   const mark = e.target.closest?.('[data-tip]'); if (!mark) { tip.hidden = true; return; }
   tip.textContent = mark.dataset.tip; tip.hidden = false;

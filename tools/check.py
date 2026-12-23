@@ -1,10 +1,10 @@
 """Release checks. Run from anywhere: python3 tools/check.py
 Every check prints PASS or FAIL with what is at fault. A release needs every one to pass.
 
-The papers' own texts are not redistributed. Put your copies in papers/<source_id>.txt to re-run the quote checks. Without
-them those quotes are reported as SKIPPED, never as a pass."""
-import collections, csv, glob, importlib, json, os, re, sys
-from common import ABSENT, ROOT, counted, data, number, read
+The papers' own texts are not in this repository. fetch_papers.py downloads those that PubMed Central has, and says where the other four are.
+A quote whose paper is not in papers/ is reported as SKIPPED, never as a pass."""
+import collections, csv, glob, html, importlib, json, os, re, sys, unicodedata, zipfile
+from common import ABSENT, EXONS, PAIR, ROOT, counted, data, number, read
 
 PAPERS = os.path.join(ROOT, 'papers')
 fails, skipped = [], 0
@@ -19,16 +19,16 @@ def check(name, bad):
     if len(bad) > 12: print(f'         ... and {len(bad) - 12} more')
 
 
-# ---- 1. quotes. Spaces and the several Unicode hyphens publishers use are made the same on both sides before
-# comparing; nothing else about a quote is touched.
+# ---- 1. quotes. Three things depend on how a file is turned into text: spaces, the kind of hyphen, and the ; and | that stand between
+# the cells of a table. They are left out, or made the same, on both sides. Nothing else about a quote is touched.
 DASH = str.maketrans({c: '-' for c in '\u2010\u2011\u2012\u2013\u2014\u2212'})
-same = lambda s: re.sub(r'\s+', ' ', s.translate(DASH)).strip()
+same = lambda s: re.sub(r'(?<!\S)[;|](?!\S)|\s', '', s.translate(DASH))
 texts = {}
 
 
 def text(source_id):
     if source_id not in texts:
-        found = [p for d in ('full', 'mac', 'restricted', 'therapy', 'abstracts', '.') if os.path.exists(p := f'{PAPERS}/{d}/{source_id}.txt')][:1]
+        found = [p for d in ('full', 'abstracts', '.') if os.path.exists(p := f'{PAPERS}/{d}/{source_id}.txt')][:1]
         found += sorted(glob.glob(f'{PAPERS}/supplementary/{source_id}__*.txt'))   # supplementary files, converted to text
         texts[source_id] = ' '.join(same(open(p, encoding='utf-8', errors='replace').read()) for p in found)
     return texts[source_id]
@@ -49,7 +49,7 @@ def quotes(name, triples):
 people, nerves, scores, families = data('individuals'), data('electrophysiology'), data('scores'), data('families')
 variants, sources, models, cohorts = data('variants'), data('sources'), data('models_and_therapies'), data('cohorts')
 images, biopsies, groups, counts = data('imaging'), data('biopsies'), data('group_results'), data('published_counts')
-blood, strength = data('blood_tests'), data('strength')
+blood, strength, walking = data('blood_tests'), data('strength'), data('walking')
 of = lambda record_id: record_id.rsplit('-', 1)[0]
 quotes('individuals.csv', ((r['source_id'], r['record_id'], r['quote']) for r in people))
 quotes('electrophysiology.csv', ((of(r['record_id']), r['record_id'], r['quote']) for r in nerves))
@@ -61,19 +61,20 @@ quotes('group_results.csv', ((r['source_id'], r['result_id'], r['quote']) for r 
 quotes('biopsies.csv', ((r['source_id'], r['record_id'], r['quote']) for r in biopsies))
 quotes('blood_tests.csv', ((r['source_id'], r['record_id'], r['quote']) for r in blood))
 quotes('strength.csv', ((r['source_id'], r['record_id'], r['quote']) for r in strength))
+quotes('walking.csv', ((r['source_id'], r['record_id'], r['quote']) for r in walking))
 quotes('published_counts.csv', ((r['source_id'], r['variant_id'], r['quote']) for r in counts))
 quotes('models_and_therapies.csv', ((re.search(r'PMC\d+', r['evidence_source'])[0] if 'PMC' in r['evidence_source'] else r['pmid'], r['study_row_id'], r['quote']) for r in models))
 
 # ---- 2. rows point at rows that exist
 ids, vids, sids = {r['record_id'] for r in people}, {v['variant_id'] for v in variants}, {s['source_id'] for s in sources}
 closed = {r['id'] for r in read('screening', 'not-included.csv')} | {r['pmid'] for r in read('screening', 'not-included.csv')}
-for name, rows in (('electrophysiology', nerves), ('scores', scores), ('imaging', images), ('biopsies', biopsies), ('blood_tests', blood), ('strength', strength), ('phenotypes', data('phenotypes'))):
+for name, rows in (('electrophysiology', nerves), ('scores', scores), ('imaging', images), ('biopsies', biopsies), ('blood_tests', blood), ('strength', strength), ('walking', walking), ('phenotypes', data('phenotypes'))):
     check(f'{name}.csv: every record_id is a person in individuals.csv', sorted({r['record_id'] for r in rows} - ids))
 check('every variant named in a table is in variants.csv',
       sorted({(n, r[c]) for n, rows, c in (('individuals', people, 'variant_id'), ('individuals', people, 'second_variant_id'), ('families', families, 'variant_id'), ('models_and_therapies', models, 'variant_id'),
               ('published_counts', counts, 'variant_id'), ('variant_mentions', read('screening', 'variant_mentions.csv'), 'variant_id')) for r in rows if r[c] not in vids | {'NR'}}))
 check('every paper named in a table is in sources.csv, or in screening/not-included.csv for an abstract',
-      sorted({(n, r['source_id']) for n, rows in (('individuals', people), ('families', families), ('cohorts', cohorts), ('group_results', groups), ('published_counts', counts), ('imaging', images), ('biopsies', biopsies), ('blood_tests', blood), ('strength', strength))
+      sorted({(n, r['source_id']) for n, rows in (('individuals', people), ('families', families), ('cohorts', cohorts), ('group_results', groups), ('published_counts', counts), ('imaging', images), ('biopsies', biopsies), ('blood_tests', blood), ('strength', strength), ('walking', walking))
               for r in rows if r['source_id'] not in (sids | closed if r.get('read_from') == 'abstract only' else sids)}))
 for name, rows, key in (('individuals', people, 'record_id'), ('families', families, 'family_key'), ('variants', variants, 'variant_id'), ('sources', sources, 'source_id'), ('cohorts', cohorts, 'cohort_id'),
                         ('models_and_therapies', models, 'study_row_id'), ('group_results', groups, 'result_id')):
@@ -82,6 +83,7 @@ for name, rows, key in (('individuals', people, 'record_id'), ('families', famil
 # ---- 3. numbers and words are kept apart
 bad = [(r['record_id'], f, r[f]) for r in people for f in ('age_at_onset_years', 'age_at_exam_years', 'age_at_last_followup_years', 'deceased_age') if r[f] != 'NR' and number(r[f]) is None]
 bad += [(r['record_id'], 'age_at_study_years', r['age_at_study_years']) for r in nerves if r['age_at_study_years'] != 'NR' and number(r['age_at_study_years']) is None]
+bad += [(r['record_id'], r['fact'], r['age_years']) for r in walking if r['age_years'] != 'NR' and number(r['age_years']) is None]
 check('ages are numbers or NR', bad)
 check('scores are numbers', [(r['record_id'], r['scale'], r['value']) for r in scores if number(r['value']) is None])
 check('an onset given in words is not also recorded as a number', [(r['record_id'], r['onset_text']) for r in people if r['onset_text'] != 'NR' and r['age_at_onset_years'] != 'NR' and number(r['onset_text']) is None])
@@ -100,6 +102,12 @@ FAM = {'de_novo': {'yes', 'assumed', 'from a mosaic parent', 'NR'}, 'segregation
        'shared_ancestor': {'likely', 'no', 'NR'}}
 check('families.csv uses the fixed words', [(r['family_key'], f, r[f]) for r in families for f, allowed in FAM.items() if r[f] not in allowed])
 check('cohorts.csv uses the fixed words', [(r['cohort_id'], r['kind_of_count']) for r in cohorts if r['kind_of_count'] not in {'screened', 'partly screened', 'solved only', 'chosen for NEFL', 'not given'}])
+WALK = {'how they walk': {'without an aid', 'with braces', 'with an aid', 'aid not stated', 'wheelchair or bed'}, 'first steps': {'at the age given', 'late, no age given', 'never walked'}, 'braces': {'yes'}, 'foot or ankle surgery': {'yes', 'no'},
+        'an aid since': {'support on one side', 'support on both sides', 'electric scooter'}, 'a wheelchair since': {'wheelchair', 'can no longer walk'}}
+check('walking.csv uses the fixed words, with one row at most for each person and fact', [(r['record_id'], r['fact'], r['value']) for r in walking if r['value'] not in WALK.get(r['fact'], ())] + [k for k, n in collections.Counter((r['record_id'], r['fact']) for r in walking).items() if n > 1])
+disability = {r['record_id']: int(r['value']) for r in scores if r['scale'] == 'FDS'}   # 0 to 3 is without an aid, 4 to 6 with one, 7 a wheelchair, 8 in bed
+follows = lambda r: (n := disability.get(r['record_id'])) is not None and r['as_printed'].startswith(f'FDS {n}: ') and r['value'] == ('without an aid' if n < 4 else 'with an aid' if n < 7 else 'wheelchair or bed')
+check('how a person walks follows from the FDS score, or stands in the quote', [(r['record_id'], r['fact'], r['as_printed']) for r in walking if not (follows(r) if r['known_from'] == 'FDS' else same(r['as_printed']) in same(r['quote']))])
 mapped = {r['reported_verbatim']: r['normalised'] for r in read('tools', 'maps', 'classification_map.csv')}
 check("a paper's class is grouped as maps/classification_map.csv says", [(r['record_id'], r['variant_classification_reported'], r['classification_normalised']) for r in people if mapped.get(r['variant_classification_reported']) != r['classification_normalised']])
 
@@ -152,9 +160,7 @@ for v in variants:
     n = int(m[1]); start = (n - 1) // 3 * 3; codon = cds[start:start + 3]; new = codon[:(n - 1) % 3] + m[3] + codon[(n - 1) % 3 + 1:]
     if cds[n - 1] != m[2] or f"{CODE[codon]}{start // 3 + 1}{CODE[new]}" != v['protein_change' if 'protein_change' in v else 'protein_short']: bad.append((v['variant_id'], v['protein_short']))
 check('every single-letter DNA change gives the protein change beside it, on NM_006158.5', bad)
-# The exons of NM_006158.5 on chromosome 8, build GRCh38: the last coding base of each, and what to take a coding position from to get
-# the place on the chromosome. The gene runs backwards. Build GRCh37 is 142,486 lower, and one more from c.1462 on.
-EXONS, PAIR = ((1044, 24956516), (1170, 24955350), (1489, 24954965), (1632, 24954442)), dict(zip('ACGT', 'TGCA'))
+# Build GRCh37 is 142,486 lower than GRCh38, and one more from c.1462 on.
 bad = []
 for v in variants:
     m = re.fullmatch(r'c\.(\d+)([ACGT])>([ACGT])', v['cdna_normalised'])
@@ -179,10 +185,33 @@ for folder, module in (('summaries', 'make_summaries'), ('summaries/figures', 'm
     check(f'{folder}/ is what {module}.py builds from data/', [n for n, body in built.items() if kept(n) != body] + sorted(stray))
 
 kept = lambda name: open(os.path.join(ROOT, name), encoding='utf-8').read()
-import make_datapackage, make_page
+import make_change_pages, make_datapackage, make_page, make_phenopackets, make_reading_list
 tables = make_datapackage.describe()
 check('datapackage.json and SCHEMA.md are what make_datapackage.py builds', [n for n, now in (('datapackage.json', json.dumps(make_datapackage.package(tables), indent=1, ensure_ascii=False) + '\n'), ('SCHEMA.md', '\n'.join(make_datapackage.schema(tables)) + '\n')) if kept(n) != now])
 check('docs/index.html is what make_page.py builds', [] if kept('docs/index.html') == make_page.build() else ['run tools/make_page.py'])
+changes = make_change_pages.build(); there = {os.path.basename(p) for p in glob.glob(os.path.join(ROOT, 'docs', 'change', '*'))}
+check('docs/change/ and docs/sitemap.xml are what make_change_pages.py builds', sorted(there ^ (set(changes) | set(make_change_pages.FONTS))) + [n for n, body in changes.items() if n in there and kept('docs/change/' + n) != body] + (['docs/sitemap.xml'] if kept('docs/sitemap.xml') != make_change_pages.sitemap(changes) else []))
+known = {('change', n) for n in make_page.changes()} | {('person', p['record_id']) for p in people}
+check('every link in docs/change/ leads to a page that exists', [(n, to) for n, body in changes.items() if n.endswith('.html') for to in map(html.unescape, re.findall(r'href="([^"]*)"', body))
+      if not (to.startswith(('https://', 'data:', '#main')) or to in ('../', './', '../#/about') or to in there or tuple(to.replace('%2A', '*').replace('%3E', '>').removeprefix('../#/').split('/', 1)) in known)])
+with open(os.path.join(ROOT, 'docs', 'reading-list.ris'), encoding='utf-8', newline='') as f: check('docs/reading-list.ris is what make_reading_list.py builds', [] if f.read() == make_reading_list.build() else ['run tools/make_reading_list.py'])
+listed, bare = {b['id']: b['authors'] for b in read('tools', 'maps', 'bibliography.csv')}, lambda name: re.sub(r'\W', '', unicodedata.normalize('NFKD', name)).lower()
+check('the first author of every paper is the first one in the reading list', [(r['first_author'], names) for table in (data('sources'), data('models_and_therapies'), read('screening', 'not-included.csv')) for r in table
+      if not bare(names := listed[r['pmid'] if r['pmid'] != 'NR' else r['id']]).startswith(bare(r['first_author']))])
+signs, broader = collections.defaultdict(lambda: collections.defaultdict(set)), {r['hpo_id']: r['broader'].split('; ') for r in read('tools', 'maps', 'hpo_broader.csv')}
+for r in data('phenotypes'): signs[r['record_id']][r['status']].add(r['hpo_id'])
+check('hpo_broader.csv has every sign, and disease_map.csv every name that a paper gives the disease', sorted({i for s in signs.values() for some in s.values() for i in some} - set(broader)) + sorted(
+    {(p['source_id'], p['phenotype_reported']) for p in people} - {(p['source_id'], p['phenotype_reported']) for p in people for m in read('tools', 'maps', 'disease_map.csv') if m['phenotype_reported'] == p['phenotype_reported'] and m['source_id'] in ('any', p['source_id'])}))
+# In PMC5580821-4 the sense of position is normal and the sense of vibration is not. HPO counts both as proprioception.
+check('nobody lacks a sign and has a more exact form of it', [(who, i) for who, s in signs.items() if who != 'PMC5580821-4' for i in s['absent'] & {b for j in s['present'] for b in broader[j]}])
+packets, zipped = make_phenopackets.build(), zipfile.ZipFile(os.path.join(ROOT, 'docs', 'phenopackets.zip'))
+for name, held in (('phenopackets/', {os.path.basename(p): open(p, encoding='utf-8').read() for p in glob.glob(os.path.join(ROOT, 'phenopackets', '*.json'))}), ('docs/phenopackets.zip', {os.path.basename(n): zipped.read(n).decode() for n in zipped.namelist()})):
+    check(f'{name} is what make_phenopackets.py builds', sorted(n for n in packets.keys() | held.keys() if packets.get(n) != held.get(n)))
+try: from phenopackets.schema.v2 import Phenopacket; from google.protobuf.json_format import MessageToDict, Parse
+except ImportError: print('SKIP  the Phenopackets not read with the phenopackets package: it is not installed')
+else:
+    plain = lambda x: {k: plain(v) for k, v in x.items() if v not in ('UNKNOWN_SEX', 'UNKNOWN_STATUS', 'UNKNOWN_PROGRESS', 'NOT_PROVIDED', 'UNKNOWN_ACTIONABILITY')} if isinstance(x, dict) else [plain(v) for v in x] if isinstance(x, list) else x   # the package leaves these words out, as they are the default
+    check('the phenopackets package reads every Phenopacket and gives it back unchanged', [n for n, body in packets.items() if plain(json.loads(body)) != plain(MessageToDict(Parse(body, Phenopacket())))])
 try: from openpyxl import load_workbook
 except ImportError: print('SKIP  cmt2e-evidence.xlsx not compared with the tables: openpyxl is not installed')
 else:

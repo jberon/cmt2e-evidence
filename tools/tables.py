@@ -44,6 +44,7 @@ TABLES = {
     'onset_min_years': 'Youngest age that the paper\'s words allow. The same as the oldest where the paper prints one number',
     'onset_max_years': 'Oldest age that the paper\'s words allow. "Second decade" becomes 10 and 19, never 15',
     'years_from_onset_to_exam': 'Age when examined minus age when it began, where both are numbers',
+    'disease': 'The standard name closest to what the paper calls the disease, from tools/maps/disease_map.csv. NR for a person without signs', 'disease_id': 'Its number in OMIM, for the three names that OMIM has for disease from NEFL changes, or in the Mondo disease list',
     'neuropathy_group': 'axonal, demyelinating, intermediate or mixed, as the paper calls it',
     'nerve_studies': 'How many times the paper gives nerve results for the person',
     'nerve_study_used': 'Which of them the next seven columns come from: the one with the most of the six results, and the earliest of those',
@@ -58,6 +59,7 @@ TABLES = {
     'cmtns_version': 'Which version the score is: CMTNS (the first) or CMTNSv2. They are not the same scale',
     'fds': 'Functional Disability Scale, 0 to 8, where higher is worse',
     'other_scores': 'Any other severity score, with its name',
+    'walking': 'How the person walks: without an aid, with braces, with an aid, aid not stated, or wheelchair or bed. From walking.csv', 'walking_age_years': 'Age at which that was so',
     'distal_arm_weakness': 'Weakness in the hands: none, grade 4, below grade 4, or reaches the upper arm or thigh. The weakest muscle decides. From strength.csv',
     'distal_leg_weakness': 'Weakness at the ankles and in the feet, in the same steps. From strength.csv',
     'muscle_mri': 'yes where imaging.csv has results for the person', 'biopsy': 'yes where biopsies.csv has a result for the person',
@@ -66,7 +68,7 @@ TABLES = {
     'sensory_ataxia': 'yes where the paper calls the ataxia sensory or peripheral. NR where it does not say', 'cerebellar_signs': f'Signs of cerebellar disease on examination, in those words: {SIGN}',
     'brain_mri': 'What the paper says of a brain MRI: normal, cerebellar atrophy, small vessel disease, mild white matter lesions, not done, or NR',
     'cerebellar_atrophy': 'Cerebellar atrophy on that MRI: yes, no where the MRI is reported without it, or NR where none is reported', 'cognitive_or_learning_problem': f'Cognitive or learning problem: {SIGN}',
-    'motor_delay': f'Late motor milestones, such as walking: {SIGN}', 'loss_of_ambulation': f'Can no longer walk, or never could: {SIGN}',
+    'motor_delay': f'Late motor milestones, such as walking: {SIGN}', 'loss_of_ambulation': f'Can no longer walk, or never could: {SIGN}. walking has more',
     'facial_weakness': f'Weak face muscles: {SIGN}'}),
 'data/individuals.csv': ('one person as one paper reports them', READ, {
     'record_id': "The person: the paper's ID plus a number", 'family_id': "The paper's own label for the family", 'individual_label': "The paper's own label for the person",
@@ -99,11 +101,16 @@ TABLES = {
     'shared_ancestor_quote': "The paper's words for that"}),
 'data/phenotypes.csv': ('one sign or symptom of one person, as a term of the Human Phenotype Ontology (HPO)', WORKED_OUT, {
     'hpo_id': 'HPO term', 'hpo_label': 'Name of the term, release 2026-12-09. HPO keeps sensory ataxia apart from Ataxia. Most papers do not say which kind they saw, and then Ataxia stands here', 'status': 'present, absent, or conflicting where one paper says both',
-    'field': 'The column of individuals.csv that the wording came from', 'wording': 'The wording in that column. tools/maps/phenotype_map.csv links wordings to terms'}),
+    'field': 'The column of individuals.csv that the wording came from, or walking.csv', 'wording': 'The wording there. tools/maps/phenotype_map.csv links wordings to terms'}),
 'data/strength.csv': ('the strength of one muscle group of one person, on one side where the paper gives sides', READ, {
     'limb': 'arm or leg', 'part': 'The movement or muscles tested', 'side': 'left, right or NR',
     'scale': "MRC, 0 to 5 (the Medical Research Council's scale, where 5 is full strength), or steps based on MRC, where a paper sorts the grades into -, +, ++ and +++",
     'grade': 'The grade, as printed', 'weakness': 'Both scales in the same words: none, grade 4, below grade 4, or reaches the upper arm or thigh'}),
+'data/walking.csv': ('one fact about how one person walks', READ, {
+    'fact': 'how they walk (one row at most for each person), first steps, braces, an aid since, a wheelchair since, or foot or ankle surgery',
+    'value': 'For how they walk: without an aid, with braces, with an aid (a cane, crutches, a walker or another person), aid not stated, or wheelchair or bed. The functional disability scale (FDS) gives the first for 0 to 3, the third for 4 to 6 and the last for 7 and 8. It does not say who wears braces',
+    'age_years': 'Age at which this was so, as a number. For first steps, months are turned into years', 'age_as_printed': "The age in the paper's words",
+    'known_from': 'FDS where it comes from that score, or words', 'as_printed': "The score, or the paper's words for this fact"}),
 'data/electrophysiology.csv': ('one nerve finding of one person', READ, {
     'nerve': 'The nerve, or the group of nerves that the paper gives the result for', 'side': 'left, right or NR',
     'measure': 'What was measured: CMAP is the size of the motor response and SNAP the size of the sensory response', 'stimulation_site': 'Where the nerve was stimulated',

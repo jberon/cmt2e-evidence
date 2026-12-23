@@ -1,0 +1,126 @@
+{
+  "id": "PMC10345048-1",
+  "subject": {
+    "id": "PMC10345048-1",
+    "alternateIds": [
+      "9"
+    ],
+    "sex": "MALE"
+  },
+  "interpretations": [
+    {
+      "id": "PMC10345048-1",
+      "progressStatus": "SOLVED",
+      "diagnosis": {
+        "disease": {
+          "id": "MONDO:0019064",
+          "label": "hereditary spastic paraplegia"
+        },
+        "genomicInterpretations": [
+          {
+            "subjectOrBiosampleId": "PMC10345048-1",
+            "interpretationStatus": "CAUSATIVE",
+            "variantInterpretation": {
+              "acmgPathogenicityClassification": "LIKELY_PATHOGENIC",
+              "therapeuticActionability": "UNKNOWN_ACTIONABILITY",
+              "variationDescriptor": {
+                "id": "NEFL:c.262A>C",
+                "label": "NEFL T88P",
+                "geneContext": {
+                  "valueId": "HGNC:7739",
+                  "symbol": "NEFL"
+                },
+                "expressions": [
+                  {
+                    "syntax": "hgvs.c",
+                    "value": "NM_006158.5:c.262A>C"
+                  },
+                  {
+                    "syntax": "hgvs.p",
+                    "value": "NP_006149.2:p.Thr88Pro"
+                  },
+                  {
+                    "syntax": "hgvs.g",
+                    "value": "NC_000008.11:g.24956254T>G"
+                  },
+                  {
+                    "syntax": "spdi",
+                    "value": "NC_000008.11:24956253:T:G"
+                  }
+                ],
+                "vcfRecord": {
+                  "genomeAssembly": "hg38",
+                  "chrom": "chr8",
+                  "pos": "24956254",
+                  "ref": "T",
+                  "alt": "G"
+                },
+                "xrefs": [
+                  "clinvar:1412326",
+                  "dbsnp:rs2117255599"
+                ],
+                "moleculeContext": "genomic",
+                "allelicState": {
+                  "id": "GENO:0000135",
+                  "label": "heterozygous"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "summary": "The paper calls the illness: primary lateral sclerosis (PLS), definite; the authors believe the phenotype should be considered HSP-plus rather than PLS; definite PLS; \"should be considered HSP-plus rather than PLS\" (authors). It calls the change: L Pathogenic. This may be the same person as someone else in the dataset; see data/duplicates.csv."
+    }
+  ],
+  "diseases": [
+    {
+      "term": {
+        "id": "MONDO:0019064",
+        "label": "hereditary spastic paraplegia"
+      },
+      "onset": {
+        "age": {
+          "iso8601duration": "P53Y"
+        }
+      }
+    }
+  ],
+  "metaData": {
+    "created": "2026-12-23T00:00:00Z",
+    "createdBy": "CMT2E evidence 0.14.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC10345048-1 (read by AI; no person has checked it)",
+    "resources": [
+      {
+        "id": "mondo",
+        "name": "Mondo Disease Ontology",
+        "url": "http://purl.obolibrary.org/obo/mondo.owl",
+        "version": "2026-12-01",
+        "namespacePrefix": "MONDO",
+        "iriPrefix": "http://purl.obolibrary.org/obo/MONDO_"
+      },
+      {
+        "id": "geno",
+        "name": "Genotype Ontology",
+        "url": "http://purl.obolibrary.org/obo/geno.owl",
+        "version": "2026-02-02",
+        "namespacePrefix": "GENO",
+        "iriPrefix": "http://purl.obolibrary.org/obo/GENO_"
+      },
+      {
+        "id": "hgnc",
+        "name": "HUGO Gene Nomenclature Committee",
+        "url": "https://www.genenames.org",
+        "version": "read 2026-12-23",
+        "namespacePrefix": "HGNC",
+        "iriPrefix": "https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/HGNC:"
+      }
+    ],
+    "phenopacketSchemaVersion": "2.0",
+    "externalReferences": [
+      {
+        "id": "PMID:37133535",
+        "reference": "https://pubmed.ncbi.nlm.nih.gov/37133535/",
+        "description": "Genetic characterization of primary lateral sclerosis"
+      }
+    ]
+  }
+}

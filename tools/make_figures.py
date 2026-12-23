@@ -9,13 +9,16 @@ import collections, math, os, statistics
 from html import escape
 from common import ROOT, data, number, plain, read
 
-INK, SOFT, GRID, AXIS, BLUE, GREY = '#16222e', '#5b6875', '#e6e9ec', '#bcc4cb', '#2370cd', '#a3adb6'
-# One hue from dark to light, checked for colour-blind readers and against white.
+INK, SOFT, GRID, AXIS, BLUE, GREY = '#16222e', '#5b6875', '#e6e9ec', '#bcc4cb', '#2370cd', '#8896a4'
+# One hue from dark to light, checked for colour-blind readers and against white. The lightest is too pale to stand on white by itself, so it gets an edge.
 ONSET = {'under 2': ('#092a5a', 'before age 2'), '2 to 9': ('#1c5ab0', 'at 2 to 9'), '10 to 19': ('#3f8ae0', 'at 10 to 19'), '20 or over': ('#84b9f3', 'at 20 or later')}
+EDGED = {'#84b9f3': '#3f7fd0', 'none': GREY, '#fff': GREY}
 STYLE = ('svg.fig{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:13px;background:#fff}'
          f'svg.fig text{{fill:{SOFT}}}svg.fig .ink{{fill:{INK}}}svg.fig .title{{fill:{INK};font-size:17px;font-weight:600}}'
          f'svg.fig .rule{{stroke:{GRID};stroke-width:1}}svg.fig .axis{{stroke:{AXIS};stroke-width:1}}svg.fig .dot{{stroke:#fff;stroke-width:1.5}}'
          f'svg.fig .limit{{stroke:{SOFT};stroke-width:1.5;stroke-dasharray:6 4}}')
+
+edge = lambda fill: {'style': f'stroke:{EDGED[fill]};stroke-width:1.5'} if fill in EDGED else {}
 
 
 class Drawing:
@@ -83,14 +86,14 @@ def people_by_change(page=False):
                 f'{sum(map(len, groups.values()))} people and {len(order)} altered proteins, in order along NEFL. Each dot is one person.', page)
     x, y = 6, top - 22
     for fill, words in list(ONSET.values()) + [('none', 'age not given')]:
-        d.dot(x, y - 4.5, 5, fill, **({'style': f'stroke:{GREY};stroke-width:1.5'} if fill == 'none' else {})); d.text(x + 11, y, ('Began ' if x == 6 else '') + words); x += 32 + 7 * len(words) + (40 if x == 6 else 0)
+        d.dot(x, y - 4.5, 4.3 if fill in EDGED else 5, fill, **edge(fill)); d.text(x + 11, y, ('Began ' if x == 6 else '') + words); x += 32 + 7 * len(words) + (40 if x == 6 else 0)
     rank = {g: i for i, g in enumerate(ONSET)}
     bar = base + 128
     for c, x in zip(order, xs):
         ps = sorted(groups[c], key=lambda p: (rank.get(p['onset_group'], 9), number(p['onset_min_years']) or 0))
         for i, p in enumerate(ps):
-            fill = ONSET.get(p['onset_group'], (None,))[0]
-            d.dot(x, base - 6 - i * gap, 4.6 if fill else 3.8, fill or '#fff', note=about(p), go='person/' + p['record_id'], **({} if fill else {'style': f'stroke:{GREY};stroke-width:1.5'}))
+            fill = ONSET.get(p['onset_group'], ('#fff',))[0]
+            d.dot(x, base - 6 - i * gap, 3.8 if fill in EDGED else 4.6, fill, note=about(p), go='person/' + p['record_id'], **edge(fill))
         if len(ps) >= 5: d.text(x, base - 6 - len(ps) * gap - 2, str(len(ps)), 'ink', 'middle')
         d.add('text', text=c, x=x, y=base + 8, transform=f'rotate(-90 {x:.1f} {base + 8:.1f})', text_anchor='end', dy=4, class_='ink', go='change/' + c,
               note=f"{c}: {len(ps)} {'person' if len(ps) == 1 else 'people'}, {len({p['family_key'] for p in ps})} {'family' if len({p['family_key'] for p in ps}) == 1 else 'families'}" if page else None)
@@ -103,10 +106,11 @@ def people_by_change(page=False):
     return d.svg()
 
 
-def strip(rows, title, words, low, high, ticks, unit, page, narrow, limit=None):
+def strip(rows, title, words, low, high, ticks, unit, page, narrow, limit=None, names=(62, 96), changes=True):
     """One row for each gene change, one dot for each person, an upright line at the median.
-    rows: (name, [(lowest, highest, note, person)]). unit: what the axis shows, one line of text for each entry."""
-    left, W, lane, radius = (62, 360, 7.6, 3.7) if narrow else (96, 1000, 9.6, 4.8)
+    rows: (name, [(lowest, highest, note, person)]). unit: what the axis shows, one line of text for each entry.
+    names: how wide the column of names is, on a phone and elsewhere. changes: whether each name is a gene change and leads to its page."""
+    left, W, lane, radius = (names[0], 360, 7.6, 3.7) if narrow else (names[1], 1000, 9.6, 4.8)
     top = (44 if not page else 18) + (16 if limit else 0)
     right = 10 if narrow else 20
     X = lambda v: left + (v - low) / (high - low) * (W - left - right)
@@ -127,7 +131,7 @@ def strip(rows, title, words, low, high, ticks, unit, page, narrow, limit=None):
     for name, values, dots, bars, levels in laid:
         tall = 18 + lane * levels + 5 * bool(bars); foot = y + 9 + lane * (levels - .5)
         if y > top: d.line(left, y, W - right, y)
-        d.text(left - (8 if narrow else 12), (y + 9 + foot + lane / 2) / 2 + 4.5, name, 'ink', 'end', go='change/' + name, note=f'{name}: {len(values)} people' if page else None)
+        d.text(left - (8 if narrow else 12), (y + 9 + foot + lane / 2) / 2 + 4.5, name, 'ink', 'end', go='change/' + name if changes else None, note=f'{name}: {len(values)} people' if page else None)
         if len(dots) > 2:
             m = X(statistics.median(v[0] for *_, v in dots)); d.line(m, y + 3, m, foot + 9, None, stroke=INK, stroke_width=2)
         for low_, high_, note, person in bars:
@@ -169,7 +173,7 @@ def severity(page=False, narrow=False):
     top = 92 if not page else 60 if not narrow else 80
     W, H = (360, top + 2 * (tall + 80) - 14) if narrow else (1000, top + tall + 46)
     d = Drawing(W, H, 'Severity, by age and by years since the disease began', f'{len(people)} people with a CMT neuropathy score. A higher score is worse.', page)
-    colour = dict(zip(many, (BLUE, '#f47230')))
+    colour = dict(zip(many, (BLUE, '#e8621e')))
     dot = lambda x, y, p, **more: d.dot(x, y, 5, colour.get(p['protein_change'], GREY), **more) if p['cmtns_version'] == 'CMTNSv2' else d.dot(x, y, 4.2, '#fff', style=f"stroke:{colour.get(p['protein_change'], GREY)};stroke-width:2", **more)
     x, y = 0, top - 50 - (20 if narrow else 0)
     for c, fill in list(colour.items()) + [('another change', GREY)]:
@@ -193,6 +197,20 @@ def severity(page=False, narrow=False):
         if narrow or i:
             for low, high, words in ((0, 10, 'mild'), (11, 20, 'moderate'), (21, 36, 'severe')): d.text(W if narrow else W - 72, Y(high) + 14 if narrow else Y((low + high) / 2) + 4.5, words, anchor='end' if narrow else None)
     return d.svg()
+
+
+WALKS = {'without an aid': 'Without an aid', 'with braces': 'With braces', 'with an aid': 'With an aid', 'aid not stated': 'Aid not stated', 'wheelchair or bed': 'Wheelchair or bed'}
+
+
+def walking(page=False, narrow=False):
+    """How people walk, and their age at the time. One dot for each person whose age is given."""
+    people = {p['record_id']: p for p in data('analysis') if p['count_this_person'] == 'yes'}
+    told = [w for w in data('walking') if w['fact'] == 'how they walk' and w['record_id'] in people and number(w['age_years']) is not None]
+    note = lambda w, p: f"{p['protein_change']}: {w['value']} at age {w['age_years']}. {p['paper']}, {p['record_id']}"
+    rows = [(name, [(float(w['age_years']),) * 2 + (note(w, people[w['record_id']]), w['record_id']) for w in told if w['value'] == value]) for value, name in WALKS.items()]
+    return strip(rows, 'How people walk, by age', f'{len(told)} people, each at one age.', 0, 80, range(0, 81, 10),
+                 ('Age in years. A dot is a person, and the upright', 'line is the median of three or more.') if narrow else ('Age in years. A dot is a person, and the upright line is the median of three or more.',),
+                 page, narrow, names=(122, 140), changes=False)
 
 
 def interval(k, n):
@@ -263,7 +281,7 @@ def measured_rows():
         if len({s['scan_number'] for s in scans}) > 1: again.add(i)
     known = lambda c: sum(p[c] not in ('NR', 'no') for p in people)
     return [('Age when it began, at least roughly', sum(p['onset_group'] != 'NR' for p in people)), ('Age when examined', known('age_at_exam_years')), ('Any nerve test result', had('electrophysiology')),
-            ('Muscle strength in grades (MRC scale)', had('strength')), ('CMT neuropathy score (CMTNS)', known('cmtns')), ('Hearing, normal or not', sum(p['hearing_loss'] != 'NR' for p in people)), ('Functional disability scale (FDS)', known('fds')),
+            ('How the person walks', known('walking')), ('Muscle strength in grades (MRC scale)', had('strength')), ('CMT neuropathy score (CMTNS)', known('cmtns')), ('Hearing, normal or not', sum(p['hearing_loss'] != 'NR' for p in people)), ('Functional disability scale (FDS)', known('fds')),
             ('Blood creatine kinase', had('blood_tests', lambda r: r['test'] == 'creatine kinase')), ('MRI of leg muscles or nerves, measured', had('imaging')), ('Nerve or muscle biopsy', had('biopsies')),
             ('Examined more than once, with results', len(again & ids)), ('Blood neurofilament light', had('blood_tests', lambda r: r['test'] == 'neurofilament light')), ('CMT score for children (CMTPedS)', had('scores', lambda r: r['scale'] == 'CMTPedS'))], len(people)
 
@@ -282,7 +300,7 @@ def measured(page=False, narrow=False):
     return d.svg()
 
 
-FIGURES = {'people-by-change': people_by_change, 'onset': onset, 'severity-and-age': severity, 'nerve-speed': velocity, 'share-by-group': share, 'what-was-measured': measured}
+FIGURES = {'people-by-change': people_by_change, 'onset': onset, 'severity-and-age': severity, 'walking': walking, 'nerve-speed': velocity, 'share-by-group': share, 'what-was-measured': measured}
 NARROW = {name: draw for name, draw in FIGURES.items() if name != 'people-by-change'}  # the web page draws that one itself on a phone
 
 

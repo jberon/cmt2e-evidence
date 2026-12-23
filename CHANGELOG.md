@@ -1,5 +1,37 @@
 # Changes
 
+## 0.14.0 (2026-12-23)
+
+**New**
+
+- **How people walk.** The table `walking` holds 131 facts: who walks without an aid, with braces, with an aid or in a wheelchair, at what age, and when that changed, each with
+  the paper's words. How they walk is known for 83 of the 168 people. [What has been measured](summaries/OUTCOMES.md) has a chart of it by age.
+- **What the papers call the disease.** `disease` and `disease_id` in `analysis` give the closest standard name. [What each change looks like](summaries/PHENOTYPES.md) counts them,
+  and says how few of these papers a search for "CMT2E" finds.
+- **A plain page for each gene change**, [to print or send](https://jberon.github.io/cmt2e-evidence/change/). Web searches can find these too.
+- **A file for each person that genetics software can read**, in [`phenopackets/`](phenopackets/README.md).
+- **A reading list** of all 183 papers for Zotero or EndNote: [`docs/reading-list.ris`](docs/reading-list.ris).
+- **Anyone can now check the quotes.** [`tools/fetch_papers.py`](tools/fetch_papers.py) downloads the open papers, and [`tools/check.py`](tools/check.py) compares every quote with them.
+- [The web page](https://jberon.github.io/cmt2e-evidence/) shows how each person walks, has filters for that and for the name of the disease, and describes itself in the form that Google
+  Dataset Search reads.
+- The web page works better with a keyboard, with a screen reader and for people with low vision. Outlines and pale dots are darker, every table row has a name that is read out, and
+  the charts with links can be used without a mouse. An automatic check of 23 views at three widths (axe-core, for WCAG 2.2 level AA) finds no problem. Nobody who uses a screen reader
+  has tried it yet.
+- [SCHEMA.md](SCHEMA.md) explains all 425 columns of the 27 tables.
+
+**Mistakes in version 0.13.0, now put right**
+
+- Nine wordings had been given a sign that was too broad or not quite the right one, which made 11 rows of `phenotypes` wrong. Normal mental development, for example, was stored as "no
+  delay", and pain in the feet as nerve pain in no particular place. Four people had a sign marked as absent while a more exact form of it was marked as present. A check now looks for that.
+- The first author of PMC11949311 was given as Trong. It is Nghia.
+- [What is still missing](summaries/GAPS.md) said that no walking distance was found. For three people the paper says roughly how far they can walk.
+
+**If a script of yours reads these files**
+
+- `analysis` has four new columns: `disease`, `disease_id`, `walking` and `walking_age_years`. They stand between the older ones, so read columns by name.
+- `loss_of_ambulation` in `analysis` now also uses the walking table, and 70 rows that had `NR` have an answer.
+- The `note` in `variant_literature` is now in whole sentences.
+
 ## 0.13.0 (2026-12-23)
 
 **Mistakes in version 0.12.0, now put right.** No number copied from a paper for a person was wrong, but these were:
