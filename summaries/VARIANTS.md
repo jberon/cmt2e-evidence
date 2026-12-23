@@ -5,6 +5,8 @@ Each name opens the page for that change on the [web page](https://jberon.github
 
 An AI read the papers, and no person has checked these values yet. Open the paper before you rely on one.
 
+**On the genome:** open them all in the UCSC Genome Browser, on [GRCh38](https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&position=chr8%3A24950900-24956800&hgct_customText=https%3A%2F%2Fjberon.github.io%2Fcmt2e-evidence%2Fgenome%2Fnefl-changes.hg38.bed) or [GRCh37](https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg19&position=chr8%3A24808413-24814314&hgct_customText=https%3A%2F%2Fjberon.github.io%2Fcmt2e-evidence%2Fgenome%2Fnefl-changes.hg19.bed), or take them as [VCF and BED files](../docs/genome/README.md).
+
 How many there are depends on what is counted. Of the 45, two are carried only beside another change. The other 43 are changes in the DNA, and they make 41 altered proteins, because P8R and Y18\* can each come from two changes in the DNA.
 
 ![Every published person here, by gene change and the age when it began](figures/people-by-change.svg)

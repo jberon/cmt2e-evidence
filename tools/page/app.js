@@ -388,8 +388,11 @@ function home() {
 
 const downloads = cited => make('div', { cls: 'actions' }, make('a', { cls: 'button', href: `${D.repo}/raw/main/cmt2e-evidence.xlsx` }, 'Everything in one Excel file'), make('a', { cls: 'button', href: `${D.repo}/archive/refs/heads/main.zip` }, 'Everything as CSV files (zip)'), make('a', { cls: 'button', href: 'reading-list.ris', download: 'cmt2e-reading-list.ris' }, 'The papers, for Zotero or EndNote'), make('a', { cls: 'button', href: 'phenopackets.zip' }, 'Phenopackets (zip)'), cited || make('a', { cls: 'button', href: '#/about' }, 'How to cite it'));
 
+// Opens the UCSC Genome Browser at a change, with every change here as marks in it.
+const onGenome = (build, place) => { const [, from, to = from] = place.match(/g\.(\d+)(?:_(\d+))?/); return `https://genome.ucsc.edu/cgi-bin/hgTracks?db=${build}&position=chr8%3A${from - 20}-${Number(to) + 20}&highlight=${build}.chr8%3A${from}-${to}%23ffe9a8&hgct_customText=${encodeURIComponent(`${D.site}genome/nefl-changes.${build}.bed`)}`; };
+
 const namesOf = (c, d) => [
-  ['DNA, NM_006158.5', d.dna || `not certain; the paper prints ${d.printed}`], ['Protein, NP_006149.2', c.protein !== 'NR' && c.protein], ['Also printed as', d.also], ['Genome, GRCh38', d.g38], ['Genome, GRCh37', d.g37], ['SPDI', d.spdi],
+  ['DNA, NM_006158.5', d.dna || `not certain; the paper prints ${d.printed}`], ['Protein, NP_006149.2', c.protein !== 'NR' && c.protein], ['Also printed as', d.also], ['Genome, GRCh38', d.g38], ['Genome, GRCh37', d.g37], ['On the genome', d.spdi && ['UCSC Genome Browser, ', link(onGenome('hg38', d.g38), 'GRCh38'), ' or ', link(onGenome('hg19', d.g37), 'GRCh37')]], ['SPDI', d.spdi],
   ['dbSNP', d.rs && link(`https://www.ncbi.nlm.nih.gov/snp/${d.rs}`, d.rs)], ['ClinVar', d.vcv && link(`https://www.ncbi.nlm.nih.gov/clinvar/variation/${d.vcv}/`, `VCV${d.vcv.padStart(9, '0')}`)], ['ClinVar’s review', d.review],
   ['Share of chromosomes', [...d.frequencies.map(([n, share, times]) => `${n} ${share}${times !== 'NR' ? ` (seen ${many(Number(times), 'time')})` : ''}`), d.other].filter(Boolean).join('; ')],
 ].filter(x => x[1]);
@@ -480,7 +483,7 @@ function personPage(id) {
   const parts = s => s && (s.split('; ').length > 2 ? make('ul', { cls: 'columns' }, s.split('; ').map(x => make('li', {}, x))) : s);
   const start = spots(id, 'person')[0], exact = start && start[1].includes(':~:text=');
   const second = r.second_variant_id && CHANGES.find(x => x.dna.some(d => d.id === r.second_variant_id));
-  const issue = `${D.repo}/issues/new?title=${encodeURIComponent(`Possible mistake in ${p.id}`)}&body=${encodeURIComponent(`Record: ${p.id} (${p.change}, ${source.name})\nWhat looks wrong:\nWhat the paper says (page or table):\n`)}`;
+  const issue = `${D.repo}/issues/new?template=mistake.yml&title=${encodeURIComponent(`Possible mistake in ${p.id}`)}&record=${encodeURIComponent(`${p.id} (${p.change}, ${source.name})`)}`;
   const out = [
     make('div', { cls: 'name person', 'data-title': `${p.change} in ${source.name}, ${r.individual_label || p.id}` }, make('div', {}, make('h1', {}, `${c ? p.change : 'A person'} in ${source.name}`),
       make('p', {}, `${[!c && 'The paper does not name the NEFL change', dna && dna !== p.change && dna, a.zygosity, r.affected === 'no' && 'no signs of the disease'].filter(Boolean).join(', ')}${r.individual_label ? `. The paper calls this person “${r.individual_label}”.` : ''}`.replace(/^\. /, '')), make('p', { cls: 'soft small' }, `Record ${p.id}`)),

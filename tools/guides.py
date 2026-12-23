@@ -67,8 +67,7 @@ def pieces():
     taken = lambda how: len({who for who, g in calls if g['interpretationStatus'] == how}); placed = {who for who, d in named if 'vcfRecord' in d}
     ill = [p for p in people if p['disease'] != 'NR']; called, found_by_name = count(p['disease_id'].split(':')[-1] if p['disease_id'].startswith('OMIM') else p['disease'] for p in ill), len({p['source_id'] for p in ill})
     walks, steps = sum(p['walking'] != 'NR' for p in people), data('walking'); scale = sum(w['known_from'] == 'FDS' for w in steps)
-    asked = count(r['judged'] for r in read('accuracy', 'statement-check.csv')); signs = data('phenotypes')
-    reflex = lambda c, how: sum(p['protein_change'] == 'T88P' and p[c] == how for p in people); told88 = sum(p['protein_change'] == 'T88P' and p['knee_reflexes'] != 'NR' for p in people)
+    asked = count(r['judged'] for r in read('accuracy', 'statement-check.csv'))
     quoted = [(read_in(row)[0], row[c]) for table, columns in QUOTES.items() for row in data(table) for c in columns if row[c] not in ('', 'NR')]
     outside = {s['source_id'] for s in sources if s['full_text_source'] != 'PMC XML'}; elsewhere = sum(i in outside for i, _ in quoted)
     spots = data('quote_places'); exact = sum(':~:text=' in r['link'] for r in spots)
@@ -121,7 +120,7 @@ def pieces():
             f'It covered {papers - len(sum(REFERENCE.values(), ()))} of the {papers} papers with people. The people in the other {len(sum(REFERENCE.values(), ()))} were compared', f'The {word(result["people added"])} people of the second search', f'Of the {len(nerves):,} nerve results, {agreed["both"]:,} were recorded by both of the first two readings and {agreed["one"]} by one of them. The other {agreed["third"]} come from the third reading',
             f'Then 64 of the {len(cohorts)} groups were read a third time', f'the {len(pairs)} judgements are in', f'{Word(repeats)} rows are confirmed repeats of a person in another paper, so {len(rows)} rows are {P} people. {Word(maybe)} more people may be repeats',
             f'so the true number is {between}.', f'The first {word(both)} judgements were made twice', f'For {scale} people, worked out by script from the score',
-            f'how many of the {PUBMED["papers"]} papers with affected people each word finds: {PUBMED["CMT2E"]} and {PUBMED["NEFL"]}.', f'{exact} of the {len(spots)} different quotes have such a link.', f'all {len(quoted) - elsewhere:,} quotes from papers in PubMed Central matched. The other {elsewhere} come from the {word(len(sources) - from_pmc)} papers', f'called {asked["wrong"]} of the other 4,110 wrong'],
+            f'each of the {sum(v["spdi"] != "NR" for v in variants)} changes in them gives', f'how many of the {PUBMED["papers"]} papers with affected people each word finds: {PUBMED["CMT2E"]} and {PUBMED["NEFL"]}.', f'{exact} of the {len(spots)} different quotes have such a link.', f'all {len(quoted) - elsewhere:,} quotes from papers in PubMed Central matched. The other {elsewhere} come from the {word(len(sources) - from_pmc)} papers', f'called {asked["wrong"]} of the other 4,110 wrong'],
         'data/README.md': [
             f'The {len(rows)} rows are {P} people.', f'leave out the {repeats} rows of `individuals.csv`', f'{Word(maybe)} more people may be repeats', f'The {P} people belong to {len(families)} families.',
             f'`affected` is `no` for {sum(p["affected"] == "no" for p in people)} people who carry a change without signs, and `NR` for {word(sum(p["affected"] == "NR" for p in people))} whose', f'P22S has {in_review["P22S"]} people in the 2017 review and {now["P22S"]} here.',
@@ -140,8 +139,7 @@ def pieces():
             f'It called {asked["wrong"]} wrong, and none of those', f'| **All** | **4,110** | **{asked["wrong"]}** | **{asked["not exact"]}** | **53** |', f'**Wrong or not exact, {sum(asked.values())}:**',
             f'(9 people and {repeats - 1} confirmed repeats)', f'| script | {now_in["PMC8830812"]}, including those {c[0]} | {k[0]:,} of {k[1]:,} |'],
         'CHANGELOG.md': [
-            f'It called {asked["wrong"]} wrong, and none of those', f'`phenotypes` now holds {len(signs):,} rows with {len({s["hpo_id"] for s in signs})} different signs.',
-            f'knee reflexes are brisk in {reflex("knee_reflexes", "brisk")} of {told88} people, while the ankle reflexes are absent in {reflex("ankle_reflexes", "absent")} of the {told88}.', f'Details of 21 of the {len(cohorts)} tested groups', f'explains all {sum(len(x["schema"]["fields"]) for x in package["resources"])} columns of the {len(package["resources"])} tables'],
+            f'All {sum(v["spdi"] != "NR" for v in variants)} NEFL changes that have a place on the genome'],
         'CITATION.cff': [
             f'{P} published people with a change in the gene NEFL (Charcot-Marie-Tooth disease type 2E, also reported as 1F and as dominant intermediate G), from {papers} papers',
             f'Also {len(variants)} NEFL changes, {len(cohorts)} groups of patients who were tested, and {len(studies)} laboratory studies.', 'cff-version: 1.2.0'],
@@ -166,10 +164,10 @@ TOLD = {
         'compared 4,110 of them with the papers', '175 mistakes had been hidden in the list. It caught 167.', '"The disease began at age 12"', 'That made 4,285 sentences about 118 papers. A script first made 175 of them wrong',
         '**It caught 167 of the 175 planted mistakes**, which is 95% (likely range 91% to 98%).', 'said of the other 4,110:', '| 2,995 | 0 | 3 | 22 |', '| 110 | 7 | 3 | 1 |', '| 427 | 7 | 6 | 1 |', '| 289 | 0 | 1 | 13 |', '| 45 | 2 | 1 | 3 |', '| 244 | 6 | 2 | 13 |',
         '**Could not tell, 53:**', '**Not in the sentences, 206:**'],
-    'CHANGELOG.md': ['4,110 sentences made from it', '175 mistakes had been hidden in the list. It caught 167.', 'It had 1,429 rows with 127.', 'It examined 410,367 people', 'because 435 wordings', 'for 85 people'],
+    'CHANGELOG.md': [],
 }
 # Digits that are not counts: code, links, IDs, versions, dates, names of changes and diseases, and the numbers of headings and lists.
-NAMES = (r'```.*?```', r'`[^`]*`', r'\]\([^)]*\)', r'PMC\d+(-\d+)?', r'NM_\d+\.\d+', r'\b\d{8}(-\d+)?\b', r'\b\d+\.\d+\.\d+\b', r'\b\d{4}-\d\d-\d\d\b', r'\b(\d{1,2}( and \d{1,2})? )?(December|July) \d{4}\b', r'\b[cp]\.\S+',
+NAMES = (r'```.*?```', r'`[^`]*`', r'\]\([^)]*\)', r'PMC\d+(-\d+)?', r'N[CM]_\d+\.\d+', r'\b\d{8}(-\d+)?\b', r'\b\d+\.\d+\.\d+\b', r'\b\d{4}-\d\d-\d\d\b', r'\b(\d{1,2}( and \d{1,2})? )?(December|July) \d{4}\b', r'\b[cp]\.\S+',
          r'\b[A-Za-z]+\d+[A-Za-z*]*', r'\btype \d[A-Z]\b', r'(CC[ -]BY[ -]|Python )\d(\.\d)?')
 ORDER = r'(?m)^#* ?\d+\. '
 

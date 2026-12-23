@@ -3,7 +3,7 @@
  "name": "cmt2e-evidence",
  "title": "CMT2E evidence: published people with NEFL changes",
  "description": "168 published people with a change in the gene NEFL (Charcot-Marie-Tooth disease type 2E, also reported as type 1F and as dominant intermediate G), from 50 papers, with the families, nerve results, strength, scores, scans and signs that the papers give for them, and what is published on each change. Read by AI at least twice, with the words behind each person. No person has checked it yet. Not a registry and not medical advice.",
- "version": "0.16.0",
+ "version": "0.17.0",
  "created": "2026-12-23T00:00:00Z",
  "homepage": "https://jberon.github.io/cmt2e-evidence/",
  "repository": "https://github.com/jberon/cmt2e-evidence",

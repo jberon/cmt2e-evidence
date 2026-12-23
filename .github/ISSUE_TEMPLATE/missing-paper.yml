@@ -1,0 +1,22 @@
+name: Suggest a paper
+description: A paper about people with an NEFL change, or a laboratory study, that is not on the list
+title: "Missing paper: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please look on [the list of papers](https://jberon.github.io/cmt2e-evidence/#/papers) first. It also has the papers that could not be used, with the reason.
+
+        Please do not attach a paper that you do not have the right to share.
+  - type: input
+    id: paper
+    attributes:
+      label: PubMed ID, PMC ID or DOI
+      placeholder: PMID 32979786
+    validations:
+      required: true
+  - type: textarea
+    id: holds
+    attributes:
+      label: What it holds, if you know
+      description: For example how many people, which gene change, or what was studied in the laboratory.

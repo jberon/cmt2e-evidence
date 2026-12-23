@@ -149,7 +149,8 @@ On 23 December 2026, PubMed was searched for "CMT2E" and for "NEFL" to see how m
 - **ClinVar.** The changes were matched to the 829 NEFL records in ClinVar on 23 December 2026. Changes that ClinVar lists as disease-causing are
   in the table even where no paper here names them.
 - **Positions on the genome** were worked out from the exons of the transcript, for both builds. The 89 single-letter changes for which ClinVar gives a
-  position all agree with it.
+  position all agree with it. The files in [`docs/genome/`](docs/genome/README.md) were compared with the reference sequence of both builds (NC_000008.11 and
+  NC_000008.10): each of the 116 changes in them gives the same altered sequence as its name does.
 - **Frequencies** are gnomAD's, as dbSNP shows them, or as the European Bioinformatics Institute does where dbSNP has none.
 - **Older names** come from the papers. Mouse and rat positions are one higher than human ones from about position 268 on, and some older human
   papers also count one higher or one lower.

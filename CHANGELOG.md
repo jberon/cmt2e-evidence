@@ -1,5 +1,17 @@
 # Changes
 
+## 0.17.0 (2026-12-23)
+
+**New**
+
+- **Files for genome browsers.** [All 116 NEFL changes that have a place on the genome](docs/genome/README.md) are now in a VCF file and a BED file, for GRCh38 and for GRCh37. Links open them
+  in the UCSC Genome Browser and in IGV. The page of each change has a link that opens the browser right there.
+- **Two short scripts to start from**, [one in R and one in Python](examples/README.md). They read the tables from the web, and show how to count people and families, find everyone with a sign, and put a result
+  beside the words of the paper.
+- **Forms** to [report a mistake](https://github.com/jberon/cmt2e-evidence/issues/new?template=mistake.yml) and to [suggest a paper](https://github.com/jberon/cmt2e-evidence/issues/new?template=missing-paper.yml).
+
+The tables are the same as in version 0.16.0.
+
 ## 0.16.0 (2026-12-23)
 
 **New**

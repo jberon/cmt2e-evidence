@@ -16,6 +16,7 @@ from urllib.parse import quote
 from common import ROOT, counted, data, link, many, middle, number, plain, read, save, star, url
 from make_analysis import results_for
 from make_figures import WALKS, cells, interval, measured_rows, ruled_out, screened, young
+from make_genome_files import browser
 
 PAGE = 'https://jberon.github.io/cmt2e-evidence/'
 CLINVAR_READ = '23 December 2026'
@@ -108,6 +109,7 @@ def variants():
     out = ['# Every NEFL change on record', '',
            f'{len(S)} changes: {len(here)} carried by people described one by one here, {len(named)} more that a paper names or counts, and {len(only)} that only ClinVar lists as disease-causing.',
            f'Each name opens the page for that change on the [web page]({PAGE}), with every person, paper and quote.' + REPO_ONLY, '', WARNING, '',
+           f'**On the genome:** open them all in the UCSC Genome Browser, on [GRCh38]({browser("hg38")}) or [GRCh37]({browser("hg19")}), or take them as [VCF and BED files](../docs/genome/README.md).', '',
            f'How many there are depends on what is counted. Of the {len(here)}, {word(len(here) - len(main))} are carried only beside another change. The other {len(main)} are changes in the DNA, and they make {len(proteins)} altered proteins, '
            f'because {" and ".join(star(c) for c in shared)} can each come from two changes in the DNA.', '',
            '![Every published person here, by gene change and the age when it began](figures/people-by-change.svg)', '',

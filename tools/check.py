@@ -174,15 +174,17 @@ for v in variants:
     n = int(m[1]); start = (n - 1) // 3 * 3; codon = cds[start:start + 3]; new = codon[:(n - 1) % 3] + m[3] + codon[(n - 1) % 3 + 1:]
     if cds[n - 1] != m[2] or f"{CODE[codon]}{start // 3 + 1}{CODE[new]}" != v['protein_change' if 'protein_change' in v else 'protein_short']: bad.append((v['variant_id'], v['protein_short']))
 check('every single-letter DNA change gives the protein change beside it, on NM_006158.5', bad)
-# Build GRCh37 is 142,486 lower than GRCh38, and one more from c.1462 on.
+from make_genome_files import on_37
 bad = []
 for v in variants:
     m = re.fullmatch(r'c\.(\d+)([ACGT])>([ACGT])', v['cdna_normalised'])
     if not m: continue
     n, a, b = int(m[1]), PAIR[m[2]], PAIR[m[3]]; g = next(top for last, top in EXONS if n <= last) - n
-    want = (f'NC_000008.11:g.{g}{a}>{b}', f'NC_000008.10:g.{g - 142486 - (n >= 1462)}{a}>{b}', f'NC_000008.11:{g - 1}:{a}:{b}')
+    want = (f'NC_000008.11:g.{g}{a}>{b}', f'NC_000008.10:g.{on_37(g)}{a}>{b}', f'NC_000008.11:{g - 1}:{a}:{b}')
     if v['consistent'] == 'yes' and (v['genomic_grch38'], v['genomic_grch37'], v['spdi']) != want: bad.append((v['variant_id'], want))
 check('every single-letter DNA change has its place on both builds of the genome', bad)
+places = lambda text: [int(n) for n in re.findall(r'(?<=[._])\d{7,}', text.split(':', 1)[1])]
+check('every other DNA change has the same place on both builds', [v['variant_id'] for v in variants if v['spdi'] != 'NR' and [on_37(n) for n in places(v['genomic_grch38'])] != places(v['genomic_grch37'])])
 check('every variant with a wrong or impossible printed form says so', [v['variant_id'] for v in variants if v['consistent'] == 'no' and v['normalisation_note'] == 'NR'])
 
 # ---- 9. the tables and pages worked out from the others are up to date
@@ -199,12 +201,14 @@ for folder, module in (('summaries', 'make_summaries'), ('summaries/figures', 'm
     check(f'{folder}/ is what {module}.py builds from data/', [n for n, body in built.items() if kept(n) != body] + sorted(stray))
 
 kept = lambda name: open(os.path.join(ROOT, name), encoding='utf-8').read()
-import make_change_pages, make_datapackage, make_page, make_phenopackets, make_reading_list
+import make_change_pages, make_datapackage, make_genome_files, make_page, make_phenopackets, make_reading_list
 tables = make_datapackage.describe()
 check('datapackage.json and SCHEMA.md are what make_datapackage.py builds', [n for n, now in (('datapackage.json', json.dumps(make_datapackage.package(tables), indent=1, ensure_ascii=False) + '\n'), ('SCHEMA.md', '\n'.join(make_datapackage.schema(tables)) + '\n')) if kept(n) != now])
 check('docs/index.html is what make_page.py builds', [] if kept('docs/index.html') == make_page.build() else ['run tools/make_page.py'])
 changes = make_change_pages.build(); there = {os.path.basename(p) for p in glob.glob(os.path.join(ROOT, 'docs', 'change', '*'))}
 check('docs/change/ and docs/sitemap.xml are what make_change_pages.py builds', sorted(there ^ (set(changes) | set(make_change_pages.FONTS))) + [n for n, body in changes.items() if n in there and kept('docs/change/' + n) != body] + (['docs/sitemap.xml'] if kept('docs/sitemap.xml') != make_change_pages.sitemap(changes) else []))
+files = make_genome_files.build(); there_ = {os.path.basename(p) for p in glob.glob(os.path.join(ROOT, make_genome_files.FOLDER, '*'))}
+check('docs/genome/ is what make_genome_files.py builds', sorted(there_ ^ set(files)) + [n for n, body in files.items() if n in there_ and kept(f'{make_genome_files.FOLDER}/{n}') != body])
 known = {('change', n) for n in make_page.changes()} | {('person', p['record_id']) for p in people}
 check('every link in docs/change/ leads to a page that exists', [(n, to) for n, body in changes.items() if n.endswith('.html') for to in map(html.unescape, re.findall(r'href="([^"]*)"', body))
       if not (to.startswith(('https://', 'data:', '#main')) or to in ('../', './', '../#/about') or to in there or tuple(to.replace('%2A', '*').replace('%3E', '>').removeprefix('../#/').split('/', 1)) in known)])

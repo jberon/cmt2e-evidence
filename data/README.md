@@ -51,6 +51,8 @@ The same people are also in [`phenopackets/`](../phenopackets/README.md), one fi
 
 ## A first look
 
+There are longer [scripts in R and Python](../examples/README.md) to start from.
+
 ```python
 import pandas as pd
 

@@ -6,6 +6,7 @@ Run after make_datapackage.py. Every number comes from the same functions as the
 import collections, html, json, os, re, shutil, statistics
 from common import ROOT, data, many, middle, number, place, plain, url
 from make_figures import cells
+from make_genome_files import browser, letters
 from make_page import called, changes
 from make_summaries import CLINVAR_READ, NERVES, PAGE, REVIEW, SIGNS, WARNING, ages, kinds, nerve_profile, people_here, severity
 
@@ -142,6 +143,7 @@ def page(c, S, ps, more, labels, papers, families, other, studies, beside):
     for d in c['dna']:
         lines = [('DNA, NM_006158.5', d.get('dna') or f"not certain; the paper prints {d.get('printed')}"), ('Protein, NP_006149.2', c['protein']), ('Also printed as', d.get('also')), ('Genome, GRCh38', d.get('g38')), ('Genome, GRCh37', d.get('g37')), ('SPDI', d.get('spdi')), ('dbSNP', d.get('rs')), ('ClinVar', d.get('vcv') and f"VCV{d['vcv'].zfill(9)}"), ('Note', d.get('note'))]
         out.append('<dl class="said">' + ''.join(f'<dt>{k}</dt><dd>{esc(v)}</dd>' for k, v in lines if known(v)) + '</dl>')
+        if known(d.get('spdi')): out.append('<p>See it in the UCSC Genome Browser: ' + ' or '.join(a(browser(b, *letters(d[k])), t) for b, k, t in (('hg38', 'g38', 'GRCh38'), ('hg19', 'g37', 'GRCh37'))) + '.</p>')
     return '\n'.join(out)
 
 

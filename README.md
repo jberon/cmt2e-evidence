@@ -16,7 +16,7 @@ Or **[download everything as one Excel file](cmt2e-evidence.xlsx)**.
 
 ![Every published person here, by gene change and the age when it began](summaries/figures/people-by-change.svg)
 
-> **Status: version 0.16.0, a pre-release.** AI read the papers. **No person has checked any row against its paper yet**, and
+> **Status: version 0.17.0, a pre-release.** AI read the papers. **No person has checked any row against its paper yet**, and
 > no clinician or geneticist has reviewed the whole. Open the paper before you rely on a value. Corrections are very
 > welcome: [how to report one](CONTRIBUTING.md).
 >
@@ -69,7 +69,8 @@ Around those people:
 | classify gene changes | [the evidence for every change that ClinVar leaves open](summaries/CURATION.md) |
 | look for a change under an old name | [every change on record](summaries/VARIANTS.md) |
 | want a reading list | [the papers](summaries/LITERATURE.md), used and not used, or [all 183 as one file](docs/reading-list.ris) for Zotero or EndNote |
-| want to run your own analysis | [`data/analysis.csv`](data/analysis.csv), one row per person, after [how to read the data](data/README.md) |
+| want to run your own analysis | [`data/analysis.csv`](data/analysis.csv), one row per person, after [how to read the data](data/README.md). There are [short scripts in R and Python](examples/README.md) to start from |
+| use a genome browser, or work with VCF files | [every change on both versions of the genome map](docs/genome/README.md), with links that open them |
 | use genetics software | [a Phenopacket file for each person](phenopackets/README.md), the format that programs for rare diseases read |
 | wrote one of these papers, or know one well | [check what is said about it here](https://jberon.github.io/cmt2e-evidence/#/check). Your corrections are worth the most |
 | write software | [`datapackage.json`](datapackage.json), which describes every table and column in the Frictionless Data format |
@@ -114,7 +115,8 @@ genetic counsellor. Please do not post anything about your own health here: ever
 | [`data/`](data/) | the tables, as plain CSV files. [SCHEMA.md](SCHEMA.md) explains every column |
 | [`summaries/`](summaries/) | the pages listed above, and the charts. All are made from the tables |
 | [`phenopackets/`](phenopackets/) | one file per person, for genetics software |
-| [`docs/`](docs/) | the web page, the plain page for each change, and the reading list |
+| [`docs/`](docs/) | the web page, the plain page for each change, the reading list, and the files for genome browsers |
+| [`examples/`](examples/) | two short scripts to start from, in R and in Python |
 | [`screening/`](screening/) | every paper that was looked at, and what was decided |
 | [`accuracy/`](accuracy/) | the checks, and what they found |
 | [`protocol/`](protocol/) | the instructions that the AI readers were given |

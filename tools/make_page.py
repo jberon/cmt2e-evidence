@@ -199,7 +199,7 @@ def everything():
     literature = [kept(r, 'variant_id', 'pmid', 'doi') | {'url': url(r['source_id']) or url(r['pmid'])} for r in data('variant_literature') if r['kind'] != 'people here']
     dna = {v['variant_id']: v['protein_short'] if v['protein_short'] != 'NR' else v['cdna_normalised'] for v in data('variants')}
     return {
-        'version': json.load(open(os.path.join(ROOT, 'datapackage.json'), encoding='utf-8'))['version'], 'repo': REPO, 'clinvarRead': CLINVAR_READ, 'pubmed': PUBMED, 'review': dict(zip(('people', 'families', 'here'), review())),
+        'version': json.load(open(os.path.join(ROOT, 'datapackage.json'), encoding='utf-8'))['version'], 'repo': REPO, 'site': PAGE, 'clinvarRead': CLINVAR_READ, 'pubmed': PUBMED, 'review': dict(zip(('people', 'families', 'here'), review())),
         'changes': changes(), 'people': people(), 'papers': papers(),
         'nerves': by_person('electrophysiology', ('study_number', 'age_at_study_years', 'nerve', 'side', 'measure', 'stimulation_site', 'segment', 'value', 'unit')),
         'scores': by_person('scores', ('scale', 'value', 'visit')), 'walking': walking(), 'strength': by_person('strength', ('limb', 'part', 'side', 'grade', 'scale', 'notes')),
@@ -227,7 +227,8 @@ def described():
         'measurementTechnique': 'Published papers read by AI models, each paper with people in it at least twice, with the words of the paper kept beside each person',
         'variableMeasured': ['gene change', 'age when the disease began', 'nerve conduction', 'CMT neuropathy score', 'walking and walking aids', 'muscle strength', 'signs and symptoms (Human Phenotype Ontology)', 'muscle and nerve MRI', 'nerve and muscle biopsy', 'family and inheritance'],
         'distribution': [download('Every table in one Excel file', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'cmt2e-evidence.xlsx')] + [download(r['title'], 'text/csv', r['path']) for r in package['resources'] if r['path'].startswith('data/')]
-                        + [{**download('One Phenopacket for each person (GA4GH, version 2.0)', 'application/zip', ''), 'contentUrl': PAGE + 'phenopackets.zip'}, {**download('The papers, as a reading list', 'application/x-research-info-systems', ''), 'contentUrl': PAGE + 'reading-list.ris'}],
+                        + [{**download('One Phenopacket for each person (GA4GH, version 2.0)', 'application/zip', ''), 'contentUrl': PAGE + 'phenopackets.zip'}, {**download('The papers, as a reading list', 'application/x-research-info-systems', ''), 'contentUrl': PAGE + 'reading-list.ris'}]
+                        + [{**download(f'The NEFL changes as a VCF file ({b})', 'text/plain', ''), 'contentUrl': f'{PAGE}genome/nefl-changes.{b}.vcf'} for b in ('GRCh38', 'GRCh37')],
         'isBasedOn': [url(s['source_id']) for s in data('sources')],
     }
 

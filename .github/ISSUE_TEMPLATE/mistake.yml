@@ -1,0 +1,39 @@
+name: Report a mistake
+description: Something here does not match the paper
+title: "Possible mistake in "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. One wrong cell is worth reporting.
+
+        Please do not post anything about a patient that is not already published, including your own or a relative's details. Everything here is public.
+  - type: input
+    id: record
+    attributes:
+      label: Which person, gene change or paper
+      description: Best is the record number. The web page shows it under the name of each person.
+      placeholder: PMC6859411-1
+    validations:
+      required: true
+  - type: textarea
+    id: here
+    attributes:
+      label: What this dataset says
+    validations:
+      required: true
+  - type: textarea
+    id: paper
+    attributes:
+      label: What the paper says
+      description: With the page or the table, if you can.
+    validations:
+      required: true
+  - type: dropdown
+    id: author
+    attributes:
+      label: Are you an author of the paper?
+      options:
+        - "No"
+        - "Yes"
+        - I would rather not say
