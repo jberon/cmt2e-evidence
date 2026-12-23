@@ -253,6 +253,23 @@ details .pairs { font-size: 16px; }
   table { font-size: 9pt; } tr { break-inside: avoid; }
 }
 
+/* Two changes side by side */
+.two { max-width: 620px; margin-top: 18px; }
+.two label { flex: 1 1 220px; }
+.two select { width: 100%; }
+.versus { table-layout: fixed; margin-top: 10px; font-size: 16.5px; }
+.versus th, .versus td { text-align: left; vertical-align: top; padding: 8px 16px 8px 0; border-bottom: 1px solid var(--hair); overflow-wrap: break-word; }
+.versus thead th { border-bottom: 3px solid; font-size: 21px; position: static; background: none; }
+.versus tbody th[scope=row] { font-weight: 400; color: var(--soft); }
+.versus .part th { padding-top: 30px; border-color: var(--line); font-weight: 400; }
+.versus h2 { margin: 0; font-size: 21px; }
+.versus .part p { margin: 2px 0 0; }
+.share b { display: block; font-weight: 400; }
+.share > i { display: block; height: 6px; max-width: 220px; margin-top: 4px; border-radius: 3px; background: var(--hair); overflow: hidden; }
+.share i i { display: block; height: 100%; background: #1d5fb4; }
+.versus td:last-child .share i i { background: #b4530a; }
+@media (max-width: 760px) { .versus { font-size: 15.5px; } .versus th, .versus td { padding-right: 10px; } .versus thead th { font-size: 19px; } }
+
 /* The top of every page: one row where there is room, with the less used pages under “More”. */
 nav { flex: 1 1 auto; min-width: 0; }
 nav > ul { padding-left: 0; }

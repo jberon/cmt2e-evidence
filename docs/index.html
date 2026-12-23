@@ -269,6 +269,23 @@ details .pairs { font-size: 16px; }
   table { font-size: 9pt; } tr { break-inside: avoid; }
 }
 
+/* Two changes side by side */
+.two { max-width: 620px; margin-top: 18px; }
+.two label { flex: 1 1 220px; }
+.two select { width: 100%; }
+.versus { table-layout: fixed; margin-top: 10px; font-size: 16.5px; }
+.versus th, .versus td { text-align: left; vertical-align: top; padding: 8px 16px 8px 0; border-bottom: 1px solid var(--hair); overflow-wrap: break-word; }
+.versus thead th { border-bottom: 3px solid; font-size: 21px; position: static; background: none; }
+.versus tbody th[scope=row] { font-weight: 400; color: var(--soft); }
+.versus .part th { padding-top: 30px; border-color: var(--line); font-weight: 400; }
+.versus h2 { margin: 0; font-size: 21px; }
+.versus .part p { margin: 2px 0 0; }
+.share b { display: block; font-weight: 400; }
+.share > i { display: block; height: 6px; max-width: 220px; margin-top: 4px; border-radius: 3px; background: var(--hair); overflow: hidden; }
+.share i i { display: block; height: 100%; background: #1d5fb4; }
+.versus td:last-child .share i i { background: #b4530a; }
+@media (max-width: 760px) { .versus { font-size: 15.5px; } .versus th, .versus td { padding-right: 10px; } .versus thead th { font-size: 19px; } }
+
 /* The top of every page: one row where there is room, with the less used pages under “More”. */
 nav { flex: 1 1 auto; min-width: 0; }
 nav > ul { padding-left: 0; }
@@ -928,6 +945,7 @@ const TOPICS = [
   ['Pictures and videos', 'photographs, scans and tissue, and where to see them', '#/measures?at=pictures-and-videos', ['photograph', 'photo', 'image', 'video', 'X-ray', 'CT scan', 'histology', 'electron microscopy']],
   ['Laboratory studies', 'mice, patient cells and the altered protein', '#/models', ['mouse models', 'animal model', 'knock-in mouse', 'iPSC', 'stem cells', 'motor neurons', 'treatment', 'therapy', 'gene editing', 'CRISPR', 'antisense', 'gene therapy']],
   ['How common NEFL changes are', 'among people tested for CMT', '#/groups', ['prevalence', 'frequency', 'epidemiology', 'cohorts', 'yield']],
+  ['Compare two changes', 'side by side', '#/compare', ['comparison', 'versus', 'difference between two changes']],
   ['Family trees', 'who is affected and who carries the change', '#/trees', ['pedigree', 'family tree', 'segregation', 'cosegregation', 'PP1', 'penetrance', 'inheritance', 'relatives']],
   ['ClinVar', 'changes it leaves open', '#/curators', ['uncertain significance', 'VUS', 'variant classification', 'ACMG']],
   ['De novo', 'new in the family', '#/people?denovo=yes', ['new mutation', 'sporadic']], ['Recessive', 'both copies changed', '#/people?q=homozygous', ['homozygous', 'biallelic', 'both copies']],
@@ -1231,6 +1249,7 @@ function home() {
   const example = (text, to) => link(to || `#/search?q=${encodeURIComponent(text)}`, text);
   const papersWith = Object.values(D.papers).filter(s => s.people).length, every = CHANGES.flatMap(c => c.dna), unnamed = COUNTED.filter(p => !D.changes[p.change]).length, doors = [
     ['changes', 'Every change on record', `${every.length} changes, ${every.filter(d => d.why === 'ClinVar only').length} of them only in ClinVar: people, families, ClinVar’s class, how rare each is, and older names`],
+    ['compare', 'Compare two changes', 'Two gene changes side by side: when it began, how people walk, their signs, nerve tests and laboratory studies'],
     ['people', 'People', `Filter the ${COUNTED.length} people by change, sign, age, country or what was measured, and download them`],
     ['phenotypes', 'What each change looks like', 'Age when it began, nerve tests, severity and other signs, change by change'],
     ['measures', 'What has been measured', 'How people walk, scores, strength, MRI, blood and biopsies, what they showed, and where to see pictures'],
@@ -1307,7 +1326,7 @@ function changePage(name, asked) {
   ];
   const file = kind => `NEFL-${c.name.replace(/\*/g, 'ter').replace(/\W+/g, '_')}-${kind}`;
   const plainPage = make('a', { cls: 'button', href: `change/${c.name.replace(/\*/g, 'ter').replace(/\W+/g, '_')}.html` }, 'Plain page to print or send');
-  if (counted.length) out.push(make('div', { cls: 'actions' }, make('button', { type: 'button', on: { click: () => save(file('people') + '.csv', peopleCsv(mine)) } }, 'Download these people (CSV)'),
+  if (counted.length) out.push(make('div', { cls: 'actions' }, make('a', { cls: 'button', href: `#/compare?${new URLSearchParams({ a: c.name, b: partner(c.name) })}` }, 'Compare with another change'), make('button', { type: 'button', on: { click: () => save(file('people') + '.csv', peopleCsv(mine)) } }, 'Download these people (CSV)'),
     mine.some(p => D.nerves[p.id]) && make('button', { type: 'button', on: { click: () => save(file('nerve-tests') + '.csv', nerveCsv(mine)) } }, 'Download their nerve tests (CSV)'),
     copyButton('Copy PubMed numbers', () => pmids([...papers, ...other.map(r => r.source_id)]).join(', ')), plainPage));
   else out.push(make('div', { cls: 'actions' }, plainPage));
@@ -1333,8 +1352,107 @@ function changePage(name, asked) {
   }
   if (beside.length) out.push(make('h2', {}, 'Carried beside another change'), grid([['Person', p => link(at('person', p.id), p.id)], ['Main change', p => link(at('change', p.change), p.change)], ['Paper', p => cite(p.paper)]], beside, { bare: true }));
   if (other.length) out.push(make('h2', {}, 'Other papers that name it'), grid([['Paper', r => r.url ? link(r.url, `${r.first_author} ${r.year}`) : `${r.first_author} ${r.year}`], ['What it holds', r => ({ 'people, paper not readable here': 'people, in a paper we could not use', 'counted or named only': 'names or counts it', 'counted in a review': 'a review that counts families' })[r.kind] || r.kind], ['People', r => r.people, { n: true }], ['Families', r => r.families, { n: true }], ['Written as', r => r.variant_as_printed], ['Note', r => r.note, { cls: 'soft' }]], other, { name: file('papers'), filter: false, count: false }));
-  if (studies.length) out.push(make('h2', {}, 'Laboratory studies'), grid([['Paper', m => link(m.url, `${m.first_author} ${m.year}`)], ['Kind', m => m.study_kind], ['What was used', m => m.model], ['Treatment or drug tested', m => /^none/.test(m.intervention_tested) ? '' : m.intervention_tested], ['What the paper says', m => [`“${tidy(m.quote)}” `, there(m.place), m.notes && make('div', { cls: 'soft' }, m.notes)], { cls: 'quote long' }]], studies, { name: file('laboratory'), filter: false, count: false }));
+  if (studies.length) out.push(make('h2', { id: 'laboratory-studies' }, 'Laboratory studies'), grid([['Paper', m => link(m.url, `${m.first_author} ${m.year}`)], ['Kind', m => m.study_kind], ['What was used', m => m.model], ['Treatment or drug tested', m => /^none/.test(m.intervention_tested) ? '' : m.intervention_tested], ['What the paper says', m => [`“${tidy(m.quote)}” `, there(m.place), m.notes && make('div', { cls: 'soft' }, m.notes)], { cls: 'quote long' }]], studies, { name: file('laboratory'), filter: false, count: false }));
   return out;
+}
+
+// ------------------------------------------------------------------ two changes side by side
+const SIDES = ['#1d5fb4', '#b4530a']; // the first change and the second, always named in words too
+/* One line of dots for each change, on one scale. A bar is an age given only as a range. */
+function facing(title, unit, note, low, high, step, value, sides) {
+  const small = narrow(), W = small ? 358 : 560, X = v => 8 + (v - low) / (high - low) * (W - 16), r = small ? 4 : 4.6, gap = small ? 8.8 : 10;
+  const rows = sides.map(({ c, people }) => {
+    const known = people.map(p => ({ p, v: value(p) })).filter(d => d.v).sort((a, b) => a.v[0] - b.v[0] || a.v[1] - b.v[1]), placed = [];
+    for (const d of known) if (d.v[0] === d.v[1]) { const cx = X(d.v[0]); let level = 0; while (placed.some(o => o.level === level && cx - o.cx < gap)) level++; placed.push({ ...d, cx, level }); }
+    return { c, known, placed, bars: known.filter(d => d.v[0] !== d.v[1]) };
+  });
+  if (!rows.some(r => r.known.length)) return null;
+  const tall = r => 26 + Math.max(1, ...r.placed.map(d => d.level + 1)) * gap + r.bars.length * 8 + 14, H = sum(rows, tall) + 40;
+  const { svg, add } = draw(W, H, `${title}. ${rows.map(r => `${r.c.name}: ${r.known.length ? r.known.map(d => uniq(d.v).join(' to ')).join(', ') : 'no value given'}`).join('. ')}`);
+  for (let t = low; t <= high; t += step) { add('line', { x1: X(t), y1: 0, x2: X(t), y2: H - 40, class: 'rule' }); add('text', { x: X(t), y: H - 24, 'text-anchor': t === low ? 'start' : t === high ? 'end' : 'middle' }, String(t)); }
+  let top = 0;
+  rows.forEach((row, i) => {
+    const base = top + tall(row) - 10 - row.bars.length * 8, words = d => `${row.c.name}: ${uniq(d.v).join(' to ')}. ${paper(d.p.paper).name}, ${d.p.id}`;
+    add('text', { x: W - 8, y: top + 17, 'text-anchor': 'end', class: 'ink', style: `font-size:15px;font-weight:650;fill:${SIDES[i]}` }, `${row.c.name}${row.known.length ? '' : ': no value given'}`);
+    add('line', { x1: 0, y1: base + 1, x2: W, y2: base + 1, class: 'axis' });
+    for (const d of row.placed) add('circle', { cx: d.cx, cy: base - r - d.level * gap, r, fill: SIDES[i], stroke: '#fff', 'stroke-width': 1, 'data-go': 'person/' + d.p.id, 'data-tip': words(d) });
+    row.bars.forEach((d, j) => add('line', { x1: X(d.v[0]), y1: base + 7 + j * 8, x2: Math.max(X(d.v[1]), X(d.v[0]) + 4), y2: base + 7 + j * 8, stroke: SIDES[i], 'stroke-width': 4, 'stroke-linecap': 'round', 'data-go': 'person/' + d.p.id, 'data-tip': words(d) }));
+    top += tall(row);
+  });
+  add('text', { x: 8, y: H - 5 }, unit);
+  svg.style.minWidth = '0';
+  return make('figure', {}, make('figcaption', {}, title, make('span', {}, `${rows.map(r => `${r.c.name}: given in numbers for ${r.known.length} of ${sides.find(s => s.c === r.c).people.length}`).join('. ')}.${rows.some(r => r.bars.length) ? ' A bar is an age given only as a range.' : ''}${note}`)), svg);
+}
+
+function middle(list) {
+  const v = [...list].sort((a, b) => a - b), n = v.length; if (!n) return '';
+  const m = n % 2 ? v[(n - 1) / 2] : (v[n / 2 - 1] + v[n / 2]) / 2;
+  if (n > 1 && v[0] === v[n - 1]) return `${m} (${n} people)`;
+  return n === 1 ? `${m} (one person)` : `${Math.round(m * 10) / 10} (${v[0]} to ${v[n - 1]}, ${n} people)`;
+}
+
+/* The rows of the comparison: [part, [name, first, second]...]. A row that is empty for both is left out. */
+function versus(sides) {
+  const row = (name, f) => [name, ...sides.map(s => f(s))], has = (list, k, f) => list.filter(p => p.analysis[k] && f(p.analysis[k])).length;
+  const share = (yes, known) => known ? make('span', { cls: 'share' }, make('b', {}, `${yes} of ${known}`), make('i', { 'aria-hidden': 'true' }, make('i', { style: `width:${100 * yes / known}%` }))) : '';
+  const exact = s => s.people.map(range).filter(v => v && v[0] === v[1]).map(v => v[0]);
+  const walks = uniq(sides.flatMap(s => s.people.map(p => p.analysis.walking).filter(w => w && w !== 'aid not stated')));
+  const signs = D.mainSigns.map(([k, name]) => [name, ...sides.map(s => [has(s.people, k, v => v === 'yes'), has(s.people, k, v => v === 'yes' || v === 'no')])]).filter(r => r[1][0] || r[2][0]).sort((a, b) => b[1][0] + b[2][0] - a[1][0] - a[2][0]);
+  const labs = s => D.models.filter(m => m.change === s.c.name), total = (s, k) => sum(s.c.dna, d => d[k]);
+  return [
+    ['Who they are', '',
+      row('People here', s => link(`#/people?change=${encodeURIComponent(s.c.name)}`, many(s.people.length, 'person', 'people'))),
+      row('Families and papers', s => `${many(total(s, 'families'), 'family', 'families')}, ${many(uniq(s.people.map(p => p.paper)).length, 'paper')}`),
+      row('Carriers without signs', s => String(total(s, 'well'))),
+      row('New in the family (de novo)', s => { const kin = Object.values(D.families).filter(f => f.change === s.c.name), n = kin.filter(f => ['yes', 'assumed', 'from a mosaic parent'].includes(f.de_novo)).length; return n ? `${n} of ${many(kin.length, 'family', 'families')}` : 'not reported'; }),
+      row('Disease in the papers, by closest standard name', s => listOf(p => p.change === s.c.name ? [p.analysis.disease].filter(Boolean) : []).map(([name, n]) => make('div', {}, `${name} (${n})`)))],
+    ['When it began', 'Ages in years. The middle value counts only ages given as one number.',
+      row('Middle age, with the range', s => middle(exact(s))),
+      ...Object.keys(ONSET).map(k => row(cap(ONSET[k][1].replace(/^at /, '')), s => share(has(s.people, 'onset_group', v => v === k), has(s.people, 'onset_group', v => ONSET[v])))) ],
+    ['How they walk', 'Out of those whose paper says how they walk.',
+      ...walks.sort().map(w => row(cap(w), s => share(has(s.people, 'walking', v => v === w), has(s.people, 'walking', v => v !== 'aid not stated'))))],
+    ['Signs', 'Out of those whose paper says whether they have it. Where a paper is silent, the person is not counted.',
+      ...signs.map(([name, ...found]) => [name, ...found.map(([yes, known]) => share(yes, known))])],
+    ['Nerve tests and severity', 'Middle value, with the lowest and the highest in brackets, and n for the number of people. Speeds of children under 5 are left out. CMTNS runs from 0 to 36, where higher is worse.',
+      ...D.results.map((name, k) => row(name, s => (s.c.nerves[k + 1] || '').replace(/^—$/, '')))],
+    ['The change itself', '',
+      row('DNA', s => s.c.dna.map(d => make('div', {}, d.dna || `printed as ${d.printed}`))), row('Protein', s => s.c.protein === 'NR' ? '' : s.c.protein), row('Kind', s => cap(s.c.kind)), row('Place in the protein', s => `${cap(s.c.region)}, position ${s.c.codon} of 543`),
+      row('ClinVar', s => s.c.dna.map(d => make('div', {}, d.vcv ? link(`https://www.ncbi.nlm.nih.gov/clinvar/variation/${d.vcv}/`, cap(d.class)) : cap(d.class)))),
+      row('Laboratory studies', s => { const n = uniq(labs(s).map(m => m.pmid)).length; return n ? link(`${at('change', s.c.name)}?at=laboratory-studies`, `${many(n, 'paper')}: ${uniq(labs(s).map(m => m.study_kind)).join(', ')}`) : 'none found'; })],
+  ].map(([part, note, ...rows]) => [part, note, rows.filter(([, ...cells]) => cells.some(c => Array.isArray(c) ? c.length : c))]).filter(([, , rows]) => rows.length);
+}
+
+/* The change that most people here carry, or the next one if that is asked for already. */
+const partner = name => [...SEEN].map(c => [c, COUNTED.filter(p => p.change === c.name).length]).sort((a, b) => b[1] - a[1]).map(([c]) => c.name).find(n => n !== name);
+const COMPARED = SEEN.filter(c => COUNTED.some(p => p.change === c.name));
+
+function comparePage(_, asked) {
+  const known = k => { const text = asked.get(k), c = text && (D.changes[text] || CHANGES.find(x => x.find.some(n => norm(n) === norm(text)))); return c && COMPARED.includes(c) ? c.name : ''; };
+  const missing = ['a', 'b'].map(k => asked.get(k)).filter((v, i) => v && !known('ab'[i]));
+  const state = { a: known('a') || (known('b') === 'N98S' ? partner('N98S') : 'N98S') }; state.b = known('b') || partner(state.a);
+  const body = make('div', { cls: 'versus-all' });
+  const show = () => {
+    const sides = [state.a, state.b].map(name => ({ c: D.changes[name], people: COUNTED.filter(p => p.change === name) })), same = state.a === state.b;
+    history.replaceState(history.state, '', `#/compare?${new URLSearchParams(state)}`);
+    document.title = `${state.a} and ${state.b} compared | CMT2E evidence`; say(same ? 'Choose two different changes' : `${state.a} and ${state.b}`);
+    if (same) { body.replaceChildren(make('p', { cls: 'note' }, 'That is the same change twice. Choose another one to compare it with.')); return; }
+    const speeds = p => child(p) || num(p.analysis.median_motor_velocity_m_s) === null ? null : [num(p.analysis.median_motor_velocity_m_s), num(p.analysis.median_motor_velocity_m_s)];
+    const plots = [facing('Age when it began', 'Years', '', 0, 70, 10, range, sides), facing('Motor speed in the median nerve of the arm', 'Metres per second', ' Children under 5 are left out.', 10, 60, 10, speeds, sides)].filter(Boolean);
+    const few = sides.filter(s => s.people.length < 5), related = sides.filter(s => Object.values(D.families).some(f => f.change === s.c.name && f.shared_ancestor === 'likely'));
+    const head = () => make('tr', {}, make('td', {}), sides.map((s, i) => make('th', { scope: 'col', style: `border-color:${SIDES[i]}` }, link(at('change', s.c.name), s.c.name))));
+    body.replaceChildren(
+      make('p', { cls: 'note' }, 'A difference here is a lead, not a proof. Papers choose whom they describe and what they measure.', few.length ? ` Only ${few.map(s => `${many(s.people.length, 'person is', 'people are')} here with ${s.c.name}`).join(', and ')}.` : '', related.length ? ` Most families with ${related.map(s => s.c.name).join(' and ')} are probably related to each other.` : ''),
+      make('div', { cls: 'pair' }, plots),
+      make('table', { cls: 'versus' }, make('caption', { cls: 'unseen' }, `${state.a} and ${state.b}, side by side`), make('thead', {}, head()),
+        versus(sides).map(([part, note, rows]) => make('tbody', {}, make('tr', { cls: 'part' }, make('th', { colspan: 3, scope: 'rowgroup' }, make('h2', {}, part), note && make('p', { cls: 'soft small' }, note))),
+          rows.map(([name, ...cells]) => make('tr', {}, make('th', { scope: 'row' }, name), cells.map(c => make('td', {}, !c || (Array.isArray(c) && !c.length) ? make('span', { cls: 'soft' }, 'not given') : c))))))),
+      make('div', { cls: 'actions' }, make('button', { type: 'button', on: { click: () => save(`NEFL-${[state.a, state.b].map(n => n.replace(/\*/g, 'ter').replace(/\W+/g, '_')).join('-and-')}-people.csv`, peopleCsv(sides.flatMap(s => s.people))) } }, 'Download both groups (CSV)'), copyButton('Copy a link to this comparison', () => location.href)));
+  };
+  const pick = (k, label) => { const s = make('select', { on: { change: e => { state[k] = e.target.value; show(); } } }, COMPARED.map(c => make('option', { value: c.name }, `${c.name} (${many(COUNTED.filter(p => p.change === c.name).length, 'person', 'people')})`))); s.value = state[k]; return make('label', {}, label, s); };
+  setTimeout(show);
+  return [make('h1', {}, 'Compare two gene changes'), make('p', { cls: 'lead' }, 'Choose two changes, and see the people who carry them side by side. In the charts, each dot is one person. Choose a dot to open that person’s record.'),
+    missing.length > 0 && make('p', { cls: 'note' }, `Nobody described here carries ${missing.join(' or ')}, so there is nothing to compare. Another change is shown instead.`),
+    make('div', { cls: 'tools filters two' }, pick('a', 'First change'), pick('b', 'Second change')), body];
 }
 
 function signTables(list) {
@@ -1511,6 +1629,7 @@ function summary(route, asked) {
     beside.append(make('section', {}, h, row));
   }
   part.querySelectorAll('table').forEach((t, i) => { const mark = document.createComment(''); t.replaceWith(mark); mark.replaceWith(dress(t, { name: `cmt2e-${route}-${i + 1}`, find: asked.get('find') || '' })); });
+  if (route === 'changes') part.querySelector('h1').after(make('p', {}, link('#/compare', 'Compare two changes side by side')));
   if (asked.get('find')) part.querySelector('h1').after(make('p', { cls: 'note' }, `Only rows with “${asked.get('find')}” are shown. `, link('#/' + route, 'Show everything')));
   return [part];
 }
@@ -1739,8 +1858,8 @@ function checkPage(_, asked) {
 
 // ------------------------------------------------------------------ moving between pages
 const NAV = [['changes', 'Changes'], ['people', 'People'], ['measures', 'Measures'], ['trees', 'Family trees'], ['models', 'Laboratory'], ['papers', 'Papers'], ['about', 'About']];
-const MORE = [['phenotypes', 'What they look like'], ['groups', 'Where tested'], ['curators', 'Uncertain in ClinVar'], ['gaps', 'What is missing'], ['contribute', 'Contribute']]; // under “More” on a wide screen, and in the row on a narrow one
-const VIEWS = { '': home, change: changePage, person: personPage, people: peoplePage, search: searchPage, about: aboutPage, contribute: contributePage, check: checkPage };
+const MORE = [['compare', 'Compare two changes'], ['phenotypes', 'What they look like'], ['groups', 'Where tested'], ['curators', 'Uncertain in ClinVar'], ['gaps', 'What is missing'], ['contribute', 'Contribute']]; // under “More” on a wide screen, and in the row on a narrow one
+const VIEWS = { '': home, change: changePage, compare: comparePage, person: personPage, people: peoplePage, search: searchPage, about: aboutPage, contribute: contributePage, check: checkPage };
 /* Each page opened gets a number, kept in the browser's history, so that going back returns to the same place on it. */
 const places = new Map(); let current = null, back = false, count = Date.now();
 
