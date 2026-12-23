@@ -13,6 +13,8 @@ such as "who else has this gene change, and how did it affect them?", someone ha
 **This project gathers those published cases in one free place that anyone can search, download and check.** Beside each
 person, and nearly every result, are the words in the paper that it came from, and most of them open the paper at that spot.
 
+**It is for researchers and doctors who study CMT2E.** If you or someone close to you has it, [read this first](#if-you-or-someone-close-to-you-has-cmt2e).
+
 **[Open the web page](https://jberon.github.io/cmt2e-evidence/)** to look up a gene change, a symptom, a country or a paper.
 Or **[download everything as one Excel file](cmt2e-evidence.xlsx)**.
 
