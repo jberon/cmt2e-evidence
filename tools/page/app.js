@@ -427,7 +427,7 @@ function home() {
     ['papers', 'The papers', 'Every paper used, and the ones that could not be'],
     ['contribute', 'Contribute', 'Report a mistake, suggest a paper, ask for a feature, or check some of it yourself'],
   ];
-  return [make('div', { cls: 'hero' }, make('div', {}, make('h1', {}, 'CMT2E evidence'), make('p', { cls: 'subtitle' }, 'What papers say about people with CMT2E, in one free place'),
+  return [make('div', { cls: 'hero' }, make('div', {}, make('h1', {}, 'What papers say about people with CMT2E, in one free place'),
     make('p', {}, 'CMT2E is a rare inherited nerve disease. Over time, it weakens the feet, legs and hands. What is known about it is scattered across more than a hundred papers. ', make('strong', {}, 'This page is for researchers and doctors who study it.'), ' Look up a gene change to see the people here who have it, what was measured, and the paper behind every value.'),
     make('p', { cls: 'soft small' }, 'In full: Charcot-Marie-Tooth disease type 2E, from changes in the NEFL gene. Papers also call it type 1F or dominant intermediate G. If you or someone close to you has it, ', link('#/about?at=close-to-you', 'read this first'), '.'),
     ), film(), make('div', { cls: 'looking' }, form, make('p', { cls: 'soft' }, 'For example ', example('N98S', at('change', 'N98S')), ', ', example('c.1186G>A', at('change', 'E396K')), ', ', example('E397K', at('change', 'E396K')), ', ', example('Japan'), ', ', example('hearing'), ' or ', example('Horga'), '.'),
@@ -632,7 +632,7 @@ function searchPage(_, asked) {
     ...[...kinds].flatMap(([kind, list]) => [make('h2', {}, `${{ Country: 'People by country', Person: 'People', 'Laboratory study': 'Laboratory studies', 'Patient group': 'Where patients were tested' }[kind] || kind + 's'} (${list.length})`), make('ul', {}, list.slice(0, 40).map(e => make('li', {}, link(goTo(e, text), e.label), `: ${e.detail}`))), list.length > 40 && make('p', { cls: 'soft' }, `and ${list.length - 40} more. A longer search word will narrow it down.`)])];
 }
 
-const CITE = () => `Beron J. CMT2E evidence: published people with NEFL changes (version ${D.version}) [data set]. 2026. ${D.repo}`;
+const CITE = () => `Beron J. CMT2E evidence: published people with NEFL changes (version ${D.version}) [data set]. Zenodo. 2026. https://doi.org/${D.doi}`;
 // Where the papers came from, and on what terms. The numbers come from sources.csv and not-included.csv.
 function permission() {
   const all = Object.values(D.papers), used = all.filter(p => p.licence), open = used.filter(p => p.licence.startsWith('CC')).length, left = all.filter(p => p.closed === 'excluded on rights grounds').length;
@@ -658,7 +658,7 @@ function aboutPage() {
     make('h2', {}, 'What to be careful about'), make('ul', {}, make('li', {}, make('strong', {}, `A person has checked only ${D.human.facts} facts so far.`), ' Open the paper before you rely on a value.'), make('li', {}, `It is only part of what has been published. A 2017 review counted ${D.review.people} people up to July 2016. Only ${D.review.here} of the people here come from papers of those years or from that review, because most of the older papers are not open for reuse. `, link('#/papers', 'They are listed'), '.'), make('li', {}, 'Papers pick unusual patients, and relatives are related cases. The numbers here are not rates.'), make('li', {}, 'A dash means that the paper does not say. It never means no.'), make('li', {}, 'This is not medical advice, and it does not say whether a change causes disease.'), make('li', {}, 'More in ', link(`${D.repo}/blob/main/LIMITATIONS.md`, 'LIMITATIONS.md'), '.')),
     make('h2', { id: 'close-to-you' }, 'If you or someone close to you has CMT2E'), make('p', {}, 'The people here are the ones whom doctors chose to write about, and those are often the unusual or the more severe ones. They do not show how the disease will go for you or your family. Questions about your own results belong with your doctor or a genetic counsellor.'),
     make('h2', {}, 'Download it'), downloads(' '), make('p', {}, 'Every column is explained in ', link(`${D.repo}/blob/main/SCHEMA.md`, 'SCHEMA.md'), '. The changes before each version are in ', link(`${D.repo}/blob/main/CHANGELOG.md`, 'CHANGELOG.md'), '.'),
-    make('h2', { id: 'cite' }, 'How to cite it'), make('blockquote', {}, CITE()), copyButton('Copy the citation', CITE), make('p', {}, 'Please cite the papers too. They did the work with patients.'),
+    make('h2', { id: 'cite' }, 'How to cite it'), make('blockquote', {}, CITE()), copyButton('Copy the citation', CITE), make('p', {}, 'The DOI always leads to the newest version. ', link(`https://doi.org/${D.doi}`, 'Zenodo'), ' keeps a copy of each release.'), make('p', {}, 'Please cite the papers too. They did the work with patients.'),
     make('h2', {}, 'Help to make it better'), make('p', {}, 'You can report a mistake, suggest a paper, ask for a feature, or check some of it against the papers. ', link('#/contribute', 'All the ways to contribute'), '.'),
     make('h2', {}, 'Reuse'), make('p', {}, 'The dataset is free to use, share and change under ', link('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0'), ', with credit. The short quotes belong to their papers. The typeface is Atkinson Hyperlegible Next, made by the Braille Institute, under the SIL Open Font License.')];
 }

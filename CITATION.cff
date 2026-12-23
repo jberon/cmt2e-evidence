@@ -6,6 +6,7 @@ authors:
   - family-names: "Beron"
     given-names: "Joshua"
 version: 0.21.0
+doi: 10.5281/zenodo.25584001
 date-released: 2026-12-23
 license: CC-BY-4.0
 url: "https://jberon.github.io/cmt2e-evidence/"

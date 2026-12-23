@@ -207,7 +207,7 @@ TOLD = {
     'CHANGELOG.md': ['**60 more results for groups', 'that of the 8 people with ataxia, and not of all 11 with an NEFL change'],
 }
 # Digits that are not counts: code, links, IDs, versions, dates, names of changes and diseases, and the numbers of headings and lists.
-NAMES = (r'```.*?```', r'`[^`]*`', r'\]\([^)]*\)', r'PMC\d+(-\d+)?', r'N[CMP]_\d+\.\d+', r'\b\d{8}(-\d+)?\b', r'\b\d+\.\d+\.\d+\b', r'\b\d{4}-\d\d-\d\d\b', r'\b(\d{1,2}( and \d{1,2})? )?(December|July) \d{4}\b', r'\b[cp]\.\S+',
+NAMES = (r'10\.5281/zenodo\.\d+', r'```.*?```', r'`[^`]*`', r'\]\([^)]*\)', r'PMC\d+(-\d+)?', r'N[CMP]_\d+\.\d+', r'\b\d{8}(-\d+)?\b', r'\b\d+\.\d+\.\d+\b', r'\b\d{4}-\d\d-\d\d\b', r'\b(\d{1,2}( and \d{1,2})? )?(December|July) \d{4}\b', r'\b[cp]\.\S+',
          r'\b[A-Za-z]+\d+[A-Za-z*]*', r'\btype \d[A-Z]\b', r'(CC[ -]BY[ -]|Python )\d(\.\d)?')
 ORDER = r'(?m)^#* ?\d+\. '
 

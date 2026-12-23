@@ -163,7 +163,7 @@ summary:hover { color: var(--deep); text-decoration: underline; }
 .said dd { max-width: 76ch; }
 ul.columns { margin: 0; columns: 2 300px; column-gap: 40px; }
 ul.columns li { margin: 0 0 4px; break-inside: avoid; }
-blockquote { margin: 14px 0; padding: 2px 0 2px 18px; border-left: 4px solid #a9c8ea; max-width: 76ch; white-space: pre-line; }
+blockquote { margin: 14px 0; padding: 2px 0 2px 18px; border-left: 4px solid #a9c8ea; max-width: 76ch; white-space: pre-line; overflow-wrap: anywhere; }
 
 /* checking against the papers */
 .button.main { background: var(--stain); border-color: var(--stain); color: #fff; font-weight: 600; }
@@ -261,7 +261,7 @@ details .pairs { font-size: 16px; }
   .hero .film { grid-area: film; margin: 8px 0 0; }
   .hero .looking { grid-area: looking; }
 }
-.subtitle { font-size: clamp(20px, 2.2vw, 25px); line-height: 1.35; max-width: 34ch; margin: 0 0 16px; color: var(--ink); text-wrap: balance; }
+.hero h1 { margin: 0 0 16px; }
 .holds { margin: 20px 0 0; }
 .allowed { margin: 6px 0 0; }
 .hero .actions { margin-top: 14px; }

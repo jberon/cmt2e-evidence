@@ -20,6 +20,9 @@ CODE = dict(zip((a + b + c for a in 'TCAG' for b in 'TCAG' for c in 'TCAG'), 'FF
 # The fundraiser of Team Julia, linked on the web page and in README.md. It moves to a new address every October: change it here and there.
 JULIA = 'https://give.cmtausa.org/campaign/847294/donate'
 
+# The DOI that stands for every version. Zenodo makes a new one for each release on GitHub, and this one always leads to the newest.
+DOI = '10.5281/zenodo.25584001'
+
 # The day of the last search with new_papers.py. The web page, README.md and METHODS.md name it.
 SEARCHED = '2026-12-23'
 SEARCHED_ON = datetime.date.fromisoformat(SEARCHED).strftime('%d %B %Y').lstrip('0')

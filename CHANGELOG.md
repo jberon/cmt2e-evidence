@@ -18,6 +18,7 @@ The text of a paper does not hold everything that its pictures show. For this ve
 - **More about people who were already here**, from their family trees: the sex of 8, whether one or both copies are changed for 12, and the place in the family for 13.
 - **[A one-minute video](https://jberon.github.io/cmt2e-evidence/video/cmt2e-evidence.mp4)** that says in plain words what this is. It is at the top of the web page too, where “Why I built this” was. That is now under “About”.
 - **[Only what we are allowed to use](https://jberon.github.io/cmt2e-evidence/#/about?at=permission)**: where the papers came from and on what terms, on the web page and near the top of the README.
+- **A DOI for citing the dataset**: [10.5281/zenodo.25584001](https://doi.org/10.5281/zenodo.25584001). Zenodo keeps a copy of each release.
 - **A plainer start.** The start page now says first what the disease is and who the page is for, and gives its medical names below that.
 - **The first check by a person**, of a small sample of plain facts. [What it shows, and what it does not](accuracy/README.md#checked-by-a-person).
 - **[A quick check](https://jberon.github.io/cmt2e-evidence/#/check) that needs no medical knowledge.** It shows one fact at a time beside the words of the paper, and you say whether the two match. The cards are now for people who know the field.

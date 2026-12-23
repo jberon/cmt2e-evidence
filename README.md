@@ -182,7 +182,8 @@ The papers' texts are not shared here, because each has its own licence.
 
 ## Licence and citation
 
-[CC BY 4.0](LICENSE): use it for anything, and say where it came from. Please cite it with [CITATION.cff](CITATION.cff), and
+[CC BY 4.0](LICENSE): use it for anything, and say where it came from. Please cite it by its DOI,
+[10.5281/zenodo.25584001](https://doi.org/10.5281/zenodo.25584001), which always leads to the newest version ([CITATION.cff](CITATION.cff)), and
 cite the original papers too, because they are the evidence.
 
 The licence covers this dataset, its guides and its scripts, © 2026 Joshua Beron. It does not cover:

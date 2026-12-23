@@ -4,7 +4,7 @@ Run after make_summaries.py. The parts are in tools/page/: page.html (the frame)
 The pages in summaries/ are shown as they are, so the web page and GitHub never say different things.
 """
 import base64, collections, functools, hashlib, html, json, os, re
-from common import JULIA, QUOTES, ROOT, SEARCHED_ON, by_people, coding, counted, data, number, place, read, url
+from common import DOI, JULIA, QUOTES, ROOT, SEARCHED_ON, by_people, coding, counted, data, number, place, read, url
 from make_questions import asked
 from make_figures import FIGURES, NARROW, STYLE, cells
 from make_summaries import CLINVAR_READ, KINDS_OF_PICTURE, NERVES, PAGE, PAGES, PROGRAMS, PUBMED, REPO_ONLY, SIGNS, WALK_HEADS, WARNING, about_people, clinvar, judged, nerve_profile, people_here, predicted, rare, review, severity, shown_in, walk_words
@@ -246,7 +246,7 @@ def everything():
     literature = [kept(r, 'variant_id', 'pmid', 'doi') | {'url': url(r['source_id']) or url(r['pmid'])} for r in data('variant_literature') if r['kind'] != 'people here']
     dna = {v['variant_id']: v['protein_short'] if v['protein_short'] != 'NR' else v['cdna_normalised'] for v in data('variants')}
     return {
-        'version': json.load(open(os.path.join(ROOT, 'datapackage.json'), encoding='utf-8'))['version'], 'repo': REPO, 'julia': JULIA, 'human': by_people(), 'site': PAGE, 'clinvarRead': CLINVAR_READ, 'searched': SEARCHED_ON, 'pubmed': PUBMED, 'review': dict(zip(('people', 'families', 'here'), review())),
+        'version': json.load(open(os.path.join(ROOT, 'datapackage.json'), encoding='utf-8'))['version'], 'repo': REPO, 'doi': DOI, 'julia': JULIA, 'human': by_people(), 'site': PAGE, 'clinvarRead': CLINVAR_READ, 'searched': SEARCHED_ON, 'pubmed': PUBMED, 'review': dict(zip(('people', 'families', 'here'), review())),
         'changes': changes(), 'people': people(), 'papers': papers(),
         'nerves': by_person('electrophysiology', ('study_number', 'age_at_study_years', 'nerve', 'side', 'measure', 'stimulation_site', 'segment', 'value', 'unit')),
         'scores': by_person('scores', ('scale', 'value', 'visit')), 'walking': walking(), 'strength': by_person('strength', ('limb', 'part', 'side', 'grade', 'scale', 'notes')),
@@ -268,7 +268,7 @@ def described():
     download = lambda name, kind, path: {'@type': 'DataDownload', 'name': name, 'encodingFormat': kind, 'contentUrl': raw + path}
     return {
         '@context': 'https://schema.org/', '@type': 'Dataset', 'name': package['title'], 'alternateName': ['CMT2E evidence', package['name']], 'description': package['description'],
-        'url': PAGE, 'sameAs': REPO, 'version': package['version'], 'dateModified': package['created'][:10], 'license': package['licenses'][0]['path'], 'isAccessibleForFree': True,
+        'url': PAGE, 'identifier': f'https://doi.org/{DOI}', 'sameAs': REPO, 'version': package['version'], 'dateModified': package['created'][:10], 'license': package['licenses'][0]['path'], 'isAccessibleForFree': True,
         'creator': {'@type': 'Person', 'name': package['contributors'][0]['title'], 'url': 'https://github.com/jberon'}, 'keywords': package['keywords'],
         'about': [{'@type': 'Gene', 'name': 'NEFL', 'sameAs': 'https://identifiers.org/hgnc:7739'}] + [{'@type': 'MedicalCondition', 'name': name, 'sameAs': f'https://omim.org/entry/{number}'} for number, name in DISEASES.items()],
         'measurementTechnique': 'Published papers read by AI models, each paper with people in it at least twice, with the words of the paper kept beside each person',
