@@ -951,7 +951,7 @@ function notFound(text) {
 
 function finder(form, big, text = '') {
   const id = big ? 'find-big' : 'find-top';
-  const input = make('input', { type: 'search', id, autocomplete: 'off', spellcheck: 'false', role: 'combobox', 'aria-expanded': 'false', 'aria-controls': id + '-hits', 'aria-autocomplete': 'list', 'aria-label': big ? 'Look up a gene change, person, country, sign or paper' : 'Look up a change', placeholder: big ? 'Change, country, sign or author' : 'Look up a change', value: text });
+  const input = make('input', { type: 'search', id, autocomplete: 'off', spellcheck: 'false', role: 'combobox', 'aria-expanded': 'false', 'aria-controls': id + '-hits', 'aria-autocomplete': 'list', 'aria-label': big ? 'Look up a gene change, person, country, sign or paper' : 'Look up a change', placeholder: big ? 'Gene change, symptom, country' : 'Look up a change', value: text });
   const list = make('div', { cls: 'hits', role: 'listbox', id: id + '-hits', hidden: true });
   let hits = [], chosen = -1;
   const close = () => { list.hidden = true; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); chosen = -1; };
@@ -1191,8 +1191,9 @@ function home() {
     ['papers', 'The papers', 'Every paper used, and the ones that could not be'],
     ['contribute', 'Contribute', 'Report a mistake, suggest a paper, ask for a feature, or check some of it yourself'],
   ];
-  return [make('div', { cls: 'hero' }, make('div', {}, make('h1', {}, 'CMT2E evidence'), make('p', { cls: 'subtitle' }, 'Every published patient and gene change we could include, in one place'),
-    make('p', {}, 'Some changes in the NEFL gene cause Charcot-Marie-Tooth disease type 2E, which papers also call type 1F or dominant intermediate G. Look one up to see everyone published with it, what was measured, and the paper behind every value.'),
+  return [make('div', { cls: 'hero' }, make('div', {}, make('h1', {}, 'CMT2E evidence'), make('p', { cls: 'subtitle' }, 'What papers say about people with CMT2E, in one free place'),
+    make('p', {}, 'CMT2E is a rare inherited nerve disease. Over time, it weakens the feet, legs and hands. What is known about it is scattered across more than a hundred papers. Look up a gene change to see the people here who have it, what was measured, and the paper behind every value.'),
+    make('p', { cls: 'soft small' }, 'In full: Charcot-Marie-Tooth disease type 2E, from changes in the NEFL gene. Papers also call it type 1F or dominant intermediate G.'),
     ), film(), make('div', { cls: 'looking' }, form, make('p', { cls: 'soft' }, 'For example ', example('N98S', at('change', 'N98S')), ', ', example('c.1186G>A', at('change', 'E396K')), ', ', example('E397K', at('change', 'E396K')), ', ', example('Japan'), ', ', example('hearing'), ' or ', example('Horga'), '.'),
     make('p', { cls: 'holds' }, ...[[COUNTED.length, ` people from ${papersWith} papers, `], [every.length, ' gene changes, '], [Object.keys(D.trees).length, ' family trees and '], [D.models.length, ' laboratory studies.']].flatMap(([n, words]) => [make('strong', {}, String(n)), words])),
     make('p', { cls: 'allowed' }, 'Every paper used here allows it, and none came from behind a paywall. ', link('#/about?at=permission', 'How we made sure')),

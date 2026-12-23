@@ -1,6 +1,6 @@
 # CMT2E evidence
 
-**Every published patient and gene change we could include, in one place**
+**What papers say about people with CMT2E, in one free place**
 
 ## What this is, in plain words
 
