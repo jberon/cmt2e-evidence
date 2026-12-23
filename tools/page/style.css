@@ -227,7 +227,12 @@ details .pairs { font-size: 16px; }
   .said dd { border: 0; padding-top: 0; }
   .tools input { width: 100%; }
   .filters { display: grid; grid-template-columns: 1fr 1fr; }
-  .filters label, .filters select { width: 100%; min-width: 0; }
+  .less { grid-column: 1 / -1; }
+  .facts { grid-template-columns: 1fr 1fr; gap: 16px 18px; }
+  .facts dd { font-size: 17px; overflow-wrap: anywhere; }
+  .short { padding: 14px 16px; }
+  .short p { font-size: 17.5px; }
+  .filters label, .filters select { width: 100%; min-width: 0; max-width: none; }
   .tabled table { min-width: calc(var(--columns) * 126px); }
   .tools .count { margin-left: 0; }
   .hint { margin: 10px 0 2px; font-size: 14.5px; color: var(--soft); }
@@ -252,6 +257,34 @@ details .pairs { font-size: 16px; }
   body { font-size: 11pt; } main { padding: 0; } a { color: inherit; }
   table { font-size: 9pt; } tr { break-inside: avoid; }
 }
+
+/* The start of a long page */
+.short { max-width: 82ch; margin: 22px 0 26px; padding: 16px 22px 18px; background: var(--wash); border-radius: 10px; }
+.short h2 { margin: 0 0 4px; font-size: 16px; color: var(--soft); }
+.short p { margin: 0; font-size: 19px; line-height: 1.5; max-width: none; }
+.contents { margin: 20px 0 8px; padding: 12px 0 14px; border-block: 1px solid var(--line); }
+.contents details { margin: 0; }
+.contents summary { list-style: revert; }
+.contents summary::after { content: none; }
+.contents ul { display: block; columns: 3 260px; column-gap: 36px; list-style: none; margin: 4px 0 0; padding: 0; overflow: visible; }
+.contents li { margin: 0; break-inside: avoid; }
+.contents a { display: block; padding: 4px 0; border: 0; white-space: normal; font-size: 16px; color: var(--stain); }
+.contents a:hover { text-decoration: underline; }
+.less { flex: 1 1 100%; margin: 0; }
+.less .tools { margin: 6px 0 0; }
+h1 + .why-built { margin-top: 20px; }
+
+/* People, as rows close together or as blocks on a phone */
+.tight table { font-size: 14.5px; }
+.tight th, .tight td { padding-right: 10px; }
+.tight th.n, .tight td.n { padding-right: 14px; }
+@media (min-width: 761px) { .filters select { max-width: 270px; } }
+.blocks { list-style: none; margin: 14px 0 0; padding: 0; }
+.blocks li { margin: 0; border-top: 1px solid var(--line); }
+.blocks a { display: block; padding: 12px 0 13px; text-decoration: none; }
+.blocks b, .blocks span { display: block; }
+.blocks b { font-weight: 600; font-size: 17px; }
+.blocks span { color: var(--soft); font-size: 15.5px; line-height: 1.4; margin-top: 2px; overflow-wrap: anywhere; }
 
 /* Two changes side by side */
 .two { max-width: 620px; margin-top: 18px; }

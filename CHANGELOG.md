@@ -20,6 +20,7 @@ The text of a paper does not hold everything that its pictures show. For this ve
 - **[Only what we are allowed to use](https://jberon.github.io/cmt2e-evidence/#/about?at=permission)**: where the papers came from and on what terms, on the web page and near the top of the README.
 - **[Two gene changes side by side](https://jberon.github.io/cmt2e-evidence/#/compare)**: the people who carry them, when it began, how they walk, their signs, nerve tests and laboratory studies.
 - **A DOI for citing the dataset**: [10.5281/zenodo.25584001](https://doi.org/10.5281/zenodo.25584001). Zenodo keeps a copy of each release.
+- **Each change in short.** The page of a change with three people or more now begins with a few sentences: when it began, the signs reported most often, and the type of nerve disease. Long pages list their parts at the top.
 - **A plainer start.** The start page now says first what the disease is and who the page is for, and gives its medical names below that.
 - **The first check by a person**, of a small sample of plain facts. [What it shows, and what it does not](accuracy/README.md#checked-by-a-person).
 - **[A quick check](https://jberon.github.io/cmt2e-evidence/#/check) that needs no medical knowledge.** It shows one fact at a time beside the words of the paper, and you say whether the two match. The cards are now for people who know the field.
@@ -27,7 +28,7 @@ The text of a paper does not hold everything that its pictures show. For this ve
 - **[One page for everyone who wants to help](https://jberon.github.io/cmt2e-evidence/#/contribute)**: report a mistake, suggest a paper, ask for a feature, get the form for a new patient, check some of it, or send an email.
 - **New papers are looked for about once a month** from now on. The first search, on 23 December 2026, found none to add.
 - **[Why this was built](https://jberon.github.io/cmt2e-evidence/#/about?at=why)**, on the page “About” and in the README, with an address for questions and corrections.
-- **Easier on a phone.** Buttons and links are larger, and the answers of the quick check stay within reach of the thumb.
+- **Easier on a phone.** People are shown as short blocks and not as a wide table. Buttons and links are larger, and the answers of the quick check stay within reach of the thumb.
 
 **Put right**
 
