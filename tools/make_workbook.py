@@ -14,7 +14,7 @@ from common import QUOTES, ROOT, place, url
 
 package = json.load(open(os.path.join(ROOT, 'datapackage.json'), encoding='utf-8'))
 HEAD, TOP, WRAP = PatternFill('solid', fgColor='1D5FB4'), Alignment(vertical='top'), Alignment(wrap_text=True, vertical='top')
-BLUE = Font(color='1D5FB4', underline='single')
+BLUE, WHITE = Font(name='Calibri', size=11, color='1D5FB4', underline='single'), Font(name='Calibri', size=11, bold=True, color='FFFFFF')
 # The tables a researcher works with. The rest of the screening and checking records are in the CSV files only.
 SHEETS = [r for r in package['resources'] if r['path'].startswith('data/') or r['name'] == 'not-included']
 
@@ -38,7 +38,7 @@ def sheet(book, name, header, rows, numbers=(), widths=None):
     for j, h in enumerate(header, 1):
         ws.column_dimensions[get_column_letter(j)].width = widths[j - 1] if widths else 48 if h in wide else max(12, min(26, len(h) + 4))
     top = [WriteOnlyCell(ws, h) for h in header]
-    for c in top: c.font, c.fill, c.alignment = Font(bold=True, color='FFFFFF'), HEAD, WRAP
+    for c in top: c.font, c.fill, c.alignment = WHITE, HEAD, WRAP
     ws.append(top)
     for row in rows:
         cells, links = [], words(name, dict(zip(header, row)))
@@ -66,7 +66,7 @@ for text, bold in [
         ('Do not work out how common a change is from the number of people here. Only papers that allow reuse could be read. The variant_summary sheet shows how many more are published.', False), ('', False),
         ('Sheets', True), *((f"{r['name']}: one row is {r['title'].removeprefix('One row is ')}.", False) for r in SHEETS), ('column guide: what every column means.', False), ('', False),
         ('Free to use under CC BY 4.0. Please cite this dataset and the original papers. Quotes stay under the terms of each paper.', False)]:
-    cell = WriteOnlyCell(start, text); cell.alignment, cell.font = WRAP, Font(bold=bold); start.append([cell])
+    cell = WriteOnlyCell(start, text); cell.alignment, cell.font = WRAP, Font(name='Calibri', size=11, bold=bold); start.append([cell])
 sheet(book, 'column guide', ['sheet', 'column', 'meaning'], [(r['name'], f['name'], f['description']) for r in SHEETS for f in r['schema']['fields']], widths=[24, 36, 110])
 for r in SHEETS:
     with open(os.path.join(ROOT, r['path']), newline='', encoding='utf-8') as f: header, *rows = csv.reader(f)

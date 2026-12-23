@@ -16,7 +16,7 @@ Or **[download everything as one Excel file](cmt2e-evidence.xlsx)**.
 
 ![Every published person here, by gene change and the age when it began](summaries/figures/people-by-change.svg)
 
-> **Status: version 0.19.0, a pre-release.** AI read the papers. **No person has checked any row against its paper yet**, and
+> **Status: version 0.20.0, a pre-release.** AI read the papers. **No person has checked any row against its paper yet**, and
 > no clinician or geneticist has reviewed the whole. Open the paper before you rely on a value. Corrections are very
 > welcome: [how to report one](CONTRIBUTING.md).
 >
@@ -70,7 +70,7 @@ Around those people:
 | plan a study or a trial | [what has been measured](summaries/OUTCOMES.md), [what each change looks like](summaries/PHENOTYPES.md), and [where people were found and which hospitals have published them](summaries/COHORTS.md) |
 | develop or test a treatment | [models and laboratory studies](summaries/MODELS.md) |
 | are choosing what to study next | [what is still missing](summaries/GAPS.md) |
-| are writing up a new patient | [what papers leave out about a person](summaries/GAPS.md#what-papers-leave-out-about-a-person), and what makes each fact useful to others |
+| are writing up a new patient | [a form in Excel](https://jberon.github.io/cmt2e-evidence/new-patient.xlsx) that asks for the same facts as this dataset, and [what papers leave out about a person](summaries/GAPS.md#what-papers-leave-out-about-a-person) |
 | classify gene changes | [the evidence for every change that ClinVar leaves open](summaries/CURATION.md) |
 | look for a change under an old name | [every change on record](summaries/VARIANTS.md) |
 | want a reading list | [the papers](summaries/LITERATURE.md), used and not used, or [all 183 as one file](docs/reading-list.ris) for Zotero or EndNote |
@@ -120,7 +120,7 @@ genetic counsellor. Please do not post anything about your own health here: ever
 | [`data/`](data/) | the tables, as plain CSV files. [SCHEMA.md](SCHEMA.md) explains every column |
 | [`summaries/`](summaries/) | the pages listed above, and the charts. All are made from the tables |
 | [`phenopackets/`](phenopackets/) | one file per person, for genetics software |
-| [`docs/`](docs/) | the web page, the plain page for each change, the reading list, and the files for genome browsers |
+| [`docs/`](docs/) | the web page, the plain page for each change, the reading list, the files for genome browsers, and the form for a new patient |
 | [`examples/`](examples/) | two short scripts to start from, in R and in Python |
 | [`screening/`](screening/) | every paper that was looked at, and what was decided |
 | [`accuracy/`](accuracy/) | the checks, and what they found |

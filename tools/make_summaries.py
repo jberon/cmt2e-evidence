@@ -662,7 +662,7 @@ def literature():
     rows = lambda some: [[link(s['source_id'], f"{s['first_author']} {s['year']}"), s['country'] if s['country'] != 'NR' else '—', says(s), title(s)] for s in some]
     out += [f'## Papers that count or describe people only as a group ({len(gives)})', ''] + table(['Paper', 'Country', 'What it gives', 'Title'], rows(gives))
     out += ['', f'## Papers read in full that turned out to hold no one with NEFL disease ({len(nothing)})', '', 'They tested the gene and found nothing in it, found a change that the authors do not blame, or do not give a result for it.', ''] + table(['Paper', 'Country', 'What was found', 'Title'], rows(nothing))
-    out += ['', f'## Papers that belong here but could not be used ({len(N)})', '', 'What their abstracts say about NEFL, so that anyone with access knows where to look. A dash means that the abstract does not say.', '']
+    out += ['', f'## Papers that belong here but could not be used ({len(N)})', '', 'What their abstracts say about NEFL, so that anyone with access knows where to look. A dash means that the abstract does not say. If you wrote one of them, you can [give its facts yourself](../CONTRIBUTING.md).', '']
     for status, heading in WHY_NOT.items():
         mine = [r for r in N if r['status'] == status]
         if mine: out += [f'### {heading} ({len(mine)})', ''] + table(['Paper', 'People with an NEFL change', 'Changes named', 'Title'], [[f"[{r['first_author']} {r['year']}]({where(r)})", dash(r['nefl_people']), star(dash(r['nefl_changes'])), title(r)] for r in sorted(mine, key=lambda r: (r['year'], r['first_author']))]) + ['']
@@ -693,7 +693,8 @@ def gaps():
     out += ['- A walking test in metres or seconds, grip in kilograms, quality of life, and data from wearable sensors: none found. For three people the paper says roughly how far they can walk', '',
             'No published study was found that follows a group of people with NEFL changes over time and reports them separately.', '',
             '## What papers leave out about a person', '',
-            f'How many of the {len(people)} people have each of these. Anyone who writes up a new person can add most by giving the ones at the bottom. The last column says what would let others compare the person with those here.', '']
+            f'How many of the {len(people)} people have each of these. Anyone who writes up a new person can add most by giving the ones at the bottom. The last column says what would let others compare the person with those here.', '',
+            f'[A form in Excel]({PAGE}new-patient.xlsx) asks for all of this, in the same words as the tables here, with the signs and the nerve tests that papers report most. It stays on your computer, and it can go into the supplement of your paper.', '']
     given = [('Sex', 'sex', 'For each person, also in a table of many'), ('Age when examined', 'age_at_exam_years', 'In years, beside each test result'),
              ('How it was inherited', 'inheritance_reported', 'Which relatives were tested, and what each test showed'), ('Age when it began, as a number', 'age_at_onset_years', 'A number instead of a word such as "childhood", and what came first'),
              ('Type of nerve disease', 'neuropathy_type_reported', 'With the motor speed that it rests on, and in which nerve it was measured'), ('One or two copies changed', 'zygosity', 'Also when it is one copy'),
@@ -712,7 +713,7 @@ def gaps():
     out += ['## Where groups have been tested', '',
             f'Groups of patients in which NEFL was tested, or was found, come from {len(named)} named countries: {", ".join(named)}. A few studies cover many countries without naming them. [COHORTS.md](COHORTS.md) has the numbers.', '',
             '## Papers that could add the most people', '',
-            'These describe the most people with NEFL changes among the papers that could not be used here. The reason for each is in [LITERATURE.md](LITERATURE.md).', '']
+            'These describe the most people with NEFL changes among the papers that could not be used here. The reason for each is in [LITERATURE.md](LITERATURE.md). If you wrote one of them, you can [give its facts yourself](../CONTRIBUTING.md).', '']
     size = lambda r: next((int(x) for x in re.findall(r'\d+', r['nefl_people'])), 0)
     most = [r for r in N if size(r) >= 3 or re.search(r'famil', r['nefl_people'])]
     out += table(['Paper', 'People with an NEFL change', 'Changes named', 'Title'], [[f"[{r['first_author']} {r['year']}]({url(r['pmid'])})", r['nefl_people'], star(dash(r['nefl_changes'])), r['title'].replace('|', '/')] for r in sorted(most, key=lambda r: (-size(r), r['year']))])

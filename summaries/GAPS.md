@@ -53,6 +53,8 @@ No published study was found that follows a group of people with NEFL changes ov
 
 How many of the 168 people have each of these. Anyone who writes up a new person can add most by giving the ones at the bottom. The last column says what would let others compare the person with those here.
 
+[A form in Excel](https://jberon.github.io/cmt2e-evidence/new-patient.xlsx) asks for all of this, in the same words as the tables here, with the signs and the nerve tests that papers report most. It stays on your computer, and it can go into the supplement of your paper.
+
 | What | People | Share | What makes it useful to others |
 |---|---:|---:|---|
 | Sex | 131 | 78% | For each person, also in a table of many |
@@ -85,7 +87,7 @@ Groups of patients in which NEFL was tested, or was found, come from 27 named co
 
 ## Papers that could add the most people
 
-These describe the most people with NEFL changes among the papers that could not be used here. The reason for each is in [LITERATURE.md](LITERATURE.md).
+These describe the most people with NEFL changes among the papers that could not be used here. The reason for each is in [LITERATURE.md](LITERATURE.md). If you wrote one of them, you can [give its facts yourself](../CONTRIBUTING.md).
 
 | Paper | People with an NEFL change | Changes named | Title |
 |---|---|---|---|

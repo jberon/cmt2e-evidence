@@ -33,12 +33,17 @@ So on 23 December, scripts looked for NEFL changes inside papers, and every hit 
 Two lists made by others were used as a test. Of the 39 papers with patients in a 2021 review (PMC10174713), 36 had been seen already.
 Of 28 papers in a 2026 gene list (PMC13856313), 27 had been seen.
 
+As a third test, a script looked inside everything of 2026. By 23 December, Europe PMC had added 1,522 papers in that year that could be about
+NEFL. Only 46 were on a list here. The script went through the other 1,476, of which 1,412 could be read in full, and found nobody who had been missed.
+
+The largest files and the scanned ones came last: 169 supplementary files of more than 25 MB, and 157 PDF files that are only pictures. A character reader took
+the words out of 138 of those. The other 19 are forms of the journals, such as statements of competing interests. Nobody was found in any of them.
+
 The second search turned up 54 papers. [`screening/second-search.csv`](screening/second-search.csv) says how each was found and what became of
 it: 24 are used, 12 belong here but could not be used, 1 gave a frequency, and 17 had nothing to add.
 
-**What may still be missing:** people in about 120 supplementary files larger than 25 MB and in 160 PDF files that are only pictures, which
-were not read; papers not in English, of which three were set aside; conference abstracts; and papers behind a subscription whose
-abstract does not mention NEFL.
+**What may still be missing:** people who are named only inside a figure; papers not in English, of which three were set aside; conference
+abstracts; and papers behind a subscription whose abstract does not mention NEFL.
 
 **To bring it up to date,** [`tools/new_papers.py`](tools/new_papers.py) asks Europe PMC the same questions about the papers that were added since. It leaves out those that are
 on a list here already, and looks for NEFL changes in whatever is open of the others: the title and abstract, the full text and the supplementary files. Tried on the 50 papers

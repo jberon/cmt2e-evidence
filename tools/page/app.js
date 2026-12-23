@@ -114,7 +114,7 @@ const TOPICS = [
   ['How common NEFL changes are', 'among people tested for CMT', '#/groups', ['prevalence', 'frequency', 'epidemiology', 'cohorts', 'yield']],
   ['ClinVar', 'changes it leaves open', '#/curators', ['uncertain significance', 'VUS', 'variant classification', 'ACMG']],
   ['De novo', 'new in the family', '#/people?denovo=yes', ['new mutation', 'sporadic']], ['Recessive', 'both copies changed', '#/people?q=homozygous', ['homozygous', 'biallelic', 'both copies']],
-  ['What is still missing', 'changes nobody has studied and measures nobody has taken', '#/gaps', ['gaps', 'research questions']], ['Download', 'Excel, CSV and how to cite', '#/about', ['cite', 'citation', 'Excel', 'CSV', 'licence', 'license', 'mistake']],
+  ['What is still missing', 'changes nobody has studied and measures nobody has taken', '#/gaps', ['gaps', 'research questions']], ['Writing up a new patient', 'what others need to know, and a form for it', '#/gaps?at=what-papers-leave-out-about-a-person', ['form', 'case report', 'template', 'minimum data set', 'common data elements']], ['Download', 'Excel, CSV and how to cite', '#/about', ['cite', 'citation', 'Excel', 'CSV', 'licence', 'license', 'mistake']],
 ];
 for (const [name, words, go, more = []] of TOPICS) enter('Topic', name, words, go, [name, words, ...more], 30);
 
@@ -374,7 +374,7 @@ function home() {
     ['groups', 'Where people were tested', 'How often an NEFL change turns up in people tested for CMT, country by country'],
     ['models', 'Laboratory studies', `${many(uniq(D.models.map(m => m.pmid)).length, 'paper')} with mice, patient cells or the altered protein`],
     ['curators', 'Changes ClinVar leaves open', 'The published evidence for each, gathered for people who classify variants'],
-    ['gaps', 'What is still missing', 'Changes nobody has studied, measures nobody has taken, and what papers leave out'],
+    ['gaps', 'What is still missing', 'Changes nobody has studied, measures nobody has taken, and a form for writing up a new patient'],
     ['papers', 'The papers', 'Every paper used, and the ones that could not be'],
   ];
   return [make('h1', {}, 'Published people with NEFL changes, in one place'),

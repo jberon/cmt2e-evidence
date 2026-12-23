@@ -117,7 +117,7 @@ They tested the gene and found nothing in it, found a change that the authors do
 
 ## Papers that belong here but could not be used (59)
 
-What their abstracts say about NEFL, so that anyone with access knows where to look. A dash means that the abstract does not say.
+What their abstracts say about NEFL, so that anyone with access knows where to look. A dash means that the abstract does not say. If you wrote one of them, you can [give its facts yourself](../CONTRIBUTING.md).
 
 ### Free to read, but without permission for this use (16)
 

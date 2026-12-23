@@ -1,5 +1,20 @@
 # Changes
 
+## 0.20.0 (2026-12-23)
+
+**New**
+
+- **[A form for anyone who writes up a new patient](https://jberon.github.io/cmt2e-evidence/new-patient.xlsx)**, in Excel. It asks for the same facts as this dataset, in the same words, with the signs and the nerve tests that papers
+  report most. It stays on your computer. Put it into the supplement of your paper, and others can set your patient beside the people here.
+- **A way to add a paper that could not be used**, for the people who wrote it: they can [give its facts themselves](CONTRIBUTING.md), with the same form.
+
+**Checked**
+
+- **The last known gaps in the search.** A script looked inside 1,476 more papers of 2026, 169 very large supplementary files and 157 PDF files that are only pictures. Nobody
+  had been missed. [METHODS.md](METHODS.md) has the details.
+
+The tables are the same as in version 0.19.0.
+
 ## 0.19.0 (2026-12-23)
 
 **New**

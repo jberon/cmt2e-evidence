@@ -242,7 +242,7 @@ else:
     plain = lambda x: {k: plain(v) for k, v in x.items() if v not in ('UNKNOWN_SEX', 'UNKNOWN_STATUS', 'UNKNOWN_PROGRESS', 'NOT_PROVIDED', 'UNKNOWN_ACTIONABILITY')} if isinstance(x, dict) else [plain(v) for v in x] if isinstance(x, list) else x   # the package leaves these words out, as they are the default
     check('the phenopackets package reads every Phenopacket and gives it back unchanged', [n for n, body in packets.items() if plain(json.loads(body)) != plain(MessageToDict(Parse(body, Phenopacket())))])
 try: from openpyxl import load_workbook
-except ImportError: print('SKIP  cmt2e-evidence.xlsx not compared with the tables: openpyxl is not installed')
+except ImportError: print('SKIP  the two Excel files not compared with the tables: openpyxl is not installed')
 else:
     book, bad = load_workbook(os.path.join(ROOT, 'cmt2e-evidence.xlsx'), read_only=True), []
     for t in tables:
@@ -251,6 +251,9 @@ else:
         got = [['' if x is None else x for x in row] for row in book[t['name']].iter_rows(values_only=True)]
         if len(got) != len(want) or any(x != y and (number(y) is None or isinstance(x, str) or float(y) != x) for a, b in zip(got, want) for x, y in zip(a, b)): bad.append(t['name'])
     check(f'cmt2e-evidence.xlsx holds the same as the {len(book.sheetnames) - 2} tables it copies', bad)
+    import make_form; want, got = (make_form.content(b) for b in (make_form.build(), load_workbook(os.path.join(ROOT, make_form.FILE))))
+    check(f'{make_form.FILE} is what make_form.py builds', [name for name in want.keys() | got.keys() if want.get(name) != got.get(name)])
+    check('every place that the form names is a column here', [q[3] for q in make_form.QUESTIONS if len(q) > 1 and q[3] and q[3].split('.')[1] not in data(q[3].split('.')[0])[0]])
 
 # ---- 10. the guides
 import guides
