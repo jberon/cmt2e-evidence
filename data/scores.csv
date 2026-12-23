@@ -1,0 +1,1343 @@
+"record_id","scale","scale_as_printed","value","quote"
+"PMC11707620-1","CMTESv2","CMT examination score version 2 (CMTESv2)","12","Causative gene ;
+ MTMR2 ;
+ PRX ;
+ NDRG1 ;
+ FGD4 ;
+ SBF2 ;
+ HK1 ;
+ NEFL ;
+ POLR3B ;
+ EGR2 ; |
+
+Number of patients/families ;
+5/4 ;
+4/4 ;
+4/4 ;
+3/2 ;
+2/2 ;
+2/2 ;
+1/1 ;
+1/1 ;
+1/1 ; |
+
+Age at onset (years median/range) ;
+1.5/between 1 and 4 ;
+2/between 1 and 4 ;
+4/between 2 and 7 ;
+2/between 2 and 11 ;
+2 and 3 ;
+5 and 13 ;
+7 ;
+3 ;
+2 ; |
+
+Age at examination (years median/range) ;
+25/between 7 and 38 ;
+16/between 8 and 31 ;
+13/between 13 and 23 ;
+20/between 14 and 32 ;
+16 and 25 ;
+18 and 20 ;
+33 ;
+16 ;
+6 ; |"
+"PMC11707620-2","CMTESv2","CMT examination score version 2 (CMTESv2)","18","Causative gene ;
+ TRPV4 ;
+ INF2 ;
+ KIF1B ;
+ HSPB1 ;
+ LRSAM1 ;
+ NEFL ;
+ NEFH ;
+ ATP1A1 ; |
+
+Number of patients/families ;
+4/4 ;
+2/2 ;
+1/1 ;
+1/1 ;
+1/1 ;
+1/1 ;
+1/1 ;
+1/1 ; |
+
+Age at onset (years median/range) ;
+12/between 5 and 25 ;
+8/7 and 9 ;
+6 ;
+13 ;
+7 ;
+1 ;
+7 ;
+11 ; |
+
+Age at examination (years median/range) ;
+25.5/between 25 and 30 ;
+14/13 and 15 ;
+25 ;
+37 ;
+41 ;
+19 ;
+20 ;
+21 ; |"
+"PMC13033916-1","CMTNSv2","Charcot–Marie-Tooth neuropathy score version 2 (CMTNSv2)","21","The proband of family I (I-1) had normal neurodevelopmental milestones. At the age of 7 years old, he began with gait difficulties and frequent falls."
+"PMC13033916-2","CMTNSv2","Charcot–Marie-Tooth neuropathy score version 2 (CMTNSv2)","24","There were two affected brothers (I-2 and I-3) and a second-degree cousin (I-4) who presented with a similar clinical phenotype, with disease onset in the first decade of life."
+"PMC13033916-3","CMTNSv2","Charcot–Marie-Tooth neuropathy score version 2 (CMTNSv2)","25","There were two affected brothers (I-2 and I-3) and a second-degree cousin (I-4) who presented with a similar clinical phenotype, with disease onset in the first decade of life."
+"PMC13033916-4","CMTNSv2","Charcot–Marie-Tooth neuropathy score version 2 (CMTNSv2)","21","There were two affected brothers (I-2 and I-3) and a second-degree cousin (I-4) who presented with a similar clinical phenotype, with disease onset in the first decade of life."
+"PMC13033916-5","CMTNSv2","Charcot–Marie-Tooth neuropathy score version 2 (CMTNSv2)","26","The proband of family II (II-1) was the only child born from healthy first-cousin parents."
+"PMC13100818-1","CMTNS","Charcot–Marie-Tooth Neuropathy Score (CMTNS)","14","A 50-year old female presented to our neuromuscular outpatient clinic with a history of progressive sensory and motor symptoms."
+"PMC13100818-2","CMTNS","Charcot–Marie-Tooth Neuropathy Score (CMTNS)","22","Patient 2, a 40-year-old male, presented with a lifelong history of progressive motor and coordination difficulties"
+"PMC13100818-3","CMTNS","Charcot–Marie-Tooth Neuropathy Score (CMTNS)","0","Patient 3, the five-year-old daughter of Patient 2, was evaluated following the identification of NEFL variants in her father."
+"PMC8830812-1","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","24","FC7-1 ;
+p.E396K ;
+M ;
+43 ;
+8 ;
+6 ;
+24 ;
+++ ;
++++ ;
+Moderate ;
+P<V ;
+A/A ;
+Yes ;
+Ataxia, scoliosis, hearing loss ; |"
+"PMC8830812-1","FDS","functional disability scale (FDS)","6","FC7-1 ;
+p.E396K ;
+M ;
+43 ;
+8 ;
+6 ;
+24 ;
+++ ;
++++ ;
+Moderate ;
+P<V ;
+A/A ;
+Yes ;
+Ataxia, scoliosis, hearing loss ; |"
+"PMC8830812-2","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","ND","FC7-2 ;
+p.E396K ;
+F ;
+5 ;
+2 ;
+3 ;
+ND ;
++ ;
+++ ;
+Mild ;
+V ;
+D/D ;
+Yes ;
+Delayed walking, ataxia ; |"
+"PMC8830812-2","FDS","functional disability scale (FDS)","3","FC7-2 ;
+p.E396K ;
+F ;
+5 ;
+2 ;
+3 ;
+ND ;
++ ;
+++ ;
+Mild ;
+V ;
+D/D ;
+Yes ;
+Delayed walking, ataxia ; |"
+"PMC8830812-3","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","24","FC99-1 ;
+p.P22R ;
+M ;
+20 ;
+3 ;
+4 ;
+24 ;
+++ ;
++++ ;
+Moderate ;
+P<V ;
+A/A ;
+Yes ;
+Delayed walking, ataxia, tremor, abnormal VEP ; |"
+"PMC8830812-3","FDS","functional disability scale (FDS)","4","FC99-1 ;
+p.P22R ;
+M ;
+20 ;
+3 ;
+4 ;
+24 ;
+++ ;
++++ ;
+Moderate ;
+P<V ;
+A/A ;
+Yes ;
+Delayed walking, ataxia, tremor, abnormal VEP ; |"
+"PMC8830812-4","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","27","FC99-2 ;
+p.P22R ;
+F ;
+45 ;
+13 ;
+7 ;
+27 ;
+++ ;
++++ ;
+Severe ;
+P<V ;
+A/A ;
+Yes ;
+Ataxia, scoliosis, hearing loss, tremor ; |"
+"PMC8830812-4","FDS","functional disability scale (FDS)","7","FC99-2 ;
+p.P22R ;
+F ;
+45 ;
+13 ;
+7 ;
+27 ;
+++ ;
++++ ;
+Severe ;
+P<V ;
+A/A ;
+Yes ;
+Ataxia, scoliosis, hearing loss, tremor ; |"
+"PMC8830812-5","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","32","FC99-5 ;
+p.P22R ;
+F ;
+55 ;
+15 ;
+7 ;
+32 ;
+++ ;
++++ ;
+Severe ;
+P<V ;
+A/A ;
+Yes ;
+Hearing loss, dysphagia, tremor ; |"
+"PMC8830812-5","FDS","functional disability scale (FDS)","7","FC99-5 ;
+p.P22R ;
+F ;
+55 ;
+15 ;
+7 ;
+32 ;
+++ ;
++++ ;
+Severe ;
+P<V ;
+A/A ;
+Yes ;
+Hearing loss, dysphagia, tremor ; |"
+"PMC8830812-6","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","28","FC99-9 ;
+p.P22R ;
+M ;
+44 ;
+8 ;
+7 ;
+28 ;
+++ ;
++++ ;
+Severe ;
+P<V ;
+A/A ;
+Yes ;
+Dementia, tremor, hearing loss, dysphagia ; |"
+"PMC8830812-6","FDS","functional disability scale (FDS)","7","FC99-9 ;
+p.P22R ;
+M ;
+44 ;
+8 ;
+7 ;
+28 ;
+++ ;
++++ ;
+Severe ;
+P<V ;
+A/A ;
+Yes ;
+Dementia, tremor, hearing loss, dysphagia ; |"
+"PMC8830812-7","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","19","FC361-1 ;
+p.P22T ;
+F ;
+24 ;
+23 ;
+3 ;
+19 ;
++ ;
+++ ;
+Moderate ;
+P<V ;
+D/D ;
+Yes ;
+Ataxia ; |"
+"PMC8830812-7","FDS","functional disability scale (FDS)","3","FC361-1 ;
+p.P22T ;
+F ;
+24 ;
+23 ;
+3 ;
+19 ;
++ ;
+++ ;
+Moderate ;
+P<V ;
+D/D ;
+Yes ;
+Ataxia ; |"
+"PMC8830812-8","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","16","FC467-1 ;
+p.E396K ;
+M ;
+41 ;
+17 ;
+3 ;
+16 ;
++ ;
+++ ;
+Moderate ;
+P<V ;
+D/D ;
+Yes ;
+Ataxia ; |"
+"PMC8830812-8","FDS","functional disability scale (FDS)","3","FC467-1 ;
+p.E396K ;
+M ;
+41 ;
+17 ;
+3 ;
+16 ;
++ ;
+++ ;
+Moderate ;
+P<V ;
+D/D ;
+Yes ;
+Ataxia ; |"
+"PMC8830812-9","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","23","FC549-1 ;
+p.P8L ;
+M ;
+15 ;
+3 ;
+4 ;
+23 ;
++ ;
++++ ;
+Moderate ;
+V ;
+D/A ;
+Yes ;
+Delayed walking, ataxia, tremor ; |"
+"PMC8830812-9","FDS","functional disability scale (FDS)","4","FC549-1 ;
+p.P8L ;
+M ;
+15 ;
+3 ;
+4 ;
+23 ;
++ ;
++++ ;
+Moderate ;
+V ;
+D/A ;
+Yes ;
+Delayed walking, ataxia, tremor ; |"
+"PMC8830812-10","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","29","FC154-1 ;
+p.E396K ;
+M ;
+45 ;
+2 ;
+7 ;
+29 ;
+++ ;
++++ ;
+Moderate ;
+V ;
+D/A ;
+Yes ;
+Delayed walking, ataxia, waddling gait, scoliosis, hearing loss ; |"
+"PMC8830812-10","FDS","functional disability scale (FDS)","7","FC154-1 ;
+p.E396K ;
+M ;
+45 ;
+2 ;
+7 ;
+29 ;
+++ ;
++++ ;
+Moderate ;
+V ;
+D/A ;
+Yes ;
+Delayed walking, ataxia, waddling gait, scoliosis, hearing loss ; |"
+"PMC8830812-11","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","24","FC154-3 ;
+p.E396K ;
+M ;
+16 ;
+2 ;
+4 ;
+24 ;
++ ;
++++ ;
+Moderate ;
+V ;
+D/A ;
+Yes ;
+Delayed walking, ataxia, waddling gait, scoliosis ; |"
+"PMC8830812-11","FDS","functional disability scale (FDS)","4","FC154-3 ;
+p.E396K ;
+M ;
+16 ;
+2 ;
+4 ;
+24 ;
++ ;
++++ ;
+Moderate ;
+V ;
+D/A ;
+Yes ;
+Delayed walking, ataxia, waddling gait, scoliosis ; |"
+"PMC8830812-12","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","ND","FC154-6 ;
+p.E396K ;
+M ;
+56 ;
+5 ;
+5 ;
+ND ;
+++ ;
++++ ;
+Severe ;
+P<V ;
+A/A ;
+Yes ;
+Ataxia, hearing loss, waddling gait ; |"
+"PMC8830812-12","FDS","functional disability scale (FDS)","5","FC154-6 ;
+p.E396K ;
+M ;
+56 ;
+5 ;
+5 ;
+ND ;
+++ ;
++++ ;
+Severe ;
+P<V ;
+A/A ;
+Yes ;
+Ataxia, hearing loss, waddling gait ; |"
+"PMC8830812-13","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","19","FC221-1 ;
+p.I384F ;
+M ;
+42 ;
+9 ;
+3 ;
+19 ;
++ ;
+++ ;
+Mild ;
+P<V ;
+D/D ;
+Yes ;
+— ; |"
+"PMC8830812-13","FDS","functional disability scale (FDS)","3","FC221-1 ;
+p.I384F ;
+M ;
+42 ;
+9 ;
+3 ;
+19 ;
++ ;
+++ ;
+Mild ;
+P<V ;
+D/D ;
+Yes ;
+— ; |"
+"PMC8830812-14","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","16","FC221-2 ;
+p.I384F ;
+F ;
+36 ;
+11 ;
+2 ;
+16 ;
++ ;
++ ;
+Mild ;
+P<V ;
+A/A ;
+Yes ;
+Ataxia ; |"
+"PMC8830812-14","FDS","functional disability scale (FDS)","2","FC221-2 ;
+p.I384F ;
+F ;
+36 ;
+11 ;
+2 ;
+16 ;
++ ;
++ ;
+Mild ;
+P<V ;
+A/A ;
+Yes ;
+Ataxia ; |"
+"PMC8830812-15","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","20","FC221-3 ;
+p.I384F ;
+M ;
+19 ;
+8 ;
+2 ;
+20 ;
++ ;
+++ ;
+Mild ;
+P=V ;
+D/D ;
+Yes ;
+Ataxia ; |"
+"PMC8830812-15","FDS","functional disability scale (FDS)","2","FC221-3 ;
+p.I384F ;
+M ;
+19 ;
+8 ;
+2 ;
+20 ;
++ ;
+++ ;
+Mild ;
+P=V ;
+D/D ;
+Yes ;
+Ataxia ; |"
+"PMC8830812-16","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","12","FC221-6 ;
+p.I384F ;
+F ;
+46 ;
+18 ;
+2 ;
+12 ;
++ ;
+++ ;
+Moderate ;
+V ;
+D/D ;
+Yes ;
+Ataxia ; |"
+"PMC8830812-16","FDS","functional disability scale (FDS)","2","FC221-6 ;
+p.I384F ;
+F ;
+46 ;
+18 ;
+2 ;
+12 ;
++ ;
+++ ;
+Moderate ;
+V ;
+D/D ;
+Yes ;
+Ataxia ; |"
+"PMC8830812-17","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","23","FC221-7 ;
+p.I384F ;
+F ;
+29 ;
+8 ;
+3 ;
+23 ;
++ ;
+++ ;
+Mild ;
+V ;
+D/A ;
+Yes ;
+Ataxia ; |"
+"PMC8830812-17","FDS","functional disability scale (FDS)","3","FC221-7 ;
+p.I384F ;
+F ;
+29 ;
+8 ;
+3 ;
+23 ;
++ ;
+++ ;
+Mild ;
+V ;
+D/A ;
+Yes ;
+Ataxia ; |"
+"PMC8830812-18","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","14","FC221-9 ;
+p.I384F ;
+F ;
+40 ;
+12 ;
+2 ;
+14 ;
++ ;
+++ ;
+Mild ;
+P=V ;
+A/A ;
+Yes ;
+— ; |"
+"PMC8830812-18","FDS","functional disability scale (FDS)","2","FC221-9 ;
+p.I384F ;
+F ;
+40 ;
+12 ;
+2 ;
+14 ;
++ ;
+++ ;
+Mild ;
+P=V ;
+A/A ;
+Yes ;
+— ; |"
+"PMC8830812-19","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","17","FC221-11 ;
+p.I384F ;
+F ;
+23 ;
+12 ;
+2 ;
+17 ;
++ ;
+++ ;
+Mild ;
+P<V ;
+A/A ;
+Yes ;
+— ; |"
+"PMC8830812-19","FDS","functional disability scale (FDS)","2","FC221-11 ;
+p.I384F ;
+F ;
+23 ;
+12 ;
+2 ;
+17 ;
++ ;
+++ ;
+Mild ;
+P<V ;
+A/A ;
+Yes ;
+— ; |"
+"PMC8830812-20","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","ND","FC221-15 ;
+p.I384F ;
+F ;
+67 ;
+35 ;
+3 ;
+ND ;
+++ ;
++++ ;
+Moderate ;
+P<V ;
+A/A ;
+Yes ;
+Ataxia ; |"
+"PMC8830812-20","FDS","functional disability scale (FDS)","3","FC221-15 ;
+p.I384F ;
+F ;
+67 ;
+35 ;
+3 ;
+ND ;
+++ ;
++++ ;
+Moderate ;
+P<V ;
+A/A ;
+Yes ;
+Ataxia ; |"
+"PMC8830812-21","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","25","FC330-1 ;
+p.E396K ;
+F ;
+28 ;
+11 ;
+6 ;
+25 ;
+++ ;
++++ ;
+Severe ;
+P<V ;
+A/A ;
+Yes ;
+Hearing loss, ataxia ; |"
+"PMC8830812-21","FDS","functional disability scale (FDS)","6","FC330-1 ;
+p.E396K ;
+F ;
+28 ;
+11 ;
+6 ;
+25 ;
+++ ;
++++ ;
+Severe ;
+P<V ;
+A/A ;
+Yes ;
+Hearing loss, ataxia ; |"
+"PMC8830812-22","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","29","FC330-2 ;
+p.E396K ;
+F ;
+57 ;
+15 ;
+7 ;
+29 ;
+++ ;
++++ ;
+Severe ;
+P<V ;
+A/A ;
+Yes ;
+Dementia, hearing loss, tremor ; |"
+"PMC8830812-22","FDS","functional disability scale (FDS)","7","FC330-2 ;
+p.E396K ;
+F ;
+57 ;
+15 ;
+7 ;
+29 ;
+++ ;
++++ ;
+Severe ;
+P<V ;
+A/A ;
+Yes ;
+Dementia, hearing loss, tremor ; |"
+"PMC8830812-23","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","24","FC330-3 ;
+p.E396K ;
+M ;
+31 ;
+11 ;
+4 ;
+24 ;
+++ ;
++++ ;
+Moderate ;
+P<V ;
+A/A ;
+Yes ;
+Hearing loss, ataxia, tremor ; |"
+"PMC8830812-23","FDS","functional disability scale (FDS)","4","FC330-3 ;
+p.E396K ;
+M ;
+31 ;
+11 ;
+4 ;
+24 ;
+++ ;
++++ ;
+Moderate ;
+P<V ;
+A/A ;
+Yes ;
+Hearing loss, ataxia, tremor ; |"
+"PMC8830812-24","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","7","FC441-1 ;
+p.E396K ;
+F ;
+14 ;
+6 ;
+1 ;
+7 ;
+— ;
++ ;
+No ;
+P=V ;
+N/N ;
+Yes ;
+Hearing loss, ataxia, tremor ; |"
+"PMC8830812-24","FDS","functional disability scale (FDS)","1","FC441-1 ;
+p.E396K ;
+F ;
+14 ;
+6 ;
+1 ;
+7 ;
+— ;
++ ;
+No ;
+P=V ;
+N/N ;
+Yes ;
+Hearing loss, ataxia, tremor ; |"
+"PMC8830812-25","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","10","FC804-1 ;
+p.L312P ;
+M ;
+22 ;
+8 ;
+2 ;
+10 ;
++ ;
+++ ;
+Mild ;
+V ;
+A/A ;
+Yes ;
+Ataxia ; |"
+"PMC8830812-25","FDS","functional disability scale (FDS)","2","FC804-1 ;
+p.L312P ;
+M ;
+22 ;
+8 ;
+2 ;
+10 ;
++ ;
+++ ;
+Mild ;
+V ;
+A/A ;
+Yes ;
+Ataxia ; |"
+"PMC8830812-26","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","15","FC804-4 ;
+p.L312P ;
+M ;
+47 ;
+22 ;
+3 ;
+15 ;
+++ ;
+++ ;
+Moderate ;
+P<V ;
+A/A ;
+Yes ;
+Ataxia, tremor ; |"
+"PMC8830812-26","FDS","functional disability scale (FDS)","3","FC804-4 ;
+p.L312P ;
+M ;
+47 ;
+22 ;
+3 ;
+15 ;
+++ ;
+++ ;
+Moderate ;
+P<V ;
+A/A ;
+Yes ;
+Ataxia, tremor ; |"
+"PMC8830812-27","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","11","FC838-1 ;
+p.L312P ;
+F ;
+38 ;
+17 ;
+2 ;
+11 ;
++ ;
+++ ;
+Moderate ;
+P<V ;
+A/A ;
+Yes ;
+Ataxia, scoliosis ; |"
+"PMC8830812-27","FDS","functional disability scale (FDS)","2","FC838-1 ;
+p.L312P ;
+F ;
+38 ;
+17 ;
+2 ;
+11 ;
++ ;
+++ ;
+Moderate ;
+P<V ;
+A/A ;
+Yes ;
+Ataxia, scoliosis ; |"
+"PMC8830812-28","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","5","FC838-4 ;
+p.L312P ;
+M ;
+6 ;
+5 ;
+1 ;
+5 ;
++ ;
++ ;
+Mild ;
+V ;
+D/D ;
+Yes ;
+— ; |"
+"PMC8830812-28","FDS","functional disability scale (FDS)","1","FC838-4 ;
+p.L312P ;
+M ;
+6 ;
+5 ;
+1 ;
+5 ;
++ ;
++ ;
+Mild ;
+V ;
+D/D ;
+Yes ;
+— ; |"
+"PMC8830812-29","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","16","FC984-1 ;
+p.E396K ;
+F ;
+46 ;
+5 ;
+3 ;
+16 ;
+++ ;
+++ ;
+Moderate ;
+P<V ;
+D/A ;
+Yes ;
+Ataxia ; |"
+"PMC8830812-29","FDS","functional disability scale (FDS)","3","FC984-1 ;
+p.E396K ;
+F ;
+46 ;
+5 ;
+3 ;
+16 ;
+++ ;
+++ ;
+Moderate ;
+P<V ;
+D/A ;
+Yes ;
+Ataxia ; |"
+"PMC8830812-30","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","25","FC1037-1 ;
+p.I384F ;
+M ;
+52 ;
+15 ;
+4 ;
+25 ;
+++ ;
++++ ;
+Severe ;
+P<V ;
+A/A ;
+Yes ;
+Tremor, hearing loss, ataxia ; |"
+"PMC8830812-30","FDS","functional disability scale (FDS)","4","FC1037-1 ;
+p.I384F ;
+M ;
+52 ;
+15 ;
+4 ;
+25 ;
+++ ;
++++ ;
+Severe ;
+P<V ;
+A/A ;
+Yes ;
+Tremor, hearing loss, ataxia ; |"
+"PMC8830812-31","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","7","FC1037-2 ;
+p.I384F ;
+F ;
+22 ;
+15 ;
+1 ;
+7 ;
++ ;
++ ;
+Mild ;
+V ;
+D/D ;
+Yes ;
+Scoliosis, tremor ; |"
+"PMC8830812-31","FDS","functional disability scale (FDS)","1","FC1037-2 ;
+p.I384F ;
+F ;
+22 ;
+15 ;
+1 ;
+7 ;
++ ;
++ ;
+Mild ;
+V ;
+D/D ;
+Yes ;
+Scoliosis, tremor ; |"
+"PMC8830812-32","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","34","FC1037-4 ;
+p.I384F ;
+M ;
+59 ;
+21 ;
+8 ;
+34 ;
++++ ;
++++ ;
+Severe ;
+P<V ;
+A/A ;
+Yes ;
+Dementia, bed-ridden state, tremor, hearing loss ; |"
+"PMC8830812-32","FDS","functional disability scale (FDS)","8","FC1037-4 ;
+p.I384F ;
+M ;
+59 ;
+21 ;
+8 ;
+34 ;
++++ ;
++++ ;
+Severe ;
+P<V ;
+A/A ;
+Yes ;
+Dementia, bed-ridden state, tremor, hearing loss ; |"
+"PMC8830812-33","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","24","FC1037-5 ;
+p.I384F ;
+M ;
+55 ;
+17 ;
+4 ;
+24 ;
++++ ;
++++ ;
+Severe ;
+P<V ;
+A/A ;
+Yes ;
+Ataxia, scoliosis ; |"
+"PMC8830812-33","FDS","functional disability scale (FDS)","4","FC1037-5 ;
+p.I384F ;
+M ;
+55 ;
+17 ;
+4 ;
+24 ;
++++ ;
++++ ;
+Severe ;
+P<V ;
+A/A ;
+Yes ;
+Ataxia, scoliosis ; |"
+"PMC8830812-34","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","29","FC21-1 ;
+p.L333P ;
+M ;
+51 ;
+13 ;
+7 ;
+29 ;
+++ ;
++++ ;
+Severe ;
+P<V ;
+A/A ;
+Yes ;
+Ptosis, ataxia, hearing loss, tremor, dysarthria, raised CK ; |"
+"PMC8830812-34","FDS","functional disability scale (FDS)","7","FC21-1 ;
+p.L333P ;
+M ;
+51 ;
+13 ;
+7 ;
+29 ;
+++ ;
++++ ;
+Severe ;
+P<V ;
+A/A ;
+Yes ;
+Ptosis, ataxia, hearing loss, tremor, dysarthria, raised CK ; |"
+"PMC8830812-35","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","9","FC264-1 ;
+p.Y443N ;
+M ;
+37 ;
+28 ;
+2 ;
+9 ;
+— ;
++ ;
+Mild ;
+V ;
+N/D ;
+Yes ;
+— ; |"
+"PMC8830812-35","FDS","functional disability scale (FDS)","2","FC264-1 ;
+p.Y443N ;
+M ;
+37 ;
+28 ;
+2 ;
+9 ;
+— ;
++ ;
+Mild ;
+V ;
+N/D ;
+Yes ;
+— ; |"
+"PMC8830812-36","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","24","FC497-1 ;
+p.K467N ;
+M ;
+46 ;
+21 ;
+4 ;
+24 ;
+++ ;
++++ ;
+Severe ;
+V ;
+D/A ;
+Yes ;
+Ptosis, dysphagia, dysarthria, tremor, ataxia, hearing loss ; |"
+"PMC8830812-36","FDS","functional disability scale (FDS)","4","FC497-1 ;
+p.K467N ;
+M ;
+46 ;
+21 ;
+4 ;
+24 ;
+++ ;
++++ ;
+Severe ;
+V ;
+D/A ;
+Yes ;
+Ptosis, dysphagia, dysarthria, tremor, ataxia, hearing loss ; |"
+"PMC8830812-37","CMTNSv2","CMT neuropathy score version 2 (CMTNS v2)","3","FC930-3 ;
+p.P440L ;
+F ;
+37 ;
+35 ;
+0 ;
+3 ;
+— ;
++ ;
+No ;
+No ;
+D/D ;
+Yes ;
+— ; |"
+"PMC8830812-37","FDS","functional disability scale (FDS)","0","FC930-3 ;
+p.P440L ;
+F ;
+37 ;
+35 ;
+0 ;
+3 ;
+— ;
++ ;
+No ;
+No ;
+D/D ;
+Yes ;
+— ; |"
+"PMC5580821-1","CMTES","CMT Examination Score","24","CMTES ;
+24 ;
+22 ;
+9 ;
+18 ;
+n/a ; |"
+"PMC5580821-2","CMTES","CMT Examination Score","22","CMTES ;
+24 ;
+22 ;
+9 ;
+18 ;
+n/a ; |"
+"PMC5580821-3","CMTES","CMT Examination Score","9","CMTES ;
+24 ;
+22 ;
+9 ;
+18 ;
+n/a ; |"
+"PMC5580821-4","CMTES","CMT Examination Score","18","CMTES ;
+24 ;
+22 ;
+9 ;
+18 ;
+n/a ; |"
+"PMC4782242-1","CMTNSv2","CMTNS2","13","46 ;
+M/45 ;
+13 ;
+ NEFL ;
+CMT1F ;
+c.995A>C ;
+p.Q332P ;
+Not tolerated ;
+Probably damaging ;
+Deleterious ;
+Mersiyanova et al. ( 2000 ) ; |"
+"PMC3242783-1","CMTNS","Charcot-Marie-Tooth Neuropathy Score (CMTNS)","16","4, F ;
+26 ;
+ NEFL ;
+c.23C>G ;
+p.P8R ;
+10 ;
+m40.8, 0.5; u48.7, 0.6; pNR ;
+father, brother ;
+16 ; |"
+"PMC3242783-2","CMTNS","Charcot-Marie-Tooth Neuropathy Score (CMTNS)","13","5, M ;
+47 ;
+ NEFL ;
+c.23C>G ;
+p.P8R ;
+10 ;
+m38.2, 1.5; u37.8, 1.0; pNR ;
+no ;
+13 ; |"
+"PMC3242783-3","CMTNS","Charcot-Marie-Tooth Neuropathy Score (CMTNS)","12","6, F ;
+45 ;
+ NEFL ;
+c.64C>T ;
+p.P22S ;
+12 ;
+m33, 0.3; u41, 2.4; pNR ;
+father, siblings ;
+12 ; |"
+"PMC3242783-4","CMTNS","Charcot-Marie-Tooth Neuropathy Score (CMTNS)","16","7, F ;
+43 ;
+ NEFL ;
+c.1186G>A ;
+p.E396K ;
+30 ;
+m47.9, 2.6; u43.5, 2.5; p33.5, 0.2 ;
+mother, siblings ;
+16 ; |"
+"PMC3242783-5","CMTNS","Charcot-Marie-Tooth Neuropathy Score (CMTNS)","10","8, M ;
+27 ;
+ NEFL ;
+c.1186G>A ;
+p.E396K ;
+< 1 ;
+m41.3, 1.6; u36.8, 5.6; pNR ;
+sister ;
+10 ; |"
+"PMC3242783-6","CMTNS","Charcot-Marie-Tooth Neuropathy Score (CMTNS)","11","9, F ;
+60 ;
+ NEFL ;
+c.1186G>A ;
+p.E396K ;
+40 ;
+m40.3, 7.5; u43.3, 5.4; p27.1, 1.2 ;
+no ;
+11 ; |"
+"PMC4262589-1","CMTNS","CMTNS","7","Patient 2 ;
+ CMT 2E ;
+ 12 ;
+ F ;
+ 7 ;
+ NEFL ;
+ c.293A>G (N98S) ; |"
+"PMC4439312-1","CMTNS","CMT neuropathy score","27","Patients ;
+II-1 ;
+II-3 ;
+II-4 ;
+II-5 ; |
+
+Age of initial evaluation ;
+8 y ;
+2 y 8m ;
+2 y ;
+3 m ; |
+
+Age of onset (year) ;
+∼1.5 ;
+∼1.5 ;
+∼1.5 ;
+∼1.5 ; |
+
+Initial neuropathy symptoms ;
+gait ;
+gait ;
+toe walking ;
+delayed walking ; |
+
+Age (years/sex) ;
+23/F ;
+17/M ;
+16/M ;
+13/F ; |"
+"PMC4439312-2","CMTNS","CMT neuropathy score","16","Patients ;
+II-1 ;
+II-3 ;
+II-4 ;
+II-5 ; |
+
+Age of initial evaluation ;
+8 y ;
+2 y 8m ;
+2 y ;
+3 m ; |
+
+Age of onset (year) ;
+∼1.5 ;
+∼1.5 ;
+∼1.5 ;
+∼1.5 ; |
+
+Initial neuropathy symptoms ;
+gait ;
+gait ;
+toe walking ;
+delayed walking ; |
+
+Age (years/sex) ;
+23/F ;
+17/M ;
+16/M ;
+13/F ; |"
+"PMC4439312-3","CMTNS","CMT neuropathy score","19","Patients ;
+II-1 ;
+II-3 ;
+II-4 ;
+II-5 ; |
+
+Age of initial evaluation ;
+8 y ;
+2 y 8m ;
+2 y ;
+3 m ; |
+
+Age of onset (year) ;
+∼1.5 ;
+∼1.5 ;
+∼1.5 ;
+∼1.5 ; |
+
+Initial neuropathy symptoms ;
+gait ;
+gait ;
+toe walking ;
+delayed walking ; |
+
+Age (years/sex) ;
+23/F ;
+17/M ;
+16/M ;
+13/F ; |"
+"PMC4439312-4","CMTNS","CMT neuropathy score","26","Patients ;
+II-1 ;
+II-3 ;
+II-4 ;
+II-5 ; |
+
+Age of initial evaluation ;
+8 y ;
+2 y 8m ;
+2 y ;
+3 m ; |
+
+Age of onset (year) ;
+∼1.5 ;
+∼1.5 ;
+∼1.5 ;
+∼1.5 ; |
+
+Initial neuropathy symptoms ;
+gait ;
+gait ;
+toe walking ;
+delayed walking ; |
+
+Age (years/sex) ;
+23/F ;
+17/M ;
+16/M ;
+13/F ; |"
+"PMC4877039-1","CMTNS","CMT Neuropathy score (CMTNS)","31","The proband (a 40-year-oldwoman)was an adopted child ( Fig. 1B ). She did not start walking until the age of 3 years and even then had a “drunken” gait and frequent falls."
+"PMC10174204-1","FDS","Functional disability (FDS)","7","FAM63-1	49/F	NEFL	c.293A>G	p.Asn98Ser	1	49	+++	+++	Yes	Yes	-/-	Yes	7	W/C	Dysarthria, hearing impairment, visual field defect, memory impairment	-	SM	Fatty involvement"
+"PMC13227709-1","CMTPedS","CMTPedS total score, baseline","32","19 	4 → 3	3 → 1	2 → 1	3 → 3	3 → 3	3 → 2	3 → 3	4 → 4	2 → 2	1 → 2	4 → 2	32 → 26"
+"PMC13227709-1","CMTPedS","CMTPedS total score, 1 year","26","19 	4 → 3	3 → 1	2 → 1	3 → 3	3 → 3	3 → 2	3 → 3	4 → 4	2 → 2	1 → 2	4 → 2	32 → 26"

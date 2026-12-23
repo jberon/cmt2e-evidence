@@ -1,0 +1,10 @@
+individual_label,amino_acid_change_as_printed,sex,age_at_exam_years,age_at_onset_years,fds,cmtnsv2,distal_weakness_arm,distal_weakness_leg,muscle_atrophy,sensory_loss,knee_ankle_jerks,pes_cavus,other_findings,phenotype_group
+FC7-1,p.E396K,M,43,8,6,24,++,+++,Moderate,P<V,A/A,Yes,"Ataxia, scoliosis, hearing loss",CMT1F
+FC7-2,p.E396K,F,5,2,3,ND,+,++,Mild,V,D/D,Yes,"Delayed walking, ataxia",CMT1F
+FC99-1,p.P22R,M,20,3,4,24,++,+++,Moderate,P<V,A/A,Yes,"Delayed walking, ataxia, tremor, abnormal VEP",CMT1F
+FC99-2,p.P22R,F,45,13,7,27,++,+++,Severe,P<V,A/A,Yes,"Ataxia, scoliosis, hearing loss, tremor",CMT1F
+FC99-5,p.P22R,F,55,15,7,32,++,+++,Severe,P<V,A/A,Yes,"Hearing loss, dysphagia, tremor",CMT1F
+FC99-9,p.P22R,M,44,8,7,28,++,+++,Severe,P<V,A/A,Yes,"Dementia, tremor, hearing loss, dysphagia",CMT1F
+FC361-1,p.P22T,F,24,23,3,19,+,++,Moderate,P<V,D/D,Yes,Ataxia,CMT1F
+FC467-1,p.E396K,M,41,17,3,16,+,++,Moderate,P<V,D/D,Yes,Ataxia,CMT1F
+FC549-1,p.P8L,M,15,3,4,23,+,+++,Moderate,V,D/A,Yes,"Delayed walking, ataxia, tremor",CMT1F

@@ -1,0 +1,577 @@
+{
+ "profile": "tabular-data-package",
+ "name": "nefl-published-case-evidence",
+ "title": "Published NEFL (CMT2E) case evidence, per variant and per reported individual",
+ "description": "159 published people with a reported NEFL variant, from 41 of the 66 papers included, extracted by AI in two separate readings with a quote behind each person and nerve finding. No row has been checked by a person. Not a registry. Not medical advice. Values are as printed and never converted.",
+ "version": "0.10.0",
+ "created": "2026-12-22",
+ "licenses": [
+  {
+   "name": "CC-BY-4.0",
+   "title": "Creative Commons Attribution 4.0 International",
+   "path": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ ],
+ "keywords": [
+  "CMT2E",
+  "NEFL",
+  "Charcot-Marie-Tooth",
+  "neurofilament light",
+  "rare disease",
+  "variant curation"
+ ],
+ "reference_transcript": "NM_006158.5 (MANE Select); protein NP_006149.2",
+ "resources": [
+  {
+   "path": "data/sources.csv",
+   "name": "sources",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "bytes": 55502,
+   "hash": "sha256:7ef93ba18afbd7ebc169127df6250d89f04238680f62ee4f8892456953b78d21",
+   "rowCount": 66,
+   "schema": {
+    "fields": [
+     {
+      "name": "source_id",
+      "type": "string"
+     },
+     {
+      "name": "pmcid",
+      "type": "string"
+     },
+     {
+      "name": "pmid",
+      "type": "string"
+     },
+     {
+      "name": "doi",
+      "type": "string"
+     },
+     {
+      "name": "year",
+      "type": "string"
+     },
+     {
+      "name": "journal",
+      "type": "string"
+     },
+     {
+      "name": "first_author",
+      "type": "string"
+     },
+     {
+      "name": "title",
+      "type": "string"
+     },
+     {
+      "name": "design",
+      "type": "string"
+     },
+     {
+      "name": "individuals_reported",
+      "type": "string"
+     },
+     {
+      "name": "individuals_extracted",
+      "type": "string"
+     },
+     {
+      "name": "cohort_only_data",
+      "type": "string"
+     },
+     {
+      "name": "full_text_source",
+      "type": "string"
+     },
+     {
+      "name": "supplement",
+      "type": "string"
+     },
+     {
+      "name": "license",
+      "type": "string"
+     },
+     {
+      "name": "screening_decision",
+      "type": "string"
+     },
+     {
+      "name": "notes",
+      "type": "string"
+     },
+     {
+      "name": "cohort_country",
+      "type": "string"
+     }
+    ]
+   }
+  },
+  {
+   "path": "data/individuals.csv",
+   "name": "individuals",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "bytes": 209168,
+   "hash": "sha256:bb6dda50a371a679847463830f4509b7fa483604805b09807bbb488c514111a8",
+   "rowCount": 160,
+   "schema": {
+    "fields": [
+     {
+      "name": "record_id",
+      "type": "string"
+     },
+     {
+      "name": "source_id",
+      "type": "string"
+     },
+     {
+      "name": "family_id",
+      "type": "string"
+     },
+     {
+      "name": "individual_label",
+      "type": "string"
+     },
+     {
+      "name": "proband",
+      "type": "string"
+     },
+     {
+      "name": "relationship",
+      "type": "string"
+     },
+     {
+      "name": "consanguinity",
+      "type": "string"
+     },
+     {
+      "name": "variant_id",
+      "type": "string"
+     },
+     {
+      "name": "second_variant_id",
+      "type": "string"
+     },
+     {
+      "name": "zygosity",
+      "type": "string"
+     },
+     {
+      "name": "inheritance_reported",
+      "type": "string"
+     },
+     {
+      "name": "segregation_confirmed",
+      "type": "string"
+     },
+     {
+      "name": "segregation_method",
+      "type": "string"
+     },
+     {
+      "name": "variant_classification_reported",
+      "type": "string"
+     },
+     {
+      "name": "classification_normalised",
+      "type": "string",
+      "description": "The reported classification mapped to one of six values (pathogenic, likely pathogenic, pathogenic or likely pathogenic, uncertain significance, other scale, NR) by classification_map.csv, which names every verbatim spelling and why it maps where it does. Derived, not reported: filter on this, quote the verbatim column."
+     },
+     {
+      "name": "sex",
+      "type": "string"
+     },
+     {
+      "name": "country",
+      "type": "string"
+     },
+     {
+      "name": "ancestry",
+      "type": "string"
+     },
+     {
+      "name": "age_at_onset_years",
+      "type": "string"
+     },
+     {
+      "name": "onset_text",
+      "type": "string"
+     },
+     {
+      "name": "age_at_exam_years",
+      "type": "string"
+     },
+     {
+      "name": "age_at_last_followup_years",
+      "type": "string"
+     },
+     {
+      "name": "first_symptom",
+      "type": "string"
+     },
+     {
+      "name": "phenotype_reported",
+      "type": "string"
+     },
+     {
+      "name": "neuropathy_type_reported",
+      "type": "string"
+     },
+     {
+      "name": "ambulation",
+      "type": "string"
+     },
+     {
+      "name": "features",
+      "type": "string"
+     },
+     {
+      "name": "cns_involvement",
+      "type": "string"
+     },
+     {
+      "name": "hearing_loss",
+      "type": "string"
+     },
+     {
+      "name": "deceased_age",
+      "type": "string"
+     },
+     {
+      "name": "notes",
+      "type": "string"
+     },
+     {
+      "name": "quote",
+      "type": "string"
+     },
+     {
+      "name": "agreement",
+      "type": "string"
+     },
+     {
+      "name": "adjudication",
+      "type": "string"
+     },
+     {
+      "name": "verified",
+      "type": "string"
+     },
+     {
+      "name": "duplicate_of",
+      "type": "string"
+     },
+     {
+      "name": "core_fields_agreement",
+      "type": "string"
+     }
+    ]
+   }
+  },
+  {
+   "path": "data/electrophysiology.csv",
+   "name": "electrophysiology",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "bytes": 234218,
+   "hash": "sha256:4f4264a896e8779cd50794da6125f757b98556bf4f65491ddf103b424b5a9c66",
+   "rowCount": 1129,
+   "schema": {
+    "fields": [
+     {
+      "name": "record_id",
+      "type": "string"
+     },
+     {
+      "name": "nerve",
+      "type": "string"
+     },
+     {
+      "name": "side",
+      "type": "string"
+     },
+     {
+      "name": "measure",
+      "type": "string"
+     },
+     {
+      "name": "stimulation_site",
+      "type": "string"
+     },
+     {
+      "name": "segment",
+      "type": "string"
+     },
+     {
+      "name": "value",
+      "type": "string"
+     },
+     {
+      "name": "unit",
+      "type": "string"
+     },
+     {
+      "name": "age_at_study_years",
+      "type": "string"
+     },
+     {
+      "name": "study_number",
+      "type": "string"
+     },
+     {
+      "name": "quote",
+      "type": "string"
+     },
+     {
+      "name": "agreement",
+      "type": "string"
+     }
+    ]
+   }
+  },
+  {
+   "path": "data/scores.csv",
+   "name": "scores",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "bytes": 19811,
+   "hash": "sha256:52dcb8400fd35f10a430d5c2e3ef94085c5590ac662edc1193019bdfe6a11cdd",
+   "rowCount": 104,
+   "schema": {
+    "fields": [
+     {
+      "name": "record_id",
+      "type": "string"
+     },
+     {
+      "name": "scale",
+      "type": "string"
+     },
+     {
+      "name": "scale_as_printed",
+      "type": "string"
+     },
+     {
+      "name": "value",
+      "type": "string"
+     },
+     {
+      "name": "quote",
+      "type": "string"
+     }
+    ]
+   }
+  },
+  {
+   "path": "data/variants.csv",
+   "name": "variants",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "bytes": 36925,
+   "hash": "sha256:b684114d67bdf32c3e5ecb6e6aeac6be28c4310e6a721bd926b628affb9b8a8a",
+   "rowCount": 40,
+   "schema": {
+    "fields": [
+     {
+      "name": "variant_id",
+      "type": "string"
+     },
+     {
+      "name": "cdna_as_printed",
+      "type": "string"
+     },
+     {
+      "name": "protein_as_printed",
+      "type": "string"
+     },
+     {
+      "name": "cdna_normalised",
+      "type": "string"
+     },
+     {
+      "name": "protein_normalised",
+      "type": "string"
+     },
+     {
+      "name": "normalisation_note",
+      "type": "string"
+     },
+     {
+      "name": "consistent",
+      "type": "string"
+     },
+     {
+      "name": "domain",
+      "type": "string"
+     },
+     {
+      "name": "genomic_grch38",
+      "type": "string"
+     },
+     {
+      "name": "spdi",
+      "type": "string"
+     },
+     {
+      "name": "clinvar_submissions",
+      "type": "string"
+     },
+     {
+      "name": "clinvar_ids",
+      "type": "string"
+     },
+     {
+      "name": "lovd",
+      "type": "string"
+     },
+     {
+      "name": "gnomad_af",
+      "type": "string"
+     },
+     {
+      "name": "dbsnp",
+      "type": "string"
+     },
+     {
+      "name": "individuals_count",
+      "type": "string"
+     },
+     {
+      "name": "has_mouse_model",
+      "type": "string"
+     },
+     {
+      "name": "targeted_by",
+      "type": "string"
+     },
+     {
+      "name": "haplotype_coverage_note",
+      "type": "string"
+     }
+    ]
+   }
+  },
+  {
+   "path": "data/models_and_therapies.csv",
+   "name": "models_and_therapies",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "bytes": 4998,
+   "hash": "sha256:907778e56c67d578e5e7a018244ab75fd35e53d80d65629ba24541a710ac0fb9",
+   "rowCount": 9,
+   "schema": {
+    "fields": [
+     {
+      "name": "therapy_id",
+      "type": "string"
+     },
+     {
+      "name": "variant_id",
+      "type": "string"
+     },
+     {
+      "name": "variant_as_printed",
+      "type": "string"
+     },
+     {
+      "name": "approach",
+      "type": "string"
+     },
+     {
+      "name": "model_system",
+      "type": "string"
+     },
+     {
+      "name": "status",
+      "type": "string"
+     },
+     {
+      "name": "pmid",
+      "type": "string"
+     },
+     {
+      "name": "pmcid",
+      "type": "string"
+     },
+     {
+      "name": "year",
+      "type": "string"
+     },
+     {
+      "name": "journal",
+      "type": "string"
+     },
+     {
+      "name": "title",
+      "type": "string"
+     },
+     {
+      "name": "evidence_source",
+      "type": "string"
+     },
+     {
+      "name": "quote",
+      "type": "string"
+     },
+     {
+      "name": "quote_verified",
+      "type": "string"
+     }
+    ]
+   }
+  },
+  {
+   "path": "data/duplicates.csv",
+   "name": "duplicates",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "bytes": 12243,
+   "hash": "sha256:3996be93f80bf138bd2c753ecdcd4aab2fd989a61f12b25ed64fb623154e193c",
+   "rowCount": 12,
+   "schema": {
+    "fields": [
+     {
+      "name": "pair",
+      "type": "string"
+     },
+     {
+      "name": "description",
+      "type": "string"
+     },
+     {
+      "name": "verdict",
+      "type": "string"
+     },
+     {
+      "name": "confidence",
+      "type": "string"
+     },
+     {
+      "name": "agreement",
+      "type": "string"
+     },
+     {
+      "name": "record_ids",
+      "type": "string"
+     },
+     {
+      "name": "evidence",
+      "type": "string"
+     },
+     {
+      "name": "what_would_settle_it",
+      "type": "string"
+     }
+    ]
+   }
+  }
+ ]
+}

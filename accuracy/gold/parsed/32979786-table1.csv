@@ -1,0 +1,26 @@
+patient,Sex,Age at study (y),Age at onset (y),HSP,LL spasticity,Proximal LL weakness,Balance difficulties,PTR,Extensor plantar response,Urinary sphincter problems,Gait ataxia,Limb ataxia,MRI brain,MRI spine,Polyneuropathy,Distal vibration sensation,Distal touch sensation,Distal LL weakness,"Pes cavus, claw toes",ATR,EMG abnormalities
+1,F,73,68,+,+,–,+,n,+,n/a,+,–,n,n/a,+,↓,↓,+,–,abs,+
+2,F,66,51,+,+,+,+,n,+,–,+,–,n/a,n,+,↓,↓,+,+,abs,n/a
+3,F,58,51,+,+,+,+,n,+,n/a*,–,–,n/a,n/a,+,↓,n,+,–,abs,n/a
+4,F,50,48,–,–,–,+,↓,n,+,–,–,n/a,n/a,+,↓,↓,+,–,abs,n/a
+5,M,57,50,+,+,–,+,↑,+,–,–,–,n,n,+,↓,↓,–,–,↓,+
+6,M,48,27,þ,þ,–,+,↑,+,+,–,–,n/a,n,+,↓,↓,–,+,abs,+
+7,F,34,31,–,–,–,+,n,n,–,–,+,n/a,n/a,+,↓,↓,+,+,abs,+
+8,M,77,n/a,?,–,–,+,↑,+,+,–,–,n/a,n/a,+,↓,N,–,–,abs,n/a
+9,F,75,n/a,?,–,–,+,↑,+,n/a,+,–,SVD,n,+,↓,↓,+,–,abs,+
+10,M,73,70,+,+,–,+,↑,+,n/a,+,–,SVD,n,+,↓,N,–,+,abs,+
+11‡,M,69,49,+,+,–,+,↑,+,+,–,–,n/a,n/a,+,↓,↓,–,–,abs,+
+12‡,F,51,35,+,+,–,+,↑,+,+,–,–,n/a,n/a,+,↓,↓,+,–,abs,n/a
+13‡,M,49,46,+,+,–,–,↑,+,–,–,n/a,n/a,n/a,?,N,N,–,–,abs,n/a
+14,M,37,30,+,+,–,+,↑,+,–,–,–,n/a,n/a,–,↓,↓,–,–,n,–
+15,F,66,54,+,+,–,+,↑,+,+,–,–,n/a,n/a,+,↓,↓,–,+,abs,n/a
+16,M,62,50,+,+,–,+,↑,+,–,+,+,CA,n/a,+,↓,↓,+,+,abs,+
+17,M,58,56,+,+,–,+,↑,+,+,–,–,SVD,n,+,↓,n,–,+,↑,+
+18,M,53,50,+,+,–,–,↑,n,–,–,–,n/a,n,+,↓,n,–,–,abs,n/a
+19,M,74,69,+,+,–,+,n,+,+,+,+,SVD,n,+,↓,n,–,+,abs,n/a
+20,M,49,20,+,+,–,+,↑,+,+,–,–,n/a,n,–,↓,n,–,–,↑,n/a
+21,M,65,50,+,+,–,+,↑,+,+,–,–,n,n,–,n,n,+,–,n,–
+22,M,65,57,+,+,–,+,↑,+,+,–,+,n,n,–,↓,n,–,–,↑,–
+23,M,65,20,+,+,–,+,↑,+,+,–,n/a,n/a,n/a,+,↓,↓,+,–,↓,n/a
+24,F,77,70,+,+,–,+,↑,+,–,–,–,SVD,n,+,↓,n,–,+,abs,+
+25,M,63,48,+,+,–,+,↑,n,–,+,+,CA,n,+,↓,n,–,+,abs,+

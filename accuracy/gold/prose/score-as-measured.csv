@@ -1,0 +1,18 @@
+individual,fact,paper_states_it,dataset_has_it,state
+1,tongue hemiatrophy,yes,yes,correct
+1,mild cervical spinal cord volume loss,yes,yes,correct
+1,de novo,yes,yes,correct
+1,paternity confirmed by short-tandem repeat analysis,yes,no,MISSED
+2,mild cervical spinal cord volume loss,yes,yes,correct
+2,sural nerve biopsy,yes,yes,correct
+2,thin myelin sheaths and onion bulbs,yes,yes,correct
+2,regeneration clusters,no,no,correct
+2,paternity confirmed by short-tandem repeat analysis,yes,no,MISSED
+3,optic nerve hypoplasia,yes,yes,correct
+3,tongue hemiatrophy,no,no,correct
+4,restless legs syndrome,yes,yes,correct
+4,sural nerve biopsy,yes,yes,correct
+4,regeneration clusters,yes,yes,correct
+4,thin myelin sheaths and onion bulbs,no,no,correct
+5,hand tremor,yes,yes,correct
+5,sural nerve biopsy,no,no,correct

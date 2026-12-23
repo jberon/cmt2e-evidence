@@ -1,0 +1,8 @@
+"source_id","difference","decision"
+"PMC4439312","8 visual evoked potential latencies stored as lower-limb nerve findings","removed from electrophysiology.csv; the values were already in cns_involvement"
+"PMC3242783","Table S1 of the supplement: 40 nerve results and six inheritance entries not in the dataset","added; the table lists patients by number and never prints the gene name, so the earlier supplement search missed it"
+"PMC4439312","normal sural and peroneal responses of the two parents were only in the features text","4 nerve rows added"
+"PMC4439312","onset ""∼1.5"" was kept only as words for four children","stored as 1.5, with the wording in the notes"
+"PMC13100818, PMC11091643","three people marked heterozygous where the paper does not say so (one is a 15% mosaic)","changed to NR"
+"PMC11091643, PMC5991776","12 further nerve entries made by splitting general sentences (""small CMAP"", ""normal"" velocities) that name no value, and in most cases no single nerve","not added; the wording is in the features text"
+"PMC4782242","found when supplements were checked again: onset at 26 is in Appendix S2","added"

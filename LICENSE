@@ -1,0 +1,15 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Joshua Beron
+
+This dataset, its documentation and its scripts are licensed under the Creative Commons
+Attribution 4.0 International License. You may share and adapt them for any purpose, including
+commercially, provided you give appropriate credit, link to the licence, and say if you made
+changes.
+
+Licence:     https://creativecommons.org/licenses/by/4.0/
+Legal text:  https://creativecommons.org/licenses/by/4.0/legalcode
+
+What this licence does not cover: the short quotations from published papers in the `quote`
+columns remain under each paper's own terms, which are recorded per paper in data/sources.csv.
+They are included so that each row can be checked against its source.
