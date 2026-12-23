@@ -263,4 +263,20 @@ details .pairs { font-size: 16px; }
 .why-built h2 { margin: 0 0 8px; font-size: 19px; }
 .why-built p { margin: 0 0 12px; font-size: 16px; }
 .why-built .signed { font-weight: 600; }
+
+/* The video: a small picture until someone starts it, so that the search stays near the top. */
+.film { margin: 0 0 20px; }
+.film-start { gap: 16px; padding: 8px; width: 100%; max-width: 480px; text-align: left; line-height: 1.35; }
+.film-start strong, .film-start .soft { display: block; }
+.film-start .soft { font-size: 15.5px; }
+.film-picture { position: relative; flex: 0 0 116px; }
+.film-picture img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.film-picture::after { content: ""; position: absolute; inset: 0; margin: auto; width: 34px; height: 34px; border-radius: 50%; background: var(--stain); }
+.film-picture::before { content: ""; position: absolute; z-index: 1; inset: 0; margin: auto; width: 11px; height: 14px; translate: 1.5px 0; background: #fff; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.film video { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--wash); }
+.film-notes { display: flex; flex-wrap: wrap; gap: 0 18px; align-items: baseline; font-size: 15.5px; }
+.film-notes > * { margin: 6px 0 0; }
+.film-notes details[open] { flex-basis: 100%; }
+.film-notes details p { margin: 6px 0 0; }
+@media print { .film { display: none; } }
 svg.fig{font-family:inherit,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:13px;background:#fff}svg.fig text{fill:#5b6875}svg.fig .ink{fill:#16222e}svg.fig .title{fill:#16222e;font-size:17px;font-weight:600}svg.fig .rule{stroke:#e6e9ec;stroke-width:1}svg.fig .axis{stroke:#bcc4cb;stroke-width:1}svg.fig .dot{stroke:#fff;stroke-width:1.5}svg.fig .number{font-size:11px}svg.fig .record{fill:#2370cd;font-weight:600}svg.fig .limit{stroke:#5b6875;stroke-width:1.5;stroke-dasharray:6 4}

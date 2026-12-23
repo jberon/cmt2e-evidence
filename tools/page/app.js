@@ -387,6 +387,30 @@ const whyBuilt = () => make('section', { cls: 'why-built', id: 'why', tabindex: 
   make('p', {}, link(D.julia, 'Donate to Team Julia')),
   make('p', { cls: 'soft small' }, 'This is an independent project. Questions or corrections? ', link(MAIL, 'Email me'), ', but please don’t include patient details.'));
 
+// The video about the project, in docs/video/. Nothing of it but the small first picture loads before someone asks for it. The captions are part of the picture, so it needs no
+// caption track: a track in the page has kept a video from starting on iPhones. The film shows the numbers of one version, so FILMED stays as it is until there is a new film.
+const FILMED = '0.21.0', SPOKEN = [
+  'CMT2E is a rare inherited nerve disease. Over time, it weakens the feet, legs and hands.',
+  'But what’s known about it is scattered across dozens of papers, often just a few patients at a time.',
+  'CMT2E Evidence brings together what it could: 178 people, from 50 papers, on one free website.',
+  'Look up a gene change, like N98S, and you see everyone here who has it.',
+  'Open a person’s record, and you can read the paper’s own words behind it. An AI did the reading, so the source is always there to check.',
+  'Side by side, patterns appear. In these papers, N98S usually starts by age two. T88P, closer to fifty.',
+  'The gaps show, too. For about half of these changes, we found no lab study at all.',
+  'It’s free and open, so researchers can spend less time searching, and more time getting closer to treatments or a cure.',
+];
+function film() {
+  const box = make('div', { cls: 'film' });
+  const play = () => {
+    const video = make('video', { src: 'video/cmt2e-evidence.mp4', poster: 'video/first-picture.jpg', controls: true, playsinline: true, preload: 'none', width: 1920, height: 1080, 'aria-label': 'Video about CMT2E evidence, 56 seconds, with captions' });
+    box.classList.add('open'); box.firstChild.replaceWith(video); video.focus();
+    video.play()?.catch(() => {}); // if the browser says no, the controls are there
+  };
+  box.append(make('button', { type: 'button', cls: 'film-start', on: { click: play } }, make('span', { cls: 'film-picture' }, make('img', { src: 'video/first-picture.jpg', alt: '', width: 640, height: 360 })), make('span', {}, make('strong', {}, 'Watch the one-minute video'), make('span', { cls: 'soft' }, 'What this is and why it helps, in plain words'))),
+    make('div', { cls: 'film-notes' }, make('p', { cls: 'soft' }, `The numbers are those of version ${FILMED}.`), make('details', {}, make('summary', {}, 'Read it instead'), SPOKEN.map(words => make('p', {}, words)))));
+  return box;
+}
+
 function home() {
   const form = finder(make('form', { cls: 'find big-find', role: 'search' }), true);
   const example = (text, to) => link(to || `#/search?q=${encodeURIComponent(text)}`, text);
@@ -405,7 +429,7 @@ function home() {
   ];
   return [make('div', { cls: 'hero' }, make('div', {}, make('h1', {}, 'CMT2E evidence'), make('p', { cls: 'subtitle' }, 'Every published patient and gene change we could include, in one place'),
     make('p', {}, 'Some changes in the NEFL gene cause Charcot-Marie-Tooth disease type 2E, which papers also call type 1F or dominant intermediate G. Look one up to see everyone published with it, what was measured, and the paper behind every value.'),
-    form, make('p', { cls: 'soft' }, 'For example ', example('N98S', at('change', 'N98S')), ', ', example('c.1186G>A', at('change', 'E396K')), ', ', example('E397K', at('change', 'E396K')), ', ', example('Japan'), ', ', example('hearing'), ' or ', example('Horga'), '.'),
+    film(), form, make('p', { cls: 'soft' }, 'For example ', example('N98S', at('change', 'N98S')), ', ', example('c.1186G>A', at('change', 'E396K')), ', ', example('E397K', at('change', 'E396K')), ', ', example('Japan'), ', ', example('hearing'), ' or ', example('Horga'), '.'),
     make('p', { cls: 'holds' }, ...[[COUNTED.length, ` people from ${papersWith} papers, `], [every.length, ' gene changes, '], [Object.keys(D.trees).length, ' family trees and '], [D.models.length, ' laboratory studies.']].flatMap(([n, words]) => [make('strong', {}, String(n)), words])),
     make('div', { cls: 'actions' }, make('a', { cls: 'button', href: EXCEL }, 'Download everything (Excel)'), make('a', { cls: 'button', href: '#/changes' }, 'See every change'), make('a', { cls: 'button', href: '#/about?at=cite' }, 'How to cite it'))), whyBuilt()),
     figure('people-by-change'),
