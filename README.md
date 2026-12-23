@@ -26,7 +26,7 @@ An open, checkable record of published people with a variant in NEFL (CMT2E, als
 and CMTDIG). One row per person, one row per nerve finding, one row per variant, with a short quote from
 the paper behind every person and every nerve finding.
 
-> **Status: v0.10.0, a pre-release.** The papers were read by AI. **No person has
+> **Status: v0.11.0, a pre-release.** The papers were read by AI. **No person has
 > checked any row against its paper yet** (`verified` is `no` on every row). If you use a value,
 > open the paper and check it. Corrections are very welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -47,7 +47,14 @@ here, so the number of distinct people is between 152 and 159.
   carriers here. 22 come from one 2020 paper describing a mainly hereditary spastic paraplegia
   picture.
 
-All variants on one page: [VARIANTS.md](VARIANTS.md).
+## Where to start
+
+| If you | Open |
+|---|---|
+| develop or test a treatment, or plan a study | [PHENOTYPES.md](PHENOTYPES.md): age at onset, nerve results, hearing and severity for each of the 17 variants with three or more people |
+| classify variants | [CURATION.md](CURATION.md): the variants with published patients that ClinVar calls uncertain or does not list, with links to the papers |
+| want to know what has been published on one variant | [VARIANTS.md](VARIANTS.md): all 40 on one page |
+| want to run your own analysis | [the files](#the-files) below |
 
 ## The files
 

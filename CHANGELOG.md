@@ -1,5 +1,11 @@
 # Changes
 
+## 0.11.0 (2026-12-22)
+
+- **Two new pages for readers, made from the same data.** [PHENOTYPES.md](PHENOTYPES.md) shows what each variant
+  looks like in published patients. [CURATION.md](CURATION.md) gathers the evidence for variants that ClinVar calls
+  uncertain or does not list. `make_summaries_md.py` writes both. No data changed.
+
 ## 0.10.0 (2026-12-22): first public version
 
 - **Stricter rights rule.** Only papers with an open licence or a text-mining notice are used now. Twelve

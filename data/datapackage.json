@@ -3,7 +3,7 @@
  "name": "nefl-published-case-evidence",
  "title": "Published NEFL (CMT2E) case evidence, per variant and per reported individual",
  "description": "159 published people with a reported NEFL variant, from 41 of the 66 papers included, extracted by AI in two separate readings with a quote behind each person and nerve finding. No row has been checked by a person. Not a registry. Not medical advice. Values are as printed and never converted.",
- "version": "0.10.0",
+ "version": "0.11.0",
  "created": "2026-12-22",
  "licenses": [
   {
