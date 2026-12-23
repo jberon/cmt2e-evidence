@@ -40,6 +40,10 @@ it: 24 are used, 12 belong here but could not be used, 1 gave a frequency, and 1
 were not read; papers not in English, of which three were set aside; conference abstracts; and papers behind a subscription whose
 abstract does not mention NEFL.
 
+**To bring it up to date,** [`tools/new_papers.py`](tools/new_papers.py) asks Europe PMC the same questions about the papers that were added since. It leaves out those that are
+on a list here already, and looks for NEFL changes in whatever is open of the others: the title and abstract, the full text and the supplementary files. Tried on the 50 papers
+here that describe people one by one, it finds a change in 49. The other one, PMC12735297, does not say which change the child has.
+
 ## 3. What happened to the papers
 
 | | Papers |
@@ -126,6 +130,7 @@ reading, and each was checked against the paper. The `agreement` column says whi
 | `models_and_therapies` | Two separate readings, settled against the abstract or the paper |
 | `strength`, `biopsies`, `blood_tests`, `group_results` | Read once by Claude Opus, then read again, blind, by Claude Fable. Six group results were added after that and read once |
 | `walking` | For 38 people, worked out by script from the score that they were given (the functional disability scale). For the others, read by Claude Opus. Then Claude Fable read the same 49 papers again, blind |
+| `centre` in `sources` and in `screening/not-included` | Read once by Claude Opus, from the paper, its address lines, or its record in PubMed or at the journal |
 | `families` | Put together by Claude Opus from the readings and the papers, with a quote for each statement |
 | `imaging` | Copied by script from the supplementary tables of PMC8830812 |
 | `published_counts` | Copied from a table of the 2017 review by Horga and colleagues (PMC5580821) |

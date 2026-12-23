@@ -4,7 +4,7 @@ Every check prints PASS or FAIL with what is at fault. A release needs every one
 The papers' own texts are not in this repository. fetch_papers.py downloads those that PubMed Central has, and says where the other four are.
 A quote whose paper is not in papers/ is reported as SKIPPED, never as a pass."""
 import collections, csv, glob, html, importlib, json, os, re, sys, unicodedata, zipfile
-from common import ABSENT, EXONS, PAIR, ROOT, counted, data, number, quoted, read, url
+from common import ABSENT, CODE, EXONS, PAIR, ROOT, coding, counted, data, number, quoted, read, url
 
 PAPERS = os.path.join(ROOT, 'papers')
 fails, skipped = [], 0
@@ -165,9 +165,7 @@ for r in nerves:
 check('no nerve finding is recorded twice under two wordings', bad)
 
 # ---- 8. the genetic code
-CODE = dict(zip((a + b + c for a in 'TCAG' for b in 'TCAG' for c in 'TCAG'), 'FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG'))
-cds = ''.join(x.strip() for x in open(os.path.join(ROOT, 'tools', 'maps', 'NM_006158.5_cds.txt')) if not x.startswith('>'))
-bad = []
+cds, bad = coding(), []
 for v in variants:
     m = re.fullmatch(r'c\.(\d+)([ACGT])>([ACGT])', v['cdna_normalised'])
     if not m: continue

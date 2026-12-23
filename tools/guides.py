@@ -10,7 +10,7 @@ from make_figures import measured_rows, ruled_out
 from make_page import cards
 from make_phenopackets import packets
 from make_reading_list import references
-from make_summaries import PUBMED, largest_groups, not_studied, people_here, review
+from make_summaries import PUBMED, centre_rows, largest_groups, not_studied, people_here, review
 
 WORD = 'no one two three four five six seven eight nine ten eleven twelve'.split()
 word = lambda n: WORD[n] if n < len(WORD) else f'{n:,}'
@@ -70,7 +70,7 @@ def pieces():
     asked = count(r['judged'] for r in read('accuracy', 'statement-check.csv'))
     quoted = [(read_in(row)[0], row[c]) for table, columns in QUOTES.items() for row in data(table) for c in columns if row[c] not in ('', 'NR')]
     outside = {s['source_id'] for s in sources if s['full_text_source'] != 'PMC XML'}; elsewhere = sum(i in outside for i, _ in quoted)
-    spots = data('quote_places'); exact = sum(':~:text=' in r['link'] for r in spots)
+    centres, spots = centre_rows(), data('quote_places'); exact = sum(':~:text=' in r['link'] for r in spots)
     f, c, k, r, t = (gold(name) for name in ('family', 'cohort', 'kim', 'prose', 'parsed'))
     return {
         'README.md': [
@@ -139,7 +139,7 @@ def pieces():
             f'It called {asked["wrong"]} wrong, and none of those', f'| **All** | **4,110** | **{asked["wrong"]}** | **{asked["not exact"]}** | **53** |', f'**Wrong or not exact, {sum(asked.values())}:**',
             f'(9 people and {repeats - 1} confirmed repeats)', f'| script | {now_in["PMC8830812"]}, including those {c[0]} | {k[0]:,} of {k[1]:,} |'],
         'CHANGELOG.md': [
-            f'All {sum(v["spdi"] != "NR" for v in variants)} NEFL changes that have a place on the genome'],
+            f'[{len(centres)} places in {len({c[0] for c in centres} - {"several countries"})} countries or regions]'],
         'CITATION.cff': [
             f'{P} published people with a change in the gene NEFL (Charcot-Marie-Tooth disease type 2E, also reported as 1F and as dominant intermediate G), from {papers} papers',
             f'Also {len(variants)} NEFL changes, {len(cohorts)} groups of patients who were tested, and {len(studies)} laboratory studies.', 'cff-version: 1.2.0'],
@@ -153,7 +153,7 @@ TOLD = {
     'METHODS.md': [
         'Claude Sonnet 5.6 made', 'Claude Opus, mostly version 5.6,', 'Claude Fable 5.2 made', 'A second, blind screen of 62 records chosen at random made the same decision on all 62.', 'So on 23 December, scripts looked', '2,270 full texts from a wider search of Europe PMC, with 3,480 records', 'the supplementary files of 502 papers that name NEFL',
         '7,787 open papers about inherited nerve', '4,251 of them had supplementary files. 267 named NEFL in a file, and 21 had an NEFL change beside it', 'are cited by, 114 of the papers already found', 'the 114 papers that ClinVar and UniProt cite',
-        'Of the 39 papers with patients in a 2021 review (PMC10174713), 36 had been seen already. Of 28 papers in a 2026 gene list (PMC13856313), 27 had been seen.', 'in about 120 supplementary files larger than 25 MB and in 160 PDF files',
+        'Of the 39 papers with patients in a 2021 review (PMC10174713), 36 had been seen already. Of 28 papers in a 2026 gene list (PMC13856313), 27 had been seen.', 'in about 120 supplementary files larger than 25 MB and in 160 PDF files', 'Tried on the 50 papers here that describe people one by one, it finds a change in 49.',
         "PubMed Central's own records on 23 December", 'Tables 2 and 3 and supplementary Tables S2 to S4 of PMC8830812, and Table 1 of 32979786', 'a table of the 2017 review', 'the 829 NEFL records in ClinVar', 'The 89 single-letter changes for which ClinVar gives a position', 'from about position 268 on', 'read the same 49 papers again, blind', 'On 23 December 2026, PubMed was searched', '588 of the links were opened in Chromium', '132 of 132 links to two papers', 'a hash (SHA-256) of their IDs',
         'written out as 4,285 short sentences. A script made 175 of them wrong on purpose', 'It caught 167 of the 175, and'],
     'data/README.md': ['the grade from 0 to 5', 'prints 0 for it, and `value` keeps that 0', 'a 2017 review counted', '"second decade" becomes 10 and 19, and never 15', 'Position 54 is a C', 'Mersiyanova 2000'],

@@ -187,7 +187,9 @@ TABLES = {
     'quote_tested': 'The words behind the number tested. NR where only the abstract was read, or no number is given', 'quote_nefl': 'The words behind the number with an NEFL change. NR where only the abstract was read'}),
 'data/sources.csv': ('one paper that was used, and how much of it was read', READ, {
     'source_id': 'The paper: its PubMed Central ID, or its PubMed ID where it has none', 'design': 'case report, family study, cohort, diagnostic yield or review',
-    'country': 'Where its patients come from', 'country_from': "Where that is known from: the paper or the authors' addresses", 'individuals_reported': 'How many NEFL carriers the paper itself reports',
+    'country': 'Where its patients come from', 'country_from': "Where that is known from: the paper or the authors' addresses",
+    'centre': 'Hospital or institute, city and country: where the paper says that the patients were seen or tested, or else the address of the corresponding author, or of the first author where none is marked. Every place has the same name in all papers',
+    'centre_from': "Where that is known from: paper, or author's address", 'individuals_reported': 'How many NEFL carriers the paper itself reports',
     'individuals_extracted': 'How many of them have a row in individuals.csv', 'cohort_only_data': 'Results that the paper gives only for the group',
     'full_text_source': 'Where the full text came from', 'supplement': 'What was done with the supplementary files', 'license': 'The licence, or the text-mining notice, that allows its use here',
     'found_in': 'first search or second search', 'screening_decision': 'What was decided from the title and abstract in the first search: include or maybe, or exclude for three papers that the second search brought back. NR for papers that only the second search found'}),
@@ -200,6 +202,7 @@ TABLES = {
     'place': 'Where it stands: a table, a section of the text, the abstract or a supplementary file',
     'link': 'Opens the paper there. Where the part after # has :~:text= in it, a current browser also scrolls to the quoted words and highlights them. The words of a supplementary file cannot be opened that way, so those links lead to the list of files'}),
 'screening/not-included.csv': ('one paper about people with NEFL changes that could not be used, and why', READ, {
+    'centre': 'Hospital or institute, city and country: the address of the first author, from PubMed or the journal. NR where none was found', 'centre_from': "author's address, or NR",
     'id': 'The paper: its PubMed Central ID, its PubMed ID or another key. The pmid column links it to screened.csv, which uses the PubMed ID for some of them', 'status': 'subscription only, excluded on rights grounds, supplement not reached, preprint or thesis, or not online',
     'nefl_people': 'What its abstract or another paper says about the people in it', 'nefl_changes': 'The NEFL changes in it, where known', 'changes_named_in': 'Where that is known from', 'note': 'Anything else'}),
 'screening/second-search.csv': ('one paper that the second search turned up, and what became of it', LOG, {

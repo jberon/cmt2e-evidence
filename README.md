@@ -16,7 +16,7 @@ Or **[download everything as one Excel file](cmt2e-evidence.xlsx)**.
 
 ![Every published person here, by gene change and the age when it began](summaries/figures/people-by-change.svg)
 
-> **Status: version 0.17.0, a pre-release.** AI read the papers. **No person has checked any row against its paper yet**, and
+> **Status: version 0.18.0, a pre-release.** AI read the papers. **No person has checked any row against its paper yet**, and
 > no clinician or geneticist has reviewed the whole. Open the paper before you rely on a value. Corrections are very
 > welcome: [how to report one](CONTRIBUTING.md).
 >
@@ -63,9 +63,10 @@ Around those people:
 | If you | Open |
 |---|---|
 | have one gene change in mind | [the web page](https://jberon.github.io/cmt2e-evidence/): everyone reported with it, and the words behind each result. There is also [a plain page for each change](https://jberon.github.io/cmt2e-evidence/change/), to print or send |
-| plan a study or a trial | [what has been measured](summaries/OUTCOMES.md), [what each change looks like](summaries/PHENOTYPES.md) and [where people were found](summaries/COHORTS.md) |
+| plan a study or a trial | [what has been measured](summaries/OUTCOMES.md), [what each change looks like](summaries/PHENOTYPES.md), and [where people were found and which hospitals have published them](summaries/COHORTS.md) |
 | develop or test a treatment | [models and laboratory studies](summaries/MODELS.md) |
 | are choosing what to study next | [what is still missing](summaries/GAPS.md) |
+| are writing up a new patient | [what papers leave out about a person](summaries/GAPS.md#what-papers-leave-out-about-a-person), and what makes each fact useful to others |
 | classify gene changes | [the evidence for every change that ClinVar leaves open](summaries/CURATION.md) |
 | look for a change under an old name | [every change on record](summaries/VARIANTS.md) |
 | want a reading list | [the papers](summaries/LITERATURE.md), used and not used, or [all 183 as one file](docs/reading-list.ris) for Zotero or EndNote |
@@ -86,7 +87,7 @@ Around those people:
 | Has a person checked it? | Not yet |
 | Can I check it myself? | Yes, and you need no medical knowledge for it. [The checking page](https://jberon.github.io/cmt2e-evidence/#/check) shows one card at a time, opens the paper at the right words, and asks whether the two say the same. There is also [a check by script](#check-it-yourself) |
 | Is it complete? | No. A 2017 review counted 320 people published up to July 2016. This dataset has only 43 of those years, from the review itself or from papers that may be reused, and 125 from later papers. [The 59 papers that belong here but could not be used](screening/not-included.csv) are listed with the reason |
-| How current is it? | The searches were run on 22 and 23 December 2026. [CHANGELOG.md](CHANGELOG.md) says what each version added |
+| How current is it? | The searches were run on 22 and 23 December 2026. [A script](tools/new_papers.py) finds the papers that came after them. [CHANGELOG.md](CHANGELOG.md) says what each version added |
 | How long did it take? | Two days, 22 and 23 December 2026. That is fast for so many papers, and one more reason to check a value before you use it |
 
 Read [LIMITATIONS.md](LIMITATIONS.md) before you rely on any number, and [METHODS.md](METHODS.md) for how it was made.

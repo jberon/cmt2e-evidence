@@ -369,12 +369,52 @@ def cohorts():
         out += ['', '## ' + title, '', note, '']
         out += table(['Where'] + ([] if same else ['Tested for']) + ['Counted', 'With an NEFL change'] + (['Share'] if known else []) + ['Who', 'Changes named', 'Paper'],
                      [[where(c)] + ([] if same else [c['condition']]) + [tested(c), found(c)] + ([share(c)] if known else []) + [c['who_was_tested'], changes(c), cite(c)] for c in sorted(mine, key=lambda c: (c['condition'], where(c)))], ('Counted', 'With an NEFL change', 'Share'))
+    out += [''] + centres()
     place, known = cells(people, 'country'), collections.Counter(p['country_known_from'] for p in people)
     out += ['', '## Where the people described one by one live or were seen', '',
             f'The paper gives a country for {known["person"]} of the {len(people)} people themselves. For {known["paper"]} it is where the paper says its patients come from, and for {known["authors\' addresses"]} it is the address of the authors.', '']
     out += table(['Country', 'People', 'Families', 'Changes'], [[k, len(ps), len({p['family_key'] for p in ps}), ', '.join(f'{star(c)} {n}' for c, n in collections.Counter(p['protein_change'] for p in ps).most_common())] for k, ps in sorted(place.items(), key=lambda x: (-len(x[1]), x[0]))], ('People', 'Families'))
     out += ['', 'The same tables as a file, with centres, dates, methods and quotes: [`data/cohorts.csv`](../data/cohorts.csv).', '', MADE]
     return out
+
+
+def centre_rows():
+    """The hospitals and institutes behind the papers that report anyone with an NEFL change: country, place, and its papers with how many people each reports."""
+    with_people, gives, _ = shelves(); places, unsure = collections.defaultdict(list), {c['source_id']: c for c in data('cohorts') if c['n_nefl'] == 'NR' or number(c['n_nefl_uncertain'])}
+
+    def reports(s):
+        c, n = unsure.get(s['source_id']), s['individuals_reported']
+        if n == 'NR': return 'number not given'
+        if c and s not in with_people and number(c['n_nefl']): return f"{many(int(c['n_nefl']), 'person', 'people')}, and {c['n_nefl_uncertain']} with an uncertain change"
+        return many(int(n), 'person', 'people') + (' with a change of any class' if 'any class' in s['cohort_only_data'] else '')
+    for s in with_people + gives:
+        for c in s['centre'].split('; '): places[c].append((link(s['source_id'], f"{s['first_author']} {s['year']}"), reports(s)))
+    for r in read('screening', 'not-included.csv'):
+        for c in r['centre'].split('; '):
+            if c != 'NR': places[c].append((f"[{r['first_author']} {r['year']}]({url(r['pmid'])})", re.sub(r'^one person$', '1 person', r['nefl_people']) if r['nefl_people'] != 'NR' else 'number not in the abstract'))
+    rows = ((c.rsplit(', ', 1)[1], c.rsplit(', ', 1)[0], sorted(ps, key=lambda x: -reported(x))) for c, ps in places.items())
+    return sorted(rows, key=lambda r: (r[0] == 'several countries', r[0], -reported(r[2][0]), r[1]))
+
+
+def reported(paper):
+    """How many people a paper of centre_rows() reports, to sort by."""
+    return next((int(n) for n in re.findall(r'\d+', paper[1])), 1 if re.search('^one|^two', paper[1]) else 0)
+
+
+def centres():
+    rows = centre_rows()
+    lost = [f"[{r['first_author']} {r['year']}]({url(r['pmid'])})" for r in read('screening', 'not-included.csv') if r['centre'] == 'NR' and r['status'] != 'preprint or thesis']
+    most = collections.defaultdict(list)
+    for a, b, ps in rows:
+        for p in ps:
+            if reported(p) >= 10 and 'any class' not in p[1]: most[p].append((b, a))
+    largest = [f"{reported(p)} people in {p[0]}: {', and '.join(b for b, a in bs)} ({' and '.join(sorted({a for b, a in bs}))})" for p, bs in sorted(most.items(), key=lambda x: -reported(x[0]))]
+    return ['## Hospitals and institutes that have published people with NEFL changes', '',
+            f'{len(rows)} places in {len({r[0] for r in rows} - {"several countries"})} countries or regions, with how many people who have an NEFL change each paper reports. Papers that could not be used here are included, because the people are there all the same.', '',
+            '- A place is where the paper says that the patients were seen or tested. Where it does not say, and for the papers that could not be used, it is the address of the corresponding or first author, so some patients were seen elsewhere.',
+            '- Papers from one place often describe some of the same people, so do not add the numbers up.',
+            f"- No address was found for {' and '.join(lost)}.", '',
+            f'{len(largest)} papers report ten people or more:', ''] + [f'- {x}' for x in largest] + [''] + table(['Country', 'Hospital or institute', 'Papers, and the people they report'], [[a, b, '; '.join(f'{p}: {n}' for p, n in ps)] for a, b, ps in rows])
 
 
 # ---------------------------------------------------------------- OUTCOMES
@@ -621,12 +661,18 @@ def gaps():
     out += ['- A walking test in metres or seconds, grip in kilograms, quality of life, and data from wearable sensors: none found. For three people the paper says roughly how far they can walk', '',
             'No published study was found that follows a group of people with NEFL changes over time and reports them separately.', '',
             '## What papers leave out about a person', '',
-            f'How many of the {len(people)} people have each of these. Anyone who writes up a new person can add most by giving the ones at the bottom.', '']
-    given = [('Sex', 'sex'), ('Age when examined', 'age_at_exam_years'), ('How it was inherited', 'inheritance_reported'), ('Age when it began, as a number', 'age_at_onset_years'), ('Type of nerve disease', 'neuropathy_type_reported'), ('One or two copies changed', 'zygosity'),
-             ('Brain and spinal cord, normal or not', 'cns_involvement'), ('Hearing, normal or not', 'hearing_loss'), ('How the person walks', 'walking'), ('Ancestry', 'ancestry'), ('Country, for this person', 'country')]
-    walks = {p['record_id']: p['walking'] for p in people}; whole = [p | {'walking': walks[p['record_id']]} for p in data('individuals') if counted(p)]; says = {c: sum(p[c] != 'NR' for p in whole) for _, c in given}
-    out += table(['What', 'People', 'Share'], [[name, says[c], f'{100 * says[c] / len(whole):.0f}%'] for name, c in sorted(given, key=lambda x: -says[x[1]])] + [['Results from more than one examination', dict(rows)['Examined more than once, with results'], f"{100 * dict(rows)['Examined more than once, with results'] / len(whole):.0f}%"]], ('People', 'Share'))
-    out += ['', '## Reports that do not agree', '',
+            f'How many of the {len(people)} people have each of these. Anyone who writes up a new person can add most by giving the ones at the bottom. The last column says what would let others compare the person with those here.', '']
+    given = [('Sex', 'sex', 'For each person, also in a table of many'), ('Age when examined', 'age_at_exam_years', 'In years, beside each test result'),
+             ('How it was inherited', 'inheritance_reported', 'Which relatives were tested, and what each test showed'), ('Age when it began, as a number', 'age_at_onset_years', 'A number instead of a word such as "childhood", and what came first'),
+             ('Type of nerve disease', 'neuropathy_type_reported', 'With the motor speed that it rests on, and in which nerve it was measured'), ('One or two copies changed', 'zygosity', 'Also when it is one copy'),
+             ('Brain and spinal cord, normal or not', 'cns_involvement', 'Also when all is normal: reflexes, muscle tone, MRI'), ('Hearing, normal or not', 'hearing_loss', 'Also when it is normal, and how it was tested'),
+             ('How the person walks', 'walking', 'Alone, with which aid, or not at all, and since what age'), ('Ancestry', 'ancestry', 'As the person describes it'), ('Country, for this person', 'country', 'Where the person was seen')]
+    walks = {p['record_id']: p['walking'] for p in people}; whole = [p | {'walking': walks[p['record_id']]} for p in data('individuals') if counted(p)]; says = {c: sum(p[c] != 'NR' for p in whole) for _, c, _ in given}; again = dict(rows)['Examined more than once, with results']
+    out += table(['What', 'People', 'Share', 'What makes it useful to others'], [[name, says[c], f'{100 * says[c] / len(whole):.0f}%', how] for name, c, how in sorted(given, key=lambda x: -says[x[1]])] + [['Results from more than one examination', again, f'{100 * again / len(whole):.0f}%', 'The same tests again, with the age each time']], ('People', 'Share'))
+    closed = sum(r['status'] in ('subscription only', 'excluded on rights grounds') for r in N)
+    out += ['', 'Two more things help:', '',
+            f"- **Say whether the person or the family was in an earlier paper.** {sum(p['duplicate_of'].startswith('possible') for p in whole)} people here may be the same as someone else here, and nothing in print can settle it.",
+            f'- **Publish under an open licence**, or post a copy that has one. {closed} papers about people with NEFL changes could not be used here, because they are behind a subscription or their reuse is not clearly allowed.', '', '## Reports that do not agree', '',
             '- **Neurofilament light in the blood.** One paper found it no higher than in healthy people (9 people, changes not named), and another found it raised (3 people, all with L97I). They used different tests. The numbers are in [OUTCOMES.md](OUTCOMES.md).',
             '- **The type of nerve disease.** Papers give more than one type for the same change, so a study that takes one type only would leave out some of the people who carry it: ' + '; '.join(f"{star(c)} ({', '.join(f'{n} {k}' for k, n in ks.most_common())})" for c, ks in split) + '.',
             f"- **What ClinVar says.** Its records disagree for {' and '.join(star(V[i]['protein_short']) for i in dict.fromkeys(s['variant_id'] for s in sorted(here, key=lambda s: -int(s['people']))) if V[i]['clinvar_class'].startswith('Conflicting'))}. [CURATION.md](CURATION.md) has the evidence for every change that ClinVar leaves open.", '']

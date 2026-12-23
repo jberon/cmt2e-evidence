@@ -17,8 +17,9 @@ PMC = 'https://pmc-oa-opendata.s3.amazonaws.com/'
 PUBMED = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&retmode=xml&id='
 
 
-def get(address):
-    with urllib.request.urlopen(urllib.request.Request(address, headers={'User-Agent': 'cmt2e-evidence fetch_papers.py'}), timeout=120) as r: return r.read()
+def get(address, most=None):
+    """What stands at an address, or only its first `most` bytes."""
+    with urllib.request.urlopen(urllib.request.Request(address, headers={'User-Agent': 'cmt2e-evidence'}), timeout=120) as r: return r.read(most)
 
 
 def files_of(pmcid):

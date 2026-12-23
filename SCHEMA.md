@@ -509,17 +509,19 @@ One row is one paper that was used, and how much of it was read. Read from the p
 | `first_author` | words | First author |
 | `title` | words | Title of the paper |
 | `design` | words | case report, family study, cohort, diagnostic yield or review |
-| `country` | words | Where its patients come from |
-| `country_from` | words | Where that is known from: the paper or the authors' addresses |
 | `individuals_reported` | whole numbers | How many NEFL carriers the paper itself reports |
 | `individuals_extracted` | whole numbers | How many of them have a row in individuals.csv |
 | `cohort_only_data` | words | Results that the paper gives only for the group |
 | `full_text_source` | words | Where the full text came from |
 | `supplement` | words | What was done with the supplementary files |
 | `license` | words | The licence, or the text-mining notice, that allows its use here |
-| `found_in` | words | first search or second search |
 | `screening_decision` | words | What was decided from the title and abstract in the first search: include or maybe, or exclude for three papers that the second search brought back. NR for papers that only the second search found |
 | `notes` | words | Doubts, contradictions in the paper, and anything else needed to read the row |
+| `country` | words | Where its patients come from |
+| `country_from` | words | Where that is known from: the paper or the authors' addresses |
+| `centre` | words | Hospital or institute, city and country: where the paper says that the patients were seen or tested, or else the address of the corresponding author, or of the first author where none is marked. Every place has the same name in all papers |
+| `centre_from` | words | Where that is known from: paper, or author's address |
+| `found_in` | words | first search or second search |
 
 ## `data/duplicates.csv`
 
@@ -563,6 +565,8 @@ One row is one paper about people with NEFL changes that could not be used, and 
 | `first_author` | words | First author |
 | `journal` | words | Journal |
 | `title` | words | Title of the paper |
+| `centre` | words | Hospital or institute, city and country: the address of the first author, from PubMed or the journal. NR where none was found |
+| `centre_from` | words | author's address, or NR |
 | `status` | words | subscription only, excluded on rights grounds, supplement not reached, preprint or thesis, or not online |
 | `nefl_people` | words | What its abstract or another paper says about the people in it |
 | `nefl_changes` | words | The NEFL changes in it, where known |

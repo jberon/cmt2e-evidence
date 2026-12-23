@@ -1,5 +1,17 @@
 # Changes
 
+## 0.18.0 (2026-12-23)
+
+**New**
+
+- **The hospitals and institutes that have published people with NEFL changes.** [95 places in 32 countries or regions](summaries/COHORTS.md), each with its papers and how many people
+  they report. Papers that could not be used are in it too. `sources` and `screening/not-included` have two new columns for it, `centre` and `centre_from`.
+- **A script that finds new papers.** [`tools/new_papers.py`](tools/new_papers.py) asks Europe PMC the same questions as the searches here did, and looks for NEFL changes inside the papers that were
+  added since. So the dataset can be kept up to date, by anyone.
+- **For anyone who writes up a new patient**, [what papers leave out about a person](summaries/GAPS.md) now also says what makes each fact useful to others.
+
+Everything else in the tables is the same as in version 0.17.0.
+
 ## 0.17.0 (2026-12-23)
 
 **New**

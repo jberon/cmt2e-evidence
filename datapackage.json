@@ -3,7 +3,7 @@
  "name": "cmt2e-evidence",
  "title": "CMT2E evidence: published people with NEFL changes",
  "description": "168 published people with a change in the gene NEFL (Charcot-Marie-Tooth disease type 2E, also reported as type 1F and as dominant intermediate G), from 50 papers, with the families, nerve results, strength, scores, scans and signs that the papers give for them, and what is published on each change. Read by AI at least twice, with the words behind each person. No person has checked it yet. Not a registry and not medical advice.",
- "version": "0.17.0",
+ "version": "0.18.0",
  "created": "2026-12-23T00:00:00Z",
  "homepage": "https://jberon.github.io/cmt2e-evidence/",
  "repository": "https://github.com/jberon/cmt2e-evidence",
@@ -2326,8 +2326,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 70163,
-   "hash": "sha256:49db86681576f08737dccfe934276f5eb461302c0a38ea7ce27a3cdaf56fd928",
+   "bytes": 77314,
+   "hash": "sha256:52672de043fc208f8caf8ac91781c5f9b45339a9531e131c782bc312eca5b3bd",
    "rowCount": 90,
    "schema": {
     "fields": [
@@ -2377,16 +2377,6 @@
       "description": "case report, family study, cohort, diagnostic yield or review"
      },
      {
-      "name": "country",
-      "type": "string",
-      "description": "Where its patients come from"
-     },
-     {
-      "name": "country_from",
-      "type": "string",
-      "description": "Where that is known from: the paper or the authors' addresses"
-     },
-     {
       "name": "individuals_reported",
       "type": "integer",
       "description": "How many NEFL carriers the paper itself reports"
@@ -2417,11 +2407,6 @@
       "description": "The licence, or the text-mining notice, that allows its use here"
      },
      {
-      "name": "found_in",
-      "type": "string",
-      "description": "first search or second search"
-     },
-     {
       "name": "screening_decision",
       "type": "string",
       "description": "What was decided from the title and abstract in the first search: include or maybe, or exclude for three papers that the second search brought back. NR for papers that only the second search found"
@@ -2430,6 +2415,31 @@
       "name": "notes",
       "type": "string",
       "description": "Doubts, contradictions in the paper, and anything else needed to read the row"
+     },
+     {
+      "name": "country",
+      "type": "string",
+      "description": "Where its patients come from"
+     },
+     {
+      "name": "country_from",
+      "type": "string",
+      "description": "Where that is known from: the paper or the authors' addresses"
+     },
+     {
+      "name": "centre",
+      "type": "string",
+      "description": "Hospital or institute, city and country: where the paper says that the patients were seen or tested, or else the address of the corresponding author, or of the first author where none is marked. Every place has the same name in all papers"
+     },
+     {
+      "name": "centre_from",
+      "type": "string",
+      "description": "Where that is known from: paper, or author's address"
+     },
+     {
+      "name": "found_in",
+      "type": "string",
+      "description": "first search or second search"
      }
     ],
     "missingValues": [
@@ -2561,8 +2571,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 20350,
-   "hash": "sha256:386db24d5c2372541b8e89af9d174cfbe72489cb74a180491944eaad6bb79db2",
+   "bytes": 24412,
+   "hash": "sha256:94ddde3194c47fb8401f2e7ce32b173fa2d0db2f66c633706fe03544456a9ad8",
    "rowCount": 59,
    "schema": {
     "fields": [
@@ -2605,6 +2615,16 @@
       "name": "title",
       "type": "string",
       "description": "Title of the paper"
+     },
+     {
+      "name": "centre",
+      "type": "string",
+      "description": "Hospital or institute, city and country: the address of the first author, from PubMed or the journal. NR where none was found"
+     },
+     {
+      "name": "centre_from",
+      "type": "string",
+      "description": "author's address, or NR"
      },
      {
       "name": "status",

@@ -4,7 +4,7 @@ Run after make_summaries.py. The parts are in tools/page/: page.html (the frame)
 The pages in summaries/ are shown as they are, so the web page and GitHub never say different things.
 """
 import base64, collections, functools, hashlib, html, json, os, re
-from common import QUOTES, ROOT, counted, data, number, place, read, url
+from common import QUOTES, ROOT, coding, counted, data, number, place, read, url
 from make_figures import FIGURES, NARROW, STYLE, cells
 from make_summaries import CLINVAR_READ, NERVES, PAGE, PAGES, PUBMED, REPO_ONLY, SIGNS, WALK_HEADS, WARNING, clinvar, nerve_profile, people_here, rare, review, severity, walk_words
 
@@ -210,7 +210,7 @@ def everything():
         'models': [kept(m, 'pmcid', 'doi', 'journal') | {'change': dna.get(m['variant_id'], 'NR'), 'url': url(m['pmcid']) or url(m['pmid']), 'place': place(m)} for m in data('models_and_therapies')],
         'compared': comparisons(), 'where': where(), 'results': [name for _, name in NERVES] + ['CMT neuropathy score (CMTNS)'], 'everyone': profile(people_here()), 'columns': [c for c in data('analysis')[0] if c not in LEFT_OUT],
         'mainSigns': SIGNS, 'tested': collections.Counter(x for c in data('cohorts') for x in c['country'].split('; ') if x != 'NR' and not re.match(r'\d|several', x)),
-        'cds': re.sub(r'\s', '', open(os.path.join(ROOT, 'tools', 'maps', 'NM_006158.5_cds.txt')).read().split('\n', 1)[1]),
+        'cds': coding(),
     }
 
 

@@ -136,6 +136,128 @@ NEFL changes turn up in people sent for testing for hearing loss, spastic parapl
 | China (Hong Kong) | suspected mitochondrial disease | 66 people | 1 | 1.5% | patients with suspected paediatric-onset mitochondrial disease | N98S | [Tsang 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7488033/) |
 | Germany | toe walking | not given | not given | — | children who walk on their toes, tested with a 49-gene panel | — | [Pomarino 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13815374/) |
 
+## Hospitals and institutes that have published people with NEFL changes
+
+95 places in 32 countries or regions, with how many people who have an NEFL change each paper reports. Papers that could not be used here are included, because the people are there all the same.
+
+- A place is where the paper says that the patients were seen or tested. Where it does not say, and for the papers that could not be used, it is the address of the corresponding or first author, so some patients were seen elsewhere.
+- Papers from one place often describe some of the same people, so do not add the numbers up.
+- No address was found for [Leung 2006](https://pubmed.ncbi.nlm.nih.gov/16619203/) and [Koutsis 2013](https://pubmed.ncbi.nlm.nih.gov/22765307/).
+
+13 papers report ten people or more:
+
+- 37 people in [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/): Kongju National University, Gongju, and Samsung Medical Center, Seoul (South Korea)
+- 30 people in [Ando 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9312503/): Kagoshima University, Kagoshima (Japan)
+- 25 people in [Mul 2020](https://pubmed.ncbi.nlm.nih.gov/32979786/): Radboud University Medical Center, Nijmegen, and University Medical Center Utrecht, Utrecht (Netherlands)
+- 23 people in [DiVincenzo 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC4303222/): Athena Diagnostics (a commercial laboratory), Marlborough (United States)
+- 21 people in [Chao 2023](https://pubmed.ncbi.nlm.nih.gov/36031490/): National Yang Ming Chiao Tung University, Taipei (Taiwan)
+- 17 people in [Butinar 2008](https://pubmed.ncbi.nlm.nih.gov/18023247/): Institute of Clinical Neurophysiology, University of Ljubljana, Ljubljana (Slovenia)
+- 13 people in [Zinchenko 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC6981994/): Research Centre for Medical Genetics, Moscow (Russia)
+- 12 people in [Pisciotta 2023](https://pubmed.ncbi.nlm.nih.gov/37170966/): Italian CMT register (nine centres) (Italy)
+- 11 people in [Drew 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4367087/): Concord Hospital and ANZAC Research Institute, Sydney (Australia)
+- 11 people in [Miltenberger-Miltenyi 2007](https://pubmed.ncbi.nlm.nih.gov/17620486/): Innsbruck Medical University, Innsbruck (Austria)
+- 11 people in [Hwang 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8584387/): Samsung Medical Center, Seoul, and Ewha Womans University, Seoul (South Korea)
+- 11 people in [Fridman 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4516002/): Inherited Neuropathies Consortium (several countries)
+- 10 people in [Record 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11370804/): National Hospital for Neurology and Neurosurgery and UCL Queen Square Institute of Neurology, London (United Kingdom)
+
+| Country | Hospital or institute | Papers, and the people they report |
+|---|---|---|
+| Australia | Concord Hospital and ANZAC Research Institute, Sydney | [Drew 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4367087/): 11 people |
+| Australia | University of Western Australia, Perth | [Beecroft 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7086001/): 1 person |
+| Austria | Innsbruck Medical University, Innsbruck | [Miltenberger-Miltenyi 2007](https://pubmed.ncbi.nlm.nih.gov/17620486/): 11 people |
+| Belgium | University of Antwerp, Antwerp | [Baets 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3170533/): 1 person; [Van Lent 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8418338/): 1 person; [De Jonghe 2001](https://pubmed.ncbi.nlm.nih.gov/11220745/): one family; [Jordanova 2003](https://pubmed.ncbi.nlm.nih.gov/12566280/): number not in the abstract |
+| Bosnia and Herzegovina | University Clinical Centre Tuzla, Tuzla | [Likar 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5749682/): 1 person |
+| Brazil | University of São Paulo, Ribeirão Preto | [da Silva Gomes 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13033916/): 5 people |
+| Brazil | SARAH Network of Rehabilitation Hospitals, Brasília | [Uchôa Cavalcanti 2021](https://pubmed.ncbi.nlm.nih.gov/34190362/): 3 families or unrelated people |
+| Canada | The Hospital for Sick Children, Toronto | [Alawneh 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC12735297/): 5 people; [Bouchard 2026](https://pubmed.ncbi.nlm.nih.gov/42619438/): 4 children |
+| Canada | London Health Sciences Centre, London (Ontario) | [Volodarsky 2021](https://pubmed.ncbi.nlm.nih.gov/32376792/): number not in the abstract |
+| China | Chinese PLA General Hospital, Beijing | [Wang 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11043192/): 2 people; [Sun 2017](https://pubmed.ncbi.nlm.nih.gov/27862672/): number not in the abstract |
+| China | China-Japan Friendship Hospital, Beijing | [Ma 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10381926/): 1 person |
+| China | Peking University First Hospital, Beijing | [Fu 2018](https://pubmed.ncbi.nlm.nih.gov/29191368/): 1 person |
+| China | Peking University Third Hospital, Beijing | [Ma 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10381926/): 1 person |
+| China | Second Affiliated Hospital of Zhejiang University, Hangzhou | [Chen 2019](https://pubmed.ncbi.nlm.nih.gov/31372974/): number not in the abstract |
+| China | Shanghai Seventh People's Hospital, Shanghai | [Yu 2014](https://pubmed.ncbi.nlm.nih.gov/25120817/): number not in the abstract |
+| China (Hong Kong) | Queen Mary Hospital and Duchess of Kent Children's Hospital | [Tsang 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7488033/): 1 person |
+| Cyprus | The Cyprus Institute of Neurology and Genetics, Nicosia | [Georgiou 2002](https://pubmed.ncbi.nlm.nih.gov/12481988/): one large family |
+| Czech Republic | University Hospital Motol, Prague | [Laššuthová 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4994270/): 2 people |
+| Finland | University of Helsinki, Helsinki | [Sainio 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5991776/): 4 people |
+| France | Timone Hospital, Marseille | [Bacquet 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6224714/): 7 people |
+| France | Limoges University Hospital (CHU), Limoges | [Lerat 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6732311/): 3 people; [Lerat 2019](https://pubmed.ncbi.nlm.nih.gov/30734407/): 1 person |
+| Germany | Pomarino Praxis für Ganganomalien, Hamburg | [Pomarino 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13815374/): 14 people with a change of any class; [Pomarino 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13834707/): 14 people with a change of any class |
+| Germany | University Hospital RWTH Aachen, Aachen | [Elbracht 2014](https://pubmed.ncbi.nlm.nih.gov/24887401/): 9 people in two families; [Winter 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8804010/): 3 people; [Werheid 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4782242/): 1 person; [Züchner 2004](https://pubmed.ncbi.nlm.nih.gov/14733962/): number not in the abstract |
+| Germany | BG University Hospital Bergmannsheil, Bochum | [Oeztuerk 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13100818/): 3 people |
+| Germany | University Duisburg-Essen, Essen | [Della Marina 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11091643/): 3 people |
+| Germany | University of Tübingen, Tübingen | [Winter 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8804010/): 3 people |
+| Germany | Dr. von Hauner Children's Hospital, LMU, Munich | [Vill 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13438984/): 1 person |
+| Germany | Helmholtz Zentrum München, Munich | [Zech 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12316014/): 1 person; [Dzinovic 2022](https://pubmed.ncbi.nlm.nih.gov/35872528/): number not in the abstract |
+| Germany | University Hospital Würzburg, Würzburg | [Doppler 2017](https://pubmed.ncbi.nlm.nih.gov/27649278/): 1 person |
+| Germany | University Medical Centre Göttingen, Göttingen | [Vill 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13438984/): 1 person |
+| Germany | CeGaT and Praxis für Humangenetik, Tübingen | [Dohrn 2017](https://pubmed.ncbi.nlm.nih.gov/28902413/): number not in the abstract |
+| Iran | Kariminejad-Najmabadi Pathology & Genetics Center, Tehran | [Molaei 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12663307/): 3 people; [Abolhassani 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10876633/): 2 people |
+| Iran | University of Social Welfare and Rehabilitation Sciences, Tehran | [Taghizadeh 2020](https://pubmed.ncbi.nlm.nih.gov/32657593/): 2 people |
+| Italy | Italian CMT register (nine centres) | [Pisciotta 2023](https://pubmed.ncbi.nlm.nih.gov/37170966/): 12 people |
+| Italy | Ospedale Policlinico San Martino and University of Genova, Genoa | [Prada 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8918134/): 1 person; [Gemelli 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8948690/): number not given |
+| Italy | San Camillo Forlanini Hospital, Rome | [Petrucci 2023](https://pubmed.ncbi.nlm.nih.gov/36809754/): two families |
+| Italy | University of Messina and its hospital "G. Martino", Messina | [Gentile 2013](https://pubmed.ncbi.nlm.nih.gov/23412702/): 1 person; [Gentile 2020](https://pubmed.ncbi.nlm.nih.gov/31902012/): 1 person |
+| Italy | University of Verona, Verona | [Fabrizi 2004](https://pubmed.ncbi.nlm.nih.gov/15111691/): one family; [Fabrizi 2007](https://pubmed.ncbi.nlm.nih.gov/17052987/): five families |
+| Italy | Catholic University of the Sacred Heart, Rome | [Luigetti 2016](https://pubmed.ncbi.nlm.nih.gov/27458838/): number not in the abstract |
+| Italy | San Raffaele Scientific Institute, Milan | [Benedetti 2010](https://pubmed.ncbi.nlm.nih.gov/21149811/): number not in the abstract |
+| Italy | University Federico II of Naples, Naples | [Manganelli 2014](https://pubmed.ncbi.nlm.nih.gov/25429913/): number not in the abstract |
+| Italy | University of Padua, Padua | [Andrigo 2005](https://pubmed.ncbi.nlm.nih.gov/15654615/): number not in the abstract |
+| Japan | Kagoshima University, Kagoshima | [Ando 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9312503/): 30 people; [Yoshimura 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6518473/): 9 people; [Hashiguchi 2014](https://pubmed.ncbi.nlm.nih.gov/25583183/): 4 people in one family |
+| Japan | Yamagata University School of Medicine, Yamagata | [Abe 2011](https://pubmed.ncbi.nlm.nih.gov/21326314/): 8 people; [Abe 2009](https://pubmed.ncbi.nlm.nih.gov/19158810/): 6 people, five with one-copy changes and one with a two-copy change |
+| Japan | Kyoto Prefectural University of Medicine, Kyoto | [Noto 2015](https://pubmed.ncbi.nlm.nih.gov/25091364/): 4 people |
+| Japan | Nagoya University, Nagoya | [Yoshihara 2002](https://pubmed.ncbi.nlm.nih.gov/12477167/): number not in the abstract; [Yamamoto 2004](https://pubmed.ncbi.nlm.nih.gov/14586770/): number not in the abstract |
+| Netherlands | Radboud University Medical Center, Nijmegen | [Mul 2020](https://pubmed.ncbi.nlm.nih.gov/32979786/): 25 people |
+| Netherlands | University Medical Center Utrecht, Utrecht | [Mul 2020](https://pubmed.ncbi.nlm.nih.gov/32979786/): 25 people; [de Boer 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10345048/): 1 person |
+| Norway | University Hospital of North Norway, Tromsø | [Østern 2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC3849068/): 2 people; [Østern 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC3900263/): 1 person |
+| Poland | Medical Research Centre, Polish Academy of Sciences, Warsaw | [Kabzińska 2006](https://pubmed.ncbi.nlm.nih.gov/16930284/): two unrelated people; [Kochański 2004](https://pubmed.ncbi.nlm.nih.gov/15535039/): number not in the abstract |
+| Portugal | Coimbra University and Hospital Centre, Coimbra | [Machado 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6859411/): 2 people |
+| Russia | Research Centre for Medical Genetics, Moscow | [Zinchenko 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC6981994/): 13 people; [Mersiyanova 2000](https://pubmed.ncbi.nlm.nih.gov/10841809/): one large family |
+| Saudi Arabia | King Faisal Specialist Hospital and Research Center, Riyadh | [Monies 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5502059/): 1 person |
+| Serbia | University Clinical Center of Serbia, Belgrade | [Vukojevic 2026](https://pubmed.ncbi.nlm.nih.gov/42476530/): number not in the abstract |
+| Slovenia | Institute of Clinical Neurophysiology, University of Ljubljana, Ljubljana | [Butinar 2008](https://pubmed.ncbi.nlm.nih.gov/18023247/): 17 people in two families |
+| Slovenia | University Medical Centre Ljubljana, Ljubljana | [Likar 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5749682/): 1 person |
+| South Korea | Kongju National University, Gongju | [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/): 37 people |
+| South Korea | Samsung Medical Center, Seoul | [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/): 37 people; [Hwang 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8584387/): 11 people; [Kim 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10174204/): 1 person |
+| South Korea | Ewha Womans University, Seoul | [Hwang 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8584387/): 11 people; [Choi 2004](https://pubmed.ncbi.nlm.nih.gov/15241803/): one family; [Shin 2008](https://pubmed.ncbi.nlm.nih.gov/18758688/): one family; [Choi 2012](https://pubmed.ncbi.nlm.nih.gov/22730194/): number not in the abstract; [Lee 2017](https://pubmed.ncbi.nlm.nih.gov/27863451/): number not in the abstract |
+| South Korea | 3billion (a commercial laboratory), Seoul | [Han 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC11754811/): 3 people |
+| South Korea | Asan Medical Center, Seoul | [Seo 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8962085/): 1 person |
+| South Korea | Seoul St. Mary's Hospital, Seoul | [Choi 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8926773/): 1 person |
+| Spain | University Hospital Marqués de Valdecilla, Santander | [Berciano 2015](https://pubmed.ncbi.nlm.nih.gov/25877835/): one family; [Berciano 2016](https://pubmed.ncbi.nlm.nih.gov/26645395/): one family |
+| Spain | Hospital Universitari i Politècnic La Fe, Valencia | [Sivera 2013](https://pubmed.ncbi.nlm.nih.gov/24078732/): number not in the abstract |
+| Taiwan | National Yang Ming Chiao Tung University, Taipei | [Chao 2023](https://pubmed.ncbi.nlm.nih.gov/36031490/): 21 people in nine families |
+| Taiwan | Taipei Veterans General Hospital, Taipei | [Hsu 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6562034/): 8 people; [Lin 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3242783/): 6 people |
+| Taiwan | Changhua Christian Hospital, Changhua | [Liao 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6627755/): 2 people |
+| Taiwan | National Taiwan University Hospital, Taipei | [Liao 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6627755/): 2 people |
+| Thailand | Siriraj Hospital, Mahidol University, Bangkok | [Kulsirichawaroj 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10789325/): 3 people; [Kulsirichawaroj 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12811135/): 3 people; [Inmongkol 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13227709/): 1 person |
+| Türkiye | Istanbul Faculty of Medicine, Istanbul University, Istanbul | [Cakar 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC11707620/): 2 people; [Candayan 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8409130/): 1 person |
+| Türkiye | Boğaziçi University, Istanbul | [Candayan 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8409130/): 1 person |
+| Türkiye | Isparta City Hospital, Isparta | [Karakaya 2022](https://pubmed.ncbi.nlm.nih.gov/35562614/): 1 person |
+| Türkiye | Konya City Hospital, Konya | [Başdemirci 2025](https://pubmed.ncbi.nlm.nih.gov/41169655/): number not in the abstract |
+| United Kingdom | National Hospital for Neurology and Neurosurgery and UCL Queen Square Institute of Neurology, London | [Record 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11370804/): 10 people; [Horga 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5580821/): 5 people; [Murphy 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3736805/): 4 people; [Leone 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10909428/): 1 person; [Wilson 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10690022/): number not given; [Cortese 2020](https://pubmed.ncbi.nlm.nih.gov/31827005/): number not in the abstract |
+| United Kingdom | Bristol Genetics Laboratory, Southmead Hospital, Bristol | [Antoniadi 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4578331/): 8 people |
+| United Kingdom | Manchester Metropolitan University, Manchester | [Morse 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13434950/): 1 person |
+| United States | Athena Diagnostics (a commercial laboratory), Marlborough | [DiVincenzo 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC4303222/): 23 people, and 96 with an uncertain change |
+| United States | University of Iowa, Iowa City | [Wang 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC6952315/): 9 people; [Rossor 2022](https://pubmed.ncbi.nlm.nih.gov/34851050/): 9 people; [Horga 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5580821/): 5 people; [Saporta 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4262589/): 1 person; [Pisciotta 2015](https://pubmed.ncbi.nlm.nih.gov/26109717/): number not in the abstract |
+| United States | St. Christopher's Hospital for Children, Philadelphia | [Yum 2009](https://pmc.ncbi.nlm.nih.gov/articles/PMC4439312/): 6 people |
+| United States | Boston Children's Hospital, Boston | [Agrawal 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC4227917/): 4 people |
+| United States | Wayne State University, Detroit | [Miller 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3235845/): 4 people; [Saporta 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3058597/): 4 people |
+| United States | University of Miami Miller School of Medicine, Miami | [Maciel 2020](https://pubmed.ncbi.nlm.nih.gov/31715019/): 3 people |
+| United States | University of Washington, Seattle | [Wang 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9674258/): 2 people; [Cheng 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13580031/): 1 person |
+| United States | Vanderbilt University School of Medicine, Nashville | [Yang 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4877039/): 2 people |
+| United States | Baylor College of Medicine, Houston | [Boerkoel 2002](https://pubmed.ncbi.nlm.nih.gov/11835375/): 1 person |
+| United States | Gladstone Institutes, San Francisco | [Feliciano 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8415563/): 1 person |
+| United States | Hospital for Special Care, New Britain | [Felice 2021](https://pubmed.ncbi.nlm.nih.gov/34232518/): 1 person |
+| United States | Johns Hopkins University, Baltimore | [Lee 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC8340036/): 1 person |
+| United States | University of Pennsylvania, Philadelphia | [Lee 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC8340036/): 1 person |
+| United States | Ambry Genetics (a commercial laboratory), Aliso Viejo | [Powis 2020](https://pubmed.ncbi.nlm.nih.gov/31628766/): number not in the abstract |
+| United States | SUNY Downstate Medical Center, New York | [Bhagavati 2009](https://pubmed.ncbi.nlm.nih.gov/19286384/): number not in the abstract |
+| Vietnam | Children's Hospital 2, Ho Chi Minh City | [Nghia 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC11949311/): 2 people |
+| Vietnam | Military Hospital 175, Ho Chi Minh City | [Nghia 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC11949311/): 2 people |
+| Vietnam | University of Medicine and Pharmacy, Ho Chi Minh City | [Nghia 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC11949311/): 2 people; [Nguyen-Le 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9480926/): 1 person |
+| several countries | Inherited Neuropathies Consortium | [Fridman 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4516002/): 11 people; [Cornett 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC8294172/): 1 person |
+
 ## Where the people described one by one live or were seen
 
 The paper gives a country for 14 of the 168 people themselves. For 143 it is where the paper says its patients come from, and for 11 it is the address of the authors.

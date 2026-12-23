@@ -14,6 +14,15 @@ ABSENT = {'a', 'nr (no response)', 'nr (non-reactive)', 'no response', 'absent',
 EXONS, PAIR = ((1044, 24956516), (1170, 24955350), (1489, 24954965), (1632, 24954442)), dict(zip('ACGT', 'TGCA'))
 
 
+CODE = dict(zip((a + b + c for a in 'TCAG' for b in 'TCAG' for c in 'TCAG'), 'FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG'))
+
+
+@functools.cache
+def coding():
+    """The coding letters of NEFL, c.1 to c.1632 of NM_006158.5."""
+    with open(os.path.join(ROOT, 'tools', 'maps', 'NM_006158.5_cds.txt')) as f: return ''.join(x.strip() for x in f if not x.startswith('>'))
+
+
 def read(*path):
     with open(os.path.join(ROOT, *path), newline='', encoding='utf-8') as f:
         return list(csv.DictReader(f))

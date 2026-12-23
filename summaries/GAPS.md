@@ -51,22 +51,27 @@ No published study was found that follows a group of people with NEFL changes ov
 
 ## What papers leave out about a person
 
-How many of the 168 people have each of these. Anyone who writes up a new person can add most by giving the ones at the bottom.
+How many of the 168 people have each of these. Anyone who writes up a new person can add most by giving the ones at the bottom. The last column says what would let others compare the person with those here.
 
-| What | People | Share |
-|---|---:|---:|
-| Sex | 131 | 78% |
-| Age when examined | 112 | 67% |
-| How it was inherited | 108 | 64% |
-| Age when it began, as a number | 103 | 61% |
-| Type of nerve disease | 96 | 57% |
-| One or two copies changed | 86 | 51% |
-| How the person walks | 83 | 49% |
-| Brain and spinal cord, normal or not | 64 | 38% |
-| Hearing, normal or not | 44 | 26% |
-| Ancestry | 25 | 15% |
-| Country, for this person | 14 | 8% |
-| Results from more than one examination | 8 | 5% |
+| What | People | Share | What makes it useful to others |
+|---|---:|---:|---|
+| Sex | 131 | 78% | For each person, also in a table of many |
+| Age when examined | 112 | 67% | In years, beside each test result |
+| How it was inherited | 108 | 64% | Which relatives were tested, and what each test showed |
+| Age when it began, as a number | 103 | 61% | A number instead of a word such as "childhood", and what came first |
+| Type of nerve disease | 96 | 57% | With the motor speed that it rests on, and in which nerve it was measured |
+| One or two copies changed | 86 | 51% | Also when it is one copy |
+| How the person walks | 83 | 49% | Alone, with which aid, or not at all, and since what age |
+| Brain and spinal cord, normal or not | 64 | 38% | Also when all is normal: reflexes, muscle tone, MRI |
+| Hearing, normal or not | 44 | 26% | Also when it is normal, and how it was tested |
+| Ancestry | 25 | 15% | As the person describes it |
+| Country, for this person | 14 | 8% | Where the person was seen |
+| Results from more than one examination | 8 | 5% | The same tests again, with the age each time |
+
+Two more things help:
+
+- **Say whether the person or the family was in an earlier paper.** 12 people here may be the same as someone else here, and nothing in print can settle it.
+- **Publish under an open licence**, or post a copy that has one. 54 papers about people with NEFL changes could not be used here, because they are behind a subscription or their reuse is not clearly allowed.
 
 ## Reports that do not agree
 

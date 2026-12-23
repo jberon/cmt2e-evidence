@@ -7,7 +7,7 @@ Run after make_datapackage.py. The names of the diseases are in maps/disease_map
 is a broader form of which.
 """
 import glob, io, json, os, re, zipfile
-from common import EXONS, PAIR, ROOT, counted, data, diseases, number, read
+from common import EXONS, PAIR, ROOT, coding, counted, data, diseases, number, read
 from make_datapackage import PAGE, cited
 
 FOLDER = 'phenopackets'
@@ -47,10 +47,9 @@ def onset(a, words):
 
 def base(place):
     """The letter at a place on chromosome 8 (GRCh38, counted from 1), if it is in the coding part of NEFL."""
-    cds = ''.join(x.strip() for x in open(os.path.join(ROOT, 'tools', 'maps', 'NM_006158.5_cds.txt')) if not x.startswith('>'))
     first = 1
     for last, top in EXONS:
-        if first <= top - place <= last: return PAIR[cds[top - place - 1]]
+        if first <= top - place <= last: return PAIR[coding()[top - place - 1]]
         first = last + 1
     raise SystemExit(f'{place} is not in the coding part of NEFL')
 
