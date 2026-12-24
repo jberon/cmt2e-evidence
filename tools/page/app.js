@@ -1,5 +1,5 @@
 'use strict';
-/* The web page of the CMT2E evidence dataset. The data sits in the page itself (#data); nothing is fetched.
+/* The web page of the CMT2E evidence dataset. The data sits in the page itself (#data); nothing is fetched. Visits are counted in count.js.
    Addresses: #/change/N98S, #/person/PMC5580821-2, #/people?sign=Tremor, #/changes, #/measures, #/measures?at=walking, #/search?q=... */
 
 const D = JSON.parse(document.getElementById('data').textContent);
@@ -791,6 +791,8 @@ function aboutPage() {
     make('h2', {}, 'Download it'), downloads(' '), make('p', {}, 'Every column is explained in ', link(`${D.repo}/blob/main/SCHEMA.md`, 'SCHEMA.md'), '. The changes before each version are in ', link(`${D.repo}/blob/main/CHANGELOG.md`, 'CHANGELOG.md'), '.'),
     make('h2', { id: 'cite' }, 'How to cite it'), make('blockquote', {}, CITE()), copyButton('Copy the citation', CITE), make('p', {}, 'The DOI always leads to the newest version. ', link(`https://doi.org/${D.doi}`, 'Zenodo'), ' keeps a copy of each release.'), make('p', {}, 'Please cite the papers too. They did the work with patients.'),
     make('h2', {}, 'Help to make it better'), make('p', {}, 'You can report a mistake, suggest a paper, ask for a feature, or check some of it against the papers. ', link('#/contribute', 'All the ways to contribute'), '.'),
+    make('h2', { id: 'visits' }, 'How visits are counted'), make('p', {}, 'This page counts visits, to learn what is useful here. It keeps the parts of the page that are opened, the time, the site you came from, your time zone, the kind of device, how long the page was open, and clicks on the video, downloads and links. There are no cookies. The counter does not store your name, your internet address or the words you search for. Which gene change was opened is kept only as a total for each day, apart from the visits.'),
+    make('p', {}, 'The counts are on the website of Josh Beron, who built this. No outside counting service is used. A browser that asks not to be tracked is not counted. ', link('?count=off#/about?at=visits', 'Do not count this browser'), '.'),
     make('h2', {}, 'Reuse'), make('p', {}, 'The dataset is free to use, share and change under ', link('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0'), ', with credit. The short quotes belong to their papers. The typeface is Atkinson Hyperlegible Next, made by the Braille Institute, under the SIL Open Font License.')];
 }
 

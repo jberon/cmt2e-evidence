@@ -152,6 +152,7 @@ summary:hover { color: var(--deep); text-decoration: underline; }
 .chips a { display: block; padding: 4px 12px; border: 1px solid #a9c2dc; border-radius: 99px; text-decoration: none; }
 .chips a:hover { background: var(--pick); }
 .note { background: var(--warn-wash); border-left: 4px solid #d99a3d; padding: 10px 16px; margin: 18px 0; max-width: 82ch; }
+.count-note { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 99; margin: 0 auto; max-width: 520px; padding: 14px 16px; border-radius: 10px; background: #1b2a41; color: #fff; text-align: center; }
 
 /* a person */
 .said { display: grid; grid-template-columns: minmax(150px, 230px) 1fr; margin: 10px 0 0; }

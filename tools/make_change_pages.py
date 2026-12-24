@@ -42,6 +42,9 @@ def table(columns, rows, lines=False):
 def fact(name, value, small=''): return f'<div><dt>{esc(name)}</dt><dd>{value}{f"<small>{small}</small>" if small else ""}</dd></div>'
 
 
+COUNT = open(os.path.join(ROOT, 'tools', 'page', 'count.js'), encoding='utf-8').read().strip()  # counts visits, as on the main page
+
+
 def frame(name, title, about, body):
     """A whole page. about: what a search engine or a message shows below the title."""
     version = json.load(open(os.path.join(ROOT, 'datapackage.json'), encoding='utf-8'))['version']; here = PAGE + 'change/' + (name if name != 'index.html' else '')
@@ -68,6 +71,9 @@ def frame(name, title, about, body):
 {body}
 </main>
 <footer class="wide"><p>Version {version}. Free to use under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, with credit. <a href="{REPO}">Files and method on GitHub</a>. Found a mistake? <a href="{REPO}/issues">Tell us there</a>. Not medical advice.</p></footer>
+<script>
+{COUNT}
+</script>
 </body>
 </html>
 '''

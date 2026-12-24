@@ -28,6 +28,7 @@ The text of a paper does not hold everything that its pictures show. For this ve
 - **[One page for everyone who wants to help](https://jberon.github.io/cmt2e-evidence/#/contribute)**: report a mistake, suggest a paper, ask for a feature, get the form for a new patient, check some of it, or send an email.
 - **New papers are looked for about once a month** from now on. The first search, on 23 December 2026, found none to add.
 - **[Why this was built](https://jberon.github.io/cmt2e-evidence/#/about?at=why)**, on the page “About” and in the README, with an address for questions and corrections.
+- **Visits are counted**, without cookies, names or internet addresses. [What is kept, and how to leave your browser out](https://jberon.github.io/cmt2e-evidence/#/about?at=visits).
 - **Easier on a phone.** People are shown as short blocks and not as a wide table. Buttons and links are larger, and the answers of the quick check stay within reach of the thumb.
 
 **Put right**

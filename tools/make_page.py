@@ -1,6 +1,6 @@
-"""Write docs/index.html, the whole dataset as one web page. It loads nothing from anywhere else, so it also works offline.
+"""Write docs/index.html, the whole dataset as one web page. It loads nothing from anywhere else, so it also works offline. On the web it counts visits (count.js).
 
-Run after make_summaries.py. The parts are in tools/page/: page.html (the frame), style.css, app.js, check.js and the typeface.
+Run after make_summaries.py. The parts are in tools/page/: page.html (the frame), style.css, app.js, check.js, count.js and the typeface.
 The pages in summaries/ are shown as they are, so the web page and GitHub never say different things.
 """
 import base64, collections, functools, hashlib, html, json, os, re
@@ -288,7 +288,7 @@ def build():
     style = part('style.css').replace('__LATIN__', font('atkinson-latin.woff2')).replace('__LATIN_EXT__', font('atkinson-latin-ext.woff2')) + STYLE.replace('system-ui,', 'inherit,system-ui,')
     script = lambda what: json.dumps(what, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     page = part('page.html')
-    for mark, text in (('/*STYLE*/', style), ('<!--WARNING-->', WARNING), ('<!--VIEWS-->', views), ('<!--FIGURES-->', figures), ('/*DATASET*/', script(described())), ('/*DATA*/', script(everything())), ('/*APP*/', part('app.js').replace('/*CHECK*/', part('check.js')))):
+    for mark, text in (('/*STYLE*/', style), ('<!--WARNING-->', WARNING), ('<!--VIEWS-->', views), ('<!--FIGURES-->', figures), ('/*DATASET*/', script(described())), ('/*DATA*/', script(everything())), ('/*COUNT*/', part('count.js')), ('/*APP*/', part('app.js').replace('/*CHECK*/', part('check.js')))):
         assert page.count(mark) == 1, mark
         page = page.replace(mark, text)
     return page
