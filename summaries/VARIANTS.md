@@ -3,7 +3,7 @@
 122 changes: 45 carried by people described one by one here, 53 more that a paper names or counts, and 24 that only ClinVar lists as disease-causing.
 Each name opens the page for that change on the [web page](https://jberon.github.io/cmt2e-evidence/), with every person, paper and quote. <!-- not on the web page -->
 
-AI read the papers. A person has checked 60 facts, and none of the 183 records as a whole. Open the paper before you rely on a value.
+AI read the papers, and a person has checked 60 facts so far. Open the paper before you rely on a value.
 
 **On the genome:** open them all in the UCSC Genome Browser, on [GRCh38](https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&position=chr8%3A24950900-24956800&hgct_customText=https%3A%2F%2Fjberon.github.io%2Fcmt2e-evidence%2Fgenome%2Fnefl-changes.hg38.bed) or [GRCh37](https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg19&position=chr8%3A24808413-24814314&hgct_customText=https%3A%2F%2Fjberon.github.io%2Fcmt2e-evidence%2Fgenome%2Fnefl-changes.hg19.bed), or take them as [VCF and BED files](../docs/genome/README.md).
 

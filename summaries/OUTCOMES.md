@@ -2,7 +2,7 @@
 
 For anyone planning a study: which measures have been used in people with NEFL changes, what they showed, and where nothing has been published.
 
-AI read the papers. A person has checked 60 facts, and none of the 183 records as a whole. Open the paper before you rely on a value.
+AI read the papers, and a person has checked 60 facts so far. Open the paper before you rely on a value.
 
 ![Number of people here with each kind of information](figures/what-was-measured.svg)
 

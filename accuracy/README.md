@@ -139,7 +139,7 @@ It is the only check here by an AI that is not one of the same company's models.
 
 | Checked by | What | What that shows |
 |---|---|---|
-| a person | 60 facts about people and patient groups, and none of the 183 records as a whole | that these facts are what the paper says |
+| a person | 60 facts about people and patient groups, and no whole records yet | that these facts are what the paper says |
 | AI | nearly everyone once more after the first two readings, 4,110 sentences, and 15 people by another company's AI | where readings differ, and how many planted mistakes are found |
 | scripts | every quote, the place of every score, and every count | that the words and numbers stand in the papers, and that the pages follow from the tables. Not that the words were understood |
 

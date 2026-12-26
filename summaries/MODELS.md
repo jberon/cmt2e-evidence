@@ -6,7 +6,7 @@ Of the 43 changes in the DNA carried by people here, 22 have at least one such s
 
 It covers published papers only. Work that a company or charity has announced but not published is not here, and that says nothing about whether the work continues. Most entries were read from the abstract, as the last column says.
 
-AI read the papers. A person has checked 60 facts, and none of the 183 records as a whole. Open the paper before you rely on a value.
+AI read the papers, and a person has checked 60 facts so far. Open the paper before you rely on a value.
 
 ## How much there is, by change
 

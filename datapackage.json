@@ -2,7 +2,7 @@
  "profile": "tabular-data-package",
  "name": "cmt2e-evidence",
  "title": "CMT2E evidence: published people with NEFL changes",
- "description": "178 published people with a change in the gene NEFL (Charcot-Marie-Tooth disease type 2E, also reported as type 1F and as dominant intermediate G), from 50 papers, with the families, nerve results, strength, scores, scans and signs that the papers give for them, and what is published on each change. Read by AI at least twice, with the words behind each person. A person has compared 60 facts with the papers, and all of them matched. None of the 183 records has been checked as a whole. Not a registry and not medical advice.",
+ "description": "178 published people with a change in the gene NEFL (Charcot-Marie-Tooth disease type 2E, also reported as type 1F and as dominant intermediate G), from 50 papers, with the families, nerve results, strength, scores, scans and signs that the papers give for them, and what is published on each change. Read by AI at least twice, with the words behind each person. A person has compared 60 facts with the papers, and all of them matched. Whole records have not been checked by a person yet. Not a registry and not medical advice.",
  "version": "0.22.0",
  "created": "2026-12-26T00:00:00Z",
  "homepage": "https://jberon.github.io/cmt2e-evidence/",

@@ -34,10 +34,11 @@ def by_people():
     that say so. These are checks by people. The checks by script, that every quote stands in its paper for example, are something else."""
     n = collections.Counter(r['answer'] for r in read('accuracy', 'human-check.csv')); facts = sum(n.values())
     parts = [f"{n['right']} matched", {0: 'none was wrong', 1: '1 was marked as not matching'}.get(n['wrong'], f"{n['wrong']} were marked as not matching")] + ([f"{n['unsure']} could not be judged"] if n['unsure'] else [])
-    rows = data('individuals'); whole = sum(p['verified'] == 'yes' for p in rows); records = f"{whole or 'none'} of the {len(rows)} records"
+    whole = sum(p['verified'] == 'yes' for p in data('individuals')); records = many(whole, 'whole record') if whole else ''
+    unread = f'A person has checked {records} so far' if whole else 'Whole records have not been checked by a person yet'
     how = ', and all of them matched' if n['right'] == facts else f": {', '.join(parts[:-1])}{',' if len(parts) > 2 else ''} and {parts[-1]}"
-    return {'facts': facts, 'right': n['right'], 'wrong': n['wrong'], 'unsure': n['unsure'], 'records': len(rows), 'whole': whole, 'warns': f'AI read the papers. A person has checked {facts} facts, and {records} as a whole.', 'says': f'A person has compared {facts} facts with the words of the papers so far{how}.',
-            'short': f"A person has compared {facts} facts with the papers, and {'all of them' if n['right'] == facts else n['right']} matched. {records.capitalize()} {'have' if whole > 1 else 'has'} been checked as a whole."}
+    return {'facts': facts, 'right': n['right'], 'wrong': n['wrong'], 'unsure': n['unsure'], 'whole': whole, 'warns': f"AI read the papers, and a person has checked {facts} facts{records and ' and ' + records} so far.", 'says': f'A person has compared {facts} facts with the words of the papers so far{how}.',
+            'short': f"A person has compared {facts} facts with the papers, and {'all of them' if n['right'] == facts else n['right']} matched. {unread}.", 'unread': unread}
 
 
 @functools.cache

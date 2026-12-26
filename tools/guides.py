@@ -40,11 +40,12 @@ def known_begun(change):
 def filmed():
     """What the video on the web page says or shows, worked out from the data as they are now. maps/video.csv has it as it was filmed."""
     (carried, bare), n98s, t88p = not_studied(), begun('N98S'), begun('T88P'); yes = lambda x: 'yes' if x else 'no'
+    other = sum(p['protein_change'] == 'T88P' and p['onset_known_as'] == 'one age' and 'spastic paraplegia' in p['onset_is_of'] for p in people_here())
     return {'people': len(people_here()), 'papers that describe them': len({r['source_id'] for r in data('individuals')}),
-            'N98S usually starts by age two': yes(sum(age <= 2 for age in n98s) > len(n98s) / 2), 'T88P starts closer to fifty': yes(45 <= statistics.median(t88p) <= 55),
+            'N98S usually starts by age two': yes(sum(age <= 2 for age in n98s) > len(n98s) / 2), 'T88P starts closer to fifty': yes(45 <= statistics.median(t88p) <= 55), 'T88P is mostly a different condition, spastic paraplegia': yes(other > len(t88p) / 2),
             'about half of the changes have no laboratory study': yes(.4 <= len(bare) / len(carried) <= .6),
             'people with N98S': sum(p['protein_change'] == 'N98S' for p in people_here()), 'changes that people carry': len(carried), 'of these, without a laboratory study': len(bare),
-            'changes on record': len(data('variants')), 'family trees': len({t['family_key'] for t in data('family_trees')}), 'laboratory studies': len(data('models_and_therapies')),
+            'changes on record': len(data('variants')), 'family trees': len({t['family_key'] for t in data('family_trees')}),
             'facts checked by a person': by_people()['facts']}
 
 
@@ -110,7 +111,7 @@ def pieces():
     f, c, k, r, t = (gold(name) for name in ('family', 'cohort', 'kim', 'prose', 'parsed'))
     return {
         'README.md': [by_people()['says'], f'The last search was on {SEARCHED_ON}.', f'[Donate to Team Julia]({JULIA})',
-            f'{Word(T["checked records"]) if T["checked records"] else "None"} of the {len(rows)} records has been checked as a whole by a person',
+            by_people()['unread'],
             f'{len(rows)} records from {papers} papers. {Word(T["repeats"])} of them repeat someone from another paper, which leaves {P} people with {len(here)} different NEFL changes: {T["with signs"]} with signs of the disease, {T["without signs"]} without, and {word(T["health not known"])} whose health the paper does not know. {Word(maybe)} of the {P} may be repeats too. The count is {P - maybe} if all of them are, and [LIMITATIONS.md](LIMITATIONS.md) (5) has it by every rule.',
             f'A review of 2017 counted {in_review["N98S"]} people with N98S, some of them the same, and the disease began by age 3 in {reviewed_young}.',
             f'how {walks} of them walk', f'The {len(ill)} affected people come from {found_by_name} papers. A search of PubMed for "CMT2E" finds {PUBMED["CMT2E"]} of the {found_by_name}, and one for "NEFL" finds {PUBMED["NEFL"]}.',
@@ -182,7 +183,7 @@ def pieces():
             f'the {sum("ageRange" in d.get("onset", {}) for x in files for d in x.get("diseases", []))} ages at which the disease began that are ranges, such as 10 to 19.',
             f'In {len(another) - len(undatable)} people that is spastic paraplegia, and the paper does not say when a nerve disease began. In {word(len(undatable))} more, what began was a suspected mitochondrial disease', f'The `summary` says so in all {len(another)}.'],
         'accuracy/README.md': [
-            by_people()['says'], f"| a person | {person_says['facts']} facts about people and patient groups, and {person_says['whole'] or 'none'} of the {len(rows)} records as a whole |", f"the first {person_says['facts']} questions of the quick check", f'from {len({r["about"].rsplit("-", 1)[0] for r in by_hand})} papers', f"All {len(quick_check()['questions'])} questions are in", f'with {word(person_says["wrong"]) if person_says["wrong"] else "none"} wrong among {sure}, up to {most:.0f}% of facts like these',
+            by_people()['says'], f"| a person | {person_says['facts']} facts about people and patient groups, and {person_says['whole'] or 'no'} whole record{'s' * (person_says['whole'] != 1)}{' yet' * (not person_says['whole'])} |", f"the first {person_says['facts']} questions of the quick check", f'from {len({r["about"].rsplit("-", 1)[0] for r in by_hand})} papers', f"All {len(quick_check()['questions'])} questions are in", f'with {word(person_says["wrong"]) if person_says["wrong"] else "none"} wrong among {sure}, up to {most:.0f}% of facts like these',
             f'So all but {word(len(only_drawn))} of the {P} people have had one more check', f'**{third} people** were read a third time', f'**{by_reference} people, from {len(sum(REFERENCE.values(), ()))} papers**', f'**{len(only_drawn)} people** are only in family trees.',
             f'| Family trees | {one_tree} trees,', f'| Charts | {from_charts} results for groups', f'their scans or their tissue | {still} figures and {word(films)} video |',
             f'| {f[0]} | {f[3]} of {f[2]} |', f'| {c[0]} | {c[2]} of {c[1]} |', f'so the script reports {r[2]} of {r[0]}.', f'| {t[0]} | {t[2]} of {t[1]} |', f'**family, {f[2] - f[3]}:**',

@@ -2,7 +2,7 @@
 
 What papers say about the 178 people here, by gene change. Numbers are medians, with the lowest and highest in brackets, and `n` is how many people are behind them.
 
-AI read the papers. A person has checked 60 facts, and none of the 183 records as a whole. Open the paper before you rely on a value.
+AI read the papers, and a person has checked 60 facts so far. Open the paper before you rely on a value.
 
 **These are not rates.** Papers pick unusual patients, relatives are related cases, and a dash means that no paper here says.
 

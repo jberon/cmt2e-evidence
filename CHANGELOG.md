@@ -30,6 +30,7 @@ An AI of another company, ChatGPT, audited version 0.21.0. Each point was tested
 - **Sixteen laboratory entries from four papers**: 32913194, 33593918, 35771920 and 42479886. They had been missed because their abstracts do not name an NEFL change. [How more were looked for](METHODS.md#6-the-other-tables).
 - **On the page of a change, each paper that could not be used now has the reason.**
 - **[Checks by script of what the numbers mean](tools/check_meaning.py)**, so that none of this comes back.
+- **[The one-minute video](https://jberon.github.io/cmt2e-evidence/video/cmt2e-evidence.mp4) is a new cut**, with the numbers of this version. It now says that T88P is mostly a different condition, which is spastic paraplegia.
 
 **Columns**
 

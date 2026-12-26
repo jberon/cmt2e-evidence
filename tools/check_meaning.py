@@ -210,7 +210,7 @@ def counts():
     yield 'where a paper counts more or fewer people than are held from it, sources.csv says why', [(s['source_id'], s['individuals_reported'], s['individuals_extracted'], s['why_numbers_differ']) for s in data('sources') if differs(s) != (s['why_numbers_differ'] != 'NR')]
 
     facts = collections.Counter(r['about'] for r in read('accuracy', 'human-check.csv')); whole = sum(p['verified'] == 'yes' for p in ROWS)
-    yield 'facts that a person checked, and records checked as a whole, are counted apart', [(i, p['facts_checked'], facts[i]) for i, p in KNOWN.items() if p['facts_checked'] != str(facts[i])] + [words for words in (by_people()['warns'],) if figures(words) != [sum(facts.values())] + [whole] * bool(whole) + [len(ROWS)]]
+    yield 'facts that a person checked, and records checked as a whole, are counted apart', [(i, p['facts_checked'], facts[i]) for i, p in KNOWN.items() if p['facts_checked'] != str(facts[i])] + [words for words in (by_people()['warns'],) if figures(words) != [sum(facts.values())] + [whole] * bool(whole)]
 
 
 def not_used():

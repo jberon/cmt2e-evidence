@@ -4,7 +4,7 @@
 
 There are more. [Lee 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC8340036/) has family trees in a supplementary file that the open copy lacks, and the papers that could not be used here print others.
 
-AI read the papers. A person has checked 60 facts, and none of the 183 records as a whole. Open the paper before you rely on a value.
+AI read the papers, and a person has checked 60 facts so far. Open the paper before you rely on a value.
 
 ## Who carries the change
 

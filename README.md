@@ -21,10 +21,10 @@ Or **[download everything as one Excel file](cmt2e-evidence.xlsx)**.
 **Every paper used here allows it, and none came from behind a paywall.** When the terms did not allow it, or were not clear, the paper was
 left out. [Where the papers came from](#where-the-papers-came-from)
 
-New to this? **[Watch the one-minute video](https://jberon.github.io/cmt2e-evidence/video/cmt2e-evidence.mp4)**. Its numbers are those of version 0.21.0.
+New to this? **[Watch the one-minute video](https://jberon.github.io/cmt2e-evidence/video/cmt2e-evidence.mp4)**. Its numbers are those of version 0.22.0.
 
-> **Status: version 0.22.0, a pre-release.** AI read the papers. **None of the 183 records has been checked as a whole by a person**,
-> and no clinician or geneticist has reviewed any of it. A person has compared 60 facts with the words of the papers so far, and all of them matched.
+> **Status: version 0.22.0, a pre-release.** AI read the papers. A person has compared 60 facts with the words of the papers so far, and all of them matched.
+> **Whole records have not been checked by a person yet**, and no clinician or geneticist has reviewed the data.
 > Scripts check that every quote stands in its paper, which does not show that a value was read correctly. Open the paper before you rely on one. Corrections are very welcome: [how to report one](CONTRIBUTING.md).
 >
 > **This is not a patient registry and not medical advice.** Do not use it to diagnose anyone, to classify a change for a

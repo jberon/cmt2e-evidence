@@ -86,7 +86,7 @@ def people_by_change(page=False):
     people = [p for p in data('analysis') if p['count_this_person'] == 'yes']
     codon = {v['protein_short']: int(v['codon']) for v in data('variants')}
     groups = cells([p for p in people if p['protein_change'] != 'NR'], 'protein_change')
-    order = sorted(groups, key=lambda c: (codon[c], c))
+    order = sorted(groups, key=lambda c: (codon[c], c)); named = sum(map(len, groups.values()))
     W, step, gap = 1160, 26, 9.6
     place = lambda residue: 8 + (residue - .5) / 543 * (W - 16)
     xs = apart([place(codon[c]) for c in order], step)  # columns sit as near as they can to their place on the protein
@@ -95,7 +95,7 @@ def people_by_change(page=False):
     top = 62 if not page else 44
     base = top + max(map(len, groups.values())) * gap + 6
     d = Drawing(W, base + 176, 'Every published person here, by gene change and the age when it began',
-                f'{sum(map(len, groups.values()))} people and {len(order)} altered proteins, in order along NEFL. Each dot is one person.', page)
+                f'{named} {"" if named == len(people) else f"of the {len(people)} "}people, and {len(order)} altered proteins, in order along NEFL. Each dot is one person.', page)
     x, y = 6, top - 22
     for fill, words in list(ONSET.values()) + [('none', 'age not given')]:
         d.dot(x, y - 4.5, 4.3 if fill in EDGED else 5, fill, **edge(fill)); d.text(x + 11, y, ('Began ' if x == 6 else '') + words); x += 32 + 7 * len(words) + (40 if x == 6 else 0)

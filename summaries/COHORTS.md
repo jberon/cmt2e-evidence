@@ -2,7 +2,7 @@
 
 79 groups of patients from 77 papers: who was tested, how, and how many had an NEFL change. It can help to judge how many people a study could reach, and where.
 
-AI read the papers. A person has checked 60 facts, and none of the 183 records as a whole. Open the paper before you rely on a value.
+AI read the papers, and a person has checked 60 facts so far. Open the paper before you rely on a value.
 
 ## How common NEFL changes are among people tested for CMT
 

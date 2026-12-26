@@ -401,20 +401,20 @@ const whyBuilt = () => make('section', { cls: 'why-built', id: 'why', tabindex: 
 
 // The video about the project, in docs/video/. Nothing of it but the small first picture loads before someone asks for it. The captions are part of the picture, so it needs no
 // caption track: a track in the page has kept a video from starting on iPhones. The film shows the numbers of one version, so FILMED stays as it is until there is a new film.
-const FILMED = '0.21.0', SPOKEN = [
+const FILMED = '0.22.0', SPOKEN = [
   'CMT2E is a rare inherited nerve disease. Over time, it weakens the feet, legs and hands.',
   'But what’s known about it is scattered across dozens of papers, often just a few patients at a time.',
   'CMT2E Evidence brings together what it could: 178 people, from 50 papers, on one free website.',
   'Look up a gene change, like N98S, and you see everyone here who has it.',
   'Open a person’s record, and you can read the paper’s own words behind it. An AI did the reading, so the source is always there to check.',
-  'Side by side, patterns appear. In these papers, N98S usually starts by age two. T88P, closer to fifty.',
+  'Side by side, patterns appear. In these papers, N98S usually starts by age two. T88P, closer to fifty, and mostly as a different condition.',
   'The gaps show, too. For about half of these changes, we found no lab study at all.',
   'It’s free and open, so researchers can spend less time searching, and more time getting closer to treatments or a cure.',
 ];
 function film() {
   const box = make('div', { cls: 'film' });
   const play = () => {
-    const video = make('video', { src: 'video/cmt2e-evidence.mp4', poster: 'video/first-picture.jpg', controls: true, playsinline: true, preload: 'none', width: 1920, height: 1080, 'aria-label': 'Video about CMT2E evidence, 56 seconds, with captions' });
+    const video = make('video', { src: 'video/cmt2e-evidence.mp4', poster: 'video/first-picture.jpg', controls: true, playsinline: true, preload: 'none', width: 1920, height: 1080, 'aria-label': 'Video about CMT2E evidence, 59 seconds, with captions' });
     box.classList.add('open'); box.firstChild.replaceWith(video); video.focus();
     video.play()?.catch(() => {}); // if the browser says no, the controls are there
   };
@@ -797,7 +797,7 @@ function aboutPage() {
     make('h2', {}, 'How it was made'), make('p', {}, `AI models read every paper with people in it twice, separately, and settled the differences against the paper. Then everyone had one more check: a third reading by a stronger model, or a comparison with a separate copy of the printed tables. The exception is ${COUNTED.filter(p => p.printed.read_from_tree === 'whole row').length} people who are only in family trees, which two different models read separately. Scripts check that every quote stands word for word in its paper.`),
     make('p', {}, 'More on ', link(`${D.repo}/blob/main/METHODS.md`, 'how it was made'), ' and ', link(`${D.repo}/blob/main/accuracy/README.md`, 'what the checks found'), '. On 25 December 2026, an AI of another company audited it, and ', link(`${D.repo}/blob/main/METHODS.md#10-an-audit-from-outside`, 'this is what came of it'), '.'),
     make('p', {}, `New papers are looked for about once a month. The last search was on ${D.searched}.`),
-    make('h2', {}, 'What to be careful about'), make('ul', {}, make('li', {}, make('strong', {}, `A person has checked only ${D.human.facts} single facts, and ${D.human.whole || 'none'} of the ${D.human.records} records as a whole.`), ' Scripts check that every quote stands in its paper, but that does not show that a value was read correctly. Open the paper before you rely on one.'), make('li', {}, `It is only part of what has been published. A 2017 review counted ${D.review.people} people up to July 2016. Only ${D.review.here} of the people here come from papers of those years or from that review, because most of the older papers are not open for reuse. `, link('#/papers', 'They are listed'), '.'), make('li', {}, 'Papers pick unusual patients, and relatives are related cases. The numbers here are not rates.'), make('li', {}, 'A dash means that the paper does not say. It never means no.'), make('li', {}, 'This is not medical advice, and it does not say whether a change causes disease.'), make('li', {}, 'More in ', link(`${D.repo}/blob/main/LIMITATIONS.md`, 'LIMITATIONS.md'), '.')),
+    make('h2', {}, 'What to be careful about'), make('ul', {}, make('li', {}, make('strong', {}, `A person has checked ${D.human.facts} facts so far, and ${D.human.whole ? many(D.human.whole, 'whole record') : 'no whole records yet'}.`), ' Scripts check that every quote stands in its paper, but that does not show that a value was read correctly. Open the paper before you rely on one.'), make('li', {}, `It is only part of what has been published. A 2017 review counted ${D.review.people} people up to July 2016. Only ${D.review.here} of the people here come from papers of those years or from that review, because most of the older papers are not open for reuse. `, link('#/papers', 'They are listed'), '.'), make('li', {}, 'Papers pick unusual patients, and relatives are related cases. The numbers here are not rates.'), make('li', {}, 'A dash means that the paper does not say. It never means no.'), make('li', {}, 'This is not medical advice, and it does not say whether a change causes disease.'), make('li', {}, 'More in ', link(`${D.repo}/blob/main/LIMITATIONS.md`, 'LIMITATIONS.md'), '.')),
     make('h2', { id: 'counting' }, 'How people are counted'), make('p', {}, 'The number depends on the rule:'), grid([['Counted', r => cap(r[0])], ['Number', r => r[1], { n: true }]], D.counting, { bare: true }),
     make('p', {}, `So ${D.counting.at(-1)[1]} to ${COUNTED.length} shows what the rule does to the count. It is not a margin of error, and the true number can lie outside it, because a repeat that the papers give no sign of would not have been noticed. The Remark column in a list of people says whom someone may repeat.`),
     make('p', {}, `The list of laboratory work has ${D.tally['laboratory entries']} entries from ${D.tally['laboratory papers']} papers: one for each change and each kind of model that a paper studied.`),

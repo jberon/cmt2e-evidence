@@ -4,7 +4,7 @@ For people who classify variants. 24 of the 43 changes carried by people here ar
 
 **This page does not classify anything.** It gathers what papers report. It does not say that any of these changes causes disease.
 
-AI read the papers. A person has checked 60 facts, and none of the 183 records as a whole. Open the paper before you rely on a value.
+AI read the papers, and a person has checked 60 facts so far. Open the paper before you rely on a value.
 
 ## Uncertain significance
 
