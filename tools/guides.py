@@ -42,7 +42,7 @@ def filmed():
     (carried, bare), n98s, t88p = not_studied(), begun('N98S'), begun('T88P'); yes = lambda x: 'yes' if x else 'no'
     other = sum(p['protein_change'] == 'T88P' and p['onset_known_as'] == 'one age' and 'spastic paraplegia' in p['onset_is_of'] for p in people_here())
     return {'people': len(people_here()), 'papers that describe them': len({r['source_id'] for r in data('individuals')}),
-            'N98S usually starts by age two': yes(sum(age <= 2 for age in n98s) > len(n98s) / 2), 'T88P starts closer to fifty': yes(45 <= statistics.median(t88p) <= 55), 'T88P is mostly a different condition, spastic paraplegia': yes(other > len(t88p) / 2),
+            'N98S usually starts by age two': yes(sum(age <= 2 for age in n98s) > len(n98s) / 2), 'T88P starts closer to fifty': yes(45 <= statistics.median(t88p) <= 55), 'T88P often looks different: mostly spastic paraplegia': yes(other > len(t88p) / 2),
             'about half of the changes have no laboratory study': yes(.4 <= len(bare) / len(carried) <= .6),
             'people with N98S': sum(p['protein_change'] == 'N98S' for p in people_here()), 'changes that people carry': len(carried), 'of these, without a laboratory study': len(bare),
             'changes on record': len(data('variants')), 'family trees': len({t['family_key'] for t in data('family_trees')}),

@@ -1290,14 +1290,14 @@ const FILMED = '0.22.0', SPOKEN = [
   'CMT2E Evidence brings together what it could: 178 people, from 50 papers, on one free website.',
   'Look up a gene change, like N98S, and you see everyone here who has it.',
   'Open a person’s record, and you can read the paper’s own words behind it. An AI did the reading, so the source is always there to check.',
-  'Side by side, patterns appear. In these papers, N98S usually starts by age two. T88P, closer to fifty, and mostly as a different condition.',
+  'Side by side, patterns appear. In these papers, N98S usually starts by age two. T88P, in the same gene, starts closer to fifty, and often looks different.',
   'The gaps show, too. For about half of these changes, we found no lab study at all.',
   'It’s free and open, so researchers can spend less time searching, and more time getting closer to treatments or a cure.',
 ];
 function film() {
   const box = make('div', { cls: 'film' });
   const play = () => {
-    const video = make('video', { src: 'video/cmt2e-evidence.mp4', poster: 'video/first-picture.jpg', controls: true, playsinline: true, preload: 'none', width: 1920, height: 1080, 'aria-label': 'Video about CMT2E evidence, 59 seconds, with captions' });
+    const video = make('video', { src: 'video/cmt2e-evidence.mp4', poster: 'video/first-picture.jpg', controls: true, playsinline: true, preload: 'none', width: 1920, height: 1080, 'aria-label': 'Video about CMT2E evidence, 60 seconds, with captions' });
     box.classList.add('open'); box.firstChild.replaceWith(video); video.focus();
     video.play()?.catch(() => {}); // if the browser says no, the controls are there
   };
