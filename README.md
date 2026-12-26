@@ -70,7 +70,7 @@ Around those people:
 - **One gene, very different diseases.** Of the 19 people with the change N98S, 10 have an age or a range that puts the beginning by age two, and
   one more began in infancy. For the other 8 the papers do not say. A review of 2017 counted 12 people with N98S, some of them the same, and
   the disease began by age 3 in 11. With T88P, the largest group here, the first signs came at about 50, in the 21 of 23 people whose age
-  is given. But 22 of the 23 come from one paper on hereditary spastic paraplegia, a stiffness of the legs, and only 2 of the 21 ages are
+  is given. But 22 of the 23 come from one paper on hereditary spastic paraplegia, a different condition, and only 2 of the 21 ages are
   given for a nerve disease alone. The papers do not say when the nerves of the others were first affected.
 - **A search for "CMT2E" finds hardly any of these papers.** The 172 affected people come from 47 papers. A search of
   PubMed for "CMT2E" finds 3 of the 47, and one for "NEFL" finds 28. The disease also goes by many names. The standard name closest to
