@@ -2,7 +2,7 @@
 
 Read this before you use any number in it.
 
-1. **No person has checked a whole record.** AI read the papers, AI settled the differences, and the checks that followed were made by AI
+1. **Whole records have not been checked by a person yet.** AI read the papers, AI settled the differences, and the checks that followed were made by AI
    or by script. `verified` is `no` on all 183 rows, and `facts_checked` in `analysis.csv` counts the single facts that a person has compared. A person has compared 60 facts with the words of the papers so far, and all of them matched.
    Those were plain facts, such as an age or a number, and the person is the maker of this dataset and not a clinician.
 
