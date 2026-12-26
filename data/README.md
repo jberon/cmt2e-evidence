@@ -23,7 +23,7 @@ Every table is a plain CSV file. It opens in Excel, and in any statistics progra
 | the NEFL changes | `variants.csv`, and counts of everything in `variant_summary.csv` | `variant_id` |
 | which papers report which change, used here or not | `variant_literature.csv` | `variant_id` |
 | how many people a 2017 review counted for each change | `published_counts.csv` | `variant_id` |
-| laboratory studies and tested treatments | `models_and_therapies.csv` | `variant_id` |
+| laboratory work and tested treatments, one row for each change and kind of model in a paper | `models_and_therapies.csv` | `variant_id` |
 | who was tested, where, and how many had an NEFL change | `cohorts.csv` | `source_id` |
 | the papers, and the terms for reusing each | `sources.csv` | `source_id` |
 | whether two papers describe the same person | `duplicates.csv` | in the text |
@@ -39,8 +39,8 @@ The same people are also in [`phenopackets/`](../phenopackets/README.md), one fi
 1. **`NR` means that the paper does not say.** It never means normal, absent or zero. Hearing is `NR` for most people, so the
    share of people with hearing loss cannot be worked out from this dataset, and neither can most other rates.
 2. **Count people, not rows.** The 183 rows are 178 people. Keep the rows of `analysis.csv` where `count_this_person` is `yes`, or
-   leave out the 5 rows of `individuals.csv` whose `duplicate_of` starts with `PMC`. Twelve more people may be repeats, and the
-   papers do not settle it: `possible_repeat` marks them. To be strict, count without them as well.
+   leave out the 5 rows of `individuals.csv` whose `duplicate_of` starts with `PMC`. Twelve of the 178 may be repeats too, and the
+   papers do not settle it: `possible_repeat` marks them, and `possible_repeat_of` says of whom. To see how much a result depends on them, count without them as well.
 3. **Relatives are not separate evidence.** They share genes, and often one paper. The 178 people belong to 113 families. Use
    `family_key` to count each family once.
 4. **Not everyone is ill.** `affected` is `no` for 5 people who carry a change without signs, and `NR` for one whose paper does not
@@ -64,6 +64,7 @@ people = people[people.count_this_person == 'yes']
 
 # Age when it began, for each change with five people or more
 exact = people[people.onset_min_years == people.onset_max_years]
+# Only the ages at which a nerve disease began: exact = exact[exact.onset_is_of == 'a neuropathy']
 print(exact.groupby('protein_change').onset_min_years.describe().query('count >= 5'))
 ```
 
@@ -73,6 +74,7 @@ people <- subset(people, count_this_person == "yes")
 
 # The same: age when it began, for each change with five people or more
 exact <- subset(people, onset_min_years == onset_max_years)
+# Only the ages at which a nerve disease began: exact <- subset(exact, onset_is_of == "a neuropathy")
 by_change <- split(exact$onset_min_years, exact$protein_change)
 sapply(Filter(function(x) length(x) >= 5, by_change), summary)
 ```
@@ -81,15 +83,21 @@ sapply(Filter(function(x) length(x) >= 5, by_change), summary)
 
 **Age when it began.** `age_at_onset_years` holds a printed number, and `onset_text` holds words. 126 of the 178 people have one or
 the other. In `analysis.csv`, `onset_min_years` and `onset_max_years` give the range that the words allow: "second decade" becomes 10
-and 19, and never 15.
+and 19, and never 15. `onset_known_as` says whether the paper gives one age, a range or only a word, and `onset_is_of` which illness
+began then. For most people with T88P that was spastic paraplegia, and the paper does not say when a nerve disease began.
 
 **Nerve results.** In `electrophysiology.csv`, `value` is what the paper prints, a number or a word such as `absent`.
 `value_number` has the numbers alone, and `no_response` is `yes` where a nerve gave no response. Some papers print "NR" for that. It is
 stored as `NR (no response)`, so that it cannot be mistaken for "the paper does not say". One paper (PMC4439312) prints 0 for it, and
 `value` keeps that 0. In `analysis.csv`, all nerve results in a row come from one visit, and `absent` means no response.
 
-**Severity.** `cmtns` in `analysis.csv` mixes two versions of the score, and `cmtns_version` says which. Do not average across them without a
-reason.
+**Severity.** The CMT neuropathy score has two versions that are not the same scale. `cmtns_version` in `analysis.csv` is `CMTNSv2` where the paper
+names the second, and `not named` where it does not say which it used, so do not average across them. In `scores.csv`, `version_evidence` says what points to one
+of them, such as the article that the paper cites, and `where_printed` names the table, the row and the column, or the part of the text. A score of 0 is a
+result, and `NR` a gap.
+
+**Speeds and age.** Nerves are still speeding up in small children. `age_at_nerve_study_years` is `NR` for many people, and then nobody can tell from the
+paper whether the person was a small child at the test. Say how many those are, or leave them out.
 
 **Walking.** `walking.csv` has one row for each fact: how the person walks, or the age at the first steps, at the first use of braces, an aid or a
 wheelchair, or at surgery of the foot. In `analysis.csv`, `walking` puts how the person walks into five groups, and `walking_age_years` is the age at which that was so. `aid not stated` means that the paper
@@ -140,8 +148,8 @@ include the same people, so do not add those together.
 **Laboratory studies.** `evidence_source` says whether the full paper or only its abstract was read. Mouse positions can be one higher
 than human ones: E397K in the mouse is E396K here.
 
-**How sure a row is.** `agreement` and `adjudication` show how the readings compared, and `verified` whether a person has checked the row. It is `no`
-everywhere so far.
+**How sure a row is.** `agreement` and `adjudication` show how the readings compared, and `verified` whether a person has checked the whole row. It is `no`
+everywhere so far. `facts_checked` in `analysis.csv` counts the single facts about someone that a person has compared with the paper.
 
 **The words behind a value.** `quote` holds them, and `quote_places.csv` says where in the paper they stand. Its links open the paper at those words, and in the Excel
 file the quotes themselves are links. MRI values have none, but `table_in_paper` names the table they were copied from. Rows

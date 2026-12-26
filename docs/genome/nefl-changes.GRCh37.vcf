@@ -1,5 +1,5 @@
 ##fileformat=VCFv4.3
-##source=CMT2E evidence 0.21.0, https://github.com/jberon/cmt2e-evidence
+##source=CMT2E evidence 0.22.0, https://github.com/jberon/cmt2e-evidence
 ##reference=GRCh37
 ##contig=<ID=8,length=146364022,assembly=GRCh37>
 ##INFO=<ID=NAME,Number=1,Type=String,Description="Short name of the change">
@@ -25,15 +25,15 @@
 8	24811122	.	C	A	.	.	NAME=E453*;HGVSC=c.1357G>T;HGVSP=p.Glu453*;PEOPLE=0;FAMILIES=0;LABPAPERS=0;CLINVAR=Pathogenic;CLINVARID=VCV003376740;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/E453*
 8	24811136	rs2117251585	T	C	.	.	NAME=Q448R;HGVSC=c.1343A>G;HGVSP=p.Gln448Arg;PEOPLE=0;FAMILIES=0;LABPAPERS=0;CLINVAR=Uncertain_significance;CLINVARID=VCV001403650;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/Q448R
 8	24811152	rs774761874	A	T	.	.	NAME=Y443N;HGVSC=c.1327T>A;HGVSP=p.Tyr443Asn;PEOPLE=1;FAMILIES=1;LABPAPERS=1;CLINVAR=Uncertain_significance;CLINVARID=VCV001375115;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/Y443N
-8	24811160	rs587777882	G	A	.	.	NAME=P440L;HGVSC=c.1319C>T;HGVSP=p.Pro440Leu;PEOPLE=10;FAMILIES=6;LABPAPERS=2;CLINVAR=Conflicting_classifications_of_pathogenicity;CLINVARID=VCV000155738;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/P440L
-8	24811164	rs199775873	A	T	.	.	NAME=F439I;HGVSC=c.1315T>A;HGVSP=p.Phe439Ile;PEOPLE=0;FAMILIES=0;LABPAPERS=0;CLINVAR=Conflicting_classifications_of_pathogenicity;CLINVARID=VCV000908821;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/F439I
+8	24811160	rs587777882	G	A	.	.	NAME=P440L;HGVSC=c.1319C>T;HGVSP=p.Pro440Leu;PEOPLE=10;FAMILIES=6;LABPAPERS=3;CLINVAR=Conflicting_classifications_of_pathogenicity;CLINVARID=VCV000155738;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/P440L
+8	24811164	rs199775873	A	T	.	.	NAME=F439I;HGVSC=c.1315T>A;HGVSP=p.Phe439Ile;PEOPLE=0;FAMILIES=0;LABPAPERS=1;CLINVAR=Conflicting_classifications_of_pathogenicity;CLINVARID=VCV000908821;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/F439I
 8	24811166	.	G	C	.	.	NAME=S438C;HGVSC=c.1313C>G;HGVSP=p.Ser438Cys;PEOPLE=1;FAMILIES=1;LABPAPERS=0;CLINVAR=Uncertain_significance;CLINVARID=VCV003896936;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/S438C
 8	24811203	rs372245403	C	T	.	.	NAME=G426S;HGVSC=c.1276G>A;HGVSP=p.Gly426Ser;PEOPLE=0;FAMILIES=0;LABPAPERS=0;CLINVAR=Uncertain_significance;CLINVARID=VCV000916807;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/G426S
 8	24811206	.	CG	C	.	.	NAME=A423_Y424ins*;HGVSC=c.1272del;HGVSP=p.Ala423_Tyr424ins*;PEOPLE=0;FAMILIES=0;LABPAPERS=0;CLINVAR=Pathogenic;CLINVARID=VCV002090590;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/A423_Y424ins*
 8	24811218	rs191346286	G	A	.	.	NAME=R421*;HGVSC=c.1261C>T;HGVSP=p.Arg421*;PEOPLE=4;FAMILIES=1;LABPAPERS=1;CLINVAR=Pathogenic;CLINVARID=VCV000192322;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/R421*
 8	24811238	.	T	TG	.	.	NAME=Q414fs;HGVSC=c.1240dup;HGVSP=p.Gln414fs;PEOPLE=0;FAMILIES=0;LABPAPERS=0;CLINVAR=Pathogenic;CLINVARID=VCV002838458;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/Q414fs
 8	24811284	rs1429859627	G	A	.	.	NAME=R399*;HGVSC=c.1195C>T;HGVSP=p.Arg399*;PEOPLE=0;FAMILIES=0;LABPAPERS=0;CLINVAR=Pathogenic/Likely_pathogenic;CLINVARID=VCV000444742;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/R399*
-8	24811293	rs62636503	C	T	.	.	NAME=E396K;HGVSC=c.1186G>A;HGVSP=p.Glu396Lys;PEOPLE=19;FAMILIES=14;LABPAPERS=10;CLINVAR=Pathogenic;CLINVARID=VCV000066671;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/E396K
+8	24811293	rs62636503	C	T	.	.	NAME=E396K;HGVSC=c.1186G>A;HGVSP=p.Glu396Lys;PEOPLE=19;FAMILIES=14;LABPAPERS=11;CLINVAR=Pathogenic;CLINVARID=VCV000066671;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/E396K
 8	24811304	rs1554497393	A	T	.	.	NAME=L392H;HGVSC=c.1175T>A;HGVSP=p.Leu392His;PEOPLE=0;FAMILIES=0;LABPAPERS=0;CLINVAR=Conflicting_classifications_of_pathogenicity;CLINVARID=VCV000533509;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/L392H
 8	24811698	rs2486883041	T	C	.	.	NAME=Y389C;HGVSC=c.1166A>G;HGVSP=p.Tyr389Cys;PEOPLE=0;FAMILIES=0;LABPAPERS=0;CLINVAR=Conflicting_classifications_of_pathogenicity;CLINVARID=VCV002136651;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/Y389C
 8	24811707	rs2117252327	A	C	.	.	NAME=I386S;HGVSC=c.1157T>G;HGVSP=p.Ile386Ser;PEOPLE=0;FAMILIES=0;LABPAPERS=0;CLINVAR=Uncertain_significance;CLINVARID=VCV001498735;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/I386S
@@ -99,7 +99,7 @@
 8	24813731	rs2486887859	C	G	.	.	NAME=R100P;HGVSC=c.299G>C;HGVSP=p.Arg100Pro;PEOPLE=1;FAMILIES=1;LABPAPERS=0;CLINVAR=Uncertain_significance;CLINVARID=VCV001798618;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/R100P
 8	24813732	rs1803053166	G	A	.	.	NAME=R100C;HGVSC=c.298C>T;HGVSP=p.Arg100Cys;PEOPLE=0;FAMILIES=0;LABPAPERS=0;CLINVAR=Uncertain_significance;CLINVARID=VCV000975945;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/R100C
 8	24813734	rs1586128891	T	G	.	.	NAME=D99A;HGVSC=c.296A>C;HGVSP=p.Asp99Ala;PEOPLE=3;FAMILIES=1;LABPAPERS=0;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/D99A
-8	24813737	rs58982919	T	C	.	.	NAME=N98S;HGVSC=c.293A>G;HGVSP=p.Asn98Ser;PEOPLE=19;FAMILIES=18;LABPAPERS=13;CLINVAR=Pathogenic/Likely_pathogenic;CLINVARID=VCV000041236;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/N98S
+8	24813737	rs58982919	T	C	.	.	NAME=N98S;HGVSC=c.293A>G;HGVSP=p.Asn98Ser;PEOPLE=19;FAMILIES=18;LABPAPERS=14;CLINVAR=Pathogenic/Likely_pathogenic;CLINVARID=VCV000041236;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/N98S
 8	24813737	.	T	G	.	.	NAME=N98T;HGVSC=c.293A>C;HGVSP=p.Asn98Thr;PEOPLE=0;FAMILIES=0;LABPAPERS=0;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/N98T
 8	24813738	.	T	A	.	.	NAME=N98Y;HGVSC=c.292A>T;HGVSP=p.Asn98Tyr;PEOPLE=0;FAMILIES=0;LABPAPERS=0;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/N98Y
 8	24813738	rs2486887879	T	G	.	.	NAME=N98H;HGVSC=c.292A>C;HGVSP=p.Asn98His;PEOPLE=0;FAMILIES=0;LABPAPERS=0;CLINVAR=Likely_pathogenic;CLINVARID=VCV002579045;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/N98H
@@ -118,17 +118,17 @@
 8	24813962	.	CGGG	A	.	.	NAME=P22_R23delinsL;HGVSC=c.65_68delinsT;HGVSP=p.Pro22_Arg23delinsLeu;PEOPLE=0;FAMILIES=0;LABPAPERS=0;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/P22_R23delinsL
 8	24813963	rs772092001	G	C	.	.	NAME=R23G;HGVSC=c.67C>G;HGVSP=p.Arg23Gly;PEOPLE=2;FAMILIES=1;LABPAPERS=0;CLINVAR=Uncertain_significance;CLINVARID=VCV000569562;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/R23G
 8	24813965	rs267607538	G	A	.	.	NAME=P22L;HGVSC=c.65C>T;HGVSP=p.Pro22Leu;PEOPLE=0;FAMILIES=0;LABPAPERS=0;CLINVAR=Conflicting_classifications_of_pathogenicity;CLINVARID=VCV001275783;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/P22L
-8	24813965	rs267607538	G	C	.	.	NAME=P22R;HGVSC=c.65C>G;HGVSP=p.Pro22Arg;PEOPLE=4;FAMILIES=1;LABPAPERS=1;CLINVAR=listed_no_class_given;CLINVARID=VCV000041239;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/P22R
+8	24813965	rs267607538	G	C	.	.	NAME=P22R;HGVSC=c.65C>G;HGVSP=p.Pro22Arg;PEOPLE=4;FAMILIES=1;LABPAPERS=3;CLINVAR=listed_no_class_given;CLINVARID=VCV000041239;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/P22R
 8	24813965	rs267607538	G	T	.	.	NAME=P22H;HGVSC=c.65C>A;HGVSP=p.Pro22His;PEOPLE=0;FAMILIES=0;LABPAPERS=0;CLINVAR=Conflicting_classifications_of_pathogenicity;CLINVARID=VCV000219429;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/P22H
-8	24813966	rs28928910	G	A	.	.	NAME=P22S;HGVSC=c.64C>T;HGVSP=p.Pro22Ser;PEOPLE=1;FAMILIES=1;LABPAPERS=5;CLINVAR=Pathogenic/Likely_pathogenic;CLINVARID=VCV000014029;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/P22S
-8	24813966	rs28928910	G	T	.	.	NAME=P22T;HGVSC=c.64C>A;HGVSP=p.Pro22Thr;PEOPLE=2;FAMILIES=2;LABPAPERS=1;CLINVAR=listed_no_class_given;CLINVARID=VCV000041238;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/P22T
+8	24813966	rs28928910	G	A	.	.	NAME=P22S;HGVSC=c.64C>T;HGVSP=p.Pro22Ser;PEOPLE=1;FAMILIES=1;LABPAPERS=7;CLINVAR=Pathogenic/Likely_pathogenic;CLINVARID=VCV000014029;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/P22S
+8	24813966	rs28928910	G	T	.	.	NAME=P22T;HGVSC=c.64C>A;HGVSP=p.Pro22Thr;PEOPLE=2;FAMILIES=2;LABPAPERS=3;CLINVAR=listed_no_class_given;CLINVARID=VCV000041238;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/P22T
 8	24813969	.	T	TCTCCACGTAGCGC	.	.	NAME=T21Afs*83;HGVSC=c.48_60dup;HGVSP=p.Thr21Alafs*83;PEOPLE=0;FAMILIES=0;LABPAPERS=1;CLINVAR=Conflicting_classifications_of_pathogenicity;CLINVARID=VCV000066694;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/T21Afs*83
 8	24813976	rs1431523432	G	C	.	.	NAME=Y18*;HGVSC=c.54C>G;HGVSP=p.Tyr18*;PEOPLE=0;FAMILIES=0;LABPAPERS=0;CLINVAR=Pathogenic;CLINVARID=VCV001685969;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/Y18*
 8	24813976	rs1431523432	G	T	.	.	NAME=Y18*;HGVSC=c.54C>A;HGVSP=p.Tyr18*;PEOPLE=2;FAMILIES=2;LABPAPERS=0;CLINVAR=Likely_pathogenic;CLINVARID=VCV001048599;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/Y18*
 8	24813998	rs766951637	G	T	.	.	NAME=S11*;HGVSC=c.32C>A;HGVSP=p.Ser11*;PEOPLE=0;FAMILIES=0;LABPAPERS=0;CLINVAR=Pathogenic;CLINVARID=VCV000852797;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/S11*
-8	24814007	rs61491953	G	A	.	.	NAME=P8L;HGVSC=c.23C>T;HGVSP=p.Pro8Leu;PEOPLE=1;FAMILIES=1;LABPAPERS=1;CLINVAR=Pathogenic/Likely_pathogenic;CLINVARID=VCV000066689;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/P8L
-8	24814007	rs61491953	G	C	.	.	NAME=P8R;HGVSC=c.23C>G;HGVSP=p.Pro8Arg;PEOPLE=7;FAMILIES=7;LABPAPERS=9;CLINVAR=Pathogenic/Likely_pathogenic;CLINVARID=VCV000066688;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/P8R
-8	24814007	rs61491953	G	T	.	.	NAME=P8Q;HGVSC=c.23C>A;HGVSP=p.Pro8Gln;PEOPLE=2;FAMILIES=1;LABPAPERS=1;CLINVAR=Pathogenic;CLINVARID=VCV000066687;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/P8Q
+8	24814007	rs61491953	G	A	.	.	NAME=P8L;HGVSC=c.23C>T;HGVSP=p.Pro8Leu;PEOPLE=1;FAMILIES=1;LABPAPERS=3;CLINVAR=Pathogenic/Likely_pathogenic;CLINVARID=VCV000066689;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/P8L
+8	24814007	rs61491953	G	C	.	.	NAME=P8R;HGVSC=c.23C>G;HGVSP=p.Pro8Arg;PEOPLE=7;FAMILIES=7;LABPAPERS=11;CLINVAR=Pathogenic/Likely_pathogenic;CLINVARID=VCV000066688;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/P8R
+8	24814007	rs61491953	G	T	.	.	NAME=P8Q;HGVSC=c.23C>A;HGVSP=p.Pro8Gln;PEOPLE=2;FAMILIES=1;LABPAPERS=3;CLINVAR=Pathogenic;CLINVARID=VCV000066687;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/P8Q
 8	24814007	rs60261494	GG	CT	.	.	NAME=P8R;HGVSC=c.22_23delinsAG;HGVSP=p.Pro8Arg;PEOPLE=1;FAMILIES=1;LABPAPERS=0;CLINVAR=Pathogenic;CLINVARID=VCV000014030;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/P8R
 8	24814008	rs886043551	G	A	.	.	NAME=P8S;HGVSC=c.22C>T;HGVSP=p.Pro8Ser;PEOPLE=2;FAMILIES=1;LABPAPERS=0;CLINVAR=Uncertain_significance;CLINVARID=VCV000576990;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/P8S
 8	24814008	rs886043551	G	T	.	.	NAME=P8T;HGVSC=c.22C>A;HGVSP=p.Pro8Thr;PEOPLE=0;FAMILIES=0;LABPAPERS=0;CLINVAR=Conflicting_classifications_of_pathogenicity;CLINVARID=VCV000287020;PAGE=https://jberon.github.io/cmt2e-evidence/#/change/P8T

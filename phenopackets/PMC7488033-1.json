@@ -129,7 +129,7 @@
           }
         ]
       },
-      "summary": "The paper calls the illness: paediatric-onset mitochondrial disease (suspected), non-syndromic initial presentation; disease association: Charcot–Marie–Tooth disease, dominant intermediate G; type 1F; type 1E; paediatric-onset mitochondrial disease cohort; MDC score (pre-biopsy) 5, probable. It calls the change: disease-causing."
+      "summary": "The paper calls the illness: paediatric-onset mitochondrial disease (suspected), non-syndromic initial presentation; disease association: Charcot–Marie–Tooth disease, dominant intermediate G; type 1F; type 1E; paediatric-onset mitochondrial disease cohort; MDC score (pre-biopsy) 5, probable. It calls the change: disease-causing. The paper says when a suspected mitochondrial disease began (Infancy), not when a nerve disease did."
     }
   ],
   "diseases": [
@@ -137,18 +137,12 @@
       "term": {
         "id": "MONDO:0015626",
         "label": "Charcot-Marie-Tooth disease"
-      },
-      "onset": {
-        "ontologyClass": {
-          "id": "HP:0003593",
-          "label": "Infantile onset"
-        }
       }
     }
   ],
   "metaData": {
-    "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.21.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC7488033-1 (read by AI; no person has checked the whole record)",
+    "created": "2026-12-26T00:00:00Z",
+    "createdBy": "CMT2E evidence 0.22.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC7488033-1 (read by AI; no person has checked the whole record)",
     "resources": [
       {
         "id": "hp",

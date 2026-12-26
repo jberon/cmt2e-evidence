@@ -1,5 +1,44 @@
 # Changes
 
+## 0.22.0 (2026-12-26)
+
+An AI of another company, ChatGPT, audited version 0.21.0. Each point was tested against the data and the papers before anything was changed. [What it found, and what was done](METHODS.md#10-an-audit-from-outside).
+
+**Numbers that were right, but easy to misread**
+
+- **When the disease began.** Beside each median now stands how many people have only a range, only a word, or no age. The page of a change also says which illness began, where that was not simply a neuropathy, and when most of its
+  people come from one paper. For T88P, 22 of the 23 people come from one paper on spastic paraplegia. Where a review of 2017 knew earlier or later beginnings than the papers here, the page says that too: it counted 12 people with N98S,
+  and the disease began by age 3 in 11 of them.
+- **How people are counted.** [LIMITATIONS.md](LIMITATIONS.md) and [the web page](https://jberon.github.io/cmt2e-evidence/#/about?at=counting) have the count by each rule. In every list of people, a remark now names who else someone may be, for example
+  FC930-1 and FC930-3 in PMC8830812. It also marks the one person whom a paper counts but did not test.
+- **Signs.** The page of a change now says how many people have a sign, how many do not, and for how many the paper is silent.
+- **Nerve speeds.** The papers do not give the age at the test for 17 of the 62 people with a speed for the median nerve. That number now stands beside each speed, and so does the median of the tests that have an age.
+- **Severity scores.** For 15 scores the paper does not name the version of the CMT neuropathy score. They had been put with the first version, and now they stand apart.
+- **Two values are no longer shown as a median.** They stand as they are, because nothing lies between them.
+- **Laboratory entries are not studies.** One paper can have several, one for each change and kind of model. Both numbers are given now: 94 entries from 51 papers.
+
+**Put right**
+
+- The words quoted for 15 severity scores did not show the score. Now they do, and every score says in which table, row and column it stands.
+- The entries for 39008620 and 41267399 now say more exactly whose cells were used. The notes also say where several papers used cells from the same person.
+- Two papers were missing from the list of those that belong here but could not be used: PMC7389102, in Chinese, with a child who has N98S, and 19942244, in French.
+- In the phenopacket of PMC7488033-1, who has N98S, the time when a suspected mitochondrial disease began stood as the beginning of Charcot-Marie-Tooth disease. It is no longer there. In 23 phenopackets, the summary now says which
+  illness the age is of.
+
+**New**
+
+- **Sixteen laboratory entries from four papers**: 32913194, 33593918, 35771920 and 42479886. They had been missed because their abstracts do not name an NEFL change. [How more were looked for](METHODS.md#6-the-other-tables).
+- **On the page of a change, each paper that could not be used now has the reason.**
+- **[Checks by script of what the numbers mean](tools/check_meaning.py)**, so that none of this comes back.
+
+**Columns**
+
+- `scores` has three new columns. `version_printed` and `version_evidence` say what the paper tells about the version of the scale, and `where_printed` where the score stands.
+- `analysis` has six new columns. `onset_known_as` says whether the paper gives one age, a range or only a word, and `onset_is_of` which illness began then. `possible_repeat_of` and `change_assumed` mark the people whose count depends on
+  the rule. `verified` and `facts_checked` say what a person has checked. In `cmtns_version`, `CMTNS` is now `not named`.
+- `published_counts` has three new columns on when the disease began, from the same table of the 2017 review: `onset_first_decade`, `onset_last_decade` and `onset_by_age_3`.
+- `sources` has a new column, `why_numbers_differ`, for papers that count more or fewer people than are here.
+
 ## 0.21.0 (2026-12-23)
 
 The text of a paper does not hold everything that its pictures show. For this version, all figures of the papers and the supplementary files of the open copies were looked at.

@@ -2,11 +2,11 @@
 
 For anyone deciding what to study next. Everything here is counted from the papers in this dataset, so a gap means that no paper we may use reports it. It does not mean that nobody has done it.
 
-An AI read the papers, and a person has checked only 60 facts so far. Open the paper before you rely on a value.
+AI read the papers. A person has checked 60 facts, and none of the 183 records as a whole. Open the paper before you rely on a value.
 
 ## Changes found in people, with no laboratory study
 
-21 of the 43 changes in the DNA carried by people here have no published study in mice, patient cells or tissue, other cells or on the protein that we found. 69 of the 178 people here carry one of them. The studies that exist sit on a few changes: 21 of the 47 papers in [MODELS.md](MODELS.md) are about N98S or E396K.
+21 of the 43 changes in the DNA carried by people here have no published study in mice, patient cells or tissue, other cells or on the protein that we found. 69 of the 178 people here carry one of them. The studies that exist sit on a few changes: 32 of the 51 papers in [MODELS.md](MODELS.md) look at N98S, E396K or P8R.
 
 | Change | Part of the protein | People here | Families | In the 2017 review | ClinVar |
 |---|---|---:|---:|---|---|
@@ -74,7 +74,7 @@ How many of the 178 people have each of these. Anyone who writes up a new person
 Two more things help:
 
 - **Say whether the person or the family was in an earlier paper.** 12 people here may be the same as someone else here, and nothing in print can settle it.
-- **Publish under an open licence**, or post a copy that has one. 54 papers about people with NEFL changes could not be used here, because they are behind a subscription or their reuse is not clearly allowed.
+- **Publish under an open licence**, or post a copy that has one. 56 papers about people with NEFL changes could not be used here, because they are behind a subscription or their reuse is not clearly allowed.
 
 ## Reports that do not agree
 
@@ -92,6 +92,7 @@ These describe the most people with NEFL changes among the papers that could not
 
 | Paper | People with an NEFL change | Changes named | Title |
 |---|---|---|---|
+| [Latour 2009](https://pubmed.ncbi.nlm.nih.gov/19942244/) | “rare” among 251 index patients with CMT2 | — | Molecular diagnosis of axonal forms of Charcot-Marie-Tooth disease |
 | [Chao 2023](https://pubmed.ncbi.nlm.nih.gov/36031490/) | 21 people in nine families | P8S; N98Y; E396K | Clinical and genetic characterization of NEFL-related neuropathy in Taiwan |
 | [Butinar 2008](https://pubmed.ncbi.nlm.nih.gov/18023247/) | 17 people in two families | E396K; P22S | Auditory nerve is affected in one of two different point mutations of the neurofilament light gene |
 | [Miltenberger-Miltenyi 2007](https://pubmed.ncbi.nlm.nih.gov/17620486/) | 11 people | L94P; P8R | Clinical and Electrophysiological Features in Charcot-Marie-Tooth Disease With Mutations in the NEFL Gene |

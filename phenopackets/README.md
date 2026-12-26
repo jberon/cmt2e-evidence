@@ -37,7 +37,10 @@ person has checked a whole record yet**.
 7. **One disease can have several names here.** CMT type 2E, type 1F and dominant intermediate G are all CMT from an NEFL change, and
    some papers say only "CMT". Each file has the standard name closest to the paper's words, and
    [`disease_map.csv`](../tools/maps/disease_map.csv) shows every choice.
-8. **There is more about most people in `data/`.** Nerve tests, severity scores, how people walk, strength, scans, biopsies and blood
+8. **When it began is about the disease in the file.** In 22 people that is spastic paraplegia, and the paper does not say when a
+   nerve disease began. In one more, what began was a suspected mitochondrial disease, so the file gives no age for the nerve disease.
+   The `summary` says so in all 23.
+9. **There is more about most people in `data/`.** Nerve tests, severity scores, how people walk, strength, scans, biopsies and blood
    tests are not in these files. 44 people have no signs here, because their paper gives none that has a standard name.
 
 ## Loading them in GPSEA

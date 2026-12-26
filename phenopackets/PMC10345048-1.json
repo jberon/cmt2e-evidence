@@ -90,7 +90,7 @@
           }
         ]
       },
-      "summary": "The paper calls the illness: primary lateral sclerosis (PLS), definite; the authors believe the phenotype should be considered HSP-plus rather than PLS; definite PLS; \"should be considered HSP-plus rather than PLS\" (authors). It calls the change: L Pathogenic. This may be the same person as someone else in the dataset; see data/duplicates.csv."
+      "summary": "The paper calls the illness: primary lateral sclerosis (PLS), definite; the authors believe the phenotype should be considered HSP-plus rather than PLS; definite PLS; \"should be considered HSP-plus rather than PLS\" (authors). It calls the change: L Pathogenic. The paper says when primary lateral sclerosis began (age 53), not when a nerve disease did. This may be the same person as someone else in the dataset; see data/duplicates.csv."
     }
   ],
   "diseases": [
@@ -107,8 +107,8 @@
     }
   ],
   "metaData": {
-    "created": "2026-12-23T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.21.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC10345048-1 (read by AI; no person has checked the whole record)",
+    "created": "2026-12-26T00:00:00Z",
+    "createdBy": "CMT2E evidence 0.22.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC10345048-1 (read by AI; no person has checked the whole record)",
     "resources": [
       {
         "id": "hp",

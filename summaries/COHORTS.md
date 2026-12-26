@@ -2,7 +2,7 @@
 
 79 groups of patients from 77 papers: who was tested, how, and how many had an NEFL change. It can help to judge how many people a study could reach, and where.
 
-An AI read the papers, and a person has checked only 60 facts so far. Open the paper before you rely on a value.
+AI read the papers. A person has checked 60 facts, and none of the 183 records as a whole. Open the paper before you rely on a value.
 
 ## How common NEFL changes are among people tested for CMT
 
@@ -152,14 +152,15 @@ NEFL changes turn up in people sent for testing for hearing loss, spastic parapl
 
 ## Hospitals and institutes that have published people with NEFL changes
 
-95 places in 32 countries or regions, with how many people who have an NEFL change each paper reports. Papers that could not be used here are included, because the people are there all the same.
+97 places in 32 countries or regions, with how many people who have an NEFL change each paper reports. Papers that could not be used here are included, because the people are there all the same.
 
 - A place is where the paper says that the patients were seen or tested. Where it does not say, and for the papers that could not be used, it is the address of the corresponding or first author, so some patients were seen elsewhere.
 - Papers from one place often describe some of the same people, so do not add the numbers up.
 - No address was found for [Leung 2006](https://pubmed.ncbi.nlm.nih.gov/16619203/) and [Koutsis 2013](https://pubmed.ncbi.nlm.nih.gov/22765307/).
 
-13 papers report ten people or more:
+14 papers report ten people or more:
 
+- 251 people in [Latour 2009](https://pubmed.ncbi.nlm.nih.gov/19942244/): Centre de référence maladies neuromusculaires rares Rhône-Alpes, Bron (France)
 - 37 people in [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/): Kongju National University, Gongju, and Samsung Medical Center, Seoul (South Korea)
 - 30 people in [Ando 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9312503/): Kagoshima University, Kagoshima (Japan)
 - 25 people in [Mul 2020](https://pubmed.ncbi.nlm.nih.gov/32979786/): Radboud University Medical Center, Nijmegen, and University Medical Center Utrecht, Utrecht (Netherlands)
@@ -186,6 +187,7 @@ NEFL changes turn up in people sent for testing for hearing loss, spastic parapl
 | Canada | The Hospital for Sick Children, Toronto | [Alawneh 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC12735297/): 5 people; [Bouchard 2026](https://pubmed.ncbi.nlm.nih.gov/42619438/): 4 children |
 | Canada | London Health Sciences Centre, London (Ontario) | [Volodarsky 2021](https://pubmed.ncbi.nlm.nih.gov/32376792/): number not in the abstract |
 | China | Chinese PLA General Hospital, Beijing | [Wang 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11043192/): 2 people; [Sun 2017](https://pubmed.ncbi.nlm.nih.gov/27862672/): number not in the abstract |
+| China | Children's Hospital of Zhejiang University, Hangzhou | [Xu 2019](https://pubmed.ncbi.nlm.nih.gov/31315766/): one child |
 | China | China-Japan Friendship Hospital, Beijing | [Ma 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10381926/): 1 person |
 | China | Peking University First Hospital, Beijing | [Fu 2018](https://pubmed.ncbi.nlm.nih.gov/29191368/): 1 person |
 | China | Peking University Third Hospital, Beijing | [Ma 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10381926/): 1 person |
@@ -195,6 +197,7 @@ NEFL changes turn up in people sent for testing for hearing loss, spastic parapl
 | Cyprus | The Cyprus Institute of Neurology and Genetics, Nicosia | [Georgiou 2002](https://pubmed.ncbi.nlm.nih.gov/12481988/): one large family |
 | Czech Republic | University Hospital Motol, Prague | [Laššuthová 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4994270/): 2 people |
 | Finland | University of Helsinki, Helsinki | [Sainio 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5991776/): 4 people |
+| France | Centre de référence maladies neuromusculaires rares Rhône-Alpes, Bron | [Latour 2009](https://pubmed.ncbi.nlm.nih.gov/19942244/): “rare” among 251 index patients with CMT2 |
 | France | Timone Hospital, Marseille | [Bacquet 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6224714/): 7 people |
 | France | Limoges University Hospital (CHU), Limoges | [Lerat 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6732311/): 3 people; [Lerat 2019](https://pubmed.ncbi.nlm.nih.gov/30734407/): 1 person |
 | Germany | Pomarino Praxis für Ganganomalien, Hamburg | [Pomarino 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13815374/): 14 people with a change of any class; [Pomarino 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13834707/): 14 people with a change of any class |

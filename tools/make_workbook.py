@@ -10,8 +10,9 @@ from openpyxl.cell.cell import WriteOnlyCell
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.hyperlink import Hyperlink
-from common import QUOTES, ROOT, by_people, place, url
+from common import QUOTES, ROOT, by_people, place, tally, url
 
+T = tally()
 package = json.load(open(os.path.join(ROOT, 'datapackage.json'), encoding='utf-8'))
 HEAD, TOP, WRAP = PatternFill('solid', fgColor='1D5FB4'), Alignment(vertical='top'), Alignment(wrap_text=True, vertical='top')
 BLUE, WHITE = Font(name='Calibri', size=11, color='1D5FB4', underline='single'), Font(name='Calibri', size=11, bold=True, color='FFFFFF')
@@ -57,10 +58,12 @@ book = Workbook(write_only=True)
 start = book.create_sheet('Read me'); start.column_dimensions['A'].width = 112
 for text, bold in [
         (package['title'], True), (f"Version {package['version']}, {package['created'][:10]}. {package['homepage']}", False), ('', False),
-        (f"An AI read the papers, and a person has checked only {by_people()['facts']} facts so far. Before you use a value, open the paper and check it.", True),
+        (by_people()['warns'] + ' Before you use a value, open the paper and check it.', True),
+        ('Scripts check that every quote stands in its paper word for word. That does not show that the value beside it was read correctly.', False),
         ('This is not a patient registry and not medical advice.', False), ('', False),
         ('NR means that the paper does not say. It never means normal, absent or zero.', False),
-        ('To count each person once, keep only the rows of the analysis sheet where count_this_person is yes.', False),
+        (f"The {T['records']} rows of the analysis sheet are {T['people']} people. To count each person once, keep only the rows where count_this_person is yes. {T['with signs']} of them have signs of the disease.", False),
+        (f"{T['may be repeats']} of the {T['people']} may be repeats too: possible_repeat marks them, and possible_repeat_of says of whom. Leave them out to see how much a result depends on them.", False),
         ('Blue cells are links. The number of a paper opens that paper, and a quote opens it at those words. Most browsers highlight them.', False),
         ('Do not work out how common a sign is from these sheets. Papers mostly report what they found, not what they looked for and did not find.', False),
         ('Do not work out how common a change is from the number of people here. Only papers that allow reuse could be read. The variant_summary sheet shows how many more are published.', False), ('', False),

@@ -22,16 +22,16 @@ This page is written by `tools/make_datapackage.py` from `tools/tables.py`. `dat
 | [`data/group_results.csv`](#datagroup_resultscsv) | one result that a paper gives only for a group of people, not for each of them | 114 | read from the papers |
 | [`data/variants.csv`](#datavariantscsv) | one NEFL change, on transcript NM_006158.5 and protein NP_006149.2. Every change that a person here carries, that a paper found here names, or that ClinVar lists as disease-causing. Changes that leave the protein as it is are not listed | 122 | looked up |
 | [`data/variant_summary.csv`](#datavariant_summarycsv) | one NEFL change, with what every other table holds on it | 122 | worked out by script |
-| [`data/variant_literature.csv`](#datavariant_literaturecsv) | one NEFL change in one publication | 292 | worked out by script |
+| [`data/variant_literature.csv`](#datavariant_literaturecsv) | one NEFL change in one publication | 309 | worked out by script |
 | [`data/published_counts.csv`](#datapublished_countscsv) | one NEFL change, as counted by Horga and colleagues in 2017 in everything published up to July 2016 | 30 | read from the papers |
-| [`data/models_and_therapies.csv`](#datamodels_and_therapiescsv) | one laboratory study of one NEFL change | 78 | read from the papers |
+| [`data/models_and_therapies.csv`](#datamodels_and_therapiescsv) | one NEFL change studied in one kind of model in one paper, so a paper can have several rows | 94 | read from the papers |
 | [`data/cohorts.csv`](#datacohortscsv) | one group of people who were tested, and how many of them had an NEFL change | 79 | read from the papers |
 | [`data/sources.csv`](#datasourcescsv) | one paper that was used, and how much of it was read | 90 | read from the papers |
 | [`data/duplicates.csv`](#dataduplicatescsv) | one comparison: are these rows the same person | 18 | read from the papers |
-| [`data/quote_places.csv`](#dataquote_placescsv) | one quote, with the place in the paper where it stands and a link that opens the paper there | 736 | worked out by script |
-| [`screening/not-included.csv`](#screeningnot-includedcsv) | one paper about people with NEFL changes that could not be used, and why | 59 | read from the papers |
+| [`data/quote_places.csv`](#dataquote_placescsv) | one quote, with the place in the paper where it stands and a link that opens the paper there | 748 | worked out by script |
+| [`screening/not-included.csv`](#screeningnot-includedcsv) | one paper about people with NEFL changes that could not be used, and why | 61 | read from the papers |
 | [`screening/second-search.csv`](#screeningsecond-searchcsv) | one paper that the second search turned up, and what became of it | 54 | a record of the work |
-| [`screening/variant_mentions.csv`](#screeningvariant_mentionscsv) | one NEFL change that one paper reports or lists, where its people have no rows here | 96 | read from the papers |
+| [`screening/variant_mentions.csv`](#screeningvariant_mentionscsv) | one NEFL change that one paper reports or lists, where its people have no rows here | 97 | read from the papers |
 | [`screening/screened.csv`](#screeningscreenedcsv) | one paper of the first search, with the decision on its title and abstract | 621 | a record of the work |
 | [`screening/second-screen.csv`](#screeningsecond-screencsv) | one of the 62 papers of the first search that were screened a second time, without sight of the first decision | 62 | a record of the work |
 | [`accuracy/third-reading.csv`](#accuracythird-readingcsv) | one kind of difference that the third reading found, or the second reading of the pictures, and what was done | 19 | a record of the work |
@@ -48,15 +48,19 @@ One row is one person, with values grouped so that papers can be compared. Start
 | `paper` | words | First author and year |
 | `family_key` | words | The family. Links to families.csv. People of one family share genes, so count families where that matters |
 | `count_this_person` | words | no for a row that repeats a person who already has a row. Keep only yes to count people once |
-| `possible_repeat` | words | yes where the person may also appear in another row, and the papers do not settle it |
+| `possible_repeat` | words | yes where the person may also appear in another row, and the papers do not settle it. Leave these rows out to see how much a result depends on them |
+| `possible_repeat_of` | words | The rows that this person may repeat: people with the same change whom data/duplicates.csv compares with this one. It is one of them at most |
 | `affected` | words | yes, no for carriers whom the paper calls asymptomatic or healthy, or NR for a carrier whose health it does not know |
 | `only_in_family_tree` | words | yes for someone whom only a drawing of the family shows. Then affected comes from the filled symbol, and nothing else is known: no age, no signs and no tests. Leave these people out where that matters |
+| `verified` | words | yes once a person has compared the whole record with the paper |
+| `facts_checked` | whole numbers | How many single facts about this person a person has compared with the paper. accuracy/human-check.csv has them |
 | `variant_id` | words | The NEFL change. Links to variants.csv |
 | `protein_change` | words | Short name of the protein change |
 | `dna_change` | words | DNA change on NM_006158.5 |
 | `consequence` | words | missense, nonsense (a stop), frameshift, in-frame deletion or splice site |
 | `protein_region` | words | head (1 to 92), rod (93 to 396) or tail (397 to 543) |
 | `clinvar_class` | words | ClinVar's class for the change, read on 2026-12-23. NR for one change that could not be looked up, because the paper prints a DNA change that is not possible |
+| `change_assumed` | words | yes for someone whom the paper counts with the change although it says that it did not test this person |
 | `zygosity` | words | heterozygous, homozygous or NR. Filled only where the paper says so, in words or in a family tree |
 | `second_variant_id` | words | A second NEFL change in the same person |
 | `other_genetic_findings` | words | Reported changes in other genes that the paper treats as relevant for this person |
@@ -68,6 +72,8 @@ One row is one person, with values grouped so that papers can be compared. Start
 | `onset_group` | words | Age when the disease began, in bands: under 2, 2 to 9, 10 to 19, 20 or over, or childhood or adolescence where no age is given |
 | `onset_min_years` | numbers | Youngest age that the paper's words allow. The same as the oldest where the paper prints one number |
 | `onset_max_years` | numbers | Oldest age that the paper's words allow. "Second decade" becomes 10 and 19, never 15 |
+| `onset_known_as` | words | How the paper gives that age: one age, range (such as "second decade"), word (such as "infancy"), or NR where it says nothing or nothing that fits a band, such as "early-onset" |
+| `onset_is_of` | words | Which illness began then, from tools/maps/disease_map.csv. Where it is not a neuropathy, or not only one, the paper does not say when the nerve disease itself began. NR where no age is known |
 | `age_at_exam_years` | whole numbers | Age when examined |
 | `years_from_onset_to_exam` | numbers | Age when examined minus age when it began, where both are numbers |
 | `disease` | words | The standard name closest to what the paper calls the disease, from tools/maps/disease_map.csv. NR for a person without signs |
@@ -82,8 +88,8 @@ One row is one person, with values grouped so that papers can be compared. Start
 | `ulnar_cmap_mv` | words | Ulnar nerve, size of the motor response (CMAP) in mV, at the nerve study used. The mean where the paper prints several numbers, for example left and right. absent means that no response could be recorded, also where the paper says so only of all nerves, all sensory nerves or the legs |
 | `peroneal_cmap_mv` | words | Peroneal nerve, size of the motor response (CMAP) in mV, at the nerve study used. The mean where the paper prints several numbers, for example left and right. absent means that no response could be recorded, also where the paper says so only of all nerves, all sensory nerves or the legs |
 | `sural_snap_uv` | words | Sural nerve, size of the sensory response (SNAP) in µV, at the nerve study used. The mean where the paper prints several numbers, for example left and right. absent means that no response could be recorded, also where the paper says so only of all nerves, all sensory nerves or the legs. normal where the paper gives that word and no number |
-| `cmtns` | whole numbers | CMT Neuropathy Score, 0 to 36, where higher is worse. Version 2 where the paper gives both |
-| `cmtns_version` | words | Which version the score is: CMTNS (the first) or CMTNSv2. They are not the same scale |
+| `cmtns` | whole numbers | CMT Neuropathy Score, 0 to 36, where higher is worse. A 0 is a score and not a gap |
+| `cmtns_version` | words | CMTNSv2 for the second version, or not named where the paper does not say which it used. The two versions are not the same scale. scores.csv says what points to one of them |
 | `fds` | whole numbers | Functional Disability Scale, 0 to 8, where higher is worse |
 | `other_scores` | words | Any other severity score, with its name |
 | `walking` | words | How the person walks: without an aid, with braces, with an aid, aid not stated, or wheelchair or bed. From walking.csv |
@@ -298,10 +304,13 @@ One row is one severity score of one person. Read from the papers. 124 rows.
 | Column | Holds | Meaning |
 |---|---|---|
 | `record_id` | words | The person: the paper's ID plus a number. Links to individuals.csv |
-| `scale` | words | Short name of the scale. "CMTPedS part" is one of the tests that make up the CMT Pediatric Scale |
+| `scale` | words | Short name of the scale. CMTNS alone means that the paper does not name the version. "CMTPedS part" is one of the tests that make up the CMT Pediatric Scale |
 | `visit` | words | Which visit, where the paper gives more than one |
-| `value` | whole numbers | The score. Higher is worse on every scale here |
+| `value` | whole numbers | The score. Higher is worse on every scale here. A 0 is a score and not a gap |
 | `scale_as_printed` | words | The paper's own name for the scale |
+| `version_printed` | words | The version of the CMTNS or CMTES that the paper names: 2, or not named. no versions for the other scales |
+| `version_evidence` | words | The paper's words that name the version. Where it names none, the reference that it gives for the scale: Shy 2005 (Neurology 64:1209) describes the first version, and Murphy 2011 (J Peripher Nerv Syst 16:191) the second. That is a hint and not proof |
+| `where_printed` | words | The table with the row and the column, or the part of the text, where the score stands |
 | `quote` | words | Words copied from the paper, so that the passage can be found. Cells of a table in the paper are joined with semicolons |
 
 ## `data/imaging.csv`
@@ -474,7 +483,7 @@ One row is one NEFL change, with what every other table holds on it. Worked out 
 
 ## `data/variant_literature.csv`
 
-One row is one NEFL change in one publication. Worked out by script. 292 rows.
+One row is one NEFL change in one publication. Worked out by script. 309 rows.
 
 | Column | Holds | Meaning |
 |---|---|---|
@@ -504,6 +513,9 @@ One row is one NEFL change, as counted by Horga and colleagues in 2017 in everyt
 | `people_in_families` | whole numbers | Affected people in families |
 | `people_without_affected_relatives` | whole numbers | People with no affected relative |
 | `new_changes` | whole numbers | How many of those were shown to be new (de novo) |
+| `onset_first_decade` | whole numbers | The decade of life in which the disease began in the youngest: 1 is before age 10 |
+| `onset_last_decade` | whole numbers | The same for the oldest |
+| `onset_by_age_3` | whole numbers | In how many people it began by age 3 |
 | `counted_by` | words | Who counted |
 | `source_id` | words | The paper: its PubMed Central ID, or its PubMed ID where it has none. Links to sources.csv |
 | `counted_from` | words | What they counted |
@@ -511,7 +523,7 @@ One row is one NEFL change, as counted by Horga and colleagues in 2017 in everyt
 
 ## `data/models_and_therapies.csv`
 
-One row is one laboratory study of one NEFL change. Read from the papers. 78 rows.
+One row is one NEFL change studied in one kind of model in one paper, so a paper can have several rows. Read from the papers. 94 rows.
 
 | Column | Holds | Meaning |
 |---|---|---|
@@ -582,7 +594,8 @@ One row is one paper that was used, and how much of it was read. Read from the p
 | `title` | words | Title of the paper |
 | `design` | words | case report, family study, cohort, diagnostic yield or review |
 | `individuals_reported` | whole numbers | How many NEFL carriers the paper itself reports |
-| `individuals_extracted` | whole numbers | How many of them have a row in individuals.csv |
+| `individuals_extracted` | whole numbers | How many people from this paper have a row in individuals.csv |
+| `why_numbers_differ` | words | Why that is not the number that the paper reports, for papers with people described one by one |
 | `cohort_only_data` | words | Results that the paper gives only for the group |
 | `full_text_source` | words | Where the full text came from |
 | `supplement` | words | What was done with the supplementary files |
@@ -614,7 +627,7 @@ One row is one comparison: are these rows the same person. Read from the papers.
 
 ## `data/quote_places.csv`
 
-One row is one quote, with the place in the paper where it stands and a link that opens the paper there. Worked out by script. 736 rows.
+One row is one quote, with the place in the paper where it stands and a link that opens the paper there. Worked out by script. 748 rows.
 
 | Column | Holds | Meaning |
 |---|---|---|
@@ -625,7 +638,7 @@ One row is one quote, with the place in the paper where it stands and a link tha
 
 ## `screening/not-included.csv`
 
-One row is one paper about people with NEFL changes that could not be used, and why. Read from the papers. 59 rows.
+One row is one paper about people with NEFL changes that could not be used, and why. Read from the papers. 61 rows.
 
 | Column | Holds | Meaning |
 |---|---|---|
@@ -663,7 +676,7 @@ One row is one paper that the second search turned up, and what became of it. A 
 
 ## `screening/variant_mentions.csv`
 
-One row is one NEFL change that one paper reports or lists, where its people have no rows here. Read from the papers. 96 rows.
+One row is one NEFL change that one paper reports or lists, where its people have no rows here. Read from the papers. 97 rows.
 
 | Column | Holds | Meaning |
 |---|---|---|

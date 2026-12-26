@@ -65,6 +65,7 @@ quotes('walking.csv', ((r['source_id'], r['record_id'], r['quote']) for r in wal
 quotes('pictures.csv', ((r['source_id'], r['picture_id'], r['quote']) for r in pictures))
 quotes('published_counts.csv', ((r['source_id'], r['variant_id'], r['quote']) for r in counts))
 quotes('models_and_therapies.csv', ((re.search(r'PMC\d+', r['evidence_source'])[0] if 'PMC' in r['evidence_source'] else r['pmid'], r['study_row_id'], r['quote']) for r in models))
+quotes('models_and_therapies.csv, variant_named_in', ((r['variant_named_in'].split(',')[0].split(':')[0], r['study_row_id'], r['variant_named_in'].split('"', 1)[1][:-1]) for r in models if r['variant_named_in'] != 'same'))
 
 # quote_places.csv says where each of them stands
 import make_places
@@ -254,6 +255,9 @@ known = {(about, kind, value if '{}' in words else words) for about, _, kind, wo
 check('every question of the quick check is about a fact that is still in the data', [q['says'] for q in make_questions.asked()['questions'] if (q['about'], q['kind'], q['value']) not in known])
 page = make_page.build(); part = lambda view: page.split(f'id="view-{view}"')[-1].split('</template>')[0]
 check('docs/index.html is what make_page.py builds', [] if kept('docs/index.html') == page else ['run tools/make_page.py'])
+# app.js and check.js take rows apart by position, and the last part, k, says where the quote stands. A new column that one of them misses would move k.
+held, taken = make_page.everything(), [(name, m[2], m[1].count(',') + 1) for name in ('app.js', 'check.js') for m in re.finditer(r"\[([\w, ]*, k)\]\)? (?:=>|of) .*?'(\w+)'(?:, k\b|\)\[k\])", kept(f'tools/page/{name}'), re.S)]
+check(f'the web page takes every row apart into as many columns as it has ({len(taken)} places)', [t for t in taken if {len(r) for rows in held[t[1]].values() for r in rows} != {t[2]}] if len(taken) == 12 else ['12 places expected'])
 changes = make_change_pages.build(); there = {os.path.basename(p) for p in glob.glob(os.path.join(ROOT, 'docs', 'change', '*'))}
 check('every link to a part of the web page finds it', [(view, spot) for view, spot in re.findall(r'#/(\w*)\?at=([\w-]+)', page + ''.join(changes.values())) if f'id="{spot}"' not in part(view) and f"id: '{spot}'" not in page])
 check('docs/change/ and docs/sitemap.xml are what make_change_pages.py builds', sorted(there ^ (set(changes) | set(make_change_pages.FONTS))) + [n for n, body in changes.items() if n in there and kept('docs/change/' + n) != body] + (['docs/sitemap.xml'] if kept('docs/sitemap.xml') != make_change_pages.sitemap(changes) else []))
@@ -309,6 +313,10 @@ check('every number in the guides is the number in the data, or is listed in gui
 pages = [p for p in glob.glob(os.path.join(ROOT, '**', '*.md'), recursive=True) if '/papers/' not in p]
 check('every link in the guides and pages to a file here leads to one',
       [(os.path.relpath(p, ROOT), to) for p in pages for to in re.findall(r'\]\((?!https?:|#|mailto:)([^)#\s]+)', open(p, encoding='utf-8').read()) if not os.path.exists(os.path.join(os.path.dirname(p), to))])
+
+# ---- 11. what the numbers mean: versions of a score, what the papers do not say, who is counted
+import check_meaning
+for name, bad in check_meaning.checks(): check(name, bad)
 
 if skipped: print(f'SKIP  {skipped:,} quotes not compared: their papers are not in papers/')
 print('\nRESULT:', f'{len(fails)} check(s) failed' if fails else 'all checks pass' + (' (quote check incomplete, see SKIP above)' if skipped else ''))

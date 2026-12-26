@@ -2,8 +2,8 @@
 
 Read this before you use any number in it.
 
-1. **No person has checked a whole row.** AI read the papers, AI settled the differences, and the checks that followed were made by AI
-   or by script. `verified` is `no` on all 183 rows. A person has compared 60 facts with the words of the papers so far, and all of them matched.
+1. **No person has checked a whole record.** AI read the papers, AI settled the differences, and the checks that followed were made by AI
+   or by script. `verified` is `no` on all 183 rows, and `facts_checked` in `analysis.csv` counts the single facts that a person has compared. A person has compared 60 facts with the words of the papers so far, and all of them matched.
    Those were plain facts, such as an age or a number, and the person is the maker of this dataset and not a clinician.
 
 2. **Readings that agree can still be wrong.** They all come from models of one company, so a mistake that one tends to make,
@@ -14,16 +14,28 @@ Read this before you use any number in it.
 
 3. **It is only part of what has been published, and thin on the older papers.** A 2017 review counted 320 people published up
    to July 2016, in 67 families if each person without affected relatives counts as one. This dataset has 51 people of those
-   years, from the review itself or from papers that may be reused, and 127 from later papers. 59 papers that belong here could
-   not be used: 38 are behind a subscription and 16 were left out for rights reasons (see 13).
+   years, from the review itself or from papers that may be reused, and 127 from later papers. 61 papers that belong here could
+   not be used: 39 are behind a subscription and 17 were left out for rights reasons (see 13).
    [Each is listed](screening/not-included.csv). There are surely others that the searches missed.
 
 4. **The number of people with a change does not show how common it is.** It depends on which papers may be reused. P22S has 72
    people in the 2017 review and 1 here. L268P has 17 there and 1 here.
 
-5. **It is not a count of everyone with CMT2E.** People who were never published are not in it. Some who were may be in it twice:
-   12 are marked as possible repeats, so the number of different people is between 166 and 178. Repeats that the papers give no
-   sign of would not have been caught.
+5. **It is not a count of everyone with CMT2E.** People who were never published are not in it. Some who were may be in it twice. So the
+   count depends on the rule:
+
+   | Counted | Number |
+   |---|---:|
+   | records, one for each person in each paper | 183 |
+   | people, without the 5 records that repeat someone from another paper | 178 |
+   | of these, people with signs of the disease | 172 |
+   | people, if PMC8830812-37 and PMC8830812-38 are one person | 177 |
+   | people, without 32979786-3, whom the paper counts but did not test | 177 |
+   | people, if all 12 possible repeats are repeats | 166 |
+
+   166 to 178 shows what the rule does to the count. It is not a margin of error, and the true number can lie outside it: repeats that the
+   papers give no sign of would not have been caught. `possible_repeat_of` in `analysis.csv` says whom someone may repeat, and
+   [`data/duplicates.csv`](data/duplicates.csv) says why.
 
 6. **`NR` means that the paper does not say.** An empty hearing field does not mean normal hearing. How often each field is filled,
    for the 178 people:
@@ -63,7 +75,10 @@ Read this before you use any number in it.
 
 11. **Some entries rest on judgement.** Each is explained in its notes.
     - PMC13033916 prints c.54G>C with p.Tyr18\*. That DNA change is not possible on NM_006158.5. It is recorded as printed and marked.
-    - One person in 32979786 is counted by the paper as a carrier but was not tested.
+    - One person in 32979786 (32979786-3) is counted by the paper as a carrier but was not tested. `change_assumed` in `analysis.csv` marks this person.
+    - PMC8830812 counts 37 patients, and 40 records are from it. Its table of signs has all 37. Two more are relatives whom only its family trees show. The
+      last is FC930-1, aged 63, who is only in its table of nerve results, while FC930-3, aged 37, is only in its table of signs. The paper's totals add
+      up only if they are one woman, but the paper does not say so. Both are kept, and the second is marked as a possible repeat.
     - The changes of the two people in PMC11707620 come from its supplementary table, matched to them by the number of copies and the
       type of change.
     - The father in PMC11949311 is included, although the paper never says outright that he carries the change.
@@ -75,9 +90,9 @@ Read this before you use any number in it.
     the start of the protein, such scores give no evidence even for changes that are known to cause disease.
 
 13. **Papers were left out for rights reasons.** A paper is used only if it has an open licence or a notice that allows text
-    mining. 16 papers were left out under this rule, although most are free to read. Together they describe more than 80 people,
+    mining. 17 papers were left out under this rule, although most are free to read. Together they describe more than 80 people,
     among them the first family reported with this disease and several of the largest families. Leaving them out says nothing about
-    their quality. Read them too. 12 of the 16 had been read for early versions of this dataset, before the rule was set. What came
+    their quality. Read them too. 12 of the 17 had been read for early versions of this dataset, before the rule was set. What came
     from their full texts was then removed, except how many people each one describes.
 
 14. **`analysis.csv` and `phenotypes.csv` involve choices.** They group the papers' wording and give signs standard names, so some
@@ -90,7 +105,9 @@ Read this before you use any number in it.
     both numbers are given, and both count the same thing, for example families. Where commoner causes were ruled out first, the share is
     higher than among everyone with CMT.
 
-16. **The laboratory studies are a list, not a judgement.** 55 of the 78 entries were read from the abstract alone. Only published work
+16. **The list of laboratory work is a list, not a judgement.** It has 94 entries from 51 papers, one for each change and kind of model in a paper, so
+    entries are not studies. 61 of them were read from the abstract alone. Several papers can use
+    cells from the same person, and the notes say where that is known. Only published work
     is there. A programme that has been announced or funded, but not published, is not in it, and that says nothing about whether
     the work continues.
 

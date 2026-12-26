@@ -262,7 +262,8 @@ details .pairs { font-size: 16px; }
 /* The start of a long page */
 .short { max-width: 82ch; margin: 22px 0 26px; padding: 16px 22px 18px; background: var(--wash); border-radius: 10px; }
 .short h2 { margin: 0 0 4px; font-size: 16px; color: var(--soft); }
-.short p { margin: 0; font-size: 19px; line-height: 1.5; max-width: none; }
+.short p { margin: 0 0 9px; font-size: 18px; line-height: 1.5; max-width: none; }
+.short p:last-child { margin: 0; }
 .contents { margin: 20px 0 8px; padding: 12px 0 14px; border-block: 1px solid var(--line); }
 .contents details { margin: 0; }
 .contents summary { list-style: revert; }

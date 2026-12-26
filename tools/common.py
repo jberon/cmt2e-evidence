@@ -30,12 +30,14 @@ SEARCHED_ON = datetime.date.fromisoformat(SEARCHED).strftime('%d %B %Y').lstrip(
 
 @functools.cache
 def by_people():
-    """The facts that people have compared with the papers, how many matched, and the sentence that says so in the guides and on the pages."""
+    """The single facts that people have compared with the papers, how many matched, how many records they have checked as a whole, and the sentences
+    that say so. These are checks by people. The checks by script, that every quote stands in its paper for example, are something else."""
     n = collections.Counter(r['answer'] for r in read('accuracy', 'human-check.csv')); facts = sum(n.values())
     parts = [f"{n['right']} matched", {0: 'none was wrong', 1: '1 was marked as not matching'}.get(n['wrong'], f"{n['wrong']} were marked as not matching")] + ([f"{n['unsure']} could not be judged"] if n['unsure'] else [])
+    rows = data('individuals'); whole = sum(p['verified'] == 'yes' for p in rows); records = f"{whole or 'none'} of the {len(rows)} records"
     how = ', and all of them matched' if n['right'] == facts else f": {', '.join(parts[:-1])}{',' if len(parts) > 2 else ''} and {parts[-1]}"
-    return {'facts': facts, 'right': n['right'], 'wrong': n['wrong'], 'unsure': n['unsure'], 'says': f'A person has compared {facts} facts with the words of the papers so far{how}.',
-            'short': f"A person has compared {facts} facts with the papers, and {'all of them' if n['right'] == facts else n['right']} matched. No person has checked a whole row yet."}
+    return {'facts': facts, 'right': n['right'], 'wrong': n['wrong'], 'unsure': n['unsure'], 'records': len(rows), 'whole': whole, 'warns': f'AI read the papers. A person has checked {facts} facts, and {records} as a whole.', 'says': f'A person has compared {facts} facts with the words of the papers so far{how}.',
+            'short': f"A person has compared {facts} facts with the papers, and {'all of them' if n['right'] == facts else n['right']} matched. {records.capitalize()} {'have' if whole > 1 else 'has'} been checked as a whole."}
 
 
 @functools.cache
@@ -91,6 +93,34 @@ def counted(person):
     return not person['duplicate_of'].startswith('PMC')
 
 
+def may_repeat():
+    """For each person who may be the same as someone else here: the records of those others that carry the same change. data/duplicates.csv says why."""
+    who, out = {p['record_id']: p for p in data('individuals')}, {}
+    for d in data('duplicates'):
+        if not d['verdict'].startswith('cannot tell'): continue
+        sides = d['first_records'].split('; '), d['second_records'].split('; ')
+        for mine, others in (sides, sides[::-1]):
+            for i in mine:
+                if who[i]['duplicate_of'].startswith('possible'): out.setdefault(i, []).extend(o for o in others if who[o]['variant_id'] == who[i]['variant_id'] and counted(who[o]) and o not in out[i])
+    return out
+
+
+@functools.cache
+def not_tested():
+    """People whom a paper counts with the change although it says that it did not test them."""
+    return {t['record_id'] for t in data('family_trees') if t['tested'] == 'no' and t['record_id'] != 'NR'}
+
+
+@functools.cache
+def tally():
+    """What is counted, by which rule. Every text that explains the counts takes them from here."""
+    rows = data('individuals'); people = [p for p in rows if counted(p)]; many_ = lambda column, value: sum(p[column] == value for p in people); papers = lambda ps: len({p['source_id'] for p in ps})
+    labs = data('models_and_therapies')
+    return {'records': len(rows), 'papers': papers(rows), 'repeats': len(rows) - len(people), 'people': len(people), 'papers counted from': papers(people), 'with signs': many_('affected', 'yes'), 'without signs': many_('affected', 'no'),
+            'health not known': many_('affected', 'NR'), 'may be repeats': sum(p['duplicate_of'].startswith('possible') for p in people), 'not tested': sum(p['record_id'] in not_tested() for p in people),
+            'checked records': sum(p['verified'] == 'yes' for p in rows), 'laboratory entries': len(labs), 'laboratory papers': len({m['pmid'] for m in labs})}
+
+
 def diseases():
     """For each person, the row of maps/disease_map.csv with the standard name closest to what the paper calls the disease."""
     names = {(m['source_id'], m['phenotype_reported']): m for m in read('tools', 'maps', 'disease_map.csv')}
@@ -98,9 +128,9 @@ def diseases():
 
 
 def middle(values, places=1):
-    """Median, lowest and highest, and how many: '34 (20 to 55, n=12)'."""
+    """Median, lowest and highest, and how many: '34 (20 to 55, n=12)'. With one or two values there is nothing in the middle, so they stand as they are."""
     if not values: return '—'
-    if len(values) == 1: return f'{plain(values[0], places)} (n=1)'
+    if len(values) < 3: return f"{' and '.join(dict.fromkeys(plain(v, places) for v in sorted(values)))} (n={len(values)})"
     return f'{plain(statistics.median(values), places)} ({plain(min(values), places)} to {plain(max(values), places)}, n={len(values)})'
 
 

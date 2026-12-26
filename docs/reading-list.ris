@@ -3300,6 +3300,29 @@ N1  - Belongs in the CMT2E evidence dataset but could not be used. Behind a subs
 ER  - 
 
 TY  - JOUR
+AU  - Watry, H. L.
+AU  - Feliciano, C. M.
+AU  - Gjoni, K.
+AU  - Takahashi, G.
+AU  - Miyaoka, Y.
+AU  - Conklin, B. R.
+AU  - Judge, L. M.
+TI  - Rapid, precise quantification of large DNA excisions and inversions by ddPCR
+PY  - 2020
+T2  - Scientific reports
+J2  - Sci Rep
+VL  - 10
+IS  - 1
+SP  - 14896
+DO  - 10.1038/s41598-020-71742-z
+AN  - 32913194
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7483445/
+KW  - NEFL: laboratory study
+KW  - NEFL N98S
+N1  - Laboratory study in the CMT2E evidence dataset. Studied in: two patients' stem cells
+ER  - 
+
+TY  - JOUR
 AU  - Sainio, M. T.
 AU  - Rasila, T.
 AU  - Molchanova, S. M.
@@ -3354,7 +3377,7 @@ AN  - 39008620
 UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC11629702/
 KW  - NEFL: laboratory study
 KW  - NEFL N98S
-N1  - Laboratory study in the CMT2E evidence dataset. Studied in: motor neurons grown from a patient's stem cells
+N1  - Laboratory study in the CMT2E evidence dataset. Studied in: motor neurons grown from patient-derived stem cells
 ER  - 
 
 TY  - JOUR
@@ -3408,7 +3431,7 @@ UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC12974165/
 KW  - NEFL: laboratory study
 KW  - NEFL N98S
 KW  - NEFL E396K
-N1  - Laboratory study in the CMT2E evidence dataset. Studied in: motor neurons grown from two patients' stem cells
+N1  - Laboratory study in the CMT2E evidence dataset. Studied in: motor neurons grown from a patient's stem cells
 ER  - 
 
 TY  - JOUR
@@ -3784,6 +3807,67 @@ N1  - Laboratory study in the CMT2E evidence dataset. Studied in: altered protei
 ER  - 
 
 TY  - JOUR
+AU  - Zhou, X.
+AU  - Lin, Y.
+AU  - Kato, M.
+AU  - Mori, E.
+AU  - Liszczak, G.
+AU  - Sutherland, L.
+AU  - Sysoev, V. O.
+AU  - Murray, D. T.
+AU  - Tycko, R.
+AU  - McKnight, S. L.
+TI  - Transiently structured head domains control intermediate filament assembly
+PY  - 2021
+T2  - Proceedings of the National Academy of Sciences of the United States of America
+J2  - Proc Natl Acad Sci U S A
+VL  - 118
+IS  - 8
+SP  - e2022121118
+DO  - 10.1073/pnas.2022121118
+AN  - 33593918
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7923618/
+KW  - NEFL: laboratory study
+KW  - NEFL P8L
+KW  - NEFL P8Q
+KW  - NEFL P8R
+KW  - NEFL P22R
+KW  - NEFL P22S
+KW  - NEFL P22T
+N1  - Laboratory study in the CMT2E evidence dataset. Studied in: purified protein
+ER  - 
+
+TY  - JOUR
+AU  - Zhou, X.
+AU  - Sumrow, L.
+AU  - Tashiro, K.
+AU  - Sutherland, L.
+AU  - Liu, D.
+AU  - Qin, T.
+AU  - Kato, M.
+AU  - Liszczak, G.
+AU  - McKnight, S. L.
+TI  - Mutations linked to neurological disease enhance self-association of low-complexity protein sequences
+PY  - 2022
+T2  - Science (New York, N.Y.)
+J2  - Science
+VL  - 377
+IS  - 6601
+SP  - eabn5582
+DO  - 10.1126/science.abn5582
+AN  - 35771920
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC9610444/
+KW  - NEFL: laboratory study
+KW  - NEFL P8L
+KW  - NEFL P8Q
+KW  - NEFL P8R
+KW  - NEFL P22R
+KW  - NEFL P22S
+KW  - NEFL P22T
+N1  - Laboratory study in the CMT2E evidence dataset. Studied in: purified protein
+ER  - 
+
+TY  - JOUR
 AU  - Nefedova, V. V.
 AU  - Yampolskaya, D. S.
 AU  - Kleymenov, S. Y.
@@ -3805,6 +3889,35 @@ KW  - NEFL: laboratory study
 KW  - NEFL E90K
 KW  - NEFL N98S
 KW  - NEFL A149V
+N1  - Laboratory study in the CMT2E evidence dataset. Studied in: purified human protein
+ER  - 
+
+TY  - JOUR
+AU  - Aodeh, R.
+AU  - Dan, Y.
+AU  - Yona, D.
+AU  - Shalabi, M.
+AU  - Sivan, A.
+AU  - Kravicas, M.
+AU  - Aharoni, H.
+AU  - Koren, G.
+AU  - Adler-Abramovich, L.
+AU  - Beck, R.
+TI  - Neurofilament Light Disordered Tail Mutations Reshape Its Self-Assembled Network Structure
+PY  - 2026
+T2  - Journal of the American Chemical Society
+J2  - J Am Chem Soc
+VL  - 148
+IS  - 30
+SP  - 31818
+EP  - 31828
+DO  - 10.1021/jacs.6c03785
+AN  - 42479886
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC13449960/
+KW  - NEFL: laboratory study
+KW  - NEFL E396K
+KW  - NEFL F439I
+KW  - NEFL P440L
 N1  - Laboratory study in the CMT2E evidence dataset. Studied in: purified human protein
 ER  - 
 
@@ -4151,6 +4264,31 @@ N1  - Belongs in the CMT2E evidence dataset but could not be used. Free to read,
 ER  - 
 
 TY  - JOUR
+AU  - Xu, J. L.
+AU  - Zhang, Y.
+AU  - Zhao, C. Y.
+AU  - Jiang, P. F.
+AU  - Yuan, Z. F.
+AU  - Yu, Y. L.
+AU  - Xia, Z. Z.
+AU  - Gao, F.
+TI  - A genotyping study of 13 cases of early-onset Charcot-Marie-Tooth disease
+PY  - 2019
+T2  - Zhongguo dang dai er ke za zhi = Chinese journal of contemporary pediatrics
+J2  - Zhongguo Dang Dai Er Ke Za Zhi
+VL  - 21
+IS  - 7
+SP  - 670
+EP  - 675
+DO  - 10.7499/j.issn.1008-8830.2019.07.010
+AN  - 31315766
+UR  - https://pubmed.ncbi.nlm.nih.gov/31315766/
+KW  - NEFL: not used here
+KW  - NEFL N98S
+N1  - Belongs in the CMT2E evidence dataset but could not be used. Free to read, but without permission for this use.
+ER  - 
+
+TY  - JOUR
 AU  - Chao, H. C.
 AU  - Hsiao, C. T.
 AU  - Lai, K. L.
@@ -4474,6 +4612,24 @@ AN  - 19286384
 UR  - https://pubmed.ncbi.nlm.nih.gov/19286384/
 KW  - NEFL: not used here
 KW  - NEFL P22S
+N1  - Belongs in the CMT2E evidence dataset but could not be used. Behind a subscription, and no free copy found.
+ER  - 
+
+TY  - JOUR
+AU  - Latour, P.
+AU  - Vial, C.
+TI  - Molecular diagnosis of axonal forms of Charcot-Marie-Tooth disease
+PY  - 2009
+T2  - Revue neurologique
+J2  - Rev Neurol (Paris)
+VL  - 165
+IS  - 12
+SP  - 1122
+EP  - 1126
+DO  - 10.1016/j.neurol.2009.10.002
+AN  - 19942244
+UR  - https://pubmed.ncbi.nlm.nih.gov/19942244/
+KW  - NEFL: not used here
 N1  - Belongs in the CMT2E evidence dataset but could not be used. Behind a subscription, and no free copy found.
 ER  - 
 

@@ -5,17 +5,17 @@ type: dataset
 authors:
   - family-names: "Beron"
     given-names: "Joshua"
-version: 0.21.0
+version: 0.22.0
 doi: 10.5281/zenodo.25584001
-date-released: 2026-12-23
+date-released: 2026-12-26
 license: CC-BY-4.0
 url: "https://jberon.github.io/cmt2e-evidence/"
 repository-code: "https://github.com/jberon/cmt2e-evidence"
 abstract: >-
   178 published people with a change in the gene NEFL (Charcot-Marie-Tooth disease type 2E, also reported as 1F and as
   dominant intermediate G), from 50 papers, with the words of the paper behind each person and nearly every result. Also 24
-  family trees, 122 NEFL changes, 79 groups of patients who were tested, and 78 laboratory studies. AI read every paper with people in it at
-  least twice. Pre-release. A person has compared 60 facts with the papers, and all of them matched. No person has checked a whole row yet.
+  family trees, 122 NEFL changes, 79 groups of patients who were tested, and 94 laboratory entries from 51 papers. AI read every paper with people in it at
+  least twice. Pre-release. A person has compared 60 facts with the papers, and all of them matched. None of the 183 records has been checked as a whole.
   Not a registry and not medical advice.
 keywords:
   - CMT2E

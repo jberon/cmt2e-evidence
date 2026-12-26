@@ -12,17 +12,17 @@ GAPS.md        what is still missing: changes nobody has studied, measures nobod
 
 No page is edited by hand. Counts of people leave out anyone already counted from another paper.
 """
-import collections, os, re, statistics
+import collections, functools, os, re, statistics
 from urllib.parse import quote
-from common import ROOT, by_people, counted, data, link, many, middle, number, plain, read, save, star, url
+from common import ROOT, by_people, counted, data, link, many, middle, number, plain, read, save, star, tally, url
 from make_analysis import results_for
-from make_figures import WALKS, cells, interval, measured_rows, ruled_out, screened, young
+from make_figures import WALKS, cells, dated, interval, measured_rows, ruled_out, screened, young
 from make_genome_files import browser
 from make_trees import about, counts, names, numbers, parents, trees
 
 PAGE = 'https://jberon.github.io/cmt2e-evidence/'
 CLINVAR_READ = '23 December 2026'
-WARNING = f"An AI read the papers, and a person has checked only {by_people()['facts']} facts so far. Open the paper before you rely on a value."
+WARNING = by_people()['warns'] + ' Open the paper before you rely on a value.'
 REPO_ONLY = ' <!-- not on the web page -->'
 MADE = 'Written by `tools/make_summaries.py` from the files in `data/`. Do not edit by hand.' + REPO_ONLY
 dash = lambda x: '—' if x in ('', 'NR', None) else x
@@ -177,17 +177,162 @@ NERVES = [('median_motor_velocity_m_s', 'Median nerve, motor speed, m/s'), ('med
           ('peroneal_cmap_mv', 'Peroneal nerve, motor response, mV'), ('sural_snap_uv', 'Sural nerve, sensory response, µV')]
 
 
+def ways(ps):
+    """Of the people with signs, how many have the age when it began as one age, as a range, only as a word, and not at all."""
+    n = collections.Counter(p['onset_known_as'] for p in ps if p['affected'] == 'yes')
+    return [n[way] for way in ('one age', 'range', 'word', 'NR')]
+
+
+def one_age(ps): return sorted(float(p['onset_min_years']) for p in ps if p['onset_known_as'] == 'one age')
+
+
 def ages(ps):
-    exact = [float(p['onset_min_years']) for p in ps if p['onset_min_years'] != 'NR' and p['onset_min_years'] == p['onset_max_years']]
-    rough = sum(p['onset_group'] != 'NR' for p in ps) - len(exact)
-    return ', and '.join(x for x in (middle(exact) if exact else '', f'{rough} in words' if rough else '') if x) or '—'
+    """The ages when it began: the numbers, and how many people have only a range or a word, or nothing."""
+    one, ranges, words, none = ways(ps)
+    if not one + ranges + words: return 'not given' if none else '—'
+    return '; '.join(x for x in (middle(one_age(ps)) if one else '', f'a range in {ranges}' if ranges else '', f'only a word in {words}' if words else '', f'not given in {none}' if none else '') if x)
+
+
+def when(ps):
+    """Sentences on when the disease began in a group of people: what the papers give, and for how many of those with signs."""
+    ill, a, (one, ranges, words, none) = [p for p in ps if p['affected'] == 'yes'], one_age(ps), ways(ps); n = len(ill)
+    if not one + ranges + words: return [f"The paper{'s do' if n > 1 else ' does'} not say when the disease began."] if n else []
+    pick, years = lambda way: [p for p in ill if p['onset_known_as'] == way], lambda x: 'birth' if x == 0 else f"{plain(x)} year{'s' if x != 1 else ''}"
+    low, high = (f([float(p[c]) for p in pick('range')] or [0]) for f, c in ((min, 'onset_min_years'), (max, 'onset_max_years')))
+    bounds = f'that ends by age {plain(high)}' if low < 1 else f'from {plain(low)} to {plain(high)} years'
+    band = ' or '.join(sorted({p['onset_group'].replace('under 2', 'an age under 2').removesuffix(', age not given') for p in pick('word')}))
+    if n == 1: return [f"The disease began at {'age ' if a[0] else ''}{plain(a[0]) if a[0] else 'birth'}." if one else f'The paper gives a range for when the disease began, {bounds}.' if ranges else f'The paper gives no age for when the disease began, only a word for {band}.']
+    who = 'people' if n == len(ps) else 'people with signs'; unclear = {p['record_id'] for p in pick('NR')}
+    span = '' if not one else years(a[0]) + ' in each' * (one > 1) if a[0] == a[-1] else f'{plain(a[0])} and {years(a[-1])}' if one == 2 else f'from {plain(a[0])} to {years(a[-1])}, with a median of {plain(statistics.median(a), 1)}'
+    first = (f"The papers give the age when the disease began for {'both' if n == 2 else f'all {n}'} {who}: {span}." if one == n else f'For {one} of the {n} {who}, the papers give one age for when the disease began: {span}.' if one
+             else 'The papers give no single age for when the disease began.')
+    of = lambda k, i: f'{k} more they give' if one and not i else f"{'both' if k == n == 2 else f'{k} of the {n}'} {who} they give" if not i else str(k)
+    rest = [f'{of(ranges, 0)} a range {bounds}'] * bool(ranges) + [f'{of(words, bool(ranges))} only a word for {band}'] * bool(words)
+    vague = ' or '.join(sorted({f"“{p['onset_text']}”" for p in data('individuals') if p['record_id'] in unclear and p['onset_text'] != 'NR'}))
+    return [first] + [f"For {', and for '.join(rest)}."] * bool(rest) + [f"For the other {none if none > 1 else 'one'} they do not say{f', or say only {vague}' if vague else ''}."] * bool(none)
+
+
+def without_doubtful(people, by):
+    """The same middle ages without the people who may be in twice, and without those whom their paper counts but did not test."""
+    def it(ps):
+        all_, sure = (middle(one_age(some)) for some in (ps, [p for p in ps if p['possible_repeat'] == p['change_assumed'] == 'no']))
+        return 'still ' * (all_.split()[0] == sure.split()[0]) + sure
+    twice, untested = (sum(p[c] == 'yes' for p in people) for c in ('possible_repeat', 'change_assumed'))
+    return (f"**Without the doubtful ones.** {word(twice)} of the people may be the same as someone else here, and {word(untested)} was not tested for the change. Without them, the median for everyone is {it(people)}. "
+            f"For N98S it is {it(by['N98S'])}, and for T88P {it(by['T88P'])}.")
+
+
+@functools.cache
+def groups_tested():
+    """For each paper: the groups of people in which it found someone with an NEFL change. A paper on single people or families has none."""
+    return cells([c for c in data('cohorts') if c['n_nefl'] != '0'], 'source_id')
+
+
+def came_from(ps):
+    """The papers behind a group of people, the largest first: its ID, its name, how many of the people it describes, and whom it looked at."""
+    return [[i, some[0]['paper'], len(some), '; '.join(dict.fromkeys(c['who_was_tested'] for c in groups_tested().get(i, []))) or 'NR']
+            for i, some in sorted(cells(ps, 'source_id').items(), key=lambda x: (-len(x[1]), x[1][0]['paper'], x[0]))]
+
+
+def behind(ps):
+    """Sentences on what the ages in when() rest on: which illness began then, where that was not simply a neuropathy, and how the people were found."""
+    known = [p for p in ps if p['onset_is_of'] != 'NR']; other = collections.Counter(p['onset_is_of'] for p in known if p['onset_is_of'] != 'a neuropathy').most_common(); out = []
+    if other:
+        silent = sum(n for illness, n in other if 'nerve' not in illness)   # a disease of muscle and nerve did begin in the nerves too
+        of = lambda n, first: f'all {n}' if n == len(known) else f'{n} of these {len(known)}' if first else str(n)
+        out.append('The illness that began then was ' + (other[0][0] if len(known) == 1 else listed([f'{illness} in {of(n, not i)}' for i, (illness, n) in enumerate(other)])) + '.'
+                   + (f" For {'this person' if silent == len(ps) == 1 else 'that person' if silent == 1 else f'those {silent}'} the paper{'s do' if silent > 1 else ' does'} not say when a nerve disease began." if silent else ''))
+    if len(ps) < 3: return out
+    (_, paper, n, whom), kin = came_from(ps)[0], {p['family_key'] for p in ps}
+    if n >= 3 and 2 * n > len(ps):
+        related = {f['family_key'] for f in data('families') if f['shared_ancestor'] == 'likely'} & kin
+        out.append(f"{f'All {n}' if n == len(ps) else f'{n} of the {len(ps)}'} people come from one {'family, in ' if len(kin) == 1 else 'paper, '}{paper}" + (f', which looked at {whom}' if whom != 'NR' and len(kin) > 1 else '') + ('. Most of its families are related to each other.' if related else '.'))
+    young_only = [p for p in ps if (g := groups_tested().get(p['source_id'])) and all(c['age_group'] == 'children' for c in g)]
+    if len(young_only) > 1: out.append(f"{'All' if len(young_only) == len(ps) else f'{len(young_only)} of the'} {len(ps)} people come from papers that took in only children, or only disease that began in childhood. A late beginning could not show there.")
+    return out
+
+
+DECADES = ('first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh')
+
+
+def reviewed_onset(change, ps):
+    """What the 2017 review says of when the disease began with one change, where that goes beyond the ages of the people here. Not all of them could be read here."""
+    r = next((r for r in data('published_counts') if r['protein_short'] == change and r['onset_first_decade'] != 'NR'), None)
+    if not r: return []
+    first, last, young, n = int(r['onset_first_decade']), int(r['onset_last_decade']), number(r['onset_by_age_3']), int(r['people_in_families']) + int(r['people_without_affected_relatives'])
+    dated, year = [p for p in ps if p['onset_min_years'] != 'NR'], {s['source_id']: int(s['year']) for s in data('sources')}; decade = lambda years: int(float(years) // 10) + 1
+    if dated and min(decade(p['onset_min_years']) for p in dated) <= first and last <= max(decade(p['onset_max_years']) for p in dated): return []
+    shared = any(year[p['source_id']] <= 2016 or p['source_id'] == REVIEW for p in ps)
+    if young == n: began = 'by age 3' + ('' if n == 1 else ' in both' if n == 2 else ' in all of them')
+    elif young: began = f'by age 3 in {plain(young)} of them, and in the {DECADES[last - 1]} decade of life at the latest'
+    else: began = f'in the {DECADES[first - 1]} decade of life' if first == last else f'at ages from the {DECADES[first - 1]} to the {DECADES[last - 1]} decade of life'
+    return [f"A review of everything published up to July 2016, {r['counted_by']}, counted {many(n, 'person', 'people')} with this change{', some of them also here' if shared and n > 1 else ''}. The disease began {began}."]
+
+
+def listed(words, last=' and '): return words[0] if len(words) == 1 else ', '.join(words[:-1]) + last + words[-1]
+
+
+@functools.cache
+def papers_of():
+    return {p['record_id']: p['paper'] for p in data('analysis')}
+
+
+def may_be(p):
+    """Who else here someone may be, in words."""
+    others = p['possible_repeat_of'].split('; '); homes = list(dict.fromkeys(papers_of()[i] for i in others))
+    return f"may be the same person as {listed(others, ' or ')}" if len(others) < 4 else f'may be one of {len(others)} people in {listed(homes)}'
+
+
+def remark(p):
+    """What sets someone apart from the others in a list of people, in a few words each."""
+    return [words for words, so in (('counted in another paper', p['count_this_person'] == 'no'), ('only in the family tree', p['only_in_family_tree'] == 'yes'), ('no signs', p['affected'] == 'no'), ('health not known', p['affected'] == 'NR'),
+                                    ('not tested, but the paper counts this person as a carrier', p['change_assumed'] == 'yes')) if so] + ([may_be(p)] if p['possible_repeat_of'] != 'NR' else [])
+
+
+def counting():
+    """How many there are, by each rule: the table on the web page, which LIMITATIONS.md has as well."""
+    t, people = tally(), people_here(); within = [(p['possible_repeat_of'], p['record_id']) for p in people if p['possible_repeat_of'].rsplit('-', 1)[0] == p['source_id']]
+    return [['records, one for each person in each paper', t['records']], [f"people, without the {t['repeats']} records that repeat someone from another paper", t['people']], ['of these, people with signs of the disease', t['with signs']],
+            *[[f'people, if {a} and {b} are one person', t['people'] - 1] for a, b in within], *[[f'people, without {p["record_id"]}, whom the paper counts but did not test', t['people'] - 1] for p in people if p['change_assumed'] == 'yes'],
+            [f"people, if all {t['may be repeats']} possible repeats are repeats", t['people'] - t['may be repeats']]]
+
+
+SILENCE = 'Papers mostly name a sign when it is there, so these numbers do not show how common a sign is.'
+LOOKED_FOR = (('hearing|auditory', 'hearing loss'), ('spastic', 'spastic paraplegia'), ('lateral sclerosis', 'primary lateral sclerosis'), ('disability', 'delayed development or intellectual disability'), ('ataxia', 'ataxia'))
+
+
+def found_by_sign(ps):
+    """A sentence on the people whom a paper looked for because of a sign, by the condition in cohorts.csv. Nothing where there are none."""
+    why = sorted(((name, homes) for words, name in LOOKED_FOR if (homes := [p['source_id'] for p in ps if any(re.search(words, c['condition']) for c in groups_tested().get(p['source_id'], []))])), key=lambda x: -len(x[1]))
+    said = [f"{len(homes)}{'' if i else f' of these {len(ps)} people ' + ('comes' if len(homes) == 1 else 'come')} from {'papers' if len(set(homes)) > 1 else 'a paper'} on {name}" for i, (name, homes) in enumerate(why)]
+    return [listed(said) + ', where such signs are bound to turn up.'] if said and len(ps) > 2 else []
 
 
 def nerve(ps, column):
-    """One nerve result in a group of people: the numbers, and how many gave no response. Speeds of children under 5 are left out."""
-    got = [p[column] for p in ps if p[column] != 'NR' and not (column.endswith('_m_s') and young(p))]
+    """One nerve result in a group of people: the numbers, and how many gave no response. Speeds of children known to be under 5 are left out. Where the
+    paper gives no age at the test, nobody can tell whether the person was under 5: such a speed is counted, and the words say how many there are."""
+    speed = column.endswith('_m_s'); mine = [p for p in ps if p[column] != 'NR' and not (speed and young(p))]; got = [p[column] for p in mine]
     numbers = [number(x) for x in got if number(x) is not None]; none, normal = got.count('absent'), got.count('normal'); rest = len(got) - len(numbers) - none - normal
-    return '; '.join(x for x in (middle(numbers) if numbers else '', f'no response in {none}' if none else '', f'normal in {normal}' if normal else '', f'in words in {rest}' if rest else '') if x) or '—'
+    undated = sum(number(p[column]) is not None and not dated(p) for p in mine) if speed else 0; for_ = f' for {undated}' if undated < len(numbers) else ' for any' if undated > 1 else ''
+    return '; '.join(x for x in ((middle(numbers)[:-1] + f'; no test age{for_})' if undated else middle(numbers)) if numbers else '', f'no response in {none}' if none else '', f'normal in {normal}' if normal else '', f'in words in {rest}' if rest else '') if x) or '—'
+
+
+def test_ages(people, by, tested, name):
+    """How often the papers give the age at the nerve test, and what the speeds are with only those tests."""
+    speeds = [(c, label.split(',')[0]) for c, label in NERVES if c.endswith('_m_s')]; (first, called), _ = speeds
+    got = [p for p in people if number(p[first]) is not None and not young(p)]; silent = [p for p in got if not dated(p)]; older = sum(number(p['age_at_exam_years']) is not None for p in silent)
+    all_, some = (statistics.median(float(p[first]) for p in ps) for ps in (got, [p for p in got if dated(p)]))
+    rows = [[name(c)] + [x or '—' for column, _ in speeds for x in (nerve(by[c], column), with_age(by[c], column))] for c in tested if sum(number(p[first]) is not None and not young(p) for p in by[c]) > 2 and 'no test age' in nerve(by[c], first)]
+    return [f'In a small child, nerves are still speeding up, so a speed means little without the age at the test. The papers give that age for {len(got) - len(silent)} of the {len(got)} people with a number for the {called.lower()}. '
+            f'Of the other {len(silent)}, {older} were 5 or older when examined, at a time that need not be that of the test, and for {len(silent) - older} the paper gives no age at all. The middle value is {plain(all_, 1)} for all {len(got)} and {plain(some, 1)} for the {len(got) - len(silent)} with an age.', '',
+            'These changes have at least three people with a number for that nerve, one or more of them without an age at the test:', ''] + table(
+            ['Change'] + [f'{nerve_}, {which}' for _, nerve_ in speeds for which in ('all tests', 'only tests with an age')], rows + [['Everyone here'] + [x for column, _ in speeds for x in (nerve(people, column), with_age(people, column))]])
+
+
+def with_age(ps, column):
+    """The same speed, only from tests whose age the paper gives. Empty where that leaves out nobody, or everybody."""
+    mine = [p for p in ps if number(p[column]) is not None and not young(p)]; known = [float(p[column]) for p in mine if dated(p)]
+    return middle(known) if 0 < len(known) < len(mine) else ''
 
 
 def nerve_profile(ps):
@@ -206,9 +351,16 @@ def kinds(ps):
 
 
 def severity(ps):
-    """The CMT neuropathy score. Its two versions are not the same scale, so they stay apart."""
-    of = lambda version: [float(p['cmtns']) for p in ps if p['cmtns_version'] == version and number(p['cmtns']) is not None]
-    return '; '.join(x for x in (middle(of('CMTNSv2')) if of('CMTNSv2') else '', 'first version ' + middle(of('CMTNS')) if of('CMTNS') else '') if x) or '—'
+    """The CMT neuropathy score, in its second version. Its two versions are not the same scale. Scores whose version the paper does not name can be of
+    either, so they stand apart and have no middle value: each of them is given, or the lowest and highest where there are more than six."""
+    of = lambda version: sorted(float(p['cmtns']) for p in ps if p['cmtns_version'] == version and number(p['cmtns']) is not None); second, unnamed = of('CMTNSv2'), of('not named')
+    return '; '.join(x for x in (middle(second) if second else '', f"version not named: {listed([plain(v) for v in unnamed]) if len(unnamed) < 7 else f'{plain(unnamed[0])} to {plain(unnamed[-1])}'} (n={len(unnamed)})" if unnamed else '') if x) or '—'
+
+
+# What a page on one change, and the comparison of two, say about nerve tests and severity. A row that is empty for a group is left out there.
+RESULTS = [row for column, label in NERVES for row in [(label, lambda ps, c=column: nerve(ps, c))] + [(label + ', only tests with an age', lambda ps, c=column: with_age(ps, c))] * column.endswith('_m_s')] + [('CMT neuropathy score (CMTNS)', severity)]
+SPEEDS = 'Speeds of children known to be under 5 are left out, because nerves are still speeding up at that age. Where the paper gives no age at the test, the speed is counted, and the table says for how many that is so.'
+SCORES = 'CMTNS runs from 0 to 36, where higher is worse. It has two versions that are not the same scale. The middle value is of the second. Scores whose version the paper does not name stand apart.'
 
 
 def line(ps): return [ages(ps), middle([float(p['age_at_exam_years']) for p in ps if number(p['age_at_exam_years']) is not None]), kinds(ps), severity(ps)]
@@ -239,9 +391,15 @@ def phenotypes():
            '**These are not rates.** Papers pick unusual patients, relatives are related cases, and a dash means that no paper here says.', '',
            '![Age when it began, by gene change](figures/onset.svg)', '', f'## The {len(big)} changes with at least three people', '']
     out += table(['Change', 'People', 'Families', 'Papers'] + cols, [[name(c), str(len(by[c])) + (' †' if any(p['possible_repeat'] == 'yes' for p in by[c]) else ''), len({p['family_key'] for p in by[c]}), len({p['source_id'] for p in by[c]})] + line(by[c]) for c in big], ('People', 'Families', 'Papers'))
+    ill, (one, ranges, words, none) = [p for p in people if p['affected'] == 'yes'], ways(people); simple = lambda ps: collections.Counter(p['onset_is_of'] for p in ps if p['onset_is_of'] not in ('NR', 'a neuropathy')).most_common()
     out += ['', f'The other {len(by) - len(big)} altered proteins have one or two people each. [VARIANTS.md](VARIANTS.md) has them all.', '',
-            '† One or more may be the same person as someone else here.', '',
-            'T88P stands apart. Most of its people come from [one Dutch paper](https://pubmed.ncbi.nlm.nih.gov/32979786/) that describes mainly hereditary spastic paraplegia, from 13 families. Twelve of them have shared ancestors or come from the same region, which suggests that the change has one origin.', '',
+            '† One or more may be the same person as someone else here.', '', '## When it began, and how much is known about it', '',
+            f'An age at the beginning is only as good as what the paper gives. Of the {len(ill)} people with signs, {one} have one age, {ranges} a range such as "second decade", and {words} only a word such as "infancy". For {none} the papers say nothing, or nothing that fits an age.', '']
+    out += table(['Change', 'People with signs', 'One age given', 'Only a range', 'Only a word', 'Not given', 'Median, lowest and highest of the single ages', 'What began then, where it was not simply a neuropathy', 'Most people from one paper'],
+                 [[name(c), sum(ways(by[c])), *(n or '—' for n in ways(by[c])), middle(one_age(by[c])), ', '.join(f'{illness} {n}' for illness, n in simple(by[c])) or '—', (lambda i, paper, n, _: f'{n} of {len(by[c])}, {link(i, paper)}')(*came_from(by[c])[0])] for c in big]
+                 + [['Everyone here', len(ill), one, ranges, words, none, middle(one_age(people)), ', '.join(f'{illness} {n}' for illness, n in simple(people)), '—']], ('People with signs', 'One age given', 'Only a range', 'Only a word', 'Not given'))
+    out += ['', without_doubtful(people, by), '', 'The two changes that differ most show why this matters.', '', *[f'- **{c}.** {" ".join(when(by[c]) + behind(by[c]) + reviewed_onset(c, by[c]))}' for c in ('N98S', 'T88P')], '',
+            'Ten of the 13 T88P families in the Dutch paper share ancestors, and all but one come from the same region, which suggests that the change has one origin there.', '',
             ] + disease_names(people, '## What the papers call the disease') + [
             '## Nerve tests, by gene change', '',
             f'All results of one person come from one examination. {sum(any(p[c] != "NR" for c, _ in NERVES) for p in people)} of the {len(people)} people have at least one of these six results.', '',
@@ -249,6 +407,7 @@ def phenotypes():
     tested = sorted((c for c in by if nerve_profile(by[c])[0]), key=lambda c: (-nerve_profile(by[c])[0], int(V[c]['codon'])))
     out += table(['Change', 'People tested'] + [n for _, n in NERVES], [[name(c)] + nerve_profile(by[c]) for c in tested] + [['Everyone here'] + nerve_profile(people)], ('People tested',))
     out += ['', f"The sural nerve in the leg carries only feeling. It gave no response in {missing(people, 'sural_snap_uv')} people tested, and the peroneal nerve, which works the muscles that lift the foot, gave none in {missing(people, 'peroneal_cmap_mv')}.", '',
+            '### Speeds without an age', ''] + test_ages(people, by, tested, name) + ['',
             '## Two ways to have NEFL disease', '',
             'Most people here have one changed copy of the gene that makes an altered protein. A smaller group has both copies changed so that little or no protein is made.', '']
     cut = lambda p: p['consequence'] in ('nonsense', 'frameshift')
@@ -265,7 +424,7 @@ def phenotypes():
     lines = [f"- {star(ps[0]['protein_change'])}, {link(ps[0]['source_id'], ps[0]['paper'])}: " + ', '.join(f'{n} {say[a]}' for a, n in collections.Counter(p['affected'] for p in ps).items()) for ps in cells(one, 'family_key').values()]
     out += ['', 'One changed copy that cuts the protein short, by family. In two of them the carriers are parents of children with two changed copies. The third has muscle weakness from birth, with signs of both muscle and nerve disease.', ''] + lines + ['',
             '## Signs besides weakness', '',
-            f'How many of the {len(people)} people have each sign, how many are said not to, and how many papers are silent. **Silence is not a no.**', '']
+            f'How many of the {len(people)} people have each sign, how many are said not to, and for how many the paper is silent. **Silence is not a no.** ' + ' '.join([SILENCE] + found_by_sign(people)), '']
     rows = []
     for column, sign in SIGNS:
         c = collections.Counter(p[column] for p in people)
@@ -284,10 +443,11 @@ def phenotypes():
     out += table(['Change', 'People'] + [f'{joint}: {w}' for joint in ('Knee', 'Ankle') for w in words], [[name, len(ps)] + many(ps, 'knee_reflexes') + many(ps, 'ankle_reflexes') for name, ps in
                  [(f"[{star(c)}]({PAGE}#/change/{quote(c)})", [p for p in told if p['protein_change'] == c]) for c in spastic] + [('All others', [p for p in told if p['protein_change'] not in spastic])]], ('People',) + tuple(f'{joint}: {w}' for joint in ('Knee', 'Ankle') for w in words))
     out += ['', '## How the columns are worked out', '',
-            '- **Age when it began** uses ages printed as numbers. Ages given in words, such as "infancy" or "second decade", are counted beside them. The chart shows them as bars where they can be put in years.',
-            '- **Nerve results** for a person all come from one examination, the one with the most results. Speeds from children under 5 are left out, because nerves are still speeding up at that age.',
+            '- **Age when it began** uses single ages printed as numbers. Beside them stand how many people have only a range, such as "second decade", only a word, such as "infancy", or nothing that fits an age. The chart shows ranges as bars.',
+            '- **What began** is the illness as the paper names it. For spastic paraplegia and primary lateral sclerosis the papers do not say when a nerve disease began. [`tools/maps/disease_map.csv`](../tools/maps/disease_map.csv) has the words behind each.',
+            f'- **Nerve results** for a person all come from one examination, the one with the most results. {SPEEDS}',
             '- **No response** means that every side tested gave none.',
-            '- **CMTNS** is the CMT neuropathy score, from 0 to 36, where higher is worse. The second version is used unless it says first. Papers that do not name the version are counted with the first.',
+            f'- **CMTNS** is the CMT neuropathy score. {SCORES.replace("CMTNS runs", "It runs", 1)}',
             '- [`data/analysis.csv`](../data/analysis.csv) has the values for each person.', '', MADE]
     return out
 
@@ -594,7 +754,8 @@ def outcomes():
     scores, nerves, groups, blood = data('scores'), data('electrophysiology'), data('group_results'), data('blood_tests')
     papers = {s['source_id']: f"{s['first_author']} {s['year']}" for s in data('sources')} | {r['pmid']: f"{r['first_author']} {r['year']}" for r in read('screening', 'not-included.csv')}
     rows_, total = measured_rows(); again = dict(rows_)['Examined more than once, with results']
-    second, earlier = ([p for p in people if p['cmtns_version'] == version and number(p['cmtns']) is not None] for version in ('CMTNSv2', 'CMTNS'))
+    second, unnamed = ([p for p in people if p['cmtns_version'] == version and number(p['cmtns']) is not None] for version in ('CMTNSv2', 'not named'))
+    points = lambda paper: {s['record_id'] for s in scores if s['record_id'] in ids and s['scale'] == 'CMTNS' and paper in s['version_evidence']}   # what a paper without a version cites for the scale
     aged, lived = ([(float(p[c]), float(p['cmtns'])) for p in second if number(p[c]) is not None] for c in ('age_at_exam_years', 'years_from_onset_to_exam'))
     (source, most), = collections.Counter(p['source_id'] for p in second).most_common(1)
     out = ['# What has been measured', '',
@@ -602,14 +763,16 @@ def outcomes():
            '![Number of people here with each kind of information](figures/what-was-measured.svg)', '',
            f'**The largest gap is change over time.** Results from more than one examination were found for {again} of {total} people. No published study was found that follows a group of people with NEFL changes and reports them separately.', '',
            '## Severity scores', '', '![Severity against age](figures/severity-and-age.svg)', '',
-           'The CMT neuropathy score (CMTNS) has two versions that are not the same scale, so they are not mixed here. '
+           'The CMT neuropathy score (CMTNS) has two versions that are not the same scale. No median mixes them here. '
            f'With the second version, the score tends to be higher the longer someone has had the disease (rank correlation {plain(rank_correlation(lived))}, {len(lived)} people), and less so with age alone ({plain(rank_correlation(aged))}, {len(aged)} people). '
-           f'{most} of those {len(second)} people come from one paper ({link(source, papers[source])}). The other {len(earlier)} scores are of the first version, or the paper does not name the version, and they come from {len({p["source_id"] for p in earlier})} papers.', '',
+           f'{most} of those {len(second)} people come from one paper ({link(source, papers[source])}).', '',
+           f'For the other {len(unnamed)} people, in {len({p["source_id"] for p in unnamed})} papers, the version is not named. For {len(points("Shy 2005"))} of them the paper cites the article that describes the first version, for {word(len(points("Murphy 2011")))} the one that describes the second, and for {word(len(points("no reference")))} none. '
+           'A reference is a hint and not proof, so they are listed as “version not named”. [`data/scores.csv`](../data/scores.csv) has the words behind each, and the table cell or sentence where each score stands.', '',
            'Each of these people has one score, and they carry different changes. This does not show how fast one person gets worse.', '']
-    names = {'CMTNSv2': 'CMT neuropathy score, second version (0 to 36)', 'CMTNS': 'CMT neuropathy score, first or unstated version (0 to 36)', 'FDS': 'Functional disability scale (0 to 8)', 'CMTES': 'CMT examination score, no nerve tests (0 to 28)', 'CMTESv2': 'CMT examination score, second version (0 to 28)', 'CMTPedS': 'CMT score for children (0 to 44)'}
+    names = {'CMTNSv2': 'CMT neuropathy score, second version (0 to 36)', 'CMTNS': 'CMT neuropathy score, version not named (0 to 36)', 'FDS': 'Functional disability scale (0 to 8)', 'CMTES': 'CMT examination score, no nerve tests, part of the second version of the CMTNS (0 to 28)', 'CMTESv2': 'CMT examination score, named as the second version (0 to 28)', 'CMTPedS': 'CMT score for children (0 to 44)'}
     rows = []
     for scale, ss in sorted(cells([s for s in scores if s['record_id'] in ids and ' part: ' not in s['scale']], 'scale').items(), key=lambda x: -len({s['record_id'] for s in x[1]})):
-        rows.append([names.get(scale, scale), len({s['record_id'] for s in ss}), middle([float(s['value']) for s in ss]).replace(f'n={len(ss)}', many(len(ss), 'score')), ', '.join(link(x, papers[x]) for x in sorted({s['record_id'].rsplit('-', 1)[0] for s in ss}))])
+        rows.append([names.get(scale, scale), len({s['record_id'] for s in ss}), severity([ids[s['record_id']] for s in ss]).removeprefix('version not named: ').replace(f'n={len(ss)}', many(len(ss), 'score') + ', no median: the versions may be mixed') if scale == 'CMTNS' else middle([float(s['value']) for s in ss]).replace(f'n={len(ss)}', many(len(ss), 'score')), ', '.join(link(x, papers[x]) for x in sorted({s['record_id'].rsplit('-', 1)[0] for s in ss}))])
     out += table(['Scale', 'People', 'Median, lowest and highest', 'Papers'], rows, ('People',))
     out += ['', 'Higher is worse on every scale. Values are in [`data/scores.csv`](../data/scores.csv), with the eleven parts of the children\'s score for one child.', ''] + walking_section(people, papers) + ['', '## Muscle strength', '']
     grades, steps = data('strength'), ('none', 'grade 4', 'below grade 4', 'reaches the upper arm or thigh')
@@ -716,7 +879,7 @@ def models():
     tested = [m for m in M if not m['intervention_tested'].startswith('none')]
     paper = lambda m: f"[{m['first_author']} {m['year']}]({url(m['pmcid']) if m['pmcid'] != 'NR' else url(m['pmid'])})"
     out = ['# Models and laboratory studies', '',
-           f'{len(M)} entries from {len({m["pmid"] for m in M})} papers: animals, patient cells, and tests of the altered protein in cells or on its own. A list of what exists, not a judgement of it.', '',
+           f'{len(M)} entries from {len({m["pmid"] for m in M})} papers: animals, patient cells, and tests of the altered protein in cells or on its own. A paper has one entry for each change and each kind of model that it studied. This is a list of what exists, not a judgement of it. Several papers can use cells from the same person, so more papers are not always more people. The notes say where that is known.', '',
            f'Of the {len(changes)} changes in the DNA carried by people here, {len(changes) - len(bare)} have at least one such study, and {len(bare)} have none that was found. {sum(int(s["people"]) for s in bare)} of the {sum(here.values())} people carry one of those {len(bare)}. [GAPS.md](GAPS.md) lists them.', '',
            'It covers published papers only. Work that a company or charity has announced but not published is not here, and that says nothing about whether the work continues. Most entries were read from the abstract, as the last column says.', '', WARNING, '', '## How much there is, by change', '',
            'Each number counts papers, and one paper can stand in more than one column. Changes with people here and no paper at all are in [GAPS.md](GAPS.md).', '']
@@ -850,8 +1013,10 @@ def literature():
            f'To keep these papers and the laboratory studies in Zotero, EndNote or another program, [download them as a reading list]({PAGE}reading-list.ris). Each comes with keywords for how it is used here and which changes it names.', '',
            f'## Papers with people described one by one ({len(with_people)})', '']
     holds = lambda s: ', '.join(words[t] for t in words if s['source_id'] in other[t]) or '—'
-    out += table(['Paper', 'People', 'Country', 'Also holds', 'Title'], [[link(s['source_id'], f"{s['first_author']} {s['year']}"), s['individuals_extracted'], s['country'] if s['country'] != 'NR' else '—', holds(s), title(s)] for s in with_people], ('People',))
-    out += ['', f'People counted from another paper as well are included in these numbers. {sum(not counted(p) for p in data("individuals"))} rows are confirmed repeats.', '']
+    mark = lambda s: ' *' if s['individuals_reported'] != s['individuals_extracted'] else ''
+    out += table(['Paper', 'People with an NEFL change that the paper reports', 'Records here', 'Country', 'Also holds', 'Title'], [[link(s['source_id'], f"{s['first_author']} {s['year']}"), s['individuals_reported'], s['individuals_extracted'] + mark(s), s['country'] if s['country'] != 'NR' else '—', holds(s), title(s)] for s in with_people], ('People with an NEFL change that the paper reports', 'Records here'))
+    out += ['', f'The {tally()["records"]} records are {tally()["people"]} people, because {tally()["repeats"]} records repeat someone from another paper.', '', '\\* Not the number that the paper reports:', '']
+    out += [f"- {link(s['source_id'], f'{s['first_author']} {s['year']}')}: {s['why_numbers_differ'].rstrip('.')}." for s in with_people if mark(s)] + ['']
     says = lambda s: (s['cohort_only_data'] if s['cohort_only_data'] != 'NR' else s['notes']).replace('Read in full once, not twice. ', '')
     rows = lambda some: [[link(s['source_id'], f"{s['first_author']} {s['year']}"), s['country'] if s['country'] != 'NR' else '—', says(s), title(s)] for s in some]
     out += [f'## Papers that count or describe people only as a group ({len(gives)})', ''] + table(['Paper', 'Country', 'What it gives', 'Title'], rows(gives))
@@ -865,17 +1030,25 @@ def literature():
 
 
 # ---------------------------------------------------------------- GAPS
+def most_studied():
+    """The change in the most laboratory papers with those that come second, how many papers take up any of them, and how many papers there are."""
+    papers, studies = collections.defaultdict(set), data('models_and_therapies')
+    for m in studies:
+        if m['protein'] != 'NR': papers[m['protein'].replace('p.', '')].add(m['pmid'])
+    second = sorted(map(len, papers.values()))[-2]; top = sorted((c for c in papers if len(papers[c]) >= second), key=lambda c: (-len(papers[c]), c))
+    return top, len(set().union(*map(papers.get, top))), len({m['pmid'] for m in studies})
+
+
 def gaps():
     V = {v['variant_id']: v for v in data('variants')}
-    people, M, N = people_here(), data('models_and_therapies'), read('screening', 'not-included.csv')
+    people, N = people_here(), read('screening', 'not-included.csv')
     here, bare = not_studied()
-    top = [c for c, _ in collections.Counter(p for p, _ in {(m['protein'], m['pmid']) for m in M if m['protein'] != 'NR'}).most_common(2)]
-    on_top = len({m['pmid'] for m in M if m['protein'] in top})
+    top, on_top, papers = most_studied()
     out = ['# What is still missing', '',
            'For anyone deciding what to study next. Everything here is counted from the papers in this dataset, so a gap means that no paper we may use reports it. It does not mean that nobody has done it.', '', WARNING, '',
            '## Changes found in people, with no laboratory study', '',
            f'{len(bare)} of the {len(here)} changes in the DNA carried by people here have no published study in mice, patient cells or tissue, other cells or on the protein that we found. {sum(int(s["people"]) for s in bare)} of the {len(people)} people here carry one of them. '
-           f'The studies that exist sit on a few changes: {on_top} of the {len({m["pmid"] for m in M})} papers in [MODELS.md](MODELS.md) are about {" or ".join(star(c.replace("p.", "")) for c in top)}.', '']
+           f'The studies that exist sit on a few changes: {on_top} of the {papers} papers in [MODELS.md](MODELS.md) look at {listed(top, " or ")}.', '']
     out += table(['Change', 'Part of the protein', 'People here', 'Families', 'In the 2017 review', 'ClinVar'],
                  [[change(V[s['variant_id']]), s['protein_region'], s['people'] + (' †' if s['possible_repeats'] != '0' else ''), s['families'], reviewed(s), clinvar(V[s['variant_id']])] for s in bare], ('People here', 'Families'))
     rows, total = measured_rows()

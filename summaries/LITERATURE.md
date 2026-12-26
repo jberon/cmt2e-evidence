@@ -1,6 +1,6 @@
 # The papers
 
-A reading list for NEFL disease in people: 90 papers used here, and 59 that belong here but could not be used. Laboratory studies are in [MODELS.md](MODELS.md).
+A reading list for NEFL disease in people: 90 papers used here, and 61 that belong here but could not be used. Laboratory studies are in [MODELS.md](MODELS.md).
 
 The search behind it, and what it may have missed, is in [METHODS.md](../METHODS.md). What was decided about every paper looked at is in [`screening/`](../screening/).
 
@@ -8,60 +8,67 @@ To keep these papers and the laboratory studies in Zotero, EndNote or another pr
 
 ## Papers with people described one by one (50)
 
-| Paper | People | Country | Also holds | Title |
-|---|---:|---|---|---|
-| [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/) | 40 | South Korea | nerve tests, scores, muscle strength, MRI, blood tests, pictures, family trees, numbers tested | Phenotypic heterogeneity in patients with NEFL‐related Charcot–Marie–Tooth disease |
-| [Mul 2020](https://pubmed.ncbi.nlm.nih.gov/32979786/) | 25 | Netherlands | family trees, numbers tested | A hereditary spastic paraplegia predominant phenotype caused by variants in the NEFL gene |
-| [Drew 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4367087/) | 13 | Australia | family trees, numbers tested | Improved inherited peripheral neuropathy genetic diagnosis by whole-exome sequencing |
-| [Antoniadi 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4578331/) | 8 | United Kingdom | numbers tested | Application of targeted multi-gene panel testing for the diagnosis of inherited peripheral neuropathy provides a high diagnostic yield with unexpected phenotype-genotype variability |
-| [Bacquet 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6224714/) | 7 | France | nerve tests, numbers tested | Molecular diagnosis of inherited peripheral neuropathies by targeted next-generation sequencing: molecular spectrum delineation |
-| [Yum 2009](https://pmc.ncbi.nlm.nih.gov/articles/PMC4439312/) | 6 | Palestine | nerve tests, scores, muscle strength, biopsies, pictures, family trees | A novel recessive Nefl mutation causes a severe, early-onset axonal neuropathy. |
-| [Lin 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3242783/) | 6 | Taiwan | nerve tests, scores, family trees, numbers tested | The mutational spectrum in a cohort of Charcot-Marie-Tooth disease type 2 among the Han Chinese in Taiwan |
-| [Horga 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5580821/) | 5 | United Kingdom; United States | nerve tests, scores, muscle strength, biopsies, pictures, family trees, results for a group, numbers tested | Genetic and clinical characteristics of NEFL-related Charcot-Marie-Tooth disease |
-| [da Silva Gomes 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13033916/) | 5 | Brazil | nerve tests, scores, muscle strength, pictures | Biallelic Nonsense Variants in NEFL May Cause a Non‐Length‐Dependent Neuropathy With Temporal Dispersion on Nerve Conduction Studies |
-| [Agrawal 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC4227917/) | 4 | United States | nerve tests, biopsies, blood tests, pictures, family trees | Expanding the phenotype associated with the NEFL mutation: neuromuscular disease in a family with overlapping myopathic and neurogenic findings. |
-| [Sainio 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5991776/) | 4 | Finland | nerve tests, muscle strength | Absence of NEFL in patient-specific neurons in early-onset Charcot-Marie-Tooth neuropathy |
-| [Lerat 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6732311/) | 3 | France | family trees, numbers tested | Hearing loss in inherited peripheral neuropathies: Molecular diagnosis by NGS in a French series |
-| [Kulsirichawaroj 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10789325/) | 3 | Thailand | nerve tests, muscle strength, numbers tested | Gene Distribution in Pediatric-Onset Inherited Peripheral Neuropathy: A Single Tertiary Center in Thailand |
-| [Della Marina 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11091643/) | 3 | Germany | nerve tests, biopsies, blood tests, pictures | Novel Genetic and Biochemical Insights into the Spectrum of NEFL-Associated Phenotypes |
-| [Kulsirichawaroj 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12811135/) | 3 | Thailand | blood tests, numbers tested | Next-generation sequencing for pediatric-onset neuromuscular disorders unresolved by conventional diagnostic methods |
-| [Molaei 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12663307/) | 3 | Iran | blood tests, numbers tested | Genetic spectrum among 2009 Iranian individuals with neuromuscular disorders using next generation sequencing and multiple ligation dependent probe amplification methods |
-| [Oeztuerk 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13100818/) | 3 | Germany | nerve tests, scores, muscle strength, blood tests, pictures | The p.(Leu97Ile) variant expands the genetic landscape of NEFL-associated Charcot–Marie-tooth neuropathies |
-| [Yang 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4877039/) | 2 | United States | nerve tests, scores, muscle strength, pictures, family trees | N98S mutation in NEFL gene is dominantly inherited with a phenotype of polyneuropathy and cerebellar atrophy |
-| [Laššuthová 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4994270/) | 2 | Czech Republic | numbers tested | Improving diagnosis of inherited peripheral neuropathies through gene panel analysis |
-| [Machado 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6859411/) | 2 | Portugal | nerve tests, muscle strength, family trees | The first Portuguese family with NEFL-related Charcot-Marie-Tooth type 2 disease |
-| [Liao 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6627755/) | 2 | Taiwan | numbers tested | Preimplantation Genetic Diagnosis of Neurodegenerative Diseases: Review of Methodologies and Report of Our Experience as a Regional Reference Laboratory. |
-| [Taghizadeh 2020](https://pubmed.ncbi.nlm.nih.gov/32657593/) | 2 | Iran | numbers tested | Molecular Diagnosis of Hereditary Neuropathies by Whole Exome Sequencing and Expanding the Phenotype Spectrum |
-| [Wang 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11043192/) | 2 | China | results for a group, numbers tested | Clinical and genetic architecture of a large cohort with auditory neuropathy |
-| [Abolhassani 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10876633/) | 2 | Iran | numbers tested | Clinical application of next generation sequencing for Mendelian disease diagnosis in the Iranian population |
-| [Cakar 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC11707620/) | 2 | Türkiye | nerve tests, scores, numbers tested | Delineating the genetic landscape of Charcot–Marie–tooth disease in Türkiye: Distinct distribution, rare phenotypes, and novel variants |
-| [Nghia 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC11949311/) | 2 | Vietnam | nerve tests, muscle strength, numbers tested | Genetic landscape of Charcot–Marie–Tooth disease in Vietnam: A prospective multicenter study |
-| [Baets 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3170533/) | 1 | several countries | nerve tests, numbers tested | Genetic spectrum of hereditary neuropathies with onset in the first year of life |
-| [Østern 2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC3849068/) | 1 | Norway | numbers tested | Diagnostic laboratory testing for Charcot Marie Tooth disease (CMT): the spectrum of gene defects in Norwegian patients with CMT and its implications for future genetic test strategies |
-| [Østern 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC3900263/) | 1 | Norway | — | Segregation analysis in families with Charcot-Marie-Tooth disease allows reclassification of putative disease causing mutations |
-| [Saporta 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4262589/) | 1 | United States | scores | Axonal Charcot-Marie-Tooth disease patient-derived motor neurons demonstrate disease-specific phenotypes including abnormal electrophysiological properties. |
-| [Werheid 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4782242/) | 1 | Germany | scores, numbers tested | Underestimated associated features in CMT neuropathies: clinical indicators for the causative gene? |
-| [Monies 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5502059/) | 1 | Saudi Arabia | numbers tested | The landscape of genetic diseases in Saudi Arabia based on the first 1000 diagnostic panels and exomes |
-| [Likar 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5749682/) | 1 | Slovenia; Bosnia and Herzegovina | family trees, numbers tested | Diagnostic outcomes of exome sequencing in patients with syndromic or non-syndromic hearing loss |
-| [Lee 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC8340036/) | 1 | United States | nerve tests, numbers tested | Yield of next-generation neuropathy gene panels in axonal neuropathies |
-| [Tsang 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7488033/) | 1 | China (Hong Kong) | numbers tested | Delineation of molecular findings by whole-exome sequencing for suspected cases of paediatric-onset mitochondrial diseases in the Southern Chinese population |
-| [Beecroft 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7086001/) | 1 | Australia; New Zealand | numbers tested | Targeted gene panel use in 2249 neuromuscular patients: the Australasian referral center experience |
-| [Hwang 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8584387/) | 1 | South Korea | pictures, results for a group, numbers tested | Cerebellar White Matter Abnormalities in Charcot-Marie-Tooth Disease: A Combined Volumetry and Diffusion Tensor Imaging Analysis |
-| [Feliciano 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8415563/) | 1 | United States | — | Allele-Specific Gene Editing Rescues Pathology in a Human Model of Charcot-Marie-Tooth Disease Type 2E |
-| [Van Lent 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8418338/) | 1 | Belgium | — | Induced pluripotent stem cell-derived motor neurons of CMT type 2 patients reveal progressive mitochondrial dysfunction |
-| [Candayan 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8409130/) | 1 | Türkiye | numbers tested | Genetic Survey of Autosomal Recessive Peripheral Neuropathy Cases Unravels High Genetic Heterogeneity in a Turkish Cohort |
-| [Nguyen-Le 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9480926/) | 1 | Vietnam | nerve tests, muscle strength, family trees, numbers tested | Genotype-phenotype characteristics of Vietnamese patients diagnosed with Charcot-Marie-Tooth disease |
-| [Choi 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8926773/) | 1 | South Korea | nerve tests, pictures | A Novel HNPP Phenotype in Charcot-Marie-Tooth Type 2E With c.1319C>T Missense Mutation in the NEFL Gene. |
-| [Seo 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8962085/) | 1 | South Korea | numbers tested | Diagnostic performance of automated, streamlined, daily updated exome analysis in patients with neurodevelopmental delay |
-| [de Boer 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10345048/) | 1 | Netherlands | numbers tested | Genetic characterization of primary lateral sclerosis |
-| [Kim 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10174204/) | 1 | South Korea | nerve tests, scores, muscle strength, numbers tested | Whole-genome sequencing in clinically diagnosed Charcot–Marie–Tooth disease undiagnosed by whole-exome sequencing |
-| [Zech 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12316014/) | 1 | 11 countries | numbers tested | Combined genomics and proteomics unveils elusive variants and vast aetiologic heterogeneity in dystonia |
-| [Alawneh 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC12735297/) | 1 | Canada | results for a group, numbers tested | Pediatric Cohort of Charcot-Marie-Tooth Disease Clinical Features and Genetic Distribution |
-| [Inmongkol 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13227709/) | 1 | Thailand | scores, numbers tested | Axonal-demyelinating differences in functional change in pediatric Charcot–Marie–Tooth and related neuropathies |
-| [Vill 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13438984/) | 1 | Germany | scores, numbers tested | Functional disease progression in children with inherited peripheral neuropathies: A prospective cohort study |
-| [Cheng 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13580031/) | 1 | United States | — | Long-read transcriptome analysis using IsoRanker for identifying pathogenic variants in Mendelian conditions |
+| Paper | People with an NEFL change that the paper reports | Records here | Country | Also holds | Title |
+|---|---:|---:|---|---|---|
+| [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/) | 37 | 40 * | South Korea | nerve tests, scores, muscle strength, MRI, blood tests, pictures, family trees, numbers tested | Phenotypic heterogeneity in patients with NEFL‐related Charcot–Marie–Tooth disease |
+| [Mul 2020](https://pubmed.ncbi.nlm.nih.gov/32979786/) | 25 | 25 | Netherlands | family trees, numbers tested | A hereditary spastic paraplegia predominant phenotype caused by variants in the NEFL gene |
+| [Drew 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4367087/) | 13 | 13 | Australia | family trees, numbers tested | Improved inherited peripheral neuropathy genetic diagnosis by whole-exome sequencing |
+| [Antoniadi 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4578331/) | 8 | 8 | United Kingdom | numbers tested | Application of targeted multi-gene panel testing for the diagnosis of inherited peripheral neuropathy provides a high diagnostic yield with unexpected phenotype-genotype variability |
+| [Bacquet 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6224714/) | 7 | 7 | France | nerve tests, numbers tested | Molecular diagnosis of inherited peripheral neuropathies by targeted next-generation sequencing: molecular spectrum delineation |
+| [Yum 2009](https://pmc.ncbi.nlm.nih.gov/articles/PMC4439312/) | 6 | 6 | Palestine | nerve tests, scores, muscle strength, biopsies, pictures, family trees | A novel recessive Nefl mutation causes a severe, early-onset axonal neuropathy. |
+| [Lin 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3242783/) | 6 | 6 | Taiwan | nerve tests, scores, family trees, numbers tested | The mutational spectrum in a cohort of Charcot-Marie-Tooth disease type 2 among the Han Chinese in Taiwan |
+| [Horga 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5580821/) | 5 | 5 | United Kingdom; United States | nerve tests, scores, muscle strength, biopsies, pictures, family trees, results for a group, numbers tested | Genetic and clinical characteristics of NEFL-related Charcot-Marie-Tooth disease |
+| [da Silva Gomes 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13033916/) | 5 | 5 | Brazil | nerve tests, scores, muscle strength, pictures | Biallelic Nonsense Variants in NEFL May Cause a Non‐Length‐Dependent Neuropathy With Temporal Dispersion on Nerve Conduction Studies |
+| [Agrawal 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC4227917/) | 4 | 4 | United States | nerve tests, biopsies, blood tests, pictures, family trees | Expanding the phenotype associated with the NEFL mutation: neuromuscular disease in a family with overlapping myopathic and neurogenic findings. |
+| [Sainio 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5991776/) | 4 | 4 | Finland | nerve tests, muscle strength | Absence of NEFL in patient-specific neurons in early-onset Charcot-Marie-Tooth neuropathy |
+| [Lerat 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6732311/) | 3 | 3 | France | family trees, numbers tested | Hearing loss in inherited peripheral neuropathies: Molecular diagnosis by NGS in a French series |
+| [Kulsirichawaroj 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10789325/) | 3 | 3 | Thailand | nerve tests, muscle strength, numbers tested | Gene Distribution in Pediatric-Onset Inherited Peripheral Neuropathy: A Single Tertiary Center in Thailand |
+| [Della Marina 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11091643/) | 3 | 3 | Germany | nerve tests, biopsies, blood tests, pictures | Novel Genetic and Biochemical Insights into the Spectrum of NEFL-Associated Phenotypes |
+| [Kulsirichawaroj 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12811135/) | 3 | 3 | Thailand | blood tests, numbers tested | Next-generation sequencing for pediatric-onset neuromuscular disorders unresolved by conventional diagnostic methods |
+| [Molaei 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12663307/) | 3 | 3 | Iran | blood tests, numbers tested | Genetic spectrum among 2009 Iranian individuals with neuromuscular disorders using next generation sequencing and multiple ligation dependent probe amplification methods |
+| [Oeztuerk 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13100818/) | 3 | 3 | Germany | nerve tests, scores, muscle strength, blood tests, pictures | The p.(Leu97Ile) variant expands the genetic landscape of NEFL-associated Charcot–Marie-tooth neuropathies |
+| [Yang 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4877039/) | 2 | 2 | United States | nerve tests, scores, muscle strength, pictures, family trees | N98S mutation in NEFL gene is dominantly inherited with a phenotype of polyneuropathy and cerebellar atrophy |
+| [Laššuthová 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4994270/) | 2 | 2 | Czech Republic | numbers tested | Improving diagnosis of inherited peripheral neuropathies through gene panel analysis |
+| [Machado 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6859411/) | 2 | 2 | Portugal | nerve tests, muscle strength, family trees | The first Portuguese family with NEFL-related Charcot-Marie-Tooth type 2 disease |
+| [Liao 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6627755/) | 2 | 2 | Taiwan | numbers tested | Preimplantation Genetic Diagnosis of Neurodegenerative Diseases: Review of Methodologies and Report of Our Experience as a Regional Reference Laboratory. |
+| [Taghizadeh 2020](https://pubmed.ncbi.nlm.nih.gov/32657593/) | 2 | 2 | Iran | numbers tested | Molecular Diagnosis of Hereditary Neuropathies by Whole Exome Sequencing and Expanding the Phenotype Spectrum |
+| [Wang 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11043192/) | 2 | 2 | China | results for a group, numbers tested | Clinical and genetic architecture of a large cohort with auditory neuropathy |
+| [Abolhassani 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10876633/) | 2 | 2 | Iran | numbers tested | Clinical application of next generation sequencing for Mendelian disease diagnosis in the Iranian population |
+| [Cakar 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC11707620/) | 2 | 2 | Türkiye | nerve tests, scores, numbers tested | Delineating the genetic landscape of Charcot–Marie–tooth disease in Türkiye: Distinct distribution, rare phenotypes, and novel variants |
+| [Nghia 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC11949311/) | 2 | 2 | Vietnam | nerve tests, muscle strength, numbers tested | Genetic landscape of Charcot–Marie–Tooth disease in Vietnam: A prospective multicenter study |
+| [Baets 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3170533/) | 1 | 1 | several countries | nerve tests, numbers tested | Genetic spectrum of hereditary neuropathies with onset in the first year of life |
+| [Østern 2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC3849068/) | 2 | 1 * | Norway | numbers tested | Diagnostic laboratory testing for Charcot Marie Tooth disease (CMT): the spectrum of gene defects in Norwegian patients with CMT and its implications for future genetic test strategies |
+| [Østern 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC3900263/) | 1 | 1 | Norway | — | Segregation analysis in families with Charcot-Marie-Tooth disease allows reclassification of putative disease causing mutations |
+| [Saporta 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4262589/) | 1 | 1 | United States | scores | Axonal Charcot-Marie-Tooth disease patient-derived motor neurons demonstrate disease-specific phenotypes including abnormal electrophysiological properties. |
+| [Werheid 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4782242/) | 1 | 1 | Germany | scores, numbers tested | Underestimated associated features in CMT neuropathies: clinical indicators for the causative gene? |
+| [Monies 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5502059/) | 1 | 1 | Saudi Arabia | numbers tested | The landscape of genetic diseases in Saudi Arabia based on the first 1000 diagnostic panels and exomes |
+| [Likar 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5749682/) | 1 | 1 | Slovenia; Bosnia and Herzegovina | family trees, numbers tested | Diagnostic outcomes of exome sequencing in patients with syndromic or non-syndromic hearing loss |
+| [Lee 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC8340036/) | 1 | 1 | United States | nerve tests, numbers tested | Yield of next-generation neuropathy gene panels in axonal neuropathies |
+| [Tsang 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7488033/) | 1 | 1 | China (Hong Kong) | numbers tested | Delineation of molecular findings by whole-exome sequencing for suspected cases of paediatric-onset mitochondrial diseases in the Southern Chinese population |
+| [Beecroft 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7086001/) | 1 | 1 | Australia; New Zealand | numbers tested | Targeted gene panel use in 2249 neuromuscular patients: the Australasian referral center experience |
+| [Hwang 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8584387/) | 11 | 1 * | South Korea | pictures, results for a group, numbers tested | Cerebellar White Matter Abnormalities in Charcot-Marie-Tooth Disease: A Combined Volumetry and Diffusion Tensor Imaging Analysis |
+| [Feliciano 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8415563/) | 1 | 1 | United States | — | Allele-Specific Gene Editing Rescues Pathology in a Human Model of Charcot-Marie-Tooth Disease Type 2E |
+| [Van Lent 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8418338/) | 1 | 1 | Belgium | — | Induced pluripotent stem cell-derived motor neurons of CMT type 2 patients reveal progressive mitochondrial dysfunction |
+| [Candayan 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8409130/) | 1 | 1 | Türkiye | numbers tested | Genetic Survey of Autosomal Recessive Peripheral Neuropathy Cases Unravels High Genetic Heterogeneity in a Turkish Cohort |
+| [Nguyen-Le 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9480926/) | 1 | 1 | Vietnam | nerve tests, muscle strength, family trees, numbers tested | Genotype-phenotype characteristics of Vietnamese patients diagnosed with Charcot-Marie-Tooth disease |
+| [Choi 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8926773/) | 1 | 1 | South Korea | nerve tests, pictures | A Novel HNPP Phenotype in Charcot-Marie-Tooth Type 2E With c.1319C>T Missense Mutation in the NEFL Gene. |
+| [Seo 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8962085/) | 1 | 1 | South Korea | numbers tested | Diagnostic performance of automated, streamlined, daily updated exome analysis in patients with neurodevelopmental delay |
+| [de Boer 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10345048/) | 1 | 1 | Netherlands | numbers tested | Genetic characterization of primary lateral sclerosis |
+| [Kim 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10174204/) | 1 | 1 | South Korea | nerve tests, scores, muscle strength, numbers tested | Whole-genome sequencing in clinically diagnosed Charcot–Marie–Tooth disease undiagnosed by whole-exome sequencing |
+| [Zech 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12316014/) | 1 | 1 | 11 countries | numbers tested | Combined genomics and proteomics unveils elusive variants and vast aetiologic heterogeneity in dystonia |
+| [Alawneh 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC12735297/) | 5 | 1 * | Canada | results for a group, numbers tested | Pediatric Cohort of Charcot-Marie-Tooth Disease Clinical Features and Genetic Distribution |
+| [Inmongkol 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13227709/) | 1 | 1 | Thailand | scores, numbers tested | Axonal-demyelinating differences in functional change in pediatric Charcot–Marie–Tooth and related neuropathies |
+| [Vill 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13438984/) | 1 | 1 | Germany | scores, numbers tested | Functional disease progression in children with inherited peripheral neuropathies: A prospective cohort study |
+| [Cheng 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13580031/) | 1 | 1 | United States | — | Long-read transcriptome analysis using IsoRanker for identifying pathogenic variants in Mendelian conditions |
 
-People counted from another paper as well are included in these numbers. 5 rows are confirmed repeats.
+The 183 records are 178 people, because 5 records repeat someone from another paper.
+
+\* Not the number that the paper reports:
+
+- [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/): The table of signs has all 37 patients. One more record is from the table of nerve results: FC930-1, who may be one of the 37. Two more are relatives whom only the family trees show.
+- [Østern 2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC3849068/): The paper names the change of only one of its two carriers.
+- [Hwang 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8584387/): Only one of the 11 is described apart from the group.
+- [Alawneh 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC12735297/): Only one of the 5 is described apart from the group.
 
 ## Papers that count or describe people only as a group (25)
 
@@ -115,11 +122,11 @@ They tested the gene and found nothing in it, found a change that the authors do
 | [Lederbogen 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13562348/) | Germany | Patient 12 carries p.Gln537Arg beside a GARS1 change; the authors do not blame NEFL, so the patient is not counted. | Optical genome mapping improves structural variant detection and characterization in syndromic and neurogenetic disorders |
 | [Pomarino 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13276335/) | Germany | c.581A>G beside five changes in other genes in a child who walks on tiptoe; not blamed on NEFL, so not counted. | Clinical and regional distribution of TTN variants in toe walking: A descriptive cohort study |
 
-## Papers that belong here but could not be used (59)
+## Papers that belong here but could not be used (61)
 
 What their abstracts say about NEFL, so that anyone with access knows where to look. A dash means that the abstract does not say. If you wrote one of them, you can [give its facts yourself](../CONTRIBUTING.md).
 
-### Free to read, but without permission for this use (16)
+### Free to read, but without permission for this use (17)
 
 | Paper | People with an NEFL change | Changes named | Title |
 |---|---|---|---|
@@ -136,11 +143,12 @@ What their abstracts say about NEFL, so that anyone with access knows where to l
 | [Yu 2014](https://pubmed.ncbi.nlm.nih.gov/25120817/) | — | — | Characteristics of demyelinating Charcot-Marie-Tooth disease with concurrent diabetes mellitus |
 | [Noto 2015](https://pubmed.ncbi.nlm.nih.gov/25091364/) | 4 people | — | Nerve ultrasound depicts peripheral nerve enlargement in patients with genetically distinct Charcot-Marie-Tooth disease |
 | [Pisciotta 2015](https://pubmed.ncbi.nlm.nih.gov/26109717/) | — | E396K | Reduced neurofilament expression in cutaneous nerve fibers of patients with CMT2E |
+| [Xu 2019](https://pubmed.ncbi.nlm.nih.gov/31315766/) | one child | N98S | A genotyping study of 13 cases of early-onset Charcot-Marie-Tooth disease |
 | [Chao 2023](https://pubmed.ncbi.nlm.nih.gov/36031490/) | 21 people in nine families | P8S; N98Y; E396K | Clinical and genetic characterization of NEFL-related neuropathy in Taiwan |
 | [Başdemirci 2025](https://pubmed.ncbi.nlm.nih.gov/41169655/) | — | — | High Diagnostic Yield of Next-Generation Sequencing in Charcot-Marie-Tooth Patients and a Novel Variant in the NDRG1 Gene |
 | [Vukojevic 2026](https://pubmed.ncbi.nlm.nih.gov/42476530/) | — | — | Spectrum of Hereditary Neuropathies in Adult Patients From Serbia |
 
-### Behind a subscription, and no free copy found (38)
+### Behind a subscription, and no free copy found (39)
 
 | Paper | People with an NEFL change | Changes named | Title |
 |---|---|---|---|
@@ -156,6 +164,7 @@ What their abstracts say about NEFL, so that anyone with access knows where to l
 | [Kabzińska 2006](https://pubmed.ncbi.nlm.nih.gov/16930284/) | two unrelated people | I213M | Is a novel I214M substitution in the NEFL gene a cause of Charcot-Marie-Tooth disease? Functional analysis using cell culture models |
 | [Leung 2006](https://pubmed.ncbi.nlm.nih.gov/16619203/) | one person | T21Afs\*83 | A novel duplication/insertion mutation of NEFL in a patient with Charcot-Marie-Tooth disease |
 | [Bhagavati 2009](https://pubmed.ncbi.nlm.nih.gov/19286384/) | — | P22S | The neurofilament light chain gene (NEFL) mutation Pro22Ser can be associated with mixed axonal and demyelinating neuropathy |
+| [Latour 2009](https://pubmed.ncbi.nlm.nih.gov/19942244/) | “rare” among 251 index patients with CMT2 | — | Molecular diagnosis of axonal forms of Charcot-Marie-Tooth disease |
 | [Choi 2012](https://pubmed.ncbi.nlm.nih.gov/22730194/) | — | I384F | Exome sequencing is an efficient tool for genetic screening of Charcot-Marie-Tooth disease |
 | [Gentile 2013](https://pubmed.ncbi.nlm.nih.gov/23412702/) | one person | — | Considerable post-partum worsening in a patient with CMT2E |
 | [Koutsis 2013](https://pubmed.ncbi.nlm.nih.gov/22765307/) | — | — | Mutational analysis of PMP22, EGR2, LITAF and NEFL in Greek Charcot-Marie-Tooth type 1 patients |

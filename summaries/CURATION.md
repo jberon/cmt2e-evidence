@@ -4,7 +4,7 @@ For people who classify variants. 24 of the 43 changes carried by people here ar
 
 **This page does not classify anything.** It gathers what papers report. It does not say that any of these changes causes disease.
 
-An AI read the papers, and a person has checked only 60 facts so far. Open the paper before you rely on a value.
+AI read the papers. A person has checked 60 facts, and none of the 183 records as a whole. Open the paper before you rely on a value.
 
 ## Uncertain significance
 
@@ -31,15 +31,15 @@ An AI read the papers, and a person has checked only 60 facts so far. Open the p
 | Change | People | Families | Carriers without signs | New in the family (de novo) | Goes with the disease (segregation) | In gnomAD | Laboratory studies | AlphaMissense | ESM1b | The papers' own class, by person | Papers |
 |---|---:|---:|---:|---|---|---|---:|---|---|---|---|
 | [T88P](https://jberon.github.io/cmt2e-evidence/#/change/T88P) c.262A>C | 23 † | 14 | 0 | — | 3 | — | 0 | 0.834 (PP3 supporting) | −14.1 (PP3 three points) | likely pathogenic 23 | [Mul 2020](https://pubmed.ncbi.nlm.nih.gov/32979786/), [de Boer 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10345048/) |
-| [P440L](https://jberon.github.io/cmt2e-evidence/#/change/P440L) c.1319C>T | 10 † | 6 | 0 | 1 | — | about 1 in 180,000 (seen 8 times) | 2 | 0.510 (counts neither way) | −8.0 (counts neither way) | in other words 4, likely pathogenic 3, uncertain significance 1 | [Antoniadi 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4578331/), [Bacquet 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6224714/), [Choi 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8926773/), [Drew 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4367087/), [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/), [Wang 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11043192/) |
+| [P440L](https://jberon.github.io/cmt2e-evidence/#/change/P440L) c.1319C>T | 10 † | 6 | 0 | 1 | — | about 1 in 180,000 (seen 8 times) | 3 | 0.510 (counts neither way) | −8.0 (counts neither way) | in other words 4, likely pathogenic 3, uncertain significance 1 | [Antoniadi 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4578331/), [Bacquet 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6224714/), [Choi 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8926773/), [Drew 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4367087/), [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/), [Wang 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11043192/) |
 
 ## Not in ClinVar, or listed without a class
 
 | Change | People | Families | Carriers without signs | New in the family (de novo) | Goes with the disease (segregation) | In gnomAD | Laboratory studies | AlphaMissense | ESM1b | The papers' own class, by person | Papers |
 |---|---:|---:|---:|---|---|---|---:|---|---|---|---|
-| [P22R](https://jberon.github.io/cmt2e-evidence/#/change/P22R) c.65C>G | 4 | 1 | 0 | — | 1 | — | 1 | 0.681 (counts neither way) | −10.0 (counts neither way) | — | [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/) |
+| [P22R](https://jberon.github.io/cmt2e-evidence/#/change/P22R) c.65C>G | 4 | 1 | 0 | — | 1 | — | 3 | 0.681 (counts neither way) | −10.0 (counts neither way) | — | [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/) |
 | [D99A](https://jberon.github.io/cmt2e-evidence/#/change/D99A) c.296A>C | 3 | 1 | 0 | — | 1 | — | 0 | 0.993 (PP3 strong) | −10.6 (counts neither way) | uncertain significance 3 | [Mul 2020](https://pubmed.ncbi.nlm.nih.gov/32979786/) |
-| [P22T](https://jberon.github.io/cmt2e-evidence/#/change/P22T) c.64C>A | 2 | 2 | 0 | 1 | — | — | 1 | 0.245 (counts neither way) | −9.9 (counts neither way) | pathogenic 1 | [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/), [Nguyen-Le 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9480926/) |
+| [P22T](https://jberon.github.io/cmt2e-evidence/#/change/P22T) c.64C>A | 2 | 2 | 0 | 1 | — | — | 3 | 0.245 (counts neither way) | −9.9 (counts neither way) | pathogenic 1 | [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/), [Nguyen-Le 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9480926/) |
 | [F104V](https://jberon.github.io/cmt2e-evidence/#/change/F104V) c.310T>G | 2 | 2 | 0 | 1 | — | — | 1 | 0.995 (PP3 strong) | −13.0 (PP3 moderate) | likely pathogenic 1, pathogenic 1 | [Della Marina 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11091643/), [Laššuthová 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4994270/) |
 | [Q332del](https://jberon.github.io/cmt2e-evidence/#/change/Q332del) c.995_997del | 1 | 1 | 0 | — | — | — | 0 | — | — | pathogenic 1 | [Bacquet 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6224714/) |
 | [K467N](https://jberon.github.io/cmt2e-evidence/#/change/K467N) c.1401G>C | 1 | 1 | 0 | 1 | — | — | 1 | 0.315 (counts neither way) | −7.4 (counts neither way) | likely pathogenic 1 | [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/) |

@@ -34,7 +34,7 @@ function personCard(p) {
   add('sign', r.hearing_loss && `Hearing: ${r.hearing_loss}.`);
   for (const x of each(r.cns_involvement)) add('sign', `Brain and spinal cord: ${x}.`);
   for (const [what, words, , , k] of D.walking[p.id] || []) add('walking or score', `${what}: ${words}.`, from('walking', k));
-  for (const [scale, value, visit, k] of D.scores[p.id] || []) add('walking or score', `Score on the ${scale}${visit ? ` (${visit})` : ''}: ${value}.`, from('scores', k));
+  for (const [scale, value, visit, , , k] of D.scores[p.id] || []) add('walking or score', `Score on the ${scale}${visit ? ` (${visit})` : ''}: ${value}.`, from('scores', k));
   for (const [, age, nerve, side, measure, site, segment, value, unit, k] of D.nerves[p.id] || []) {
     const what = { 'motor nerve conduction velocity': 'motor speed (MNCV)', 'sensory nerve conduction velocity': 'sensory speed (SNCV)', CMAP: 'motor response (CMAP)', SNAP: 'sensory response (SNAP)' }[measure] || measure.replace(/^other[:,] /, '');
     add('nerve test', `${cap([side, nerve].filter(Boolean).join(' '))} nerve, ${what}${[site, segment].filter(Boolean).map(x => ', ' + x).join('')}${age ? `, at age ${age}` : ''}: ${SILENT.test(value) ? 'no response' : value + (unit && num(value) !== null ? ' ' + unit : '')}.`, from('nerves', k));

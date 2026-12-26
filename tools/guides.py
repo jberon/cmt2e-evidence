@@ -5,13 +5,13 @@ numbers the data cannot give, such as how many papers a search returned. A guide
 other number is left in it apart from dates, versions, names of changes and IDs of papers.
 """
 import collections, json, os, re, statistics, subprocess, sys
-from common import JULIA, QUOTES, ROOT, SEARCHED_ON, by_people, counted, data, number, read, read_in
-from make_figures import measured_rows, ruled_out
+from common import JULIA, QUOTES, ROOT, SEARCHED_ON, by_people, counted, data, number, read, read_in, tally
+from make_figures import dated, measured_rows, ruled_out, young
 from make_page import cards
 from make_questions import asked as quick_check
 from make_phenopackets import packets
 from make_reading_list import references
-from make_summaries import PUBMED, figures, judged, largest_groups, not_studied, people_here, review
+from make_summaries import PUBMED, counting, figures, judged, largest_groups, listed, most_studied, not_studied, people_here, review, ways
 
 WORD = 'no one two three four five six seven eight nine ten eleven twelve'.split()
 word = lambda n: WORD[n] if n < len(WORD) else f'{n:,}'
@@ -27,7 +27,14 @@ def gold(name):
 
 def begun(change):
     """The ages when it began in the people with a change, where the paper prints a single age."""
-    return [float(p['onset_min_years']) for p in people_here() if p['protein_change'] == change and p['onset_min_years'] == p['onset_max_years'] != 'NR']
+    return [float(p['onset_min_years']) for p in people_here() if p['protein_change'] == change and p['onset_known_as'] == 'one age']
+
+
+def known_begun(change):
+    """Of the people with a change: all, those with a single age, those with an age or a range that ends by age two, those with only a word, and those
+    without an age. Then how many of the single ages are of a neuropathy alone."""
+    ps = [p for p in people_here() if p['protein_change'] == change]; one, _, word_, none = ways(ps)
+    return len(ps), one, sum(p['onset_known_as'] in ('one age', 'range') and float(p['onset_max_years']) <= 2 for p in ps), word_, none, sum(p['onset_known_as'] == 'one age' and p['onset_is_of'] == 'a neuropathy' for p in ps)
 
 
 def filmed():
@@ -50,15 +57,17 @@ def pieces():
     by_hand, person_says = read('accuracy', 'human-check.csv'), by_people(); sure = person_says['right'] + person_says['wrong']
     z, off = 1.96, person_says['wrong'] / sure; most = 100 * (off + z * z / 2 / sure + z * (off * (1 - off) / sure + (z / 2 / sure) ** 2) ** .5) / (1 + z * z / sure)   # the upper end of the 95% Wilson range
     P, maybe, papers = len(people), sum(p['possible_repeat'] == 'yes' for p in people), len({r['source_id'] for r in rows})
-    between = f'between {P - maybe} and {P}'
+    kim = next(s for s in sources if s['source_id'] == 'PMC8830812')
+    T, (young_all, young_one, young_two, young_word, young_none, _), (late_all, late_one, *_, late_alone) = tally(), known_begun('N98S'), known_begun('T88P')
     now, now_in = count(p['protein_change'] for p in people), count(p['source_id'] for p in people)
     here, bare = not_studied()
-    lab, famous = len({m['pmid'] for m in studies}), len({m['pmid'] for m in studies if m['protein'] in ('p.N98S', 'p.E396K')})
+    famous, on_famous, lab = most_studied()
     unsettled = [s for s in here if s['clinvar_class'].startswith(('Uncertain', 'Conflicting', 'not in', 'listed', 'NR'))]
     one_paper = max(count(p['source_id'] for p in people if p['protein_change'] == 'T88P').values())
     measured = dict(measured_rows()[0]); again = measured['Examined more than once, with results']
     _, large, shares, open_ = largest_groups(); after = sum(ruled_out(c) == 'commoner causes' for c in large)
     reviewed, reviewed_families, early = review()
+    reviewed_young = next(r['onset_by_age_3'] for r in data('published_counts') if r['protein_short'] == 'N98S')
     in_review = {r['protein_short']: int(r['people_in_families']) + int(r['people_without_affected_relatives']) for r in data('published_counts') if number(r['people_in_families']) is not None}
     why = count(r['status'] for r in closed); licences = [s['license'] for s in sources if s['license'].startswith('CC')]
     paid, fixed = sum('NC' in x for x in licences), sum('NC' in x and 'ND' in x for x in licences)
@@ -67,7 +76,6 @@ def pieces():
     trees, seen, groups = data('family_trees'), data('pictures'), data('group_results'); in_trees = lambda some: sum(int(t['people']) for t in some)
     drawn = lambda state: [t for t in trees if t['affected'] == state]; known = lambda some: in_trees(t for t in some if t['carries_change'] in ('yes', 'no'))
     assert all(t['carries_change'] == 'yes' for t in drawn('yes') if t['carries_change'] != 'NR')   # README says so
-    from_tree = lambda *columns: sum(any(c in r['read_from_tree'].split('; ') for c in columns) for r in rows)
     lacking = sum(s['supplement'].startswith('not read') for s in sources); from_charts = sum(g['read_from'].startswith('Figure') for g in groups)
     still, films = figures(seen); one_tree = len({t['family_key'] for t in trees})
     filled = lambda c: f'{100 * sum(r[c] != "NR" for r in rows if counted(r)) / P:.0f}%'
@@ -76,8 +84,8 @@ def pieces():
     wordings = {(r['field'], r['wording']): r['hpo_id'] for r in read('tools', 'maps', 'phenotype_map.csv')}
     forward, back = sum(r['decision'] != 'exclude' for r in looked), 3   # three papers that the first screen had excluded
     result, found = count(r['result'] for r in second), count(s['found_in'] for s in sources)
-    went = {r['id'] for r in looked if r['decision'] != 'exclude'}; both_ways = lambda papers, *ids: count(bool({p[i] for i in ids} & went) for p in papers)
-    used, unused = both_ways(sources, 'source_id', 'pmid'), both_ways(closed, 'id', 'pmid', 'pmcid')
+    went = {r['id'] for r in looked if r['decision'] != 'exclude'}; tongue = {r['pmid'] for r in looked if r['reason'] == 'language'}
+    how_found = lambda p: 'first' if {p.get('source_id'), p.get('id'), p['pmid'], p['pmcid']} & went else 'language' if p['pmid'] in tongue else 'second'; used, unused = count(map(how_found, sources)), count(map(how_found, closed))
     with_people = count(s['found_in'] for s in sources if s['source_id'] in {r['source_id'] for r in rows})
     log = read('accuracy', 'adjudication-log.csv'); differed = lambda column: len({d['record_id'] for d in log if d['field'] == column})
     blank = sum('NR' in (d['pass_a'].strip(), d['pass_b'].strip()) for d in log if d['field'] == 'inheritance_reported')
@@ -90,28 +98,32 @@ def pieces():
     files = packets().values(); calls = [(x['id'], g) for x in files for g in x['interpretations'][0]['diagnosis']['genomicInterpretations']]
     named = [(who, g['variantInterpretation']['variationDescriptor']) for who, g in calls if 'variantInterpretation' in g]; stated = sum('allelicState' in d for _, d in named)
     taken = lambda how: len({who for who, g in calls if g['interpretationStatus'] == how}); placed = {who for who, d in named if 'vcfRecord' in d}
+    another = [x for x in files if 'not when a nerve disease did.' in x['interpretations'][0]['summary']]; undatable = [x for x in another if 'onset' not in x['diseases'][0]]
     ill = [p for p in people if p['disease'] != 'NR']; called, found_by_name = count(p['disease_id'].split(':')[-1] if p['disease_id'].startswith('OMIM') else p['disease'] for p in ill), len({p['source_id'] for p in ill})
     walks, steps = sum(p['walking'] != 'NR' for p in people), data('walking'); scale = sum(w['known_from'] == 'FDS' for w in steps)
     asked = count(r['judged'] for r in read('accuracy', 'statement-check.csv'))
+    unnamed = sum(s['version_printed'] == 'not named' for s in scores); timed = [p for p in people if number(p['median_motor_velocity_m_s']) is not None and not young(p)]; undated = sum(not dated(p) for p in timed)
     quoted = [(read_in(row)[0], row[c]) for table, columns in QUOTES.items() for row in data(table) for c in columns if row[c] not in ('', 'NR')]
     outside = {s['source_id'] for s in sources if s['full_text_source'] != 'PMC XML'}; elsewhere = sum(i in outside for i, _ in quoted)
     spots = data('quote_places'); exact = sum(':~:text=' in r['link'] for r in spots)
-    caught, missed, _ = judged(); swaps = sum(v['alphamissense'] != 'NR' for v in variants); listed = lambda vs: ', '.join(v['protein_short'] for v in vs[:-1]) + ' and ' + vs[-1]['protein_short']
+    caught, missed, _ = judged(); swaps = sum(v['alphamissense'] != 'NR' for v in variants)
     f, c, k, r, t = (gold(name) for name in ('family', 'cohort', 'kim', 'prose', 'parsed'))
     return {
         'README.md': [by_people()['says'], f'The last search was on {SEARCHED_ON}.', f'[Donate to Team Julia]({JULIA})',
-            f'{P} people, described in {papers} papers and carrying {len(here)} different NEFL changes. {Word(maybe)} of them may be repeats of someone else here, so the number of different people is {between}.',
+            f'{Word(T["checked records"]) if T["checked records"] else "None"} of the {len(rows)} records has been checked as a whole by a person',
+            f'{len(rows)} records from {papers} papers. {Word(T["repeats"])} of them repeat someone from another paper, which leaves {P} people with {len(here)} different NEFL changes: {T["with signs"]} with signs of the disease, {T["without signs"]} without, and {word(T["health not known"])} whose health the paper does not know. {Word(maybe)} of the {P} may be repeats too. The count is {P - maybe} if all of them are, and [LIMITATIONS.md](LIMITATIONS.md) (5) has it by every rule.',
+            f'A review of 2017 counted {in_review["N98S"]} people with N98S, some of them the same, and the disease began by age 3 in {reviewed_young}.',
             f'how {walks} of them walk', f'The {len(ill)} affected people come from {found_by_name} papers. A search of PubMed for "CMT2E" finds {PUBMED["CMT2E"]} of the {found_by_name}, and one for "NEFL" finds {PUBMED["NEFL"]}.',
             f'is type 2E for {called["607684"]} people, type 1F for {called["607734"]}, dominant intermediate G for {called["617882"]} and hereditary spastic paraplegia for {called["hereditary spastic paraplegia"]}.',
             f'[all {len(references())} as one file]', f'compares {len(quoted) - elsewhere:,} of the {len(quoted):,} quotes with them', f'The other {elsewhere} quotes come from {word(len(sources) - from_pmc)} papers that', f'The {len(cards())} cards come in a random order',
             f'{len(nerves):,} nerve test results, {len(scores)} severity scores, {len(strength)} muscle strength grades and {len(imaging):,} MRI measurements',
             f'{one_tree} family trees with {in_trees(trees)} people in them', f'links to {still} figures and {word(films)} video in the papers',
             f'In the family trees, all {sum(int(f["affected_relatives_with_it"]) for f in families if f["family_tree"] != "NR")} affected relatives with a known result carry the change.', f'in {word(sum(f["segregation"] == "no" and f["family_tree"] == "NR" for f in families))} families without a tree the change does not go with the disease', f'of the {in_trees(drawn("no"))} people drawn as well, only {known(drawn("no"))} have a known result.',
-            f'{len(variants)} NEFL changes: {len(variants) - why_here["ClinVar only"]} that papers name, and {why_here["ClinVar only"]} that only ClinVar lists as disease-causing.', f'{len(cohorts)} groups of patients who were tested', f'{len(studies)} laboratory studies from {lab} papers',
-            f'The {swaps} that swap one building block of the protein for another also have the scores of two', f'ClinVar lists {len(caught + missed)} changes of one building block as disease-causing or likely so. For the {len(caught)} from position {caught[0]["codon"]} on, the scores', f'For {listed(missed)}, [neither does]',
-            f'the disease began at about age {round(min(begun("N98S")))} or {round(max(begun("N98S")))}.',
-            f'it began at about {statistics.median(begun("T88P")):.0f}, and the paper behind {one_paper} of those {now["T88P"]} people',
-            f'That is {len(bare)} of the {len(here)}, carried by {sum(int(s["people"]) for s in bare)} people. Of the {lab} laboratory papers, {famous} are about just two changes',
+            f'{len(variants)} NEFL changes: {len(variants) - why_here["ClinVar only"]} that papers name, and {why_here["ClinVar only"]} that only ClinVar lists as disease-causing.', f'{len(cohorts)} groups of patients who were tested', f'{len(studies)} laboratory entries from {lab} papers, one for each change',
+            f'The {swaps} that swap one building block of the protein for another also have the scores of two', f'ClinVar lists {len(caught + missed)} changes of one building block as disease-causing or likely so. For the {len(caught)} from position {caught[0]["codon"]} on, the scores', f'For {listed([v["protein_short"] for v in missed])}, [neither does]',
+            f'Of the {young_all} people with the change N98S, {young_two} have an age or a range that puts the beginning by age two, and {word(young_word)} more began in infancy. For the other {young_none} the papers do not say.',
+            f'the first signs came at about {statistics.median(begun("T88P")):.0f}, in the {late_one} of {late_all} people whose age is given. But {one_paper} of the {late_all} come from one paper', f'only {late_alone} of the {late_one} ages are given for a nerve disease alone.',
+            f'That is {len(bare)} of the {len(here)}, carried by {sum(int(s["people"]) for s in bare)} people. Of the {lab} laboratory papers, {on_famous} look at {listed(famous, " or ")}.',
             f'That is {len(unsettled)} of the {len(here)}, carried by {sum(int(s["people"]) for s in unsettled)} people.',
             f'{Word(again)} people were examined more than once with results, {word(measured["MRI of leg muscles or nerves, measured"])} had a measured MRI, and {word(measured["Blood neurofilament light"])} have a printed blood neurofilament value.',
             f'{Word(len(large))} countries have a tested group of 150 people or more. In the largest group from each, {min(shares):.1f}% to {max(shares):.1f}% had an NEFL change. {Word(after)} of those {word(len(large))} had left out people with a commoner cause',
@@ -123,18 +135,19 @@ def pieces():
             f'{len(licences)} have a Creative Commons licence, of which {paid} forbid commercial use and {fixed} of those also forbid changed versions. The other {len(sources) - len(licences)} have a notice', f'**{why["excluded on rights grounds"]} papers were left out for rights reasons'],
         'LIMITATIONS.md': [
             by_people()['says'],
-            f'`verified` is `no` on all {sum(r["verified"] == "no" for r in rows)} rows.',
+            f'`verified` is `no` on all {sum(r["verified"] == "no" for r in rows)} rows,', '(32979786-3)', *[f'| {words} | {n} |' for words, n in counting()], f'{P - maybe} to {P} shows what the rule does to the count.',
+            f'counts {kim["individuals_reported"]} patients, and {kim["individuals_extracted"]} records are from it. Its table of signs has all {kim["individuals_reported"]}.',
             f'A 2017 review counted {reviewed} people published up to July 2016, in {reviewed_families} families if each', f'This dataset has {early} people of those years, from the review itself or from papers that may be reused, and {P - early} from later papers.',
             f'{len(closed)} papers that belong here could not be used: {why["subscription only"]} are behind a subscription and {why["excluded on rights grounds"]} were left out for rights reasons',
             f'P22S has {in_review["P22S"]} people in the 2017 review and {now["P22S"]} here. L268P has {in_review["L268P"]} there and {now["L268P"]} here.',
-            f'{maybe} are marked as possible repeats, so the number of different people is {between}.', f'for the {P} people:',
+            f'for the {P} people:',
             f'| sex | {filled("sex")} |', f'| age when examined | {filled("age_at_exam_years")} |', f'| inheritance | {filled("inheritance_reported")} |', f'| age when it began, as a number | {filled("age_at_onset_years")} |',
             f'| type of neuropathy | {filled("neuropathy_type_reported")} |', f'| one or two copies changed | {filled("zygosity")} |', f'| brain or spinal cord | {filled("cns_involvement")} |',
             f'| hearing | {filled("hearing_loss")} |', f'| walking | {100 * walks / P:.0f}% |', f'| ancestry | {filled("ancestry")} |',
             f'{len(little)} people are known by little more than their change', f'{len(only_drawn)} of them are only in a family tree, where a filled symbol', f'{sum(r["affected"] == "no" for r in people)} people here do, and in the tree', f'the disease can begin at {max(float(r["age_at_onset_years"]) for r in rows if number(r["age_at_onset_years"]) is not None):.0f}.', f'{lacking} papers have a supplement that their open copy lacks',
             f'Of the {in_trees(drawn("no"))} people drawn as well, {known(drawn("no"))} have a known result.', f'Two papers supply {sum(n for _, n in now_in.most_common(2))} of the {P} people',
             f'{again} people were examined more than once with results.', f'The {found["second search"]} papers of the second search', f'{why["excluded on rights grounds"]} papers were left out under this rule', f'12 of the {why["excluded on rights grounds"]} had been read for early versions',
-            f'{sum(i == "not coded" for i in wordings.values())} of the {len(wordings):,} wordings have no standard name', f'{abstracts} of the {len(studies)} entries were read from the abstract alone.', f'found {asked["wrong"]} wrong, most of them about groups or in notes'],
+            f'{sum(i == "not coded" for i in wordings.values())} of the {len(wordings):,} wordings have no standard name', f'It has {len(studies)} entries from {lab} papers, one for each change and kind of model in a paper, so entries are not studies. {abstracts} of them were read from the abstract alone.', f'found {asked["wrong"]} wrong, most of them about groups or in notes'],
         'METHODS.md': [by_people()['says'], f'The last search was on {SEARCHED_ON}.', f'asks about {len(quick_check()["questions"])} facts, one at a time', f'{quick_check()["facts_that_fit_the_rule"]:,} facts fit that rule', 
             f'It returned {len(looked)} records.', f'{forward - back} went forward and {len(looked) - forward + back} did not.', f'the full text of 371 of the {len(looked) - forward + back} papers that had been excluded',
             f'which makes {forward} papers that went forward', f'The second search turned up {len(second)} papers.',
@@ -142,7 +155,8 @@ def pieces():
             f'| **Used** | **{len(sources)}** |', f'| with people described one by one | {papers} |', f'| with numbers only, or with NEFL changes only named | {len(sources) - papers} |', f'| **Belong here but could not be used** | **{len(closed)}** |',
             f'| behind a subscription | {why["subscription only"]} |', f'| left out for rights reasons | {why["excluded on rights grounds"]} |', f'| a preprint of a paper that is used (2), or a thesis (1) | {why["preprint or thesis"]} |',
             f'| the supplement that holds the person could not be reached | {why["supplement not reached"]} |', f'| not online | {why["not online"]} |',
-            f'| Went forward from the first search ({forward}) | {used[True]} | {unused[True]} |', f'| Found only by the second search | {used[False]} | {unused[False]} |',
+            f'| Went forward from the first search ({forward}) | {used["first"]} | {unused["first"]} |', f'| Found only by the second search | {used["second"]} | {unused["second"]} |', f'| Set aside at first for their language | {used["language"]} | {unused["language"]} |',
+            f'{len({m["pmid"] for m in studies} & {r["pmid"] for r in looked})} of the {lab} came up in the first search', f'together with each of the {len(variants)} changes',
             f'The terms of the {from_pmc} papers taken from PubMed Central', f'The terms of the other {len(sources) - from_pmc} were read on the page', f'PubMed marks none of the {len(sources)} papers as retracted.',
             f'Of the {len(sources)} papers, {len(licences)} have a Creative Commons licence: {len(licences) - paid} allow any use with credit, and {paid} forbid commercial use, of which {fixed} also forbid changed versions. The other {len(sources) - len(licences)} have',
             f'| First search, with people described one by one | {with_people["first search"]} | In full, twice, except two papers of which the first two readings covered the supplementary tables and the passages that name NEFL (PMC11043192 and PMC13227709). Then 36 were read a third time, those two among them, and {len(sum(REFERENCE.values(), ()))} were compared with a separate reference |',
@@ -150,22 +164,25 @@ def pieces():
             f'| Second search, with people described one by one | {with_people["second search"]} |', f'| Second search, without such people | {found["second search"] - with_people["second search"]} |',
             f'It covered {papers - len(sum(REFERENCE.values(), ()))} of the {papers} papers with people. The people in the other {len(sum(REFERENCE.values(), ()))} were compared', f'The {word(result["people added"])} people of the second search', f'Of the {len(nerves):,} nerve results, {agreed["both"]:,} were recorded by both of the first two readings and {agreed["one"]} by one of them. The other {agreed["third"]} come from the third reading',
             f'For {lacking} papers the open copy lacks the supplement', f'They have {one_tree} family trees with an NEFL change, and charts from which {from_charts} results for groups were read', f'The trees added {word(len(only_drawn))} people',
-            f'Then 64 of the {len(cohorts)} groups were read a third time', f'the {len(pairs)} judgements are in', f'{Word(repeats)} rows are confirmed repeats of a person in another paper, so {len(rows)} rows are {P} people. {Word(maybe)} more people may be repeats',
-            f'so the true number is {between}.', f'The first {word(both)} judgements were made twice', f'For {scale} people, worked out by script from the score',
-            f'each of the {sum(v["spdi"] != "NR" for v in variants)} changes in them gives', f'for the {swaps} changes of one building block into another', f'how many of the {PUBMED["papers"]} papers with affected people each word finds: {PUBMED["CMT2E"]} and {PUBMED["NEFL"]}.', f'{exact} of the {len(spots)} different quotes have such a link.', f'all {len(quoted) - elsewhere:,} quotes from papers in PubMed Central matched. The other {elsewhere} come from the {word(len(sources) - from_pmc)} papers', f'called {asked["wrong"]} of the other 4,110 wrong'],
+            f'Then 64 of the {len(cohorts)} groups were read a third time', f'the {len(pairs)} judgements are in', f'{Word(repeats)} rows are confirmed repeats of a person in another paper, so {len(rows)} rows are {P} people. {Word(maybe)} of the {P} may be repeats too, which cannot be settled from what is printed. [LIMITATIONS.md](LIMITATIONS.md) (5)',
+            f'The first {word(both)} judgements were made twice', f'For {scale} people, worked out by script from the score',
+            f'each of the {sum(v["spdi"] != "NR" for v in variants)} changes in them gives', f'for the {swaps} changes of one building block into another', f'how many of the {PUBMED["papers"]} papers with affected people each word finds: {PUBMED["CMT2E"]} and {PUBMED["NEFL"]}.', f'{exact} of the {len(spots)} different quotes have such a link.', f'all {len(quoted) - elsewhere:,} quotes from papers in PubMed Central matched. The other {elsewhere} come from the {word(len(sources) - from_pmc)} papers', f'called {asked["wrong"]} of the other 4,110 wrong',
+            f'They also look up all {len(scores)} scores in the tables', f'For N98S, {young_one} of {young_all} people have a single age. For T88P, {late_one - late_alone} of the {late_one} ages are of', f'| Yes. {maybe} of the people may be in twice, and one was not tested',
+            f'| Yes, for {unnamed} scores in five papers.', f'| Yes, for {undated} of {len(timed)} people |', f'It counts 38 records from PMC8830812, and there are {kim["individuals_extracted"]},', f'which version of the scale the {unnamed} scores used'],
         'data/README.md': [
             f'{Word(len(only_drawn))} of the people who are ill are known only from a filled symbol', f'{sum(t["record_id"] == "NR" for t in trees)} of the {len(trees)} rows have none', f'the {len(trees)} rows stand for {in_trees(trees)}.',
             f'`tested` is `no` for {sum(t["tested"] == "no" for t in trees if t["source_id"] == "PMC4367087")} people in one paper (PMC4367087)',
-            f'The {len(rows)} rows are {P} people.', f'leave out the {repeats} rows of `individuals.csv`', f'{Word(maybe)} more people may be repeats', f'The {P} people belong to {len(families)} families.',
+            f'The {len(rows)} rows are {P} people.', f'leave out the {repeats} rows of `individuals.csv`', f'{Word(maybe)} of the {P} may be repeats too', f'The {P} people belong to {len(families)} families.',
             f'`affected` is `no` for {sum(p["affected"] == "no" for p in people)} people who carry a change without signs, and `NR` for {word(sum(p["affected"] == "NR" for p in people))} whose', f'P22S has {in_review["P22S"]} people in the 2017 review and {now["P22S"]} here.',
             f'{sum(r["age_at_onset_years"] != "NR" or r["onset_text"] != "NR" for r in rows if counted(r))} of the {P} people have one or the other.', f'For {scale} people it comes from the functional disability scale'],
         'phenopackets/README.md': [
             f'one file for each of the {P} people', f'They say it for {stated} of the {len(named)} changes in these files. For the other {len(named) - stated},', f'The {P} people belong to {len(families)} families',
             f'says so for {maybe} of them. The {repeats} people who are in two papers', f'For {sum(p["affected"] == "no" for p in people)} people who carry a change without signs', f'`CAUSATIVE` ({taken("CAUSATIVE")} people)', f'`CANDIDATE` ({taken("CANDIDATE")} people)',
             f'{sum("phenotypicFeatures" not in x for x in files)} people have no signs here', f'so {sum("phenotypicFeatures" in x and x["id"] in placed for x in files)} people remain.',
-            f'the {sum("ageRange" in d.get("onset", {}) for x in files for d in x.get("diseases", []))} ages at which the disease began that are ranges, such as 10 to 19.'],
+            f'the {sum("ageRange" in d.get("onset", {}) for x in files for d in x.get("diseases", []))} ages at which the disease began that are ranges, such as 10 to 19.',
+            f'In {len(another) - len(undatable)} people that is spastic paraplegia, and the paper does not say when a nerve disease began. In {word(len(undatable))} more, what began was a suspected mitochondrial disease', f'The `summary` says so in all {len(another)}.'],
         'accuracy/README.md': [
-            by_people()['says'], f"the first {person_says['facts']} questions of the quick check", f'from {len({r["about"].rsplit("-", 1)[0] for r in by_hand})} papers', f"All {len(quick_check()['questions'])} questions are in", f'with {word(person_says["wrong"]) if person_says["wrong"] else "none"} wrong among {sure}, up to {most:.0f}% of facts like these',
+            by_people()['says'], f"| a person | {person_says['facts']} facts about people and patient groups, and {person_says['whole'] or 'none'} of the {len(rows)} records as a whole |", f"the first {person_says['facts']} questions of the quick check", f'from {len({r["about"].rsplit("-", 1)[0] for r in by_hand})} papers', f"All {len(quick_check()['questions'])} questions are in", f'with {word(person_says["wrong"]) if person_says["wrong"] else "none"} wrong among {sure}, up to {most:.0f}% of facts like these',
             f'So all but {word(len(only_drawn))} of the {P} people have had one more check', f'**{third} people** were read a third time', f'**{by_reference} people, from {len(sum(REFERENCE.values(), ()))} papers**', f'**{len(only_drawn)} people** are only in family trees.',
             f'| Family trees | {one_tree} trees,', f'| Charts | {from_charts} results for groups', f'their scans or their tissue | {still} figures and {word(films)} video |',
             f'| {f[0]} | {f[3]} of {f[2]} |', f'| {c[0]} | {c[2]} of {c[1]} |', f'so the script reports {r[2]} of {r[0]}.', f'| {t[0]} | {t[2]} of {t[1]} |', f'**family, {f[2] - f[3]}:**',
@@ -174,27 +191,27 @@ def pieces():
             f'| the paper\'s name for the disease | {differed("phenotype_reported")} |', f'| signs and symptoms | {differed("features")} |',
             f'It called {asked["wrong"]} wrong, and none of those', f'| **All** | **4,110** | **{asked["wrong"]}** | **{asked["not exact"]}** | **53** |', f'**Wrong or not exact, {sum(asked.values())}:**',
             f'(9 people and {repeats - 1} confirmed repeats)', f'| script | {now_in["PMC8830812"] - sum(i.startswith("PMC8830812") for i in only_drawn)}, including those {c[0]} | {k[0]:,} of {k[1]:,} |'],
-        'CHANGELOG.md': [
-            f'{one_tree} trees from {len({t["source_id"] for t in trees})} papers, with {in_trees(trees)} people in them', f'**{Word(len(only_drawn))} more people**, so there are now {P}.', f'There are now {len(variants)} changes in `variants`.', f'{from_charts} of them from charts', f'leads to {still} figures and {word(films)} video',
-            f'the sex of {from_tree("sex")}, whether one or both copies are changed for {from_tree("zygosity")}, and the place in the family for {from_tree("relationship", "proband")}.', f'There are {lacking} of those.'],
+        'CHANGELOG.md': [f'it counted {in_review["N98S"]} people with N98S, and the disease began by age 3 in {reviewed_young} of them.', f'For T88P, {one_paper} of the {late_all} people come from one paper', f'the age at the test for {undated} of the {len(timed)} people with a speed', f'For {unnamed} scores the paper does not name the version', f'{len(studies)} entries from {lab} papers.', f'In {len(another)} phenopackets, the summary now says which illness the age is of.'],
         'CITATION.cff': [
             f'{P} published people with a change in the gene NEFL (Charcot-Marie-Tooth disease type 2E, also reported as 1F and as dominant intermediate G), from {papers} papers',
-            f'Also {one_tree} family trees, {len(variants)} NEFL changes, {len(cohorts)} groups of patients who were tested, and {len(studies)} laboratory studies.', by_people()['short'], 'cff-version: 1.2.0'],
+            f'Also {one_tree} family trees, {len(variants)} NEFL changes, {len(cohorts)} groups of patients who were tested, and {len(studies)} laboratory entries from {lab} papers.', by_people()['short'], 'cff-version: 1.2.0'],
     }
 
 
 # What the data cannot give: the searches, the readings, and what earlier versions said. These come from the records kept while the work was done.
 TOLD = {
-    'README.md': ['Together they describe more than 80 people.', '© 2026 Joshua Beron', 'compared 4,110 sentences made from it with the papers', '175 mistakes had been hidden in the list. It caught 167.'],
-    'LIMITATIONS.md': ['a wrong detail in 20 of 64 patient groups', 'A later check, of 4,110 sentences,', 'Together they describe more than 80 people', '(see 13)', '(see 14)'],
+    'README.md': ['It compared 15 people with their papers', 'Together they describe more than 80 people.', '© 2026 Joshua Beron', 'compared 4,110 sentences made from it with the papers', '175 mistakes had been hidden in the list. It caught 167.'],
+    'LIMITATIONS.md': ['The last is FC930-1, aged 63,', 'while FC930-3, aged 37,', 'a wrong detail in 20 of 64 patient groups', 'A later check, of 4,110 sentences,', 'Together they describe more than 80 people', '(see 13)', '(see 14)'],
     'METHODS.md': [
+        'were looked at again on 26 December.', 'The four papers added on 26 December were read once', 'So on 26 December the full texts in Europe PMC were searched', 'It returned 754 records, and 658 of them were on no list here', 'A script could read 522 of those.', '(section 10)', 'Corrections followed on 25 and 26 December', '([section 10](#10-an-audit-from-outside))', 'the audit in section 10.', '26 mistakes were made on purpose in a copy', 'Each of the 26 was caught.', 'what a review of 2017 says of papers',
+        'The audit compared 15 people with the 11 papers', '| "178 people" and "78 laboratory studies" can be taken', 'The 78 were entries, from 47 papers |', '(5) and the web page', '| Yes, and it was 15 |', '| "Children under 5 are left out"', 'A Chinese paper of 2019', 'whether FC930-1 and FC930-3 in',
         'Europe PMC had added 7 papers since 22 December that could be about NEFL.', 'Three of the 69 had first been set aside', 'section 4 has 66 papers from the first search and 24 from the second',
         'looked at all 247 figures of the papers and at the 112 supplementary files of the open copies', 'Claude Sonnet 5.6 made', 'Claude Opus, mostly version 5.6,', 'Claude Fable 5.2 made', 'A second, blind screen of 62 records chosen at random made the same decision on all 62.', 'So on 23 December, scripts looked', '2,270 full texts from a wider search of Europe PMC, with 3,480 records', 'the supplementary files of 502 papers that name NEFL',
         '7,787 open papers about inherited nerve', '4,251 of them had supplementary files. 267 named NEFL in a file, and 21 had an NEFL change beside it', 'are cited by, 114 of the papers already found', 'the 114 papers that ClinVar and UniProt cite',
         'looked inside everything of 2026. By 23 December, Europe PMC had added 1,522 papers in that year', 'Only 46 were on a list here. The script went through the other 1,476, of which 1,412 could', 'Of the 39 papers with patients in a 2021 review (PMC10174713), 36 had been seen already. Of 28 papers in a 2026 gene list (PMC13856313), 27 had been seen.', '169 supplementary files of more than 25 MB, and 157 PDF files that are only pictures. A character reader took the words out of 139 of those. Of the other 18, one is a chart and 17 are', 'Tried on the 50 papers here that describe people one by one, it finds a change in 49.',
         "PubMed Central's own records on 23 December", 'Tables 2 and 3 and supplementary Tables S2 to S4 of PMC8830812, and Table 1 of 32979786', 'a table of the 2017 review', 'the 829 NEFL records in ClinVar', 'The 89 single-letter changes for which ClinVar gives a position', 'from about position 268 on', 'the limits in Table 1 of PMC12208618', 'read the same 49 papers again, blind', 'On 23 December 2026, PubMed was searched', '621 of the links were opened in Chromium', '132 of 132 links to two papers', 'a hash (SHA-256) of their IDs',
         'written out as 4,285 short sentences. A script made 175 of them wrong on purpose', 'It caught 167 of the 175, and'],
-    'data/README.md': ['the grade from 0 to 5', 'prints 0 for it, and `value` keeps that 0', 'a 2017 review counted', '"second decade" becomes 10 and 19, and never 15', 'Position 54 is a C', 'Mersiyanova 2000'],
+    'data/README.md': ['A score of 0 is a result', 'the grade from 0 to 5', 'prints 0 for it, and `value` keeps that 0', 'a 2017 review counted', '"second decade" becomes 10 and 19, and never 15', 'Position 54 is a C', 'Mersiyanova 2000'],
     'phenopackets/README.md': ['Phenopacket format (version 2.0)', 'chromosome 8 of GRCh38', '(GRCh38)', 'type 2E, type 1F and'],
     'accuracy/README.md': [
         'A CMTNS score of 12 was first marked', 'for this person, 6, which looks like',   # a question of the quick check, see second_look in human-check.csv
@@ -203,8 +220,8 @@ TOLD = {
         'compared 4,110 of them with the papers', '175 had been hidden in the list. It caught 167.', '"The disease began at age 12"', 'That made 4,285 sentences about 118 papers. That is more than the 90 used here', 'A script first made 175 of them wrong',
         '**It caught 167 of the 175 planted mistakes**, which is 95% (likely range 91% to 98%).', 'said of the other 4,110:', '| 2,995 | 0 | 3 | 22 |', '| 110 | 7 | 3 | 1 |', '| 427 | 7 | 6 | 1 |', '| 289 | 0 | 1 | 13 |', '| 45 | 2 | 1 | 3 |', '| 244 | 6 | 2 | 13 |',
         '**Could not tell, 53:**', '**Not in the sentences, 206:**', 'looked at all 247 figures of the papers and at the 112 supplementary files of the open copies.', '1,631 facts: the shape of each symbol', 'the 40 others that were added at the same time',
-        '16 strength grades, for eight movements on both sides'],
-    'CHANGELOG.md': ['**60 more results for groups', 'that of the 8 people with ataxia, and not of all 11 with an NEFL change'],
+        '16 strength grades, for eight movements on both sides', 'It opened 11 of the papers and compared 15 people with them', 'The 15 were chosen because', '(10) has what it found', '4,110 sentences, and 15 people by another', 'it covered only 15 people'],
+    'CHANGELOG.md': ['a review of 2017 knew', 'of the 2017 review:', 'FC930-1 and FC930-3 in', 'The words quoted for 15 severity scores'],
 }
 # Digits that are not counts: code, links, IDs, versions, dates, names of changes and diseases, and the numbers of headings and lists.
 NAMES = (r'10\.5281/zenodo\.\d+', r'```.*?```', r'`[^`]*`', r'\]\([^)]*\)', r'PMC\d+(-\d+)?', r'N[CMP]_\d+\.\d+', r'\b\d{8}(-\d+)?\b', r'\b\d+\.\d+\.\d+\b', r'\b\d{4}-\d\d-\d\d\b', r'\b(\d{1,2}( and \d{1,2})? )?(December|July) \d{4}\b', r'\b[cp]\.\S+',

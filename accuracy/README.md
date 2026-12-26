@@ -129,6 +129,20 @@ The notes in `family_trees.csv` say what was kept.
 The measured values were also held against what the papers print. The eight ataxia scores above zero in PMC8584387 have the average and the spread that its text gives, and the nine blood values in
 34851050 have its median, its lowest and its highest value.
 
+## An audit by another company's AI
+
+On 25 December 2026, ChatGPT, which is made by OpenAI, audited version 0.21.0. It opened 11 of the papers and compared 15 people with them: the gene change, the ages, signs, scores and nerve tests.
+They agreed, and where a paper contradicts itself, the notes here had said so already. The 15 were chosen because they are complicated, so they cannot show how often facts like these are wrong. The audit
+also found numbers that are right but easy to misread. [METHODS](../METHODS.md) (10) has what it found and what was done.
+
+It is the only check here by an AI that is not one of the same company's models. It is still not a check by a person. So three kinds of checks are kept apart, here and on every page:
+
+| Checked by | What | What that shows |
+|---|---|---|
+| a person | 60 facts about people and patient groups, and none of the 183 records as a whole | that these facts are what the paper says |
+| AI | nearly everyone once more after the first two readings, 4,110 sentences, and 15 people by another company's AI | where readings differ, and how many planted mistakes are found |
+| scripts | every quote, the place of every score, and every count | that the words and numbers stand in the papers, and that the pages follow from the tables. Not that the words were understood |
+
 ## Checked by a person
 
 A person has compared 60 facts with the words of the papers so far, and all of them matched. That was
@@ -149,7 +163,7 @@ on 23 December 2026, and it was the maker of this dataset, who is not a clinicia
 
 - Most of these people come from tables. Facts in running text are harder, and only a few were tested against a separate reference.
 - A comparison with a table does not test what the paper says about the same people in its text.
-- The third reading and the check of sentences were made by the same company's models. They are stronger than a repeat, but not independent.
+- The third reading and the check of sentences were made by the same company's models. They are stronger than a repeat, but not independent. The audit was independent, but it covered only 15 people.
 - Mistakes were also found outside these checks. PMC3242783 and PMC8340036 print "NR" and define it as "no response". Both first readings copied "NR", which in this dataset
   means "not reported", for 14 nerve results. That was fixed in version 0.8.0, and a release check now catches it.
 - A script reading a table cannot notice a mistake in the table itself.

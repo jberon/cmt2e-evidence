@@ -271,8 +271,8 @@ function strand(change) {
   return [make('div', { cls: 'strand scroll' }, svg), make('p', { cls: 'soft small', style: 'margin-top:0' }, 'A blue mark is a change with people here. A grey one is only named in a paper or in ClinVar.')];
 }
 
-/* Everyone's values in grey, with the people who carry this change on top. */
-function against(title, unit, note, low, high, step, value, mine) {
+/* Everyone's values in grey, with the people who carry this change on top. Someone for whom `hollow` holds is a ring. */
+function against(title, unit, note, low, high, step, value, mine, hollow = () => false) {
   const small = narrow(), W = small ? 358 : 560, X = v => 6 + (v - low) / (high - low) * (W - 12), radius = small ? 3 : 4, gap = small ? 6.6 : 8.6;
   const all = COUNTED.map(p => ({ p, v: value(p) })).filter(d => d.v && d.v[0] === d.v[1]).sort((a, b) => a.v[0] - b.v[0]), own = new Set(mine);
   const placed = [];
@@ -284,12 +284,15 @@ function against(title, unit, note, low, high, step, value, mine) {
   for (let t = low; t <= high; t += step) { add('line', { x1: X(t), y1: 0, x2: X(t), y2: base + 4, class: 'rule' }); add('text', { x: X(t), y: base + bars.length * 9 + 22, 'text-anchor': t === low ? 'start' : t === high ? 'end' : 'middle' }, String(t)); }
   add('line', { x1: 0, y1: base + 4, x2: W, y2: base + 4, class: 'axis' });
   add('text', { x: 6, y: base + bars.length * 9 + 42 }, unit);
-  const words = d => `${d.p.change}: ${d.v[0] === d.v[1] ? d.v[0] : d.v.join(' to ')}. ${paper(d.p.paper).name}, ${d.p.id}`;
-  for (const d of placed.sort((a, b) => own.has(a.p) - own.has(b.p))) add('circle', { cx: d.cx, cy: base - radius - d.level * gap, r: own.has(d.p) ? radius * 1.25 : radius * .8, fill: own.has(d.p) ? '#1d5fb4' : '#8896a4', stroke: '#fff', 'stroke-width': 1, 'data-go': 'person/' + d.p.id, 'data-tip': words(d) });
+  const words = d => `${d.p.change}: ${d.v[0] === d.v[1] ? d.v[0] : d.v.join(' to ')}${hollow(d.p) ? ', age at the test not given' : ''}. ${paper(d.p.paper).name}, ${d.p.id}`, rings = placed.filter(d => hollow(d.p)), ours = rings.filter(d => own.has(d.p)).length;
+  for (const d of placed.sort((a, b) => own.has(a.p) - own.has(b.p))) add('circle', { cx: d.cx, cy: base - radius - d.level * gap, ...dotOrRing(own.has(d.p) ? radius * 1.25 : radius * .8, own.has(d.p) ? '#1d5fb4' : '#8896a4', hollow(d.p)), 'data-go': 'person/' + d.p.id, 'data-tip': words(d) });
   bars.forEach((d, i) => add('line', { x1: X(d.v[0]), y1: base + 11 + i * 9, x2: Math.max(X(d.v[1]), X(d.v[0]) + 4), y2: base + 11 + i * 9, stroke: '#1d5fb4', 'stroke-width': 4, 'stroke-linecap': 'round', 'data-go': 'person/' + d.p.id, 'data-tip': words(d) }));
   svg.style.minWidth = '0';
-  return make('figure', {}, make('figcaption', {}, title, make('span', {}, `Blue is this change (${dots + bars.length}). Grey is everyone else whose value is given as a number.${bars.length ? ' A bar is an age given only as a range.' : ''}${note}`)), svg);
+  return make('figure', {}, make('figcaption', {}, title, make('span', {}, `Blue is this change (${dots + bars.length}). Grey is everyone else whose value is given as a number.${bars.length ? ' A bar is an age given only as a range.' : ''}${rings.length ? ` A ring is a person whose age at the test is not given (${ours} of the blue, ${rings.length - ours} of the grey).` : ''}${note}`)), svg);
 }
+
+/* How a dot is drawn, or the ring that stands for someone with something missing. */
+const dotOrRing = (r, colour, hollow) => hollow ? { r: r - 1, fill: '#fff', stroke: colour, 'stroke-width': 2 } : { r, fill: colour, stroke: '#fff', 'stroke-width': 1 };
 
 const ONSET = { 'under 2': ['#092a5a', 'before age 2'], '2 to 9': ['#1c5ab0', 'at 2 to 9'], '10 to 19': ['#3f8ae0', 'at 10 to 19'], '20 or over': ['#84b9f3;border-color:#3f7fd0', 'at 20 or later'] };
 /* The main chart for narrow screens: the same dots, one line for each change. */
@@ -350,11 +353,13 @@ function grid(columns, rows, options = {}) {
 const began = p => p.printed.age_at_onset_years || p.printed.onset_text || '';
 const range = p => p.analysis.onset_min_years === undefined ? null : [Number(p.analysis.onset_min_years), Number(p.analysis.onset_max_years ?? p.analysis.onset_min_years)];
 const child = p => [p.analysis.age_at_nerve_study_years, p.analysis.age_at_exam_years].some(a => num(a) !== null && num(a) < 5);
+/* The speeds that are compared, as a pair like range(), and whether the age at the test is missing: then nobody can tell whether the person was a small child. */
+const armSpeed = p => child(p) || num(p.analysis.median_motor_velocity_m_s) === null ? null : [num(p.analysis.median_motor_velocity_m_s), num(p.analysis.median_motor_velocity_m_s)], undated = p => !p.analysis.age_at_nerve_study_years;
+const YOUNG = ' Children known to be under 5 are left out, because nerves are still speeding up.';
 /* Motor speed in the arm: the median nerve, or the ulnar nerve when only that one was tested. */
 const speed = p => num(p.analysis.median_motor_velocity_m_s) ?? (num(p.analysis.ulnar_motor_velocity_m_s) === null ? '' : `${p.analysis.ulnar_motor_velocity_m_s} (ulnar)`);
 const HAS = { electrophysiology: 'nerve tests', scores: 'scores', walking: 'walking', strength: 'strength', imaging: 'MRI', biopsies: 'biopsy', blood_tests: 'blood tests', pictures: 'pictures' };
 const treeOnly = p => p.printed.read_from_tree === 'whole row';
-const remark = p => [treeOnly(p) && 'only in the family tree', p.printed.affected === 'no' && 'no signs', !p.printed.affected && 'health not known'].filter(Boolean).join(', ');
 const PERSON_COLUMNS = [
   ['Person', p => link(at('person', p.id), p.id), { cls: 'whole' }],
   ['Sex', p => p.analysis.sex],
@@ -364,17 +369,17 @@ const PERSON_COLUMNS = [
   ['Arm motor speed, m/s', p => speed(p), { n: true }],
   ['CMTNS', p => p.analysis.cmtns && p.analysis.cmtns + (p.analysis.cmtns_version === 'CMTNSv2' ? '' : ' *'), { n: true }],
   ['Walks', p => p.analysis.walking],
-  ['Remark', p => remark(p)],
+  ['Remark', p => p.remark],
   ['Country', p => p.analysis.country && make('span', { cls: p.analysis.country_known_from === 'person' ? null : 'soft' }, p.analysis.country)],
   ['Also holds', p => p.has.filter(h => h !== 'walking').map(h => HAS[h]).join(', ')],
   ['Paper', p => [cite(p.paper), p.printed.individual_label && make('span', { cls: 'soft' }, ` “${p.printed.individual_label}”`)], { sort: p => paper(p.paper).name }],
 ];
 /* The same people on a narrow screen, where a wide table would hide most of itself: one block each, and the whole block is the link. */
 function peopleBlocks(list, named) {
-  const line = p => [p.analysis.sex && cap(p.analysis.sex), began(p) && `began at: ${began(p)}`, p.analysis.age_at_exam_years && `examined at ${p.analysis.age_at_exam_years}`, p.analysis.neuropathy_group, speed(p) !== '' && `arm motor speed ${speed(p)} m/s`, p.analysis.walking && p.analysis.walking !== 'aid not stated' && `walks: ${p.analysis.walking}`, p.analysis.country, remark(p)].filter(Boolean).join(', ');
+  const line = p => [p.analysis.sex && cap(p.analysis.sex), began(p) && `began at: ${began(p)}`, p.analysis.age_at_exam_years && `examined at ${p.analysis.age_at_exam_years}`, p.analysis.neuropathy_group, speed(p) !== '' && `arm motor speed ${speed(p)} m/s`, p.analysis.walking && p.analysis.walking !== 'aid not stated' && `walks: ${p.analysis.walking}`, p.analysis.country, p.remark].filter(Boolean).join(', ');
   return [make('ul', { cls: 'blocks' }, list.map(p => make('li', {}, make('a', { href: at('person', p.id) }, make('b', {}, named ? `${D.changes[p.change] ? p.change : 'Change not named'}, ${paper(p.paper).name}` : paper(p.paper).name, p.printed.individual_label && ` “${p.printed.individual_label}”`), make('span', {}, line(p) || 'The paper gives little about this person'))))), make('p', { cls: 'soft small' }, 'Ages are in years unless the paper’s words say otherwise. Where the paper gives no country for the person, the one shown is where its patients come from.')];
 }
-const COLUMNS_NOTE = () => make('p', { cls: 'soft small' }, 'Ages are in years unless the paper’s words say otherwise. A country in grey is where the paper’s patients come from; the paper does not give it for this person. The words in quotes are what the paper calls the person. CMTNS is the CMT neuropathy score, from 0 to 36, where higher is worse. A star marks its first version, or a paper that does not name the version. A dash means that the paper does not say.');
+const COLUMNS_NOTE = () => make('p', { cls: 'soft small' }, 'Ages are in years unless the paper’s words say otherwise. A country in grey is where the paper’s patients come from; the paper does not give it for this person. The words in quotes are what the paper calls the person. CMTNS is the CMT neuropathy score, from 0 to 36, where higher is worse. It has two versions that are not the same scale, and a star marks a score whose version the paper does not name. A dash means that the paper does not say.');
 function peopleCsv(list) {
   const words = ['individual_label', 'features', 'quote'];
   return [['record_id', 'paper', 'source_id', 'counted', 'possible_repeat', ...D.columns, ...words], ...list.map(p => [p.id, paper(p.paper).name, p.paper, p.counted ? 'yes' : 'no', p.repeat ? 'yes' : 'no', ...D.columns.map(k => p.analysis[k] ?? 'NR'), ...words.map(k => tidy(p.printed[k] ?? 'NR'))])];
@@ -443,14 +448,15 @@ function home() {
       film())),
     make('aside', { cls: 'caution', 'aria-label': 'Caution' }, document.querySelector('.caution p').cloneNode(true)),
     make('div', { cls: 'wide' },
-      make('ul', { cls: 'numbers' }, number('#/people', COUNTED.length, 'people'), number('#/papers', papersWith, 'papers that describe them'), number('#/changes', every.length, 'gene changes'), number('#/trees', Object.keys(D.trees).length, 'family trees'), number('#/models', D.models.length, 'laboratory studies')),
+      make('ul', { cls: 'numbers' }, number('#/people', COUNTED.length, 'people'), number('#/papers', papersWith, 'papers that describe them'), number('#/changes', every.length, 'gene changes'), number('#/trees', Object.keys(D.trees).length, 'family trees'), number('#/models', D.tally['laboratory papers'], 'laboratory papers')),
       make('div', { cls: 'know' },
         make('p', {}, make('strong', {}, 'Every paper used here allows it'), 'None came from behind a paywall. ', link('#/about?at=permission', 'How we made sure')),
         make('p', {}, make('strong', {}, 'Other names'), 'CMT2E is Charcot-Marie-Tooth disease type 2E, from changes in the NEFL gene. Papers also call it type 1F or dominant intermediate G.'),
         make('p', {}, make('strong', {}, 'Living with CMT2E?'), 'If you or someone close to you has it, ', link('#/about?at=close-to-you', 'read this first'), '.')),
       make('div', { cls: 'actions' }, make('a', { cls: 'button main', href: EXCEL }, 'Download everything (Excel)'), make('a', { cls: 'button', href: '#/about?at=cite' }, 'How to cite it')),
     figure('people-by-change'),
-    make('p', {}, `These are ${COUNTED.length} people from ${papersWith} papers, with ${every.filter(d => d.people).length} different changes of the DNA that alter the protein in ${SEEN.length} ways. ${unnamed ? `The chart leaves out ${unnamed === 1 ? 'one of them' : unnamed + ' of them'}, whose paper does not name the change. ` : ''}Only papers that allow it could be used, so the number of dots does not show how common a change is.`),
+    make('p', {}, `These are ${COUNTED.length} people from ${papersWith} papers, with ${every.filter(d => d.people).length} different changes of the DNA that alter the protein in ${SEEN.length} ways. ${unnamed ? `The chart leaves out ${unnamed === 1 ? 'one of them' : unnamed + ' of them'}, whose paper does not name the change. ` : ''}Only papers that allow it could be used, so the number of dots does not show how common a change is. ${D.spastic}`),
+    make('p', {}, `They come from ${D.tally.records} records, of which ${D.tally.repeats} repeat someone from another paper. ${D.tally['with signs']} of the ${COUNTED.length} people have signs of the disease, ${D.tally['without signs']} carry a change without signs, and for ${D.tally['health not known']} the paper does not know. ${D.tally['may be repeats']} of them may be repeats too. `, link('#/about?at=counting', 'How people are counted'), '.'),
     make('h2', {}, 'What is here'), make('ul', { cls: 'doors' }, doors.map(([to, name, words]) => make('li', {}, link('#/' + to, name), make('span', {}, words)))),
     make('h2', {}, 'Take it with you'), downloads())];
 }
@@ -471,15 +477,13 @@ const namesOf = (c, d) => [
 function inShort(c, people) {
   if (people.length < 3) return null;
   const and = list => list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} and ${list.at(-1)}`, has = (k, v) => people.filter(p => p.analysis[k] === v).length;
-  const began = Object.keys(ONSET).map(k => [ONSET[k][1].replace(/^at /, 'at age '), has('onset_group', k)]).filter(x => x[1]), dated = sum(began, x => x[1]);
   const types = ['demyelinating', 'axonal', 'intermediate', 'mixed'].map(t => [t, has('neuropathy_group', t)]).filter(x => x[1]).sort((a, b) => b[1] - a[1]), typed = sum(types, x => x[1]);
-  const signs = D.mainSigns.map(([k, name]) => [name.toLowerCase().replace('romberg', 'Romberg').replace('mri', 'MRI'), has(k, 'yes'), has(k, 'yes') + has(k, 'no')]).filter(x => x[1] >= 3 && x[1] * 2 >= x[2]).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  const signs = D.mainSigns.map(([k, name]) => [name.toLowerCase().replace('romberg', 'Romberg').replace('mri', 'MRI'), has(k, 'yes'), has(k, 'no')]).filter(x => x[1] >= 3 && x[1] >= x[2]).sort((a, b) => b[1] - a[1]).slice(0, 3);
   const said = [
-    dated >= 3 && `The disease began ${and(began.map(([when, n]) => began.length === 1 ? `${when} in all ${n} people` : `${when} in ${n}`))}${began.length > 1 ? ` of the ${dated} people` : ''} whose age is given.`,
-    signs.length > 0 && `Reported most often: ${and(signs.map(([name, yes, known]) => `${name} (${yes} of ${known})`))}, out of the people whose paper says whether they have it.`,
-    typed >= 3 && `The papers call the nerve disease ${and(types.map(([t, n]) => `${t} in ${n}`))}.`,
+    signs.length > 0 && `Besides weakness, the papers name these signs most often: ${and(signs.map(([name, yes, no]) => { const silent = people.length - yes - no; return `${name} in ${yes} (${[no && `not there in ${no}`, silent && `not mentioned for ${silent}`].filter(Boolean).join(', ') || 'in all'})`; }))}. ${D.notes.silence}`,
+    typed >= 3 && `The papers call the nerve disease ${and(types.map(([t, n]) => `${t} in ${n}`))}${typed < people.length ? `, and name no type for ${people.length - typed}` : ''}.`,
   ].filter(Boolean);
-  return said.length > 0 && make('div', { cls: 'short' }, make('h2', {}, 'In short'), make('p', {}, said.join(' ')));
+  return make('div', { cls: 'short' }, make('h2', {}, 'In short'), [c.when, c.behind, c.reviewed, said].filter(some => some.length).map(some => make('p', {}, some.join(' '))));
 }
 
 function changePage(name, asked) {
@@ -490,7 +494,7 @@ function changePage(name, asked) {
   const kin = Object.entries(D.families).filter(([, f]) => f.change === c.name), fresh = kin.filter(([, f]) => ['yes', 'assumed', 'from a mosaic parent'].includes(f.de_novo));
   const other = D.literature.filter(r => r.protein_change === c.name || c.dna.some(d => d.dna === r.protein_change)).filter(r => !['laboratory study', 'second change of a person here'].includes(r.kind)), studies = D.models.filter(m => m.change === c.name);
   const told = kin.filter(([, f]) => f.de_novo || f.segregation), silent = kin.length - told.length, origin = [...group(kin.filter(([, f]) => f.shared_ancestor).map(([, f]) => f), f => f.source_id)];
-  const review = total('review_people'), closed = total('closed'), i = SEEN.indexOf(c), before = SEEN[(i >= 0 ? i : SEEN.findIndex(x => x.codon >= c.codon)) - 1], after = i >= 0 ? SEEN[i + 1] : SEEN.find(x => x.codon >= c.codon);
+  const untested = counted.filter(p => p.analysis.change_assumed === 'yes').length, review = total('review_people'), closed = total('closed'), i = SEEN.indexOf(c), before = SEEN[(i >= 0 ? i : SEEN.findIndex(x => x.codon >= c.codon)) - 1], after = i >= 0 ? SEEN[i + 1] : SEEN.find(x => x.codon >= c.codon);
   const spot = CHANGES.filter(x => x !== c && x.codon === c.codon), papers = uniq(counted.map(p => p.paper));
   const fact = (label, value, small) => make('div', {}, make('dt', {}, label), make('dd', {}, value, small && make('small', {}, small)));
   const lab = [['mouse model', 'in mice'], ['patient cells', 'in patient cells'], ['patient tissue', 'in patient tissue'], ['cell assay', 'in cells'], ['protein assay', 'on the protein alone']].map(([k, w]) => [uniq(studies.filter(m => m.study_kind === k).map(m => m.pmid)).length, w]).filter(x => x[0]);
@@ -503,7 +507,7 @@ function changePage(name, asked) {
     inShort(c, counted),
     strand(c),
     make('dl', { cls: 'facts' },
-      fact('People described here', counted.length ? many(counted.length, 'person', 'people') : 'nobody', counted.length ? [`${many(total('families'), 'family', 'families')}${kin.some(([, f]) => f.shared_ancestor === 'likely') ? ' (most of them related to each other)' : ''}, ${many(papers.length, 'paper')}`, total('well') ? `; ${many(total('well'), 'carrier')} without signs` : '', total('repeats') ? `; ${total('repeats')} may be the same person as another` : ''] : beside.length ? `${many(beside.length, 'person', 'people')} carry it beside another change` : c.dna.some(d => d.why === 'named in a paper') ? 'Papers name it, but none here describes a person' : 'Only ClinVar lists it'),
+      fact('People described here', counted.length ? many(counted.length, 'person', 'people') : 'nobody', counted.length ? [`${many(total('families'), 'family', 'families')}${kin.some(([, f]) => f.shared_ancestor === 'likely') ? ' (most of them related to each other)' : ''}, ${many(papers.length, 'paper')}`, total('well') ? `; ${many(total('well'), 'carrier')} without signs` : '', total('repeats') ? `; ${total('repeats')} may be the same person as another` : '', untested ? `; ${untested} was not tested, but the paper counts this person as a carrier` : ''] : beside.length ? `${many(beside.length, 'person', 'people')} carry it beside another change` : c.dna.some(d => d.why === 'named in a paper') ? 'Papers name it, but none here describes a person' : 'Only ClinVar lists it'),
       fact('Everyone published up to July 2016', review ? many(review, 'person', 'people') : 'not in that count', review ? [`in ${many(total('review_families'), 'family', 'families')}, counted by `, link(paper('PMC5580821').url, 'Horga 2017')] : ['The count is by ', link(paper('PMC5580821').url, 'Horga 2017')]),
       fact('Papers we could not use', closed ? many(closed, 'more paper') : 'none found', closed ? 'They report people with it, and are listed below' : 'that report people with it'),
       fact('ClinVar', says.length ? each(says, d => d.vcv ? link(`https://www.ncbi.nlm.nih.gov/clinvar/variation/${d.vcv}/`, cap(d.class)) : cap(d.class)) : 'Cannot be looked up', `Read ${D.clinvarRead}`),
@@ -523,15 +527,17 @@ function changePage(name, asked) {
   out.push(make('details', { cls: 'names' }, make('summary', {}, 'Names and genome positions'), c.dna.map(d => make('dl', { cls: 'said' }, namesOf(c, d).flatMap(([k, v]) => [make('dt', {}, k), make('dd', {}, v)])))));
   if (spot.length) out.push(make('h2', {}, `Other changes at position ${c.codon}`), make('ul', { cls: 'chips' }, spot.map(x => make('li', {}, link(at('change', x.name), `${x.name}${sum(x.dna, d => d.people) ? ', ' + many(sum(x.dna, d => d.people), 'person', 'people') : ''}`)))));
   if (counted.length) {
-    const plots = [against('Age when it began', 'Years', '', 0, 70, 10, range, counted), against('Motor speed in the median nerve of the arm', 'Metres per second', ' Children under 5 are left out, because nerves are still speeding up.', 10, 60, 10, p => child(p) || num(p.analysis.median_motor_velocity_m_s) === null ? null : [num(p.analysis.median_motor_velocity_m_s), num(p.analysis.median_motor_velocity_m_s)], counted)].filter(Boolean);
+    const plots = [against('Age when it began', 'Years', c.began[2] + c.began[3] ? ` Not in the chart: ${[c.began[2] && `${c.began[2]} with only a word`, c.began[3] && `${c.began[3]} with no age given`].filter(Boolean).join(' and ')}.` : '', 0, 70, 10, range, counted), against('Motor speed in the median nerve of the arm', 'Metres per second', YOUNG, 10, 60, 10, armSpeed, counted, undated)].filter(Boolean);
     if (plots.length) out.push(make('h2', {}, 'Compared with everyone else'), make('div', { cls: 'pair' }, plots));
-    if (c.nerves.length) out.push(make('h2', {}, 'Nerve tests and severity'), make('p', { cls: 'soft' }, `${c.nerves[0] ? `${many(c.nerves[0], 'person', 'people')} with this change ${c.nerves[0] === 1 ? 'has' : 'have'} a nerve test here. ` : ''}Numbers are medians, with the lowest and the highest in brackets.`),
-      grid([['Result', r => r[0]], [c.name, r => r[1] === '—' ? '' : r[1]], ['Everyone here', r => r[2]]], D.results.map((name, k) => [name, c.nerves[k + 1], D.everyone[k + 1]]), { bare: true }),
-      make('p', { cls: 'soft small' }, 'Speeds of children under 5 are left out. CMTNS runs from 0 to 36, where higher is worse. Papers that do not name its version are counted with the first.'));
+    if (c.nerves.length) out.push(make('h2', {}, 'Nerve tests and severity'), make('p', { cls: 'soft' }, `${c.nerves[0] ? `${many(c.nerves[0], 'person', 'people')} with this change ${c.nerves[0] === 1 ? 'has' : 'have'} a nerve test here. ` : ''}Numbers are medians, with the lowest and the highest in brackets. One or two numbers stand as they are.`),
+      grid([['Result', r => r[0]], [c.name, r => r[1] === '—' ? '' : r[1]], ['Everyone here', r => r[2]]], D.results.map((name, k) => [name, c.nerves[k + 1], D.everyone[k + 1]]).filter(r => r[1]), { bare: true }),
+      make('p', { cls: 'soft small' }, `${D.notes.speeds} ${D.notes.scores}`));
     const names = listOf(p => p.change === c.name ? [p.analysis.disease].filter(Boolean) : []);
     out.push(make('h2', {}, 'The people'), names.length > 0 && make('p', {}, 'What the papers call the disease, by the closest standard name: ', names.flatMap(([name, n], j) => [j ? '; ' : '', link(`#/people?${new URLSearchParams({ change: c.name, disease: name })}`, name), ` (${n})`]), '.'), narrow() ? peopleBlocks([...mine].sort((a, b) => b.counted - a.counted || paper(a.paper).name.localeCompare(paper(b.paper).name)), false) : [grid(PERSON_COLUMNS, [...mine].sort((a, b) => b.counted - a.counted || paper(a.paper).name.localeCompare(paper(b.paper).name)), { trim: true, go: p => 'person/' + p.id, label: '', filter: false, count: false }), COLUMNS_NOTE()]);
     if (mine.some(p => !p.counted)) out.push(make('p', { cls: 'soft small' }, `Not counted, because the same person is in another paper: ${mine.filter(p => !p.counted).map(p => p.id).join(', ')}.`));
-    const signs = signTables(counted); if (signs) out.push(make('h2', {}, 'Signs that the papers report'), signs);
+    if (c.from.some(([, , whom]) => whom)) out.push(make('h2', {}, 'Where these people come from'), make('p', { cls: 'soft' }, 'Whom a paper looked at decides what it can find.'),
+      grid([['Paper', ([id]) => cite(id)], ['People here', ([, n]) => n, { n: true }], ['Whom the paper looked at', ([, , whom]) => whom ? cap(whom) : make('span', { cls: 'soft' }, 'Single people or families, not a tested group')]], c.from, { bare: true }));
+    const signs = signTables(counted, c.sought); if (signs) out.push(make('h2', {}, 'Signs that the papers report'), signs);
     const seen = D.pictures.filter(v => v.changes.includes(c.name));
     if (seen.length) out.push(make('h2', {}, 'Pictures and videos'), make('p', { cls: 'soft' }, 'The papers show these. Each link opens the paper at the picture.'), grid([['Where', v => [link(v.link, v.name), `, ${paper(v.paper).name}`]], ['Kind', v => cap(v.kind)], ['What can be seen', v => [v.shows, v.note && make('div', { cls: 'soft' }, v.note)], { cls: 'long' }],
       ['People with this change', v => { const ours = v.people.filter(i => mine.some(p => p.id === i)).flatMap((i, j) => [j ? ', ' : '', link(at('person', i), i)]); return v.sure ? ours : ['some of ', ...ours]; }], ['Licence of the paper', v => v.licence]], seen, { bare: true }));
@@ -549,7 +555,7 @@ function changePage(name, asked) {
 // ------------------------------------------------------------------ two changes side by side
 const SIDES = ['#1d5fb4', '#b4530a']; // the first change and the second, always named in words too
 /* One line of dots for each change, on one scale. A bar is an age given only as a range. */
-function facing(title, unit, note, low, high, step, value, sides) {
+function facing(title, unit, note, low, high, step, value, sides, hollow = () => false) {
   const small = narrow(), W = small ? 358 : 560, X = v => 8 + (v - low) / (high - low) * (W - 16), r = small ? 4 : 4.6, gap = small ? 8.8 : 10;
   const rows = sides.map(({ c, people }) => {
     const known = people.map(p => ({ p, v: value(p) })).filter(d => d.v).sort((a, b) => a.v[0] - b.v[0] || a.v[1] - b.v[1]), placed = [];
@@ -562,48 +568,53 @@ function facing(title, unit, note, low, high, step, value, sides) {
   for (let t = low; t <= high; t += step) { add('line', { x1: X(t), y1: 0, x2: X(t), y2: H - 40, class: 'rule' }); add('text', { x: X(t), y: H - 24, 'text-anchor': t === low ? 'start' : t === high ? 'end' : 'middle' }, String(t)); }
   let top = 0;
   rows.forEach((row, i) => {
-    const base = top + tall(row) - 10 - row.bars.length * 8, words = d => `${row.c.name}: ${uniq(d.v).join(' to ')}. ${paper(d.p.paper).name}, ${d.p.id}`;
+    const base = top + tall(row) - 10 - row.bars.length * 8, words = d => `${row.c.name}: ${uniq(d.v).join(' to ')}${hollow(d.p) ? ', age at the test not given' : ''}. ${paper(d.p.paper).name}, ${d.p.id}`;
     add('text', { x: W - 8, y: top + 17, 'text-anchor': 'end', class: 'ink', style: `font-size:15px;font-weight:650;fill:${SIDES[i]}` }, `${row.c.name}${row.known.length ? '' : ': no value given'}`);
     add('line', { x1: 0, y1: base + 1, x2: W, y2: base + 1, class: 'axis' });
-    for (const d of row.placed) add('circle', { cx: d.cx, cy: base - r - d.level * gap, r, fill: SIDES[i], stroke: '#fff', 'stroke-width': 1, 'data-go': 'person/' + d.p.id, 'data-tip': words(d) });
+    for (const d of row.placed) add('circle', { cx: d.cx, cy: base - r - d.level * gap, ...dotOrRing(r, SIDES[i], hollow(d.p)), 'data-go': 'person/' + d.p.id, 'data-tip': words(d) });
     row.bars.forEach((d, j) => add('line', { x1: X(d.v[0]), y1: base + 7 + j * 8, x2: Math.max(X(d.v[1]), X(d.v[0]) + 4), y2: base + 7 + j * 8, stroke: SIDES[i], 'stroke-width': 4, 'stroke-linecap': 'round', 'data-go': 'person/' + d.p.id, 'data-tip': words(d) }));
     top += tall(row);
   });
   add('text', { x: 8, y: H - 5 }, unit);
   svg.style.minWidth = '0';
-  return make('figure', {}, make('figcaption', {}, title, make('span', {}, `${rows.map(r => `${r.c.name}: given in numbers for ${r.known.length} of ${sides.find(s => s.c === r.c).people.length}`).join('. ')}.${rows.some(r => r.bars.length) ? ' A bar is an age given only as a range.' : ''}${note}`)), svg);
+  return make('figure', {}, make('figcaption', {}, title, make('span', {}, `${rows.map(r => `${r.c.name}: given in numbers for ${r.known.length} of ${sides.find(s => s.c === r.c).people.length}`).join('. ')}.${rows.some(r => r.bars.length) ? ' A bar is an age given only as a range.' : ''}${rows.some(r => r.known.some(d => hollow(d.p))) ? ` A ring is a person whose age at the test is not given (${rows.map(r => `${r.known.filter(d => hollow(d.p)).length} with ${r.c.name}`).join(', ')}).` : ''}${note}`)), svg);
 }
 
+/* One or two values stand as they are, because nothing is in the middle of them. */
 function middle(list) {
   const v = [...list].sort((a, b) => a - b), n = v.length; if (!n) return '';
   const m = n % 2 ? v[(n - 1) / 2] : (v[n / 2 - 1] + v[n / 2]) / 2;
   if (n > 1 && v[0] === v[n - 1]) return `${m} (${n} people)`;
+  if (n === 2) return `${v[0]} and ${v[1]} (2 people)`;
   return n === 1 ? `${m} (one person)` : `${Math.round(m * 10) / 10} (${v[0]} to ${v[n - 1]}, ${n} people)`;
 }
 
 /* The rows of the comparison: [part, [name, first, second]...]. A row that is empty for both is left out. */
 function versus(sides) {
   const row = (name, f) => [name, ...sides.map(s => f(s))], has = (list, k, f) => list.filter(p => p.analysis[k] && f(p.analysis[k])).length;
-  const share = (yes, known) => known ? make('span', { cls: 'share' }, make('b', {}, `${yes} of ${known}`), make('i', { 'aria-hidden': 'true' }, make('i', { style: `width:${100 * yes / known}%` }))) : '';
+  const share = (yes, known, silent) => known ? make('span', { cls: 'share' }, make('b', {}, `${yes} of ${known}`), make('i', { 'aria-hidden': 'true' }, make('i', { style: `width:${100 * yes / known}%` })), silent > 0 && make('small', {}, `not mentioned for ${silent}`)) : '';
   const exact = s => s.people.map(range).filter(v => v && v[0] === v[1]).map(v => v[0]);
   const walks = uniq(sides.flatMap(s => s.people.map(p => p.analysis.walking).filter(w => w && w !== 'aid not stated')));
   const signs = D.mainSigns.map(([k, name]) => [name, ...sides.map(s => [has(s.people, k, v => v === 'yes'), has(s.people, k, v => v === 'yes' || v === 'no')])]).filter(r => r[1][0] || r[2][0]).sort((a, b) => b[1][0] + b[2][0] - a[1][0] - a[2][0]);
   const labs = s => D.models.filter(m => m.change === s.c.name), total = (s, k) => sum(s.c.dna, d => d[k]);
   return [
     ['Who they are', '',
-      row('People here', s => link(`#/people?change=${encodeURIComponent(s.c.name)}`, many(s.people.length, 'person', 'people'))),
+      row('People here', s => { const maybe = total(s, 'repeats'), untested = s.people.filter(p => p.analysis.change_assumed === 'yes').length; return [link(`#/people?change=${encodeURIComponent(s.c.name)}`, many(s.people.length, 'person', 'people')), make('span', { cls: 'soft' }, [maybe && `, ${maybe} may be the same person as another`, untested && `, ${untested} was not tested`].filter(Boolean).join(''))]; }),
       row('Families and papers', s => `${many(total(s, 'families'), 'family', 'families')}, ${many(uniq(s.people.map(p => p.paper)).length, 'paper')}`),
+      row('Paper with the most people', s => { const [id, n, whom] = s.c.from[0]; return [cite(id), `, ${n} of ${s.people.length}`, whom && make('span', { cls: 'soft' }, `: ${whom}`)]; }),
       row('Carriers without signs', s => String(total(s, 'well'))),
       row('New in the family (de novo)', s => { const kin = Object.values(D.families).filter(f => f.change === s.c.name), n = kin.filter(f => ['yes', 'assumed', 'from a mosaic parent'].includes(f.de_novo)).length; return n ? `${n} of ${many(kin.length, 'family', 'families')}` : 'not reported'; }),
       row('Disease in the papers, by closest standard name', s => listOf(p => p.change === s.c.name ? [p.analysis.disease].filter(Boolean) : []).map(([name, n]) => make('div', {}, `${name} (${n})`)))],
-    ['When it began', 'Ages in years. The middle value counts only ages given as one number.',
-      row('Middle age, with the range', s => middle(exact(s))),
+    ['When it began', 'Ages in years, for people with signs. The middle value counts only those whose paper gives one age.',
+      row('One age given: middle age, lowest and highest', s => middle(exact(s))),
+      ...['Only a range given', 'Only a word given', 'Not given'].flatMap((words, i) => sides.some(s => s.c.began[i + 1]) ? [row(words, s => s.c.began[i + 1] ? many(s.c.began[i + 1], 'person', 'people') : 'nobody')] : []),
+      row('The illness that began then', s => listOf(p => p.change === s.c.name ? [p.analysis.onset_is_of].filter(Boolean) : []).map(([illness, n]) => make('div', {}, `${illness} (${n})`))),
       ...Object.keys(ONSET).map(k => row(cap(ONSET[k][1].replace(/^at /, '')), s => share(has(s.people, 'onset_group', v => v === k), has(s.people, 'onset_group', v => ONSET[v])))) ],
     ['How they walk', 'Out of those whose paper says how they walk.',
       ...walks.sort().map(w => row(cap(w), s => share(has(s.people, 'walking', v => v === w), has(s.people, 'walking', v => v !== 'aid not stated'))))],
-    ['Signs', 'Out of those whose paper says whether they have it. Where a paper is silent, the person is not counted.',
-      ...signs.map(([name, ...found]) => [name, ...found.map(([yes, known]) => share(yes, known))])],
-    ['Nerve tests and severity', 'Middle value, with the lowest and the highest in brackets, and n for the number of people. Speeds of children under 5 are left out. CMTNS runs from 0 to 36, where higher is worse.',
+    ['Signs', `Out of those whose paper says whether they have it. ${D.notes.silence}`,
+      ...signs.map(([name, ...found]) => [name, ...found.map(([yes, known], i) => share(yes, known, sides[i].people.length - known))])],
+    ['Nerve tests and severity', `Middle value, with the lowest and the highest in brackets, and n for the number of people. One or two numbers stand as they are. ${D.notes.speeds} ${D.notes.scores}`,
       ...D.results.map((name, k) => row(name, s => (s.c.nerves[k + 1] || '').replace(/^—$/, '')))],
     ['The change itself', '',
       row('DNA', s => s.c.dna.map(d => make('div', {}, d.dna || `printed as ${d.printed}`))), row('Protein', s => s.c.protein === 'NR' ? '' : s.c.protein), row('Kind', s => cap(s.c.kind)), row('Place in the protein', s => `${cap(s.c.region)}, position ${s.c.codon} of 543`),
@@ -626,8 +637,7 @@ function comparePage(_, asked) {
     history.replaceState(history.state, '', `#/compare?${new URLSearchParams(state)}`);
     document.title = `${state.a} and ${state.b} compared | CMT2E evidence`; say(same ? 'Choose two different changes' : `${state.a} and ${state.b}`);
     if (same) { body.replaceChildren(make('p', { cls: 'note' }, 'That is the same change twice. Choose another one to compare it with.')); return; }
-    const speeds = p => child(p) || num(p.analysis.median_motor_velocity_m_s) === null ? null : [num(p.analysis.median_motor_velocity_m_s), num(p.analysis.median_motor_velocity_m_s)];
-    const plots = [facing('Age when it began', 'Years', '', 0, 70, 10, range, sides), facing('Motor speed in the median nerve of the arm', 'Metres per second', ' Children under 5 are left out.', 10, 60, 10, speeds, sides)].filter(Boolean);
+    const plots = [facing('Age when it began', 'Years', '', 0, 70, 10, range, sides), facing('Motor speed in the median nerve of the arm', 'Metres per second', YOUNG, 10, 60, 10, armSpeed, sides, undated)].filter(Boolean);
     const few = sides.filter(s => s.people.length < 5), related = sides.filter(s => Object.values(D.families).some(f => f.change === s.c.name && f.shared_ancestor === 'likely'));
     const head = () => make('tr', {}, make('td', {}), sides.map((s, i) => make('th', { scope: 'col', style: `border-color:${SIDES[i]}` }, link(at('change', s.c.name), s.c.name))));
     body.replaceChildren(
@@ -645,7 +655,7 @@ function comparePage(_, asked) {
     make('div', { cls: 'tools filters two' }, pick('a', 'First change'), pick('b', 'Second change')), body];
 }
 
-function signTables(list) {
+function signTables(list, sought = []) {
   const count = (k, f) => list.filter(p => p.analysis[k] && f(p.analysis[k])).length;
   const main = [...D.mainSigns.map(([k, name]) => [name, count(k, v => v === 'yes'), count(k, v => v === 'no')]),
     ...[['distal_arm_weakness', 'Weak hands, by muscle grade'], ['distal_leg_weakness', 'Weak feet or ankles, by muscle grade']].map(([k, name]) => [name, count(k, v => v !== 'none' && v !== 'conflicting'), count(k, v => v === 'none')])]
@@ -656,7 +666,7 @@ function signTables(list) {
   for (const p of list) for (const [id, label, status] of D.signs[p.id] || []) { const t = terms.get(id) || { id, label, present: new Set(), absent: new Set() }; if (t[status]) t[status].add(p.id); terms.set(id, t); }
   const all = [...terms.values()].filter(t => t.present.size || t.absent.size).sort((a, b) => b.present.size - a.present.size || b.absent.size - a.absent.size);
   if (!main.length && !all.length) return null;
-  return [main.length ? grid([['Sign', r => r[0]], ['Has it', r => r[1], { n: true }], ['Said not to', r => r[2], { n: true }], ['Paper silent', r => list.length - r[1] - r[2], { n: true }]], main, { bare: true }) : null,
+  return [make('p', { cls: 'soft' }, [D.notes.silence, ...sought].join(' ')), main.length ? grid([['Sign', r => r[0]], ['Has it', r => r[1], { n: true }], ['Said not to', r => r[2], { n: true }], ['Paper silent', r => list.length - r[1] - r[2], { n: true }]], main, { bare: true }) : null,
     reflexes.length ? make('p', {}, reflexes.join(' ')) : null,
     all.length ? make('details', { open: !main.length }, make('summary', {}, `Every sign in standard terms (${all.length}, Human Phenotype Ontology)`), make('p', { cls: 'soft small' }, 'As the papers word them, so one person can stand under a broad term and a narrow one.'),
       grid([['Term', t => t.label], ['Number', t => make('a', { href: `https://hpo.jax.org/browse/term/${t.id}` }, t.id)], ['Has it', t => t.present.size, { n: true }], ['Said not to', t => t.absent.size, { n: true }]], all, { bare: true })) : null];
@@ -680,6 +690,7 @@ function personPage(id) {
       make('p', {}, `${[!c && 'The paper does not name the NEFL change', dna && dna !== p.change && dna, a.zygosity, r.affected === 'no' && 'no signs of the disease'].filter(Boolean).join(', ')}${r.individual_label ? `. The paper calls this person “${r.individual_label}”.` : ''}`.replace(/^\. /, '')), make('p', { cls: 'soft small' }, `Record ${p.id}`)),
       make('div', { cls: 'next' }, same[i - 1] && make('a', { cls: 'button', href: at('person', same[i - 1].id) }, '‹ Previous'), same[i + 1] && make('a', { cls: 'button', href: at('person', same[i + 1].id) }, 'Next ›'))),
     self.length > 0 && make('p', { cls: 'note' }, p.repeat === 'sure' ? REPEAT.sure : compared.some(d => d.verdict === 'same person') ? 'This person is also in another paper here, and is counted only once.' : REPEAT.maybe, ' See ', also(uniq(self)), '.'),
+    a.change_assumed === 'yes' && make('p', { cls: 'note' }, 'The paper says that this person was not tested for the change. It still counts the person as a carrier.'),
     make('div', { cls: 'actions' }, source.url && make('a', { cls: 'button', href: treeOnly(p) ? D.trees[a.family_key].link : exact ? start[1] : source.url }, treeOnly(p) ? 'Open the family tree in the paper' : exact ? 'Open the paper at this person' : 'Open the paper'), make('a', { cls: 'button', href: issue, title: 'Opens a form on GitHub, where a free account is needed' }, 'Report a mistake'), p.counted && make('a', { cls: 'button', href: '#/check?card=' + p.id }, 'Check this record'), copyButton('Copy link', () => `${location.origin}${location.pathname}${at('person', p.id)}`)),
     make('h2', {}, 'The person and the disease'),
     rows([['Sex', a.sex], ['Country', a.country && `${a.country}${a.country_known_from === 'person' ? '' : ' (where the paper’s patients come from)'}`], ['Ancestry', r.ancestry], ['Age when it began', began(p) && (num(began(p)) !== null ? `${began(p)} years` : began(p))], ['First sign', r.first_symptom], ['Age when examined', r.age_at_exam_years && `${r.age_at_exam_years} years`], ['Age when last seen', r.age_at_last_followup_years && `${r.age_at_last_followup_years} years`], ['Age at death', r.deceased_age],
@@ -689,7 +700,7 @@ function personPage(id) {
       ['New in the family (de novo)', kin.de_novo && [kin.de_novo, kin.de_novo_quote && inQuotes(kin.de_novo_quote, kin.de_novo_place)]], ['Goes with the disease (segregation)', kin.segregation && [kin.segregation, kin.segregation_quote && inQuotes(kin.segregation_quote, kin.segregation_place)]], ['One shared ancestor with other families', kin.shared_ancestor && [kin.shared_ancestor, kin.shared_ancestor_quote && inQuotes(kin.shared_ancestor_quote, kin.shared_ancestor_place)]], ['About the family', kin.notes], ['Relatives here', family.flatMap((f, j) => [j ? ', ' : '', link(at('person', f.id), f.printed.individual_label || f.id)])]]),
   ];
   if (D.trees[a.family_key]) out.push(make('h3', {}, 'The family tree'), pedigree(a.family_key, id), make('p', { cls: 'soft small' }, HOW_TO_READ()));
-  const scores = D.scores[id]; if (scores) out.push(make('h2', {}, 'Scores'), rows(scores.map(([scale, value, visit, k]) => [scale, [sourced(id, 'scores', k, value), visit ? ` (${visit})` : '']])), inPaper(id, 'scores'));
+  const scores = D.scores[id]; if (scores) out.push(make('h2', {}, 'Scores'), rows(scores.map(([scale, value, visit, where, version, k]) => [scale === 'CMTNS' ? 'CMTNS, version not named' : scale, [sourced(id, 'scores', k, value), visit ? ` (${visit})` : '', make('div', { cls: 'soft small' }, [cap(where.replace(/^the supplementary file [^,]+, /, 'supplement, ')), version && version.replace(/^Not named/, 'The paper does not name the version')].filter(Boolean).join('. ') + '.')]])), inPaper(id, 'scores'));
   const walks = D.walking[id]; if (walks) out.push(make('h2', {}, 'Walking'), rows(walks.map(([what, words, , note, k]) => [what, [sourced(id, 'walking', k, cap(words)), note && make('div', { cls: 'soft small' }, note)]])), ...uniq(walks.map(w => w[2]).filter(Boolean)).map(q => inQuotes(q)), inPaper(id, 'walking'));
   if (D.nerves[id]) out.push(make('h2', {}, 'Nerve tests'), ...nerveTables(D.nerves[id], id), inPaper(id, 'nerves'));
   if (D.strength[id]) out.push(make('h2', {}, 'Muscle strength'), make('p', { cls: 'soft' }, D.strength[id].some(s => s[4].startsWith('steps')) ? 'The paper gives steps that it defines by grades from 0 to 5.' : 'From 0 (no movement) to 5 (normal).'), pivot(D.strength[id].map(([limb, part, side, grade, , note, k]) => [`${limb}, ${part}`, side || 'side not given', sourced(id, 'strength', k, grade + (note ? ' *' : ''))]), 'Muscles'), ...uniq(D.strength[id].map(s => s[5]).filter(Boolean)).map(n => make('p', { cls: 'soft small' }, '* ' + n)), inPaper(id, 'strength'));
@@ -774,7 +785,7 @@ function permission() {
     point('No paper behind a subscription was read.', 'For those, only what the free abstract says is used, and it is marked.'),
     point('The papers and their pictures are not copied here.', 'What is here is facts and short quotes, with a link to the paper each one came from.'),
     point('Only published cases are here.', 'There are no private medical records, and nobody’s unpublished details.'),
-    point('We say what AI did.', `AI read the papers, and a person has checked only ${D.human.facts} facts so far.`)),
+    point('We say what AI did.', D.human.warns)),
     make('p', {}, 'If you hold the rights to a paper and see a problem, ', link(MAIL, 'email me'), ' and it will be dealt with.')];
 }
 
@@ -784,9 +795,12 @@ function aboutPage() {
     make('p', { cls: 'lead' }, `What has been published about people with NEFL changes is spread over more than a hundred papers, and it is hard to find by name. A PubMed search for “CMT2E” finds only ${D.pubmed.CMT2E} of the ${D.pubmed.papers} papers behind the people with signs here, and one for “NEFL” finds ${D.pubmed.NEFL}. This page puts it in one place, one row for each person, with the paper behind every value.`),
     ...permission(),
     make('h2', {}, 'How it was made'), make('p', {}, `AI models read every paper with people in it twice, separately, and settled the differences against the paper. Then everyone had one more check: a third reading by a stronger model, or a comparison with a separate copy of the printed tables. The exception is ${COUNTED.filter(p => p.printed.read_from_tree === 'whole row').length} people who are only in family trees, which two different models read separately. Scripts check that every quote stands word for word in its paper.`),
-    make('p', {}, 'More on ', link(`${D.repo}/blob/main/METHODS.md`, 'how it was made'), ' and ', link(`${D.repo}/blob/main/accuracy/README.md`, 'what the checks found'), '.'),
+    make('p', {}, 'More on ', link(`${D.repo}/blob/main/METHODS.md`, 'how it was made'), ' and ', link(`${D.repo}/blob/main/accuracy/README.md`, 'what the checks found'), '. On 25 December 2026, an AI of another company audited it, and ', link(`${D.repo}/blob/main/METHODS.md#10-an-audit-from-outside`, 'this is what came of it'), '.'),
     make('p', {}, `New papers are looked for about once a month. The last search was on ${D.searched}.`),
-    make('h2', {}, 'What to be careful about'), make('ul', {}, make('li', {}, make('strong', {}, `A person has checked only ${D.human.facts} facts so far.`), ' Open the paper before you rely on a value.'), make('li', {}, `It is only part of what has been published. A 2017 review counted ${D.review.people} people up to July 2016. Only ${D.review.here} of the people here come from papers of those years or from that review, because most of the older papers are not open for reuse. `, link('#/papers', 'They are listed'), '.'), make('li', {}, 'Papers pick unusual patients, and relatives are related cases. The numbers here are not rates.'), make('li', {}, 'A dash means that the paper does not say. It never means no.'), make('li', {}, 'This is not medical advice, and it does not say whether a change causes disease.'), make('li', {}, 'More in ', link(`${D.repo}/blob/main/LIMITATIONS.md`, 'LIMITATIONS.md'), '.')),
+    make('h2', {}, 'What to be careful about'), make('ul', {}, make('li', {}, make('strong', {}, `A person has checked only ${D.human.facts} single facts, and ${D.human.whole || 'none'} of the ${D.human.records} records as a whole.`), ' Scripts check that every quote stands in its paper, but that does not show that a value was read correctly. Open the paper before you rely on one.'), make('li', {}, `It is only part of what has been published. A 2017 review counted ${D.review.people} people up to July 2016. Only ${D.review.here} of the people here come from papers of those years or from that review, because most of the older papers are not open for reuse. `, link('#/papers', 'They are listed'), '.'), make('li', {}, 'Papers pick unusual patients, and relatives are related cases. The numbers here are not rates.'), make('li', {}, 'A dash means that the paper does not say. It never means no.'), make('li', {}, 'This is not medical advice, and it does not say whether a change causes disease.'), make('li', {}, 'More in ', link(`${D.repo}/blob/main/LIMITATIONS.md`, 'LIMITATIONS.md'), '.')),
+    make('h2', { id: 'counting' }, 'How people are counted'), make('p', {}, 'The number depends on the rule:'), grid([['Counted', r => cap(r[0])], ['Number', r => r[1], { n: true }]], D.counting, { bare: true }),
+    make('p', {}, `So ${D.counting.at(-1)[1]} to ${COUNTED.length} shows what the rule does to the count. It is not a margin of error, and the true number can lie outside it, because a repeat that the papers give no sign of would not have been noticed. The Remark column in a list of people says whom someone may repeat.`),
+    make('p', {}, `The list of laboratory work has ${D.tally['laboratory entries']} entries from ${D.tally['laboratory papers']} papers: one for each change and each kind of model that a paper studied.`),
     make('h2', { id: 'close-to-you' }, 'If you or someone close to you has CMT2E'), make('p', {}, 'The people here are the ones whom doctors chose to write about, and those are often the unusual or the more severe ones. They do not show how the disease will go for you or your family. Questions about your own results belong with your doctor or a genetic counsellor.'),
     make('h2', {}, 'Download it'), downloads(' '), make('p', {}, 'Every column is explained in ', link(`${D.repo}/blob/main/SCHEMA.md`, 'SCHEMA.md'), '. The changes before each version are in ', link(`${D.repo}/blob/main/CHANGELOG.md`, 'CHANGELOG.md'), '.'),
     make('h2', { id: 'cite' }, 'How to cite it'), make('blockquote', {}, CITE()), copyButton('Copy the citation', CITE), make('p', {}, 'The DOI always leads to the newest version. ', link(`https://doi.org/${D.doi}`, 'Zenodo'), ' keeps a copy of each release.'), make('p', {}, 'Please cite the papers too. They did the work with patients.'),

@@ -7,7 +7,7 @@ All nerve results in a row come from one study of that person, so the age beside
 was studied more than once, it is the study with the most of the six results, and the earliest of those.
 """
 import collections, re, statistics, sys
-from common import counted, data, diseases, number, plain, read, write
+from common import counted, data, diseases, may_repeat, not_tested, number, plain, read, write
 
 # A sign counts as present if any of its terms is present, and as absent only if a term is absent and none is present.
 SIGNS = {
@@ -54,6 +54,11 @@ WEAKER = ('none', 'grade 4', 'below grade 4', 'reaches the upper arm or thigh')
 
 def onset_group(x):
     return 'under 2' if x < 2 else '2 to 9' if x < 10 else '10 to 19' if x < 20 else '20 or over'
+
+
+def known_as(group, first, last):
+    """How a paper gives the age when the disease began. NR where it says nothing, or only something like "early-onset", which fits no band."""
+    return 'one age' if first == last != 'NR' else 'range' if first != 'NR' else 'word' if group != 'NR' else 'NR'
 
 
 def results_for(nerve, measure, study):
@@ -108,7 +113,8 @@ def build():
     for s in data('phenotypes'): signs[s['record_id'], s['hpo_label']].append(s['status'])
     scanned = {i['record_id'] for i in data('imaging')}
     biopsied = {b['record_id'] for b in data('biopsies')}
-    walks, called = {w['record_id']: w for w in data('walking') if w['fact'] == 'how they walk'}, diseases()
+    facts = collections.Counter(c['about'] for c in read('accuracy', 'human-check.csv'))
+    walks, called, twins = {w['record_id']: w for w in data('walking') if w['fact'] == 'how they walk'}, diseases(), may_repeat()
 
     def nerve_study(person):
         """The study number, the age at it and the six results."""
@@ -137,6 +143,8 @@ def build():
         i, v, family, source = p['record_id'], variants.get(p['variant_id'], {}), families[p['family_key']], sources[p['source_id']]
         onset, exam = number(p['age_at_onset_years']), number(p['age_at_exam_years'])
         words = groups['onset_text', p['onset_text']]
+        first, last = (plain(onset),) * 2 if onset is not None else (words['onset_min_years'], words['onset_max_years'])
+        band = onset_group(onset) if onset is not None else words['group']; as_ = known_as(band, first, last)
         severity, version = score(i, 'CMTNSv2', 'CMTNS')
         used, age_at_study, results = nerve_study(i)
         others = [f"{s['scale']} {s['value']}" + (f" ({s['visit']} visit)" if s['visit'] == 'first' else f" ({s['visit']})" if s['visit'] != 'NR' else '')
@@ -145,26 +153,27 @@ def build():
             'record_id': i, 'source_id': p['source_id'], 'paper': f"{source['first_author']} {source['year']}",
             'family_key': p['family_key'],
             'count_this_person': 'yes' if counted(p) else 'no',
-            'possible_repeat': 'yes' if p['duplicate_of'].startswith('possible') else 'no',
+            'possible_repeat': 'yes' if p['duplicate_of'].startswith('possible') else 'no', 'possible_repeat_of': '; '.join(twins.get(i, [])) or 'NR',
             'affected': p['affected'], 'only_in_family_tree': 'yes' if p['read_from_tree'] == 'whole row' else 'no',
+            'verified': p['verified'], 'facts_checked': str(facts[i]),
             'variant_id': p['variant_id'], 'protein_change': v.get('protein_short', 'NR'), 'dna_change': v.get('cdna_normalised', 'NR'),
             'consequence': v.get('consequence', 'NR'), 'protein_region': v.get('domain', 'NR'),
             'clinvar_class': v.get('clinvar_class', 'NR'),
+            'change_assumed': 'yes' if i in not_tested() else 'no',
             'zygosity': p['zygosity'], 'second_variant_id': p['second_variant_id'], 'other_genetic_findings': p['other_genetic_findings'],
             'inheritance_group': groups['inheritance_reported', p['inheritance_reported']]['group'], 'family_de_novo': family['de_novo'],
             'sex': p['sex'],
             'country': p['country'] if p['country'] != 'NR' else source['country'],
             'country_known_from': 'person' if p['country'] != 'NR' else source['country_from'],
-            'onset_group': onset_group(onset) if onset is not None else words['group'],
-            'onset_min_years': plain(onset) if onset is not None else words['onset_min_years'],
-            'onset_max_years': plain(onset) if onset is not None else words['onset_max_years'],
+            'onset_group': band, 'onset_min_years': first, 'onset_max_years': last, 'onset_known_as': as_,
+            'onset_is_of': called[i]['onset_is_of'] if as_ != 'NR' and p['affected'] == 'yes' else 'NR',
             'age_at_exam_years': p['age_at_exam_years'],
             'years_from_onset_to_exam': plain(exam - onset) if onset is not None and exam is not None else 'NR',
             **{c: called[i][k] if p['affected'] == 'yes' else 'NR' for c, k in (('disease', 'disease_label'), ('disease_id', 'disease_id'))},
             'neuropathy_group': groups['neuropathy_type_reported', p['neuropathy_type_reported']]['group'],
             'nerve_studies': str(len({e['study_number'] for e in nerves[i]})), 'nerve_study_used': used, 'age_at_nerve_study_years': age_at_study,
             **results,
-            'cmtns': severity, 'cmtns_version': version, 'fds': score(i, 'FDS')[0], 'other_scores': '; '.join(others) or 'NR',
+            'cmtns': severity, 'cmtns_version': {'CMTNS': 'not named'}.get(version, version), 'fds': score(i, 'FDS')[0], 'other_scores': '; '.join(others) or 'NR',
             'walking': walks.get(i, {}).get('value', 'NR'), 'walking_age_years': walks.get(i, {}).get('age_years', 'NR'),
             **{c: max((w for part in parts for w in strength[i, limb, part]), key=WEAKER.index, default='NR') for c, (limb, parts) in STRENGTH.items()},
             'muscle_mri': 'yes' if i in scanned else 'no', 'biopsy': 'yes' if i in biopsied else 'no',

@@ -96,7 +96,7 @@ def abstracts(pmids):
 
 if __name__ == '__main__':
     studies = data('models_and_therapies')
-    wanted = {s['source_id']: [] for s in data('sources')} | {re.search(r'PMC\d+', m['evidence_source'])[0]: [] for m in studies if 'PMC' in m['evidence_source']}
+    wanted = {s['source_id']: [] for s in data('sources')} | {i: [] for m in studies for i in re.findall(r'^PMC\d+|(?<=\()PMC\d+', m['evidence_source'] + '\n' + m['variant_named_in'], re.M)}
     for r in read('tools', 'maps', 'supplementary_files.csv'): wanted[r['source_id']].append(r['file'])
     elsewhere = [s for s in data('sources') if not s['source_id'].startswith('PMC')]
     papers = sorted(i for i in wanted if i.startswith('PMC'))

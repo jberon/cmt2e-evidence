@@ -5,7 +5,7 @@ person, or a group of people that a paper tested. Nothing is smoothed, fitted or
 
 page=True draws for the web page, where the page itself shows the title. narrow=True draws the same marks for a phone.
 """
-import collections, math, os, statistics
+import collections, math, os, statistics, textwrap
 from html import escape
 from common import ROOT, data, number, plain, read
 
@@ -68,11 +68,17 @@ def apart(wanted, step):
 
 def began(p):
     a, b = p['onset_min_years'], p['onset_max_years']
-    return 'age when it began not given' if a == 'NR' else f'began at {a}' if a == b else f'began between {a} and {b}'
+    return {'NR': 'age when it began not given', 'word': f"only a word for when it began ({p['onset_group'].removesuffix(', age not given')})", 'one age': f'began at {a}', 'range': f'began between {a} and {b}'}[p['onset_known_as']]
 
 
 def about(p):
     return f"{p['protein_change']}: {began(p)}. {p['paper']}, {p['record_id']}"
+
+
+def mostly_spastic():
+    """One sentence for every chart of ages: the gene changes in which most of the ages are those of spastic paraplegia, not of a nerve disease."""
+    given = cells([p for p in data('analysis') if p['count_this_person'] == 'yes' and p['onset_min_years'] != 'NR' and p['protein_change'] != 'NR'], 'protein_change')
+    return f"In most people with {' or '.join(c for c, ps in given.items() if len(ps) >= 3 and 2 * sum(p['onset_is_of'].startswith('spastic paraplegia') for p in ps) > len(ps))}, what began at that age was spastic paraplegia."
 
 
 def people_by_change(page=False):
@@ -109,25 +115,26 @@ def people_by_change(page=False):
         d.add('rect', x=place(a - .5) + 1, y=bar, width=place(b + .5) - place(a - .5) - 2, height=22, fill=shade)
         d.text((place(a) + place(b)) / 2, bar + 15.5, f'{name} ({a} to {b})', 'ink', 'middle')
     d.text(8, bar + 40, 'Position along the protein, 543 amino acids')
+    if not page: d.text(W - 9, bar + 40, mostly_spastic(), anchor='end')  # the web page says it below the chart
     return d.svg()
 
 
-def strip(rows, title, words, low, high, ticks, unit, page, narrow, limit=None, names=(62, 96), changes=True):
+def strip(rows, title, words, low, high, ticks, unit, page, narrow, limit=None, names=(62, 96), changes=True, below={}):
     """One row for each gene change, one dot for each person, an upright line at the median.
-    rows: (name, [(lowest, highest, note, person)]). unit: what the axis shows, one line of text for each entry.
-    names: how wide the column of names is, on a phone and elsewhere. changes: whether each name is a gene change and leads to its page."""
+    rows: (name, [(lowest, highest, note, person, whether the dot is a ring)]). unit: what the axis shows, one line of text for each entry.
+    names: how wide the column of names is, on a phone and elsewhere. changes: whether each name is a gene change and leads to its page. below: a few words under each name."""
     left, W, lane, radius = (names[0], 360, 7.6, 3.7) if narrow else (names[1], 1000, 9.6, 4.8)
     top = (44 if not page else 18) + (16 if limit else 0)
     right = 10 if narrow else 20
     X = lambda v: left + (v - low) / (high - low) * (W - left - right)
-    laid = []
+    laid, more = [], 5 * bool(below)
     for name, values in rows:
         dots, bars = [], [v for v in values if v[0] != v[1]]
         for v in sorted((v for v in values if v[0] == v[1]), key=lambda v: v[0]):
             level = next(n for n in range(99) if all(n != m or X(v[0]) - x >= lane for x, m, _ in dots))
             dots.append((X(v[0]), level, v))
         laid.append((name, values, dots, bars, max([m for _, m, _ in dots] + [0]) + 1))
-    end = top + sum(18 + lane * n + 5 * bool(bars) for *_, bars, n in laid)
+    end = top + sum(18 + lane * n + 5 * bool(bars) + more for *_, bars, n in laid)
     d = Drawing(W, end + 30 + 18 * len(unit), title, words, page); y = top
     for t in ticks:
         d.line(X(t), top, X(t), end); d.text(X(t), end + 18, plain(t), anchor='middle')
@@ -135,39 +142,51 @@ def strip(rows, title, words, low, high, ticks, unit, page, narrow, limit=None, 
     if limit:
         d.line(X(limit[0]), top - 4, X(limit[0]), end, 'limit'); d.text(X(limit[0]), top - 10, limit[1], anchor='middle')
     for name, values, dots, bars, levels in laid:
-        tall = 18 + lane * levels + 5 * bool(bars); foot = y + 9 + lane * (levels - .5)
+        tall = 18 + lane * levels + 5 * bool(bars) + more; foot = y + 9 + more / 2 + lane * (levels - .5)
         if y > top: d.line(left, y, W - right, y)
-        d.text(left - (8 if narrow else 12), (y + 9 + foot + lane / 2) / 2 + 4.5, name, 'ink', 'end', go='change/' + name if changes else None, note=f'{name}: {len(values)} people' if page else None)
+        across, middle_ = left - (8 if narrow else 12), (y + 9 + foot + lane / 2) / 2 + (-1.5 if name in below else 4.5)
+        d.text(across, middle_, name, 'ink', 'end', go='change/' + name if changes else None, note=f'{name}: {len(values)} people' if page else None)
+        if name in below: d.text(across, middle_ + 13, below[name], 'number', 'end')
         if len(dots) > 2:
             m = X(statistics.median(v[0] for *_, v in dots)); d.line(m, y + 3, m, foot + 9, None, stroke=INK, stroke_width=2)
-        for low_, high_, note, person in bars:
+        for low_, high_, note, person, _ in bars:
             d.add('line', x1=X(low_), y1=foot + 9, x2=X(high_), y2=foot + 9, stroke=GREY, stroke_width=3, stroke_linecap='round', note=note, go='person/' + person)
-        for x, level, v in dots: d.dot(x, foot - level * lane, radius, BLUE, note=v[2], go='person/' + v[3])
+        for x, level, v in dots: d.dot(x, foot - level * lane, radius - .5 * v[4], '#fff' if v[4] else BLUE, note=v[2], go='person/' + v[3], **({'style': f'stroke:{BLUE};stroke-width:1.6'} if v[4] else {}))
         y += tall
     return d.svg()
 
 
 def onset(page=False, narrow=False):
     people = [p for p in data('analysis') if p['count_this_person'] == 'yes' and p['onset_min_years'] != 'NR' and p['protein_change'] != 'NR']
-    rows = [(c, [(float(p['onset_min_years']), float(p['onset_max_years']), about(p), p['record_id']) for p in ps]) for c, ps in cells(people, 'protein_change').items() if len(ps) >= 3]
-    rows.sort(key=lambda r: statistics.median((a + b) / 2 for a, b, *_ in r[1]))
-    words = ('Age in years. A dot is a person, the upright line is the median,', 'and a grey bar is an age given only as a range, such as “second decade”.')
+    rows = [(c, [(float(p['onset_min_years']), float(p['onset_max_years']), about(p), p['record_id'], False) for p in ps]) for c, ps in cells(people, 'protein_change').items() if len(ps) >= 3]
+    rows.sort(key=lambda r: statistics.median((a + b) / 2 for a, b, *_ in r[1])); ill = collections.Counter(p['protein_change'] for p in data('analysis') if p['count_this_person'] == p['affected'] == 'yes')
     return strip(rows, 'Age when it began, for changes with at least three people whose age is given', f'{sum(len(v) for _, v in rows)} people with {len(rows)} changes.', 0, 75, range(0, 71, 10),
-                 ('Age in years. A dot is a person, the upright line is', 'the median, and a grey bar is an age given only as', 'a range, such as “second decade”.') if narrow else (' '.join(words),), page, narrow)
+                 ('Age in years. A dot is a person, the upright line is', 'the median of the dots, and a grey bar is an age given', 'only as a range, such as “second decade”. Under each', 'name: how many of its people with signs are shown.', 'The papers give no age for the others, or only a word.', *textwrap.wrap(mostly_spastic(), 54)) if narrow else
+                 ('Age in years. A dot is a person, the upright line is the median of the dots, and a grey bar is an age given only as a range, such as “second decade”.',
+                  'Under each name: how many of its people with signs are shown. For the others the papers give no age, or only a word.',
+                  mostly_spastic()), page, narrow,
+                 below={c: f'{len(v)} of {ill[c]}' for c, v in rows})
 
 
 def young(p):
-    """Under 5 at the nerve test or when examined. Nerves are still speeding up at that age, so these speeds are left out of comparisons."""
+    """Known to be under 5, at the nerve test or when examined. Nerves are still speeding up at that age, so these speeds are left out of comparisons."""
     return any(number(p[c]) is not None and number(p[c]) < 5 for c in ('age_at_nerve_study_years', 'age_at_exam_years'))
+
+
+def dated(p):
+    """Whether the paper gives the age at the nerve test. Where it does not, nobody can tell whether the person was a small child then."""
+    return p['age_at_nerve_study_years'] != 'NR'
 
 
 def velocity(page=False, narrow=False):
     people = [p for p in data('analysis') if p['count_this_person'] == 'yes' and number(p['median_motor_velocity_m_s']) is not None and p['protein_change'] != 'NR' and not young(p)]
-    note = lambda p: f"{p['protein_change']}: {p['median_motor_velocity_m_s']} m/s" + ('' if p['age_at_nerve_study_years'] == 'NR' else f" at age {p['age_at_nerve_study_years']}") + f". {p['paper']}, {p['record_id']}"
-    rows = [(c, [(float(p['median_motor_velocity_m_s']),) * 2 + (note(p), p['record_id']) for p in ps]) for c, ps in cells(people, 'protein_change').items() if len(ps) >= 2]
-    rows.sort(key=lambda r: statistics.median(v[0] for v in r[1]))
+    note = lambda p: f"{p['protein_change']}: {p['median_motor_velocity_m_s']} m/s, " + (f"at age {p['age_at_nerve_study_years']}" if dated(p) else 'age at the test not given') + f". {p['paper']}, {p['record_id']}"
+    rows = [(c, [(float(p['median_motor_velocity_m_s']),) * 2 + (note(p), p['record_id'], not dated(p)) for p in ps]) for c, ps in cells(people, 'protein_change').items() if len(ps) >= 2]
+    rows.sort(key=lambda r: statistics.median(v[0] for v in r[1])); rings = sum(v[4] for _, vs in rows for v in vs)
     return strip(rows, 'Motor conduction speed in the median nerve of the arm, by gene change', f'{sum(len(v) for _, v in rows)} people with {len(rows)} changes.', 10, 62, range(10, 61, 10),
-                 ('Metres per second. A dot is a person, and the', 'upright line is the median of three or more.') if narrow else ('Metres per second. A dot is a person, and the upright line is the median of three or more.',), page, narrow,
+                 ('Metres per second. A dot is a person, and the upright', 'line is the median of three or more. A ring is a', f'person whose age at the test is not given ({rings} here).') if narrow else
+                 ('Metres per second. A dot is a person, and the upright line is the median of three or more.',
+                  f'A ring is a person whose age at the test is not given ({rings} here). In a small child, nerves are still speeding up.'), page, narrow,
                  (38, '38, demyelinating below, axonal above' if narrow else '38 m/s, the usual line between demyelinating and axonal'))
 
 
@@ -185,7 +204,7 @@ def severity(page=False, narrow=False):
     for c, fill in list(colour.items()) + [('another change', GREY)]:
         d.dot(x + 5, y, 5, fill); d.text(x + 16, y + 4.5, c); x += 40 + 7.5 * len(c)
     if narrow: x, y = 0, y + 20
-    d.dot(x + 5, y, 4.2, '#fff', style=f'stroke:{SOFT};stroke-width:2'); d.text(x + 16, y + 4.5, 'ring: first version of the score, or version not named')
+    d.dot(x + 5, y, 4.2, '#fff', style=f'stroke:{SOFT};stroke-width:2'); d.text(x + 16, y + 4.5, 'ring: the paper does not name the version of the score')
     for i, (column, longest, name) in enumerate((('age_at_exam_years', 80, 'Age when examined, years'), ('years_from_onset_to_exam', 60, 'Years since it began'))):
         start, head = (left, top + i * (tall + 80)) if narrow else (left + i * (wide + 40), top)
         X = lambda a: start + a / longest * wide
@@ -199,7 +218,7 @@ def severity(page=False, narrow=False):
         d.text(start, head + tall + 40, name); d.text(start, head - 14, f'{len(shown)} people', 'ink')
         for p in sorted(shown, key=lambda p: p['protein_change'] in colour):
             dot(X(float(p[column])), Y(float(p['cmtns'])), p, go='person/' + p['record_id'],
-                note=f"{p['protein_change']}: {p['cmtns']}, {'second version' if p['cmtns_version'] == 'CMTNSv2' else 'first version or not named'}, at age {p['age_at_exam_years']}, {began(p)}. {p['paper']}, {p['record_id']}")
+                note=f"{p['protein_change']}: {p['cmtns']}, {'second version' if p['cmtns_version'] == 'CMTNSv2' else 'version not named'}, at age {p['age_at_exam_years']}, {began(p)}. {p['paper']}, {p['record_id']}")
         if narrow or i:
             for low, high, words in ((0, 10, 'mild'), (11, 20, 'moderate'), (21, 36, 'severe')): d.text(W if narrow else W - 72, Y(high) + 14 if narrow else Y((low + high) / 2) + 4.5, words, anchor='end' if narrow else None)
     return d.svg()
@@ -213,7 +232,7 @@ def walking(page=False, narrow=False):
     people = {p['record_id']: p for p in data('analysis') if p['count_this_person'] == 'yes'}
     told = [w for w in data('walking') if w['fact'] == 'how they walk' and w['record_id'] in people and number(w['age_years']) is not None]
     note = lambda w, p: f"{p['protein_change']}: {w['value']} at age {w['age_years']}. {p['paper']}, {p['record_id']}"
-    rows = [(name, [(float(w['age_years']),) * 2 + (note(w, people[w['record_id']]), w['record_id']) for w in told if w['value'] == value]) for value, name in WALKS.items()]
+    rows = [(name, [(float(w['age_years']),) * 2 + (note(w, people[w['record_id']]), w['record_id'], False) for w in told if w['value'] == value]) for value, name in WALKS.items()]
     return strip(rows, 'How people walk, by age', f'{len(told)} people, each at one age.', 0, 80, range(0, 81, 10),
                  ('Age in years. A dot is a person, and the upright', 'line is the median of three or more.') if narrow else ('Age in years. A dot is a person, and the upright line is the median of three or more.',),
                  page, narrow, names=(122, 140), changes=False)

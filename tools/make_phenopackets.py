@@ -104,13 +104,15 @@ def packets():
         maybe = p['classification_normalised'] == 'uncertain significance' or me in OPEN
         status, progress = ('CANDIDATE', OPEN.get(me, 'COMPLETED')) if maybe else ('CAUSATIVE', 'SOLVED')
         if ill != 'yes': status, progress = 'UNKNOWN_STATUS', 'UNKNOWN_PROGRESS'
-        began = onset(a, p['onset_text'])
+        began, other = onset(a, p['onset_text']), a['onset_is_of'] if a['onset_is_of'] not in ('NR', 'a neuropathy') and 'nerve' not in a['onset_is_of'] else ''
+        if other and re.search('neuropathy|Charcot', disease['label']): began = None  # the paper says when another illness began, not the one named here
         change = lambda variant, how, kind: {'subjectOrBiosampleId': me, 'interpretationStatus': how, **({'gene': GENE} if variant == 'NR' else {'variantInterpretation': {
             'acmgPathogenicityClassification': kind, 'therapeuticActionability': 'UNKNOWN_ACTIONABILITY', 'variationDescriptor': descriptor(V[variant], p['zygosity'])}})}
         found = [change(p['variant_id'], status, CLASSES.get(p['classification_normalised'], 'NOT_PROVIDED'))]
         if p['second_variant_id'] != 'NR': found.append(change(p['second_variant_id'], 'UNKNOWN_STATUS', 'NOT_PROVIDED'))
         twins = [x['record_id'] for x in people if x['duplicate_of'] == me]
         summary = [f"The paper calls the illness: {p['phenotype_reported']}." if p['phenotype_reported'] != 'NR' else '', f"It calls the change: {p['variant_classification_reported']}." if p['variant_classification_reported'] != 'NR' else '',
+                   f"The paper says when {other} began ({p['onset_text'] if p['age_at_onset_years'] == 'NR' else 'age ' + p['age_at_onset_years']}), not when a nerve disease did." if other else '',
                    'This person carries the change without signs of the disease.' if ill == 'no' else 'The paper does not say whether this person is ill.' if ill == 'NR' else '',
                    f"The same person is also {' and '.join(twins)} in the dataset." if twins else '', 'This may be the same person as someone else in the dataset; see data/duplicates.csv.' if p['duplicate_of'] != 'NR' else '']
         packet = {

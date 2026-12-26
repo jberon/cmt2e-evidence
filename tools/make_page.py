@@ -4,10 +4,10 @@ Run after make_summaries.py. The parts are in tools/page/: page.html (the frame)
 The pages in summaries/ are shown as they are, so the web page and GitHub never say different things.
 """
 import base64, collections, functools, hashlib, html, json, os, re
-from common import DOI, JULIA, QUOTES, ROOT, SEARCHED_ON, by_people, coding, counted, data, number, place, read, url
+from common import DOI, JULIA, QUOTES, ROOT, SEARCHED_ON, by_people, coding, counted, data, number, place, read, tally, url
 from make_questions import asked
-from make_figures import FIGURES, NARROW, STYLE, cells
-from make_summaries import CLINVAR_READ, KINDS_OF_PICTURE, NERVES, PAGE, PAGES, PROGRAMS, PUBMED, REPO_ONLY, SIGNS, WALK_HEADS, WARNING, about_people, clinvar, judged, nerve_profile, people_here, predicted, rare, review, severity, shown_in, walk_words
+from make_figures import FIGURES, NARROW, STYLE, cells, mostly_spastic
+from make_summaries import CLINVAR_READ, KINDS_OF_PICTURE, PAGE, PAGES, PROGRAMS, PUBMED, REPO_ONLY, RESULTS, SCORES, SIGNS, SILENCE, SPEEDS, WALK_HEADS, WARNING, about_people, behind, came_from, clinvar, counting, found_by_sign, judged, listed, nerve_profile, people_here, predicted, rare, remark, review, reviewed_onset, severity, shown_in, walk_words, ways, when
 from make_trees import FIGURES as TREES, names as tree_names, parents, person, trees
 
 REPO = 'https://github.com/jberon/cmt2e-evidence'
@@ -94,8 +94,8 @@ def called(p): return p['protein_change'] if p['protein_change'] != 'NR' else p[
 
 def profile(ps):
     """The nerve tests and the severity score of some people, in the words of the summary pages. Empty when none of them was tested."""
-    tested, *results = nerve_profile(ps)
-    return [tested, *results, severity(ps)] if tested or severity(ps) != '—' else []
+    tested = nerve_profile(ps)[0]
+    return [tested, *(show(ps) for _, show in RESULTS)] if tested or severity(ps) != '—' else []
 
 
 def changes():
@@ -103,7 +103,8 @@ def changes():
     out, by, start = {}, cells([p | {'change': called(p)} for p in people_here()], 'change'), int(judged()[0][0]['codon'])
     for v in data('variants'):
         s, key = S[v['variant_id']], v['protein_short'] if v['protein_short'] != 'NR' else v['cdna_normalised']
-        c = out.setdefault(key, {'name': key, 'protein': v['protein_normalised'], 'kind': v['consequence'], 'region': v['domain'], 'codon': int(v['codon']), 'predicted': [f'{name} {predicted(v, p)}' for p, (name, _) in PROGRAMS.items() if v[p] != 'NR'], 'early': int(v['codon']) < start, 'find': [], 'dna': [], 'nerves': profile(by[key]) if key in by else []})
+        c = out.setdefault(key, {'name': key, 'protein': v['protein_normalised'], 'kind': v['consequence'], 'region': v['domain'], 'codon': int(v['codon']), 'predicted': [f'{name} {predicted(v, p)}' for p, (name, _) in PROGRAMS.items() if v[p] != 'NR'], 'early': int(v['codon']) < start, 'find': [], 'dna': [], 'nerves': profile(by[key]) if key in by else [],
+                                'began': ways(by.get(key, [])), 'when': when(by.get(key, [])), 'behind': behind(by.get(key, [])), 'reviewed': reviewed_onset(key, by.get(key, [])), 'sought': found_by_sign(by.get(key, [])), 'from': [[i, n, whom.replace('NR', '')] for i, _, n, whom in came_from(by.get(key, []))]})
         c['find'] += [n for n in names(v) if n not in c['find']]
         words = re.match(r'\[(.*?)\]', clinvar(v)); n = lambda column: int(s[column])
         frequencies = [[name, v[f'{column}_af'], v[f'{column}_alleles']] for column, name in (('gnomad_exomes', 'gnomAD exomes'), ('gnomad_genomes', 'gnomAD genomes')) if v[f'{column}_af'] not in ('NR', '')]
@@ -123,7 +124,7 @@ def people():
     for a in data('analysis'):
         p = more[a['record_id']]; twin = p['duplicate_of']
         out.append({'id': a['record_id'], 'paper': a['source_id'], 'change': called(a), 'counted': int(counted(p)),
-                    'repeat': 'sure' if not counted(p) else 'maybe' if twin.startswith('possible') else '', 'has': [t for t in has if a['record_id'] in has[t]],
+                    'remark': '; '.join(remark(a)), 'repeat': 'sure' if not counted(p) else 'maybe' if twin.startswith('possible') else '', 'has': [t for t in has if a['record_id'] in has[t]],
                     'analysis': kept(a, *LEFT_OUT),
                     'printed': kept(p, 'record_id', 'source_id', 'adjudication', 'verified', 'core_fields_agreement', 'family_key', 'variant_id')})
     return out
@@ -179,9 +180,6 @@ def where():
         for r in data(table):
             if spot(r) not in out[r['record_id']].setdefault(part, []): out[r['record_id']][part].append(spot(r))
     return out
-
-
-def listed(words): return words[0] if len(words) == 1 else ', '.join(words[:-1]) + ' and ' + words[-1]
 
 
 def pedigrees():
@@ -249,13 +247,13 @@ def everything():
         'version': json.load(open(os.path.join(ROOT, 'datapackage.json'), encoding='utf-8'))['version'], 'repo': REPO, 'doi': DOI, 'julia': JULIA, 'human': by_people(), 'site': PAGE, 'clinvarRead': CLINVAR_READ, 'searched': SEARCHED_ON, 'pubmed': PUBMED, 'review': dict(zip(('people', 'families', 'here'), review())),
         'changes': changes(), 'people': people(), 'papers': papers(),
         'nerves': by_person('electrophysiology', ('study_number', 'age_at_study_years', 'nerve', 'side', 'measure', 'stimulation_site', 'segment', 'value', 'unit')),
-        'scores': by_person('scores', ('scale', 'value', 'visit')), 'walking': walking(), 'strength': by_person('strength', ('limb', 'part', 'side', 'grade', 'scale', 'notes')),
+        'scores': by_person('scores', ('scale', 'value', 'visit', 'where_printed', 'version_evidence')), 'walking': walking(), 'strength': by_person('strength', ('limb', 'part', 'side', 'grade', 'scale', 'notes')),
         'imaging': by_person('imaging', ('scan_number', 'age_at_scan_years', 'body_part', 'level', 'structure', 'side', 'measure', 'value', 'unit')),
         'biopsies': by_person('biopsies', ('site', 'tissue', 'age_at_biopsy_years', 'findings', 'quote')), 'blood': by_person('blood_tests', ('test', 'value', 'unit', 'reference_as_printed', 'raised')), 'signs': signs(),
         'families': {f['family_key']: kept(f, 'family_key') | {'change': dna.get(f['variant_id'], 'NR')} | {c.replace('_quote', '_place'): place(f, c) for c in QUOTES['families'] if place(f, c)} for f in data('families')},
         'literature': literature, 'groups': [kept(c, 'overlaps_with', 'read_from', 'centre', 'period', 'method', 'notes') | {k: place(c, q) for k, q in (('tested_place', 'quote_tested'), ('nefl_place', 'quote_nefl')) if place(c, q)} for c in data('cohorts')], 'cards': cards(), 'quick': [{k: v for k, v in q.items() if k != 'value'} for q in asked()['questions']],
         'models': [kept(m, 'pmcid', 'doi', 'journal') | {'change': dna.get(m['variant_id'], 'NR'), 'url': url(m['pmcid']) or url(m['pmid']), 'place': place(m)} for m in data('models_and_therapies')],
-        'trees': pedigrees(), 'pictures': pictures(), 'compared': comparisons(), 'where': where(), 'results': [name for _, name in NERVES] + ['CMT neuropathy score (CMTNS)'], 'everyone': profile(people_here()), 'columns': [c for c in data('analysis')[0] if c not in LEFT_OUT],
+        'trees': pedigrees(), 'pictures': pictures(), 'compared': comparisons(), 'where': where(), 'results': [name for name, _ in RESULTS], 'notes': {'speeds': SPEEDS, 'scores': SCORES, 'silence': SILENCE}, 'tally': tally(), 'counting': counting(), 'spastic': mostly_spastic(), 'everyone': profile(people_here()), 'columns': [c for c in data('analysis')[0] if c not in LEFT_OUT],
         'mainSigns': SIGNS, 'tested': collections.Counter(x for c in data('cohorts') for x in c['country'].split('; ') if x != 'NR' and not re.match(r'\d|several', x)),
         'cds': coding(),
     }

@@ -8,13 +8,16 @@ from common import counted, data, read, write
 KINDS = ['people here', 'people, paper not readable here', 'second change of a person here', 'counted or named only', 'counted in a review', 'laboratory study']
 
 READ_IN = {'full text': 'Named in the full text.', 'abstract': 'Only the abstract could be read.', 'title': 'Only the title names it.', 'supplementary data': 'Named in the supplementary data.',
-           'ClinVar cites it for this change': 'ClinVar cites the paper for this change.', 'cited for this change in PMC8830812, Table 1': 'Table 1 of PMC8830812 cites the paper for this change.'}
+           'ClinVar cites it for this change': 'ClinVar cites the paper for this change.', 'cited for this change in PMC8830812, Table 1': 'Table 1 of PMC8830812 cites the paper for this change.',
+           'a table of the paper': 'A table of the paper names it.'}
+WHY = {'subscription only': 'Not used here: behind a subscription.', 'excluded on rights grounds': 'Not used here for rights reasons.', 'supplement not reached': 'Not used here: its supplement could not be reached.',
+       'preprint or thesis': 'Not used here: a preprint or a thesis.', 'not online': 'Not used here: not online.'}
 
 
 def literature():
     variants = {v['variant_id']: v for v in data('variants')}
     sources = {s['source_id']: s for s in data('sources')}
-    outside = {r['id']: r for r in read('screening', 'not-included.csv')}
+    outside = {i: r for r in read('screening', 'not-included.csv') for i in (r['id'], r['pmid']) if i != 'NR'}
     rows = []
 
     def add(vid, source_id, kind, about, people='NR', families='NR', printed='NR', note='NR'):
@@ -35,7 +38,7 @@ def literature():
     for m in read('screening', 'variant_mentions.csv'):
         kind = 'people, paper not readable here' if m['kind'] == 'people not readable here' else m['kind']
         about = sources.get(m['source_id']) or outside.get(m['source_id']) or m
-        note = ' '.join(x for x in (READ_IN.get(m['known_from'], m['known_from']), m['note']) if x != 'NR')
+        note = ' '.join(x for x in (WHY.get(outside.get(m['source_id'], {}).get('status'), 'NR'), READ_IN.get(m['known_from'], m['known_from']), m['note']) if x != 'NR')
         add(m['variant_id'], m['source_id'], kind, {**about, 'pmid': m['pmid'], 'doi': m['doi'], 'year': m['year'], 'first_author': m['first_author']}, m['people'], m['families'], m['variant_as_printed'], note or 'NR')
     for c in data('published_counts'):
         add(c['variant_id'], c['source_id'], 'counted in a review', sources[c['source_id']],

@@ -2,7 +2,7 @@
 
 For anyone planning a study: which measures have been used in people with NEFL changes, what they showed, and where nothing has been published.
 
-An AI read the papers, and a person has checked only 60 facts so far. Open the paper before you rely on a value.
+AI read the papers. A person has checked 60 facts, and none of the 183 records as a whole. Open the paper before you rely on a value.
 
 ![Number of people here with each kind of information](figures/what-was-measured.svg)
 
@@ -12,7 +12,9 @@ An AI read the papers, and a person has checked only 60 facts so far. Open the p
 
 ![Severity against age](figures/severity-and-age.svg)
 
-The CMT neuropathy score (CMTNS) has two versions that are not the same scale, so they are not mixed here. With the second version, the score tends to be higher the longer someone has had the disease (rank correlation 0.62, 40 people), and less so with age alone (0.41, 40 people). 34 of those 40 people come from one paper ([Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/)). The other 15 scores are of the first version, or the paper does not name the version, and they come from 5 papers.
+The CMT neuropathy score (CMTNS) has two versions that are not the same scale. No median mixes them here. With the second version, the score tends to be higher the longer someone has had the disease (rank correlation 0.62, 40 people), and less so with age alone (0.41, 40 people). 34 of those 40 people come from one paper ([Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/)).
+
+For the other 15 people, in 5 papers, the version is not named. For 13 of them the paper cites the article that describes the first version, for one the one that describes the second, and for one none. A reference is a hint and not proof, so they are listed as “version not named”. [`data/scores.csv`](../data/scores.csv) has the words behind each, and the table cell or sentence where each score stands.
 
 Each of these people has one score, and they carry different changes. This does not show how fast one person gets worse.
 
@@ -20,9 +22,9 @@ Each of these people has one score, and they carry different changes. This does 
 |---|---:|---|---|
 | CMT neuropathy score, second version (0 to 36) | 40 | 22 (3 to 34, 40 scores) | [da Silva Gomes 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13033916/), [Werheid 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4782242/), [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/) |
 | Functional disability scale (0 to 8) | 38 | 3 (0 to 8, 38 scores) | [Kim 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10174204/), [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/) |
-| CMT neuropathy score, first or unstated version (0 to 36) | 15 | 16 (0 to 31, 15 scores) | [Oeztuerk 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13100818/), [Lin 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3242783/), [Saporta 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4262589/), [Yum 2009](https://pmc.ncbi.nlm.nih.gov/articles/PMC4439312/), [Yang 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4877039/) |
-| CMT examination score, no nerve tests (0 to 28) | 4 | 20 (9 to 24, 4 scores) | [Horga 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5580821/) |
-| CMT examination score, second version (0 to 28) | 2 | 15 (12 to 18, 2 scores) | [Cakar 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC11707620/) |
+| CMT neuropathy score, version not named (0 to 36) | 15 | 0 to 31 (15 scores, no median: the versions may be mixed) | [Oeztuerk 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13100818/), [Lin 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3242783/), [Saporta 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4262589/), [Yum 2009](https://pmc.ncbi.nlm.nih.gov/articles/PMC4439312/), [Yang 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4877039/) |
+| CMT examination score, no nerve tests, part of the second version of the CMTNS (0 to 28) | 4 | 20 (9 to 24, 4 scores) | [Horga 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5580821/) |
+| CMT examination score, named as the second version (0 to 28) | 2 | 12 and 18 (2 scores) | [Cakar 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC11707620/) |
 | CMT score for children (0 to 44) | 2 | 26 (15 to 32, 3 scores) | [Inmongkol 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13227709/), [Vill 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13438984/) |
 
 Higher is worse on every scale. Values are in [`data/scores.csv`](../data/scores.csv), with the eleven parts of the children's score for one child.

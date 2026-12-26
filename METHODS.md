@@ -1,6 +1,7 @@
 # How this was made
 
-All of it was done on 22 and 23 December 2026 with AI models from Anthropic. Claude Sonnet 5.6 made the first two readings.
+Most of it was done on 22 and 23 December 2026 with AI models from Anthropic. Corrections followed on 25 and 26 December, after an AI of
+another company had audited it ([section 10](#10-an-audit-from-outside)). Claude Sonnet 5.6 made the first two readings.
 Claude Opus, mostly version 5.6, wrote the rules and the scripts and settled the differences. Claude Fable 5.2 made the third
 reading, the second reading of the pictures, and the check of every sentence. A person has compared 60 facts with the words of the papers so far, and all of them matched.
 
@@ -44,7 +45,7 @@ The second search turned up 54 papers. [`screening/second-search.csv`](screening
 it: 24 are used, 12 belong here but could not be used, 1 gave a frequency, and 17 had nothing to add.
 
 **What may still be missing:** people who are named only in the supplement of a paper whose open copy lacks it, or only inside a figure of a paper that is not
-used here; papers not in English, of which three were set aside; conference abstracts; and papers behind a subscription whose abstract does not mention NEFL.
+used here; papers not in English; conference abstracts; and papers behind a subscription whose abstract does not mention NEFL.
 
 **To bring it up to date,** [`tools/new_papers.py`](tools/new_papers.py) asks Europe PMC the same questions about the papers that were added since. It leaves out those that are
 on a list here already, and looks for NEFL changes in whatever is open of the others: the title and abstract, the full text and the supplementary files. Tried on the 50 papers
@@ -60,9 +61,9 @@ full, name no NEFL change.
 | **Used** | **90** |
 | with people described one by one | 50 |
 | with numbers only, or with NEFL changes only named | 40 |
-| **Belong here but could not be used** | **59** |
-| behind a subscription | 38 |
-| left out for rights reasons | 16 |
+| **Belong here but could not be used** | **61** |
+| behind a subscription | 39 |
+| left out for rights reasons | 17 |
 | a preprint of a paper that is used (2), or a thesis (1) | 3 |
 | the supplement that holds the person could not be reached | 1 |
 | not online | 1 |
@@ -74,9 +75,13 @@ they were found:
 |---|---:|---:|
 | Went forward from the first search (116) | 69 | 47 |
 | Found only by the second search | 21 | 12 |
+| Set aside at first for their language | 0 | 2 |
 
 Three of the 69 had first been set aside, and the second search brought them back. They were read with its papers, so the table in
 section 4 has 66 papers from the first search and 24 from the second.
+
+The first search set three papers aside because they are in Chinese or French. They were looked at again on 26 December. Two describe people or patient groups with an
+NEFL change and are now on the list (PMC7389102 and 19942244). The third names only a silent change (12673592).
 
 **The rights rule.** A paper is used only if it has an open licence, or a notice in its PubMed Central copy that it is available for text
 mining. Being free to read is not enough. A paper with neither is left out, and so is one whose publisher reserves text-and-data-mining
@@ -146,7 +151,8 @@ reading, and each was checked against the paper. The `agreement` column says whi
 | Table | How it was filled |
 |---|---|
 | `cohorts` | Two separate readings, settled against the paper. Then 64 of the 79 groups were read a third time, blind |
-| `models_and_therapies` | Two separate readings, settled against the abstract or the paper |
+| `version_evidence` and `where_printed` in `scores` | Read once by Claude Opus. A script then looked up every score in the table, row and column named, or in the sentence quoted |
+| `models_and_therapies` | Two separate readings, settled against the abstract or the paper. The four papers added on 26 December were read once, by Claude Opus |
 | `strength`, `biopsies`, `blood_tests`, `group_results` | Read once by Claude Opus, then read again, blind, by Claude Fable. Six group results were read only once |
 | `family_trees` | Read from the pictures by Claude Opus, then read again, blind, by Claude Fable. A script compared them with what the papers say in words. The drawings are made by script from this table |
 | `pictures` | Listed by Claude Opus, then listed again, blind, by Claude Fable |
@@ -163,8 +169,15 @@ reading, and each was checked against the paper. The `agreement` column says whi
 hands also get the term for a weak lower arm and hand, and a weak ankle the one for a weak lower leg and foot, because the ontology does
 not link them. `analysis.csv` groups wording with
 [`tools/maps/analysis_groups.csv`](tools/maps/analysis_groups.csv), and the `disease` column has the standard name closest to the paper's words, from
-[`tools/maps/disease_map.csv`](tools/maps/disease_map.csv). Claude Opus made these lists. Neither table adds a reading of a paper.
+[`tools/maps/disease_map.csv`](tools/maps/disease_map.csv), which also says which illness the age at the beginning belongs to. Claude Opus made these lists. Neither table adds a reading of a paper.
 The files in [`phenopackets/`](phenopackets/README.md) are made from the same tables.
+
+**How the laboratory papers were found.** 40 of the 51 came up in the first search, which had set most of them aside because they describe no patients. The others came mostly from the papers
+that cite the papers here or are cited by them. A laboratory paper is easily missed if its abstract does not name the change, and four had been: 32913194 and 42479886, which the audit named
+(section 10), and 33593918 and 35771920. So on 26 December the full texts in Europe PMC were searched for the gene together with each of the 122 changes, in short and long form, and also one
+position up and down, because papers count differently. It returned 754 records, and 658 of them were on no list here of papers used, papers that could not be used, or reviews. A script could
+read 522 of those. In eight, an NEFL change stands near the name of the gene, and only one of the eight is a laboratory study of NEFL changes: 35771920. Another, PMC12013449, uses cells with
+P8R, but only to find which doses do harm, in a study of two other genes.
 
 On 23 December 2026, PubMed was searched for "CMT2E" and for "NEFL" to see how many of the 47 papers with affected people each word finds: 3 and 28.
 
@@ -189,7 +202,7 @@ On 23 December 2026, PubMed was searched for "CMT2E" and for "NEFL" to see how m
 
 Papers with the same change and an overlapping group or country were compared, and the 18 judgements are in
 [`data/duplicates.csv`](data/duplicates.csv). Five rows are confirmed repeats of a person in another paper, so 183 rows are 178 people.
-Twelve more people may be repeats, which cannot be settled from what is printed, so the true number is between 166 and 178. The first seven judgements were
+Twelve of the 178 may be repeats too, which cannot be settled from what is printed. [LIMITATIONS.md](LIMITATIONS.md) (5) has the count by every rule. The first seven judgements were
 made twice, separately, with the same result. The rest were made once.
 
 ## 9. Checks
@@ -200,8 +213,13 @@ numbers and the counts, the genetic code and the genome positions. It also check
 in these guides are the numbers in the data. All checks passed for this version, with the papers' texts in place. The tables were also validated against
 [`datapackage.json`](datapackage.json) with the Frictionless tool, and the files in `phenopackets/` with the official checker of that format.
 
+[`tools/check_meaning.py`](tools/check_meaning.py) holds the checks that came out of the audit in section 10. They count again, from the tables as the papers were read into them, and
+compare the result with the words that the pages print. For how many people do the papers give one age, a range, only a word, or nothing? For how many is the age at a nerve test missing? Who may be in
+twice? They also look up all 124 scores in the tables of the papers, and see that no median mixes two versions of a scale. To test these checks, 26 mistakes were made on purpose in a copy, one at a
+time, such as a lost zero or a person who may be in twice and is no longer marked. Each of the 26 was caught.
+
 [`tools/make_places.py`](tools/make_places.py) works out where in its paper each quote stands. It makes a link to those words, tries the link on the paper as a browser would, and
-adds the words before or after them where the same words also stand elsewhere. 633 of the 736 different quotes have such a link. The others are in supplementary files or in papers
+adds the words before or after them where the same words also stand elsewhere. 645 of the 748 different quotes have such a link. The others are in supplementary files or in papers
 outside PubMed Central, and their links lead to the file or the publisher's page. 621 of the links were opened in Chromium, on pages rebuilt from PubMed Central's files in the way
 PubMed Central lays them out, and every one led to the right words. On PubMed Central's own pages, 132 of 132 links to two papers did so too. If a browser shows no highlight, it still opens the
 right table or section.
@@ -215,5 +233,27 @@ column of the person can be shown with its headings, and when the number or word
 the size of patient groups. The kinds take turns, every paper comes once before one comes again, and a hash decides the rest. So the quick check shows how often plain facts
 were copied wrongly. It says nothing about signs and symptoms, or about what was left out.
 
-[`tools/fetch_papers.py`](tools/fetch_papers.py) lets anyone repeat this. With papers freshly downloaded by it, all 2,219 quotes from papers in PubMed Central
+[`tools/fetch_papers.py`](tools/fetch_papers.py) lets anyone repeat this. With papers freshly downloaded by it, all 2,235 quotes from papers in PubMed Central
 matched. The other 64 come from the four papers that are not there, and matched the copies of the publisher or the university library.
+
+## 10. An audit from outside
+
+On 25 December 2026, ChatGPT, an AI made by another company (OpenAI), audited version 0.21.0 from its public files. The maker of this dataset had asked for it. Before anything was changed, Claude Opus
+tested each point against the data and the papers. This is one more reading by AI. No record counts as checked by a person because of it.
+
+The audit compared 15 people with the 11 papers that describe them, and the values agreed. Its main point was that numbers which are right can still be misread:
+
+| What the audit said | What was so | What was done |
+|---|---|---|
+| The medians for when the disease began rest on only some of the people | Yes. For N98S, 6 of 19 people have a single age. For T88P, 19 of the 21 ages are of spastic paraplegia or primary lateral sclerosis, and the papers do not date the nerve disease | Beside each median stands how many people have only a range, only a word, or no age. The page of a change says which illness began, when most of its people come from one paper, and what a review of 2017 says of papers that could not be read here. The phenopackets say which illness too |
+| "178 people" and "78 laboratory studies" can be taken for more than they are | Yes. 12 of the people may be in twice, and one was not tested for the change. The 78 were entries, from 47 papers | [LIMITATIONS.md](LIMITATIONS.md) (5) and the web page give the count by each rule. In every list of people, a remark names who else someone may be |
+| Scores were put with the first version of their scale although the paper names no version | Yes, for 15 scores in five papers. For the scale, three of the papers cite its first version, one cites the second, and one cites nothing | They stand apart as "version not named", and no median mixes versions |
+| The words quoted for eight scores do not show the score | Yes, and it was 15 | New quotes, and for each score the table, row and column where it stands |
+| "Children under 5 are left out" of the nerve speeds hides that the age at the test is often missing | Yes, for 17 of 62 people | The number stands beside each speed, and so does the median of the tests that have an age |
+| Two laboratory entries do not make clear how many people the cells came from, and two laboratory papers are missing | Yes. Several papers also used cells from the same people | The notes say so, as far as the papers do. The two papers are in, and a search of full texts found two more |
+| A Chinese paper of 2019 with one N98S child is not on the list of papers about N98S that could not be used | Yes | It is on the list, and every paper on such a list now has the reason |
+
+In one place the data say something else than the audit. It counts 38 records from PMC8830812, and there are 40, because two people are known only from its family trees.
+
+**What stays open.** Nobody can tell from what is printed whether FC930-1 and FC930-3 in PMC8830812 are one woman, which children the three papers from Thailand have in common, or which version of the
+scale the 15 scores used. These stay as they are, and are marked.
