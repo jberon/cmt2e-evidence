@@ -94,8 +94,8 @@ One row is one person, with values grouped so that papers can be compared. Start
 | `other_scores` | words | Any other severity score, with its name |
 | `walking` | words | How the person walks: without an aid, with braces, with an aid, aid not stated, or wheelchair or bed. From walking.csv |
 | `walking_age_years` | whole numbers | Age at which that was so |
-| `distal_arm_weakness` | words | Weakness in the hands: none, grade 4, below grade 4, or reaches the upper arm or thigh. The weakest muscle decides. From strength.csv |
-| `distal_leg_weakness` | words | Weakness at the ankles and in the feet, in the same steps. From strength.csv |
+| `distal_arm_weakness` | words | Weakness in the hands: none, grade 4, below grade 4, or reaches the upper arm or thigh. The weakest muscle of the hand decides, and the last step holds where the paper finds weakness in the upper arm too. From strength.csv |
+| `distal_leg_weakness` | words | Weakness at the ankles and in the feet, in the same steps, with the thigh for the last one. From strength.csv |
 | `muscle_mri` | words | yes where imaging.csv has results for the person |
 | `biopsy` | words | yes where biopsies.csv has a result for the person |
 | `hearing_loss` | words | Hearing loss: yes, no, conflicting, or NR where the paper does not say |

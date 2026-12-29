@@ -5,7 +5,7 @@
 const D = JSON.parse(document.getElementById('data').textContent);
 const main = document.getElementById('main'), tip = document.getElementById('tip');
 const CHANGES = Object.values(D.changes).sort((a, b) => a.codon - b.codon || a.name.localeCompare(b.name));
-const COUNTED = D.people.filter(p => p.counted);
+const COUNTED = D.people.filter(p => p.counted), BY_ID = new Map(D.people.map(p => [p.id, p])), PERSON = id => BY_ID.get(id);
 const SEEN = CHANGES.filter(c => c.dna.some(d => d.people));
 
 // ------------------------------------------------------------------ small tools
@@ -427,6 +427,7 @@ function home() {
   const form = finder(make('form', { cls: 'find big-find', role: 'search' }), true);
   const example = (text, to) => link(to || `#/search?q=${encodeURIComponent(text)}`, text);
   const papersWith = Object.values(D.papers).filter(s => s.people).length, every = CHANGES.flatMap(c => c.dna), unnamed = COUNTED.filter(p => !D.changes[p.change]).length, doors = [
+    ['answers', 'Answers from the data', 'Questions that matter for a study, such as which test results are worse in people who have had it longer, each with how sure the answer is'],
     ['changes', 'Every change on record', `${every.length} changes, ${every.filter(d => d.why === 'ClinVar only').length} of them only in ClinVar: people, families, ClinVar’s class, how rare each is, and older names`],
     ['compare', 'Compare two changes', 'Two gene changes side by side: when it began, how people walk, their signs, nerve tests and laboratory studies'],
     ['people', 'People', `Filter the ${COUNTED.length} people by change, sign, age, country or what was measured, and download them`],
@@ -828,7 +829,7 @@ function contributePage() {
 /* A page from summaries/, with working charts and tables. */
 function summary(route, asked) {
   const part = document.getElementById('view-' + route).content.cloneNode(true);
-  for (const f of part.querySelectorAll('figure[data-figure]')) f.replaceWith(f.dataset.figure.startsWith('tree-') ? pedigree(f.dataset.figure.slice(5)) : figure(f.dataset.figure));
+  for (const f of part.querySelectorAll('figure[data-figure]')) f.replaceWith(LIVE[f.dataset.figure] ? LIVE[f.dataset.figure](asked) : f.dataset.figure.startsWith('tree-') ? pedigree(f.dataset.figure.slice(5)) : figure(f.dataset.figure));
   const beside = make('div', { cls: 'trees' }); // the family trees, those of one change under its name, and as many side by side as fit
   for (const h of part.querySelectorAll('h3')) if (h.nextElementSibling?.matches('.tree')) {
     if (!beside.parentNode) h.before(beside);
@@ -847,7 +848,7 @@ function contents(path) {
   const go = h => e => { e.preventDefault(); h.scrollIntoView(); h.tabIndex = -1; h.focus({ preventScroll: true }); };
   for (const h of heads) if (!h.id) h.id = h.textContent.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const list = make('nav', { cls: 'contents', 'aria-label': 'On this page' }, make('details', { open: !narrow() }, make('summary', {}, 'On this page'), make('ul', {}, heads.map(h => make('li', {}, make('a', { href: `#${path}?at=${h.id}`, on: { click: go(h) } }, h.textContent))))));
-  const first = main.querySelector('h1').parentElement.closest('.name') ? heads[0] : main.querySelector('h1 ~ p')?.nextElementSibling; (first || heads[0]).before(list);
+  const first = main.querySelector('h1').parentElement.closest('.name') ? heads[0] : main.querySelector('h1 ~ p')?.nextElementSibling; const live = main.querySelector('.live'); live ? live.after(list) : (first || heads[0]).before(list);
 }
 
 /* On a narrow screen a table can run off the side without showing it. */
@@ -856,10 +857,12 @@ function sideways(part) {
   for (const box of part.querySelectorAll('.scroll')) if (narrow() && box.scrollWidth > box.clientWidth + 8 && !box.previousElementSibling?.matches('.hint')) box.before(make('p', { cls: 'hint' }, 'Swipe sideways to see the rest'));
 }
 
+// ------------------------------------------------------------------ the pages that answer a question
+/*ANSWERS*/
 // ------------------------------------------------------------------ checking it against the papers
 /*CHECK*/
 // ------------------------------------------------------------------ moving between pages
-const NAV = [['changes', 'Changes'], ['people', 'People'], ['measures', 'Measures'], ['trees', 'Family trees'], ['models', 'Laboratory'], ['papers', 'Papers'], ['about', 'About']];
+const NAV = [['answers', 'Answers'], ['changes', 'Changes'], ['people', 'People'], ['measures', 'Measures'], ['trees', 'Family trees'], ['models', 'Laboratory'], ['papers', 'Papers'], ['about', 'About']];
 const MORE = [['compare', 'Compare two changes'], ['phenotypes', 'What they look like'], ['groups', 'Where tested'], ['curators', 'Uncertain in ClinVar'], ['gaps', 'What is missing'], ['contribute', 'Contribute']]; // under “More” on a wide screen, and in the row on a narrow one
 const VIEWS = { '': home, change: changePage, compare: comparePage, person: personPage, people: peoplePage, search: searchPage, about: aboutPage, contribute: contributePage, check: checkPage };
 /* Each page opened gets a number, kept in the browser's history, so that going back returns to the same place on it. */
@@ -879,7 +882,7 @@ function render() {
   document.body.classList.toggle('home', name === '');
   const title = main.firstElementChild.dataset?.title || heading.textContent;
   document.title = name === '' ? 'CMT2E evidence: published people with NEFL changes' : `${title} | CMT2E evidence`;
-  for (const a of document.querySelectorAll('#nav a')) a.getAttribute('href') === '#/' + ({ change: 'changes', person: 'people' }[name] || name) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+  for (const a of document.querySelectorAll('#nav a')) a.getAttribute('href') === '#/' + ({ change: 'changes', person: 'people', 'over-time': 'answers' }[name] || name) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   more.classList.toggle('here', !!more.querySelector('[aria-current]'));
   document.querySelector('#nav > li:not(.more) > a[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'instant' });
   tip.hidden = true;

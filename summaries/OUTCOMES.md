@@ -89,14 +89,14 @@ Doctors grade strength from 0 (no movement) to 5 (normal). Grades were found for
 | Where | Age when examined | People | Normal | Grade 4 | Below grade 4 | Weakness reaches the upper arm or thigh |
 |---|---|---:|---:|---:|---:|---:|
 | Hands | under 10 | 4 | 1 | 3 | 0 | 0 |
-| Hands | 10 to 19 | 11 | 1 | 5 | 5 | 0 |
-| Hands | 20 to 39 | 18 | 2 | 9 | 7 | 0 |
-| Hands | 40 or over | 24 | 0 | 5 | 17 | 2 |
-| Hands | not given | 4 | 0 | 1 | 2 | 1 |
+| Hands | 10 to 19 | 11 | 1 | 5 | 2 | 3 |
+| Hands | 20 to 39 | 18 | 2 | 8 | 4 | 4 |
+| Hands | 40 or over | 24 | 0 | 5 | 14 | 5 |
+| Hands | not given | 4 | 0 | 1 | 0 | 3 |
 | Feet and ankles | under 10 | 4 | 0 | 2 | 2 | 0 |
-| Feet and ankles | 10 to 19 | 11 | 0 | 1 | 8 | 2 |
-| Feet and ankles | 20 to 39 | 19 | 0 | 4 | 12 | 3 |
-| Feet and ankles | 40 or over | 27 | 0 | 0 | 14 | 13 |
+| Feet and ankles | 10 to 19 | 11 | 0 | 1 | 4 | 6 |
+| Feet and ankles | 20 to 39 | 19 | 0 | 4 | 8 | 7 |
+| Feet and ankles | 40 or over | 27 | 0 | 0 | 10 | 17 |
 | Feet and ankles | not given | 2 | 0 | 0 | 1 | 1 |
 
 Three papers give only steps, defined by the same grades. Every grade, with the muscle and the side, is in [`data/strength.csv`](../data/strength.csv).

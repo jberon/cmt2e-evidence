@@ -3,8 +3,8 @@
  "name": "cmt2e-evidence",
  "title": "CMT2E evidence: published people with NEFL changes",
  "description": "178 published people with a change in the gene NEFL (Charcot-Marie-Tooth disease type 2E, also reported as type 1F and as dominant intermediate G), from 50 papers, with the families, nerve results, strength, scores, scans and signs that the papers give for them, and what is published on each change. Read by AI at least twice, with the words behind each person. A person has compared 60 facts with the papers, and all of them matched. Whole records have not been checked by a person yet. Not a registry and not medical advice.",
- "version": "0.22.0",
- "created": "2026-12-26T00:00:00Z",
+ "version": "0.23.0",
+ "created": "2026-12-29T00:00:00Z",
  "homepage": "https://jberon.github.io/cmt2e-evidence/",
  "repository": "https://github.com/jberon/cmt2e-evidence",
  "licenses": [
@@ -41,8 +41,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 106250,
-   "hash": "sha256:a03caef4ca1e45af784f231a8b881cb63e91b33064b6a6ec599dbf459e7bd876",
+   "bytes": 106664,
+   "hash": "sha256:1002a2f8b11b4096cbf300883033450b1afb8b8d1f4572883ccd88479f7a398f",
    "rowCount": 183,
    "schema": {
     "fields": [
@@ -304,12 +304,12 @@
      {
       "name": "distal_arm_weakness",
       "type": "string",
-      "description": "Weakness in the hands: none, grade 4, below grade 4, or reaches the upper arm or thigh. The weakest muscle decides. From strength.csv"
+      "description": "Weakness in the hands: none, grade 4, below grade 4, or reaches the upper arm or thigh. The weakest muscle of the hand decides, and the last step holds where the paper finds weakness in the upper arm too. From strength.csv"
      },
      {
       "name": "distal_leg_weakness",
       "type": "string",
-      "description": "Weakness at the ankles and in the feet, in the same steps. From strength.csv"
+      "description": "Weakness at the ankles and in the feet, in the same steps, with the thigh for the last one. From strength.csv"
      },
      {
       "name": "muscle_mri",

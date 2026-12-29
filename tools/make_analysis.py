@@ -44,10 +44,11 @@ NERVES = {
 # A paper may say only that no nerve, no sensory nerve or no nerve of the legs gave a response. That holds for each nerve of the group.
 WHOLE = {'all nerves': ('median', 'ulnar', 'peroneal', 'sural'), 'all sensory nerves': ('sural',), 'lower limb (unspecified)': ('peroneal', 'sural')}
 MOTOR, SENSORY = ('CMAP', 'motor nerve conduction velocity'), ('SNAP', 'sensory nerve conduction velocity')
-# Where weakness shows first in this disease. The weakest of the parts listed decides.
+# Where weakness shows first in this disease. The weakest of the parts listed decides. Where the paper also grades the upper arm or the thigh, and finds
+# weakness there, the last step holds, as it does for the three plus signs of the papers that print steps.
 STRENGTH = {
-    'distal_arm_weakness': ('arm', ('hand muscles', 'finger extension and flexion', 'distal muscles', 'all other muscles')),
-    'distal_leg_weakness': ('leg', ('ankle dorsiflexion', 'distal muscles')),
+    'distal_arm_weakness': ('arm', ('hand muscles', 'finger extension and flexion', 'distal muscles', 'all other muscles'), ('arm abduction', 'arm flexion', 'proximal muscles')),
+    'distal_leg_weakness': ('leg', ('ankle dorsiflexion', 'distal muscles'), ('hip flexion', 'knee extension', 'proximal muscles')),
 }
 WEAKER = ('none', 'grade 4', 'below grade 4', 'reaches the upper arm or thigh')
 
@@ -132,6 +133,11 @@ def build():
                 if s['scale'] == scale and number(s['value']) is not None: return s['value'], scale
         return 'NR', 'NR'
 
+    def weakness(person, limb, ends, upper):
+        """How far weakness goes in one limb, by the grades of its muscles. Without a grade for the hand or foot it is not known."""
+        distal = [w for part in ends for w in strength[person, limb, part]]
+        return 'NR' if not distal else WEAKER[-1] if any(w != 'none' for part in upper for w in strength[person, limb, part]) else max(distal, key=WEAKER.index)
+
     def told(person, sign):
         """What the wordings in maps/central_signs.csv say of one sign. A result counts for more than its absence."""
         values = {value for w in said[person] for name, value in central[w] if name == sign} - {'NR'}
@@ -175,7 +181,7 @@ def build():
             **results,
             'cmtns': severity, 'cmtns_version': {'CMTNS': 'not named'}.get(version, version), 'fds': score(i, 'FDS')[0], 'other_scores': '; '.join(others) or 'NR',
             'walking': walks.get(i, {}).get('value', 'NR'), 'walking_age_years': walks.get(i, {}).get('age_years', 'NR'),
-            **{c: max((w for part in parts for w in strength[i, limb, part]), key=WEAKER.index, default='NR') for c, (limb, parts) in STRENGTH.items()},
+            **{c: weakness(i, *where) for c, where in STRENGTH.items()},
             'muscle_mri': 'yes' if i in scanned else 'no', 'biopsy': 'yes' if i in biopsied else 'no',
         }
         for sign, terms in SIGNS.items():

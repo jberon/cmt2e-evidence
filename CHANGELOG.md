@@ -1,5 +1,22 @@
 # Changes
 
+## 0.23.0 (2026-12-29)
+
+**New: [answers from the data](https://jberon.github.io/cmt2e-evidence/#/answers)**
+
+The tables say what each paper found. This new part of the web page takes a question that matters for a study and answers it from all of these people together. Each answer
+says how sure it is, what could be done with it, and how it was worked out.
+
+- **[Which test results are worse in people who have had it longer?](https://jberon.github.io/cmt2e-evidence/#/over-time)** The disability score, and the strength of hands and feet. The speed of the nerves
+  shows no clear link with the years. The page draws the people behind each test, picks out those with one gene change, and gives the numbers as a file.
+- The numbers were worked out twice, with different tools. [The second script](examples/over-time.py) runs on the public file, so anyone can repeat it. Before it was published, a separate AI reviewer
+  was asked to find what was wrong with the first version, and what it found is corrected.
+
+**Columns**
+
+- `distal_arm_weakness` and `distal_leg_weakness` in `analysis` now reach their last step, weakness that reaches the upper arm or thigh, also where a paper grades those muscles one by one. Before, only papers that print
+  steps such as +++ could reach it. That changes 15 people.
+
 ## 0.22.0 (2026-12-26)
 
 An AI of another company, ChatGPT, audited version 0.21.0. Each point was tested against the data and the papers before anything was changed. [What it found, and what was done](METHODS.md#10-an-audit-from-outside).

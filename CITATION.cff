@@ -5,9 +5,9 @@ type: dataset
 authors:
   - family-names: "Beron"
     given-names: "Joshua"
-version: 0.22.0
+version: 0.23.0
 doi: 10.5281/zenodo.25584001
-date-released: 2026-12-26
+date-released: 2026-12-29
 license: CC-BY-4.0
 url: "https://jberon.github.io/cmt2e-evidence/"
 repository-code: "https://github.com/jberon/cmt2e-evidence"

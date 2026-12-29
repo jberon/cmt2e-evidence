@@ -264,7 +264,7 @@ details .pairs { font-size: 16px; }
 .short h2 { margin: 0 0 4px; font-size: 16px; color: var(--soft); }
 .short p { margin: 0 0 9px; font-size: 18px; line-height: 1.5; max-width: none; }
 .short p:last-child { margin: 0; }
-.contents { margin: 20px 0 8px; padding: 12px 0 14px; border-block: 1px solid var(--line); }
+.contents { max-width: 100%; margin: 20px 0 8px; padding: 12px 0 14px; border-block: 1px solid var(--line); }
 .contents details { margin: 0; }
 .contents summary { list-style: revert; }
 .contents summary::after { content: none; }
@@ -393,3 +393,36 @@ nav summary::after { content: ""; display: inline-block; width: 7px; height: 7px
   .numbers strong { font-size: 38px; }
 }
 @media print { .film { display: none; } .hero { background: none; color: inherit; } .hero a { color: inherit; } }
+
+/* the pages that answer a question */
+.live { margin: 26px 0 34px; }
+.over { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 12fr); gap: 0 52px; align-items: start; }
+.tests { --name: 190px; --said: 34px; }
+.tests h3 { font-size: 16px; margin: 16px 0 2px; padding-left: 10px; }
+.tests > button, .tests .axis { display: grid; grid-template-columns: var(--name) minmax(0, 1fr) var(--said); gap: 0 20px; align-items: center; width: 100%; }
+.tests > button { border: 0; border-left: 4px solid transparent; border-radius: 0; padding: 6px 0 6px 8px; min-height: 46px; text-align: left; color: var(--ink); }
+.tests > button:hover { background: var(--wash); }
+.tests > button[aria-pressed=true] { background: var(--pick); border-color: var(--stain); }
+.tests .test { line-height: 1.25; }
+.tests small { display: block; color: var(--soft); font-size: 14px; }
+.tests .track { display: grid; gap: 5px; position: relative; }
+.tests .track::before { content: ""; position: absolute; left: 50%; top: -14px; bottom: -14px; border-left: 1.5px dashed #9aa8b5; }
+.tests .track > span { position: relative; height: 12px; }
+.tests .track i { position: absolute; top: 50%; }
+.tests .reach { height: 4px; margin-top: -2px; border-radius: 2px; opacity: .32; }
+.tests .at { width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--tint); }
+.tests .at.hollow { background: var(--paper); border: 2.5px solid var(--tint); }
+.tests .scored { display: grid; gap: 1px; font-variant-numeric: tabular-nums; line-height: 1.15; font-size: 15px; }
+.tests .scored b { font-weight: 650; }
+.tests .scored span { color: #9a3412; }
+.tests .axis { font-size: 14px; color: var(--soft); padding-left: 12px; margin-bottom: 14px; }
+.tests .axis > span { position: relative; height: 36px; }
+.tests .axis i { position: absolute; transform: translateX(-50%); font-style: normal; text-align: center; white-space: nowrap; line-height: 1.25; }
+.behind svg { display: block; width: 100%; height: auto; }
+.behind .whose { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+.behind .whose button { padding: 4px 12px; min-height: 34px; font-size: 15px; border: 1px solid #a9c2dc; border-radius: 99px; }
+.behind .whose button[aria-pressed=true] { background: var(--pick); border-color: var(--stain); }
+.behind .actions { margin-top: 10px; }
+@media (max-width: 1000px) { .over { gap: 0 28px; } .tests { --name: 150px; } }
+@media (max-width: 760px) { .over { display: block; } .tests { --name: 190px; --said: 30px; } .tests > button, .tests .axis { gap: 0 14px; } .tests .axis { padding-left: 12px; } .behind { padding: 6px 0 18px 12px; border-left: 4px solid var(--stain); } }
+@media (max-width: 520px) { .tests { --name: 132px; } }

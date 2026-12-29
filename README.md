@@ -23,7 +23,7 @@ left out. [Where the papers came from](#where-the-papers-came-from)
 
 New to this? **[Watch the one-minute video](https://jberon.github.io/cmt2e-evidence/video/cmt2e-evidence.mp4)**. Its numbers are those of version 0.22.0.
 
-> **Status: version 0.22.0, a pre-release.** AI read the papers. A person has compared 60 facts with the words of the papers so far, and all of them matched.
+> **Status: version 0.23.0, a pre-release.** AI read the papers. A person has compared 60 facts with the words of the papers so far, and all of them matched.
 > **Whole records have not been checked by a person yet**, and no clinician or geneticist has reviewed the data.
 > Scripts check that every quote stands in its paper, which does not show that a value was read correctly. Open the paper before you rely on one. Corrections are very welcome: [how to report one](CONTRIBUTING.md).
 >
@@ -72,6 +72,10 @@ Around those people:
   the disease began by age 3 in 11. With T88P, the largest group here, the first signs came at about 50, in the 21 of 23 people whose age
   is given. But 22 of the 23 come from one paper on hereditary spastic paraplegia, and only 2 of the 21 ages are
   given for a nerve disease alone. The papers do not say when the nerves of the others were first affected.
+- **People who have had it longer are weaker and more disabled, but the speed of their nerves shows no clear link with the years.** Take two people from different families.
+  In 76 of 100 such pairs, the one who has had the disease for longer has the worse disability score, and in 49 the slower median
+  nerve. So strength and disability are better leads for a study than nerve speed. Most of these numbers come from one paper.
+  [How it was worked out, and how sure it is](summaries/OVER_TIME.md).
 - **A search for "CMT2E" finds hardly any of these papers.** The 172 affected people come from 47 papers. A search of
   PubMed for "CMT2E" finds 3 of the 47, and one for "NEFL" finds 28. The disease also goes by many names. The standard name closest to
   the paper's words is type 2E for 16 people, type 1F for 18, dominant intermediate G for 25 and hereditary spastic paraplegia for 22.
@@ -97,7 +101,7 @@ Around those people:
 |---|---|
 | have one gene change in mind | [the web page](https://jberon.github.io/cmt2e-evidence/): everyone reported with it, and the words behind each result. There is also [a plain page for each change](https://jberon.github.io/cmt2e-evidence/change/), to print or send |
 | want to set two gene changes against each other | [the page that shows them side by side](https://jberon.github.io/cmt2e-evidence/#/compare) |
-| plan a study or a trial | [what has been measured, and where to see scans and tissue](summaries/OUTCOMES.md), [what each change looks like](summaries/PHENOTYPES.md), and [where people were found and which hospitals have published them](summaries/COHORTS.md) |
+| plan a study or a trial | [which test results are worse in people who have had it longer](https://jberon.github.io/cmt2e-evidence/#/over-time), [what has been measured, and where to see scans and tissue](summaries/OUTCOMES.md), [what each change looks like](summaries/PHENOTYPES.md), and [where people were found and which hospitals have published them](summaries/COHORTS.md) |
 | develop or test a treatment | [models and laboratory studies](summaries/MODELS.md) |
 | are choosing what to study next | [what is still missing](summaries/GAPS.md) |
 | are writing up a new patient | [a form in Excel](https://jberon.github.io/cmt2e-evidence/new-patient.xlsx) that asks for the same facts as this dataset, and [what papers leave out about a person](summaries/GAPS.md#what-papers-leave-out-about-a-person) |
@@ -105,6 +109,7 @@ Around those people:
 | ask how a change runs in families | [the numbers for each family](summaries/CURATION.md#how-each-change-runs-in-families), and [the family trees](summaries/TREES.md) |
 | look for a change under an old name | [every change on record](summaries/VARIANTS.md) |
 | want a reading list | [the papers](summaries/LITERATURE.md), used and not used, or [all 189 as one file](docs/reading-list.ris) for Zotero or EndNote |
+| have a question that needs all the people together | [answers from the data](summaries/ANSWERS.md), each with how sure it is |
 | want to run your own analysis | [`data/analysis.csv`](data/analysis.csv), one row per person, after [how to read the data](data/README.md). There are [short scripts in R and Python](examples/README.md) to start from |
 | use a genome browser, or work with VCF files | [every change on both versions of the genome map](docs/genome/README.md), with links that open them |
 | use genetics software | [a Phenopacket file for each person](phenopackets/README.md), the format that programs for rare diseases read, and [the family trees as a PED file](docs/genome/README.md) |
@@ -155,7 +160,7 @@ genetic counsellor. Please do not post anything about your own health here: ever
 | [`summaries/`](summaries/) | the pages listed above, the charts and the family trees. All are made from the tables |
 | [`phenopackets/`](phenopackets/) | one file per person, for genetics software |
 | [`docs/`](docs/) | the web page, the plain page for each change, the reading list, the files for genome browsers and pedigree programs, and the form for a new patient |
-| [`examples/`](examples/) | two short scripts to start from, in R and in Python |
+| [`examples/`](examples/) | two short scripts to start from, in R and in Python, and one that works out an answer for a second time |
 | [`screening/`](screening/) | every paper that was looked at, and what was decided |
 | [`accuracy/`](accuracy/) | the checks, and what they found |
 | [`protocol/`](protocol/) | the instructions that the AI readers were given |

@@ -6,13 +6,15 @@ The pages in summaries/ are shown as they are, so the web page and GitHub never 
 import base64, collections, functools, hashlib, html, json, os, re
 from common import DOI, JULIA, QUOTES, ROOT, SEARCHED_ON, by_people, coding, counted, data, number, place, read, tally, url
 from make_questions import asked
+from make_answers import PAGES as ANSWERS, over_time
 from make_figures import FIGURES, NARROW, STYLE, cells, mostly_spastic
 from make_summaries import CLINVAR_READ, KINDS_OF_PICTURE, PAGE, PAGES, PROGRAMS, PUBMED, REPO_ONLY, RESULTS, SCORES, SIGNS, SILENCE, SPEEDS, WALK_HEADS, WARNING, about_people, behind, came_from, clinvar, counting, found_by_sign, judged, listed, nerve_profile, people_here, predicted, rare, remark, review, reviewed_onset, severity, shown_in, walk_words, ways, when
 from make_trees import FIGURES as TREES, names as tree_names, parents, person, trees
 
 REPO = 'https://github.com/jberon/cmt2e-evidence'
 ROUTES = {'VARIANTS.md': ('changes', 'Every change'), 'PHENOTYPES.md': ('phenotypes', 'What each change looks like'), 'OUTCOMES.md': ('measures', 'What has been measured'), 'COHORTS.md': ('groups', 'Where people were tested'),
-          'TREES.md': ('trees', 'Family trees'), 'MODELS.md': ('models', 'Laboratory studies'), 'CURATION.md': ('curators', 'Changes ClinVar leaves open'), 'LITERATURE.md': ('papers', 'The papers'), 'GAPS.md': ('gaps', 'What is still missing')}
+          'TREES.md': ('trees', 'Family trees'), 'MODELS.md': ('models', 'Laboratory studies'), 'CURATION.md': ('curators', 'Changes ClinVar leaves open'), 'LITERATURE.md': ('papers', 'The papers'), 'GAPS.md': ('gaps', 'What is still missing'),
+          'ANSWERS.md': ('answers', 'Answers from the data'), 'OVER_TIME.md': ('over-time', 'Which test results are worse in people who have had it longer?')}
 THREE = dict(zip('ARNDCQEGHILKMFPSTWYV', 'Ala Arg Asn Asp Cys Gln Glu Gly His Ile Leu Lys Met Phe Pro Ser Thr Trp Tyr Val'.split()))
 
 
@@ -240,6 +242,13 @@ def papers():
     return {k: kept(v) for k, v in out.items()}
 
 
+def answered():
+    """What the charts of the pages that answer a question need: for each test the two estimates with their ranges, and the people behind them."""
+    whole = lambda values: [round(v) for v in values]
+    return {'time': [{'key': k, 'name': r['name'], 'scale': r['scale'], 'unit': r['unit'], 'worse': r['worse'], 'group': r['group'], 'families': r['families'], 'apart': whole(r['apart']), 'same': whole(r['same']), 'pairs': r['same pairs'],
+                      'points': [[x.person, round(x.years, 2), x.value] for x in r['rows']]} for k, r in over_time().items()]}
+
+
 def everything():
     literature = [kept(r, 'variant_id', 'pmid', 'doi') | {'url': url(r['source_id']) or url(r['pmid'])} for r in data('variant_literature') if r['kind'] != 'people here']
     dna = {v['variant_id']: v['protein_short'] if v['protein_short'] != 'NR' else v['cdna_normalised'] for v in data('variants')}
@@ -255,7 +264,7 @@ def everything():
         'models': [kept(m, 'pmcid', 'doi', 'journal') | {'change': dna.get(m['variant_id'], 'NR'), 'url': url(m['pmcid']) or url(m['pmid']), 'place': place(m)} for m in data('models_and_therapies')],
         'trees': pedigrees(), 'pictures': pictures(), 'compared': comparisons(), 'where': where(), 'results': [name for name, _ in RESULTS], 'notes': {'speeds': SPEEDS, 'scores': SCORES, 'silence': SILENCE}, 'tally': tally(), 'counting': counting(), 'spastic': mostly_spastic(), 'everyone': profile(people_here()), 'columns': [c for c in data('analysis')[0] if c not in LEFT_OUT],
         'mainSigns': SIGNS, 'tested': collections.Counter(x for c in data('cohorts') for x in c['country'].split('; ') if x != 'NR' and not re.match(r'\d|several', x)),
-        'cds': coding(),
+        'cds': coding(), 'answers': answered(),
     }
 
 
@@ -281,12 +290,12 @@ def described():
 def build():
     part = lambda name, mode='r': open(os.path.join(ROOT, 'tools', 'page', name), mode, **({} if 'b' in mode else {'encoding': 'utf-8'})).read()
     font = lambda name: base64.b64encode(part('fonts/' + name, 'rb')).decode()
-    views = ''.join(f'<template id="view-{route}">\n{to_html(PAGES[name]())}\n</template>\n' for name, (route, _) in ROUTES.items())
+    views = ''.join(f'<template id="view-{route}">\n{to_html((PAGES | ANSWERS)[name]())}\n</template>\n' for name, (route, _) in ROUTES.items())
     figures = ''.join(f'<template id="figure-{name}">{draw(page=True)}</template>\n' for name, draw in (FIGURES | TREES).items()) + ''.join(f'<template id="figure-{name}-narrow">{draw(page=True, narrow=True)}</template>\n' for name, draw in NARROW.items())
     style = part('style.css').replace('__LATIN__', font('atkinson-latin.woff2')).replace('__LATIN_EXT__', font('atkinson-latin-ext.woff2')) + STYLE.replace('system-ui,', 'inherit,system-ui,')
     script = lambda what: json.dumps(what, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     page = part('page.html')
-    for mark, text in (('/*STYLE*/', style), ('<!--WARNING-->', WARNING), ('<!--VIEWS-->', views), ('<!--FIGURES-->', figures), ('/*DATASET*/', script(described())), ('/*DATA*/', script(everything())), ('/*COUNT*/', part('count.js')), ('/*APP*/', part('app.js').replace('/*CHECK*/', part('check.js')))):
+    for mark, text in (('/*STYLE*/', style), ('<!--WARNING-->', WARNING), ('<!--VIEWS-->', views), ('<!--FIGURES-->', figures), ('/*DATASET*/', script(described())), ('/*DATA*/', script(everything())), ('/*COUNT*/', part('count.js')), ('/*APP*/', part('app.js').replace('/*CHECK*/', part('check.js')).replace('/*ANSWERS*/', part('answers.js')))):
         assert page.count(mark) == 1, mark
         page = page.replace(mark, text)
     return page

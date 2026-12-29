@@ -240,12 +240,12 @@ for table, module, function in (('phenotypes', 'make_phenotypes', 'build'), ('an
     check(f'{table}.csv is what {module}.py builds from the other files', [] if data(table) == fresh(module, function) else [f'run tools/{module}.py'])
 
 for folder, module in (('summaries', 'make_summaries'), ('summaries/figures', 'make_figures')):
-    built = fresh(module) | (fresh('make_trees') if folder.endswith('figures') else {})
+    built = fresh(module) | (fresh('make_trees') | fresh('make_answers', 'charts') if folder.endswith('figures') else fresh('make_answers'))
     def kept(name):
         path = os.path.join(ROOT, folder, name)
         return open(path, encoding='utf-8').read() if os.path.exists(path) else None
     stray = {os.path.basename(p) for p in glob.glob(os.path.join(ROOT, folder, '*.*'))} - set(built)
-    check(f'{folder}/ is what {module}.py' + (' and make_trees.py build' if folder.endswith('figures') else ' builds') + ' from data/', [n for n, body in built.items() if kept(n) != body] + sorted(stray))
+    check(f'{folder}/ is what {module}.py' + (', make_trees.py and make_answers.py build' if folder.endswith('figures') else ' and make_answers.py build') + ' from data/', [n for n, body in built.items() if kept(n) != body] + sorted(stray))
 
 kept = lambda name: open(os.path.join(ROOT, name), encoding='utf-8').read()
 import make_change_pages, make_datapackage, make_genome_files, make_page, make_phenopackets, make_questions, make_reading_list
