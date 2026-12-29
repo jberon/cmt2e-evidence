@@ -18,10 +18,11 @@ They show how to:
 
 ## A second opinion on an answer
 
-[Answers from the data](../summaries/ANSWERS.md) takes a question that matters for a study and answers it from everyone here. This script works out the same numbers from the public file, with other tools than the page used, so you can check them or change them.
+[Answers from the data](../summaries/ANSWERS.md) takes a question that matters for a study and answers it from everyone here. These scripts work out the same numbers from the public files, with other tools than the page used, so you can check them or change them. With `--try-ranges` they also try the 95% ranges on made-up data.
 
 | | Needs | Run it |
 |---|---|---|
 | [`over-time.py`](over-time.py), for [Which test results are worse in people who have had it longer?](../summaries/OVER_TIME.md) | Python 3 with pandas and numpy | `python3 over-time.py` |
+| [`help-walking.py`](help-walking.py), for [When do people start to need help walking?](../summaries/HELP_WALKING.md) | Python 3 with pandas and numpy | `python3 help-walking.py` |
 
 [How to read the data](../data/README.md) says what to watch out for, and [SCHEMA.md](../SCHEMA.md) explains every column.

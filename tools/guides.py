@@ -5,8 +5,9 @@ numbers the data cannot give, such as how many papers a search returned. A guide
 other number is left in it apart from dates, versions, names of changes and IDs of papers.
 """
 import collections, json, os, re, statistics, subprocess, sys
+import answer_walking as walking
 from common import JULIA, QUOTES, ROOT, SEARCHED_ON, by_people, counted, data, number, read, read_in, tally
-from make_answers import over_time
+from answer_over_time import over_time
 from make_figures import dated, measured_rows, ruled_out, young
 from make_page import cards
 from make_questions import asked as quick_check
@@ -110,6 +111,7 @@ def pieces():
     spots = data('quote_places'); exact = sum(':~:text=' in r['link'] for r in spots)
     caught, missed, _ = judged(); swaps = sum(v['alphamissense'] != 'NR' for v in variants)
     longer = lambda test: f'{over_time()[test]["apart"][0]:.0f}'   # of 100 pairs of people from different families
+    in_30, past_30 = (walking.seen(walking.groups()['main'], walking.CHAIR, *years) for years in ((0, 30), (30, 200))); aided = walking.seen(walking.groups()['main'], walking.AID, 0, 30); soon = walking.soon('main', 2)   # who depended on a wheelchair in the largest study, and of how many
     f, c, k, r, t = (gold(name) for name in ('family', 'cohort', 'kim', 'prose', 'parsed'))
     return {
         'README.md': [by_people()['says'], f'The last search was on {SEARCHED_ON}.', f'[Donate to Team Julia]({JULIA})',
@@ -117,6 +119,7 @@ def pieces():
             f'{len(rows)} records from {papers} papers. {Word(T["repeats"])} of them repeat someone from another paper, which leaves {P} people with {len(here)} different NEFL changes: {T["with signs"]} with signs of the disease, {T["without signs"]} without, and {word(T["health not known"])} whose health the paper does not know. {Word(maybe)} of the {P} may be repeats too. The count is {P - maybe} if all of them are, and [LIMITATIONS.md](LIMITATIONS.md) (5) has it by every rule.',
             f'A review of 2017 counted {in_review["N98S"]} people with N98S, some of them the same, and the disease began by age 3 in {reviewed_young}.',
             f'In {longer("fds")} of 100 such pairs, the one who has had the disease for longer has the worse disability score, and in {longer("median_motor_velocity_m_s")} the slower median nerve.',
+            f'None of the {in_30[1]} seen in their first 30 years with the disease did, and {past_30[0]} of the {past_30[1]} seen later did.', f'{aided[0]} of those {aided[1]} already used one.', f'about {soon[0]:.0f} of 100 people who walk without an aid (95% range {soon[1]:.0f} to {soon[2]:.0f}) would begin to need one within two years.',
             f'how {walks} of them walk', f'The {len(ill)} affected people come from {found_by_name} papers. A search of PubMed for "CMT2E" finds {PUBMED["CMT2E"]} of the {found_by_name}, and one for "NEFL" finds {PUBMED["NEFL"]}.',
             f'is type 2E for {called["607684"]} people, type 1F for {called["607734"]}, dominant intermediate G for {called["617882"]} and hereditary spastic paraplegia for {called["hereditary spastic paraplegia"]}.',
             f'[all {len(references())} as one file]', f'compares {len(quoted) - elsewhere:,} of the {len(quoted):,} quotes with them', f'The other {elsewhere} quotes come from {word(len(sources) - from_pmc)} papers that', f'The {len(cards())} cards come in a random order',
@@ -225,7 +228,7 @@ TOLD = {
         '**It caught 167 of the 175 planted mistakes**, which is 95% (likely range 91% to 98%).', 'said of the other 4,110:', '| 2,995 | 0 | 3 | 22 |', '| 110 | 7 | 3 | 1 |', '| 427 | 7 | 6 | 1 |', '| 289 | 0 | 1 | 13 |', '| 45 | 2 | 1 | 3 |', '| 244 | 6 | 2 | 13 |',
         '**Could not tell, 53:**', '**Not in the sentences, 206:**', 'looked at all 247 figures of the papers and at the 112 supplementary files of the open copies.', '1,631 facts: the shape of each symbol', 'the 40 others that were added at the same time',
         '16 strength grades, for eight movements on both sides', 'It opened 11 of the papers and compared 15 people with them', 'The 15 were chosen because', '(10) has what it found', '4,110 sentences, and 15 people by another', 'it covered only 15 people'],
-    'CHANGELOG.md': ['That changes 15 people.'],
+    'CHANGELOG.md': [],
 }
 # Digits that are not counts: code, links, IDs, versions, dates, names of changes and diseases, and the numbers of headings and lists.
 NAMES = (r'10\.5281/zenodo\.\d+', r'```.*?```', r'`[^`]*`', r'\]\([^)]*\)', r'PMC\d+(-\d+)?', r'N[CMP]_\d+\.\d+', r'\b\d{8}(-\d+)?\b', r'\b\d+\.\d+\.\d+\b', r'\b\d{4}-\d\d-\d\d\b', r'\b(\d{1,2}( and \d{1,2})? )?(December|July) \d{4}\b', r'\b[cp]\.\S+',

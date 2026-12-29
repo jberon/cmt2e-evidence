@@ -1,6 +1,6 @@
 # Which test results are worse in people who have had it longer?
 
-The disability score is higher, and hands and feet are weaker, in people who have had the disease for longer. The speed of their nerves shows no clear link with the years. Each person was seen once, so this compares people. It does not show how fast one person changes.
+The disability score is higher, and hands and feet are weaker, in people who have had the disease for longer. The speed of their nerves shows no clear link with the years. Each person counts once, so this compares people. It does not show how fast one person changes.
 
 AI read the papers, and a person has checked 60 facts so far. Open the paper before you rely on a value.
 
@@ -8,10 +8,11 @@ AI read the papers, and a person has checked 60 facts so far. Open the paper bef
 
 ## What it means for a study
 
-- **Disability and strength are the first to try.** If a study wants a measure that moves with the disease, the disability score (FDS) and the strength of hands and feet are the best leads here. The link holds in people from different families, and in people with the same gene change. Whether these measures move within a year or two is not known.
+- **Disability and strength are the best leads here.** With more years, the disability score (FDS) is higher and hands and feet are weaker. That holds in people from different families, and in people with the same gene change. Whether these measures move within a year or two is not known.
 - **Nerve speed is a poor lead.** In 100 pairs, the one who has had it longer has the slower nerve in 49 (median nerve) and 51 (ulnar nerve). A coin would give the same, though the ranges leave room for a modest link.
 - **In the arm, the size of the response is an open question.** Both nerves come out at 54 of 100, and the ranges leave room for a link either way.
 - **In the leg, test early.** The peroneal nerve no longer responded in 1 of 8 people in their first ten years with the disease, and in 10 of 14 in the next ten. For the sural nerve it was 4 of 9, then 11 of 14. What is gone cannot show further loss.
+- **A scan of the leg muscles may move sooner.** In three other types of CMT, the fat in the calf muscles rose within one year, more clearly than the scores did ([Doherty 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10963306/)). Only two people here were [scanned twice](#the-same-people-tested-again), five years apart. The fat in their leg muscles rose.
 - **Follow the same people.** Two people who have had it equally long usually differ by more than ten extra years would add ([the numbers](#what-ten-more-years-add)). So comparing people is a weak way to see change. Yet only eight people here were [tested more than once](#the-same-people-tested-again).
 
 ## How sure can we be?
@@ -99,6 +100,6 @@ The first four are siblings ([Yum 2009](https://pmc.ncbi.nlm.nih.gov/articles/PM
 - **Ten more years.** The middle one of the slopes between two people of different families (Theil and Sen).
 - **Two of the nine parts of the CMTNSv2** are nerve test results themselves.
 
-The code is in [`tools/make_answers.py`](../tools/make_answers.py). [`examples/over-time.py`](../examples/over-time.py) works out the first table from the public files with other tools, and tries the ranges on made-up data.
+The code is in [`tools/answer_over_time.py`](../tools/answer_over_time.py). [`examples/over-time.py`](../examples/over-time.py) works out the first table from the public files with other tools, and tries the ranges on made-up data.
 
-Written by `tools/make_answers.py` from the files in `data/`. Do not edit by hand. <!-- not on the web page -->
+Written by `tools/answer_over_time.py` from the files in `data/`. Do not edit by hand. <!-- not on the web page -->

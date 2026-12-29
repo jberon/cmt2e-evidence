@@ -418,11 +418,11 @@ nav summary::after { content: ""; display: inline-block; width: 7px; height: 7px
 .tests .axis { font-size: 14px; color: var(--soft); padding-left: 12px; margin-bottom: 14px; }
 .tests .axis > span { position: relative; height: 36px; }
 .tests .axis i { position: absolute; transform: translateX(-50%); font-style: normal; text-align: center; white-space: nowrap; line-height: 1.25; }
-.behind svg { display: block; width: 100%; height: auto; }
-.behind .whose { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
-.behind .whose button { padding: 4px 12px; min-height: 34px; font-size: 15px; border: 1px solid #a9c2dc; border-radius: 99px; }
-.behind .whose button[aria-pressed=true] { background: var(--pick); border-color: var(--stain); }
-.behind .actions { margin-top: 10px; }
+.live svg { display: block; width: 100%; height: auto; }
+.live .whose { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+.live .whose button { padding: 4px 12px; min-height: 34px; font-size: 15px; border: 1px solid #a9c2dc; border-radius: 99px; }
+.live .whose button[aria-pressed=true] { background: var(--pick); border-color: var(--stain); }
+.live .actions { margin-top: 10px; }
 @media (max-width: 1000px) { .over { gap: 0 28px; } .tests { --name: 150px; } }
 @media (max-width: 760px) { .over { display: block; } .tests { --name: 190px; --said: 30px; } .tests > button, .tests .axis { gap: 0 14px; } .tests .axis { padding-left: 12px; } .behind { padding: 6px 0 18px 12px; border-left: 4px solid var(--stain); } }
 @media (max-width: 520px) { .tests { --name: 132px; } }

@@ -23,7 +23,7 @@ left out. [Where the papers came from](#where-the-papers-came-from)
 
 New to this? **[Watch the one-minute video](https://jberon.github.io/cmt2e-evidence/video/cmt2e-evidence.mp4)**. Its numbers are those of version 0.22.0.
 
-> **Status: version 0.23.0, a pre-release.** AI read the papers. A person has compared 60 facts with the words of the papers so far, and all of them matched.
+> **Status: version 0.24.0, a pre-release.** AI read the papers. A person has compared 60 facts with the words of the papers so far, and all of them matched.
 > **Whole records have not been checked by a person yet**, and no clinician or geneticist has reviewed the data.
 > Scripts check that every quote stands in its paper, which does not show that a value was read correctly. Open the paper before you rely on one. Corrections are very welcome: [how to report one](CONTRIBUTING.md).
 >
@@ -76,6 +76,10 @@ Around those people:
   In 76 of 100 such pairs, the one who has had the disease for longer has the worse disability score, and in 49 the slower median
   nerve. So strength and disability are better leads for a study than nerve speed. Most of these numbers come from one paper.
   [How it was worked out, and how sure it is](summaries/OVER_TIME.md).
+- **Most people in the largest study walked for decades before they depended on a wheelchair, but it differs a lot.** None of the 23 seen in their
+  first 30 years with the disease did, and 7 of the 14 seen later did. A cane, crutches or a walker can come much sooner: 6 of those 23 already used one.
+  By the numbers of that study, about 7 of 100 people who walk without an aid (95% range 2 to 14) would begin to need one within two years. Nobody in it has
+  N98S, which begins in the first years of life. [How it was worked out, and how sure it is](summaries/HELP_WALKING.md).
 - **A search for "CMT2E" finds hardly any of these papers.** The 172 affected people come from 47 papers. A search of
   PubMed for "CMT2E" finds 3 of the 47, and one for "NEFL" finds 28. The disease also goes by many names. The standard name closest to
   the paper's words is type 2E for 16 people, type 1F for 18, dominant intermediate G for 25 and hereditary spastic paraplegia for 22.
@@ -101,7 +105,7 @@ Around those people:
 |---|---|
 | have one gene change in mind | [the web page](https://jberon.github.io/cmt2e-evidence/): everyone reported with it, and the words behind each result. There is also [a plain page for each change](https://jberon.github.io/cmt2e-evidence/change/), to print or send |
 | want to set two gene changes against each other | [the page that shows them side by side](https://jberon.github.io/cmt2e-evidence/#/compare) |
-| plan a study or a trial | [which test results are worse in people who have had it longer](https://jberon.github.io/cmt2e-evidence/#/over-time), [what has been measured, and where to see scans and tissue](summaries/OUTCOMES.md), [what each change looks like](summaries/PHENOTYPES.md), and [where people were found and which hospitals have published them](summaries/COHORTS.md) |
+| plan a study or a trial | [which test results are worse in people who have had it longer](https://jberon.github.io/cmt2e-evidence/#/over-time), [when people start to need help walking](https://jberon.github.io/cmt2e-evidence/#/help-walking), [what has been measured, and where to see scans and tissue](summaries/OUTCOMES.md), [what each change looks like](summaries/PHENOTYPES.md), and [where people were found and which hospitals have published them](summaries/COHORTS.md) |
 | develop or test a treatment | [models and laboratory studies](summaries/MODELS.md) |
 | are choosing what to study next | [what is still missing](summaries/GAPS.md) |
 | are writing up a new patient | [a form in Excel](https://jberon.github.io/cmt2e-evidence/new-patient.xlsx) that asks for the same facts as this dataset, and [what papers leave out about a person](summaries/GAPS.md#what-papers-leave-out-about-a-person) |
@@ -160,7 +164,7 @@ genetic counsellor. Please do not post anything about your own health here: ever
 | [`summaries/`](summaries/) | the pages listed above, the charts and the family trees. All are made from the tables |
 | [`phenopackets/`](phenopackets/) | one file per person, for genetics software |
 | [`docs/`](docs/) | the web page, the plain page for each change, the reading list, the files for genome browsers and pedigree programs, and the form for a new patient |
-| [`examples/`](examples/) | two short scripts to start from, in R and in Python, and one that works out an answer for a second time |
+| [`examples/`](examples/) | two short scripts to start from, in R and in Python, and two that work out an answer for a second time |
 | [`screening/`](screening/) | every paper that was looked at, and what was decided |
 | [`accuracy/`](accuracy/) | the checks, and what they found |
 | [`protocol/`](protocol/) | the instructions that the AI readers were given |

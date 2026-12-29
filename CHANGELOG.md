@@ -1,5 +1,21 @@
 # Changes
 
+## 0.24.0 (2026-12-29)
+
+**A second answer: [when do people start to need help walking?](https://jberon.github.io/cmt2e-evidence/#/help-walking)**
+
+It differs a lot between people. In the largest study, most people walked for decades before they depended on a wheelchair, but a cane, crutches or a walker can come much sooner. Nobody in that study
+has N98S. The page draws each person behind the numbers, says how many people a trial would need to show a difference, and gives the numbers as a file.
+
+- Most papers say how a person walked on one day, and not since when they used an aid. The page explains how a curve is worked out from that, and where the numbers are loose.
+- As with the first answer, [a second script](examples/help-walking.py) works out the same numbers with other tools. Two separate AI reviewers were asked to find what was wrong with earlier versions, and
+  what they found is corrected.
+
+**[The first answer](https://jberon.github.io/cmt2e-evidence/#/over-time)**
+
+- It now names a scan of the leg muscles as a measure that may move sooner, after a study of three other types of CMT.
+- It no longer says that each person was seen once. Each person counts once, but some were examined at more than one age.
+
 ## 0.23.0 (2026-12-29)
 
 **New: [answers from the data](https://jberon.github.io/cmt2e-evidence/#/answers)**
