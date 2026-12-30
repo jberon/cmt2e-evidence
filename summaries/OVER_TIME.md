@@ -21,11 +21,11 @@ AI read the papers, and a person has checked 60 facts so far. Open the paper bef
 
 - **It holds in the same people.** In the 31 people with both results, the FDS was worse with more years in 75 of 100 pairs, and the speed of the median nerve in 52. That is a difference of 24 (95% range 8 to 43). All 16 comparisons of a score or strength with a nerve test of the arm came out this way, by 12 to 27, and only one of their ranges reaches zero. Against the two nerves of the leg the difference is 11 to 18, and 7 of 8 ranges reach zero.
 - **The kind of gene change does not explain it.** In people with the same change, the FDS was worse with more years in 79 (61 to 90) of 100 pairs. For the FDS against the speed of the median nerve the difference is 22 (5 to 42). 118 of the 130 pairs carry one of two changes, I384F and E396K.
-- **Most of the numbers come from one paper.** [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/), from South Korea, has all 37 FDS scores and 34 of the 40 CMTNSv2 scores. In the other papers strength leans the same way, but the ranges are wide: hands 59 (39 to 77), feet 55 (37 to 72). The 95% ranges say how much depends on which families were seen. They cannot say what another hospital would find.
+- **Most of the numbers come from one paper.** [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/), from South Korea, has 37 of the 38 FDS scores and 34 of the 40 CMTNSv2 scores. In the other papers strength leans the same way, but the ranges are wide: hands 63 (43 to 79), feet 59 (41 to 74). The 95% ranges say how much depends on which families were seen. They cannot say what another hospital would find.
 - **The CMT neuropathy score is not confirmed outside it.** In 17 people from other papers the score was, if anything, lower in those who had had the disease longer: 25 (10 to 51) of 100 pairs. For 11 of them the paper does not name the version, so people are only compared within a version.
 - **Age may be part of it.** People who have had the disease for longer are also older, and these numbers cannot tell the two apart.
 - **A nerve without a response has no speed.** That is 3 people for the median nerve. If the worst nerves drop out, some slowing stays hidden.
-- **Many people are missing.** Of the 172 people here with signs, 67 have a result and both ages. Papers also describe the people who came to a clinic, and mild cases are published less often.
+- **Many people are missing.** Of the 172 people here with signs, 68 have a result and both ages. Papers also describe the people who came to a clinic, and mild cases are published less often.
 - **The question was chosen after the data had been read.** Take the answer as a lead that a study could test, not as proof.
 
 ## The numbers
@@ -34,10 +34,10 @@ How often, in 100 pairs of people, the one who has had the disease longer has th
 
 | Test | People | Families | Papers | People from different families | People with the same gene change | Kim 2022 alone | All other papers |
 |---|---:|---:|---:|---|---|---|---|
-| Disability score (FDS, 0 to 8) | 37 | 17 | 1 | 76 (60 to 86) | 79 (61 to 90), 130 pairs | 76 (60 to 86), 37 people | nobody |
+| Disability score (FDS, 0 to 8) | 38 | 18 | 2 | 77 (62 to 87) | 79 (61 to 90), 130 pairs | 76 (60 to 86), 37 people | too few to tell |
 | CMT neuropathy score (CMTNSv2, 0 to 36) | 40 | 20 | 3 | 73 (58 to 85) | 75 (55 to 87), 106 pairs | 78 (62 to 88), 34 people | 25 (10 to 51), 17 people |
-| Hand strength (weakest hand muscle) | 55 | 29 | 6 | 70 (58 to 79) | 73 (60 to 83), 150 pairs | 77 (62 to 87), 37 people | 59 (39 to 77), 18 people |
-| Foot strength (weakest foot or ankle muscle) | 58 | 32 | 9 | 66 (55 to 76) | 70 (54 to 82), 150 pairs | 71 (55 to 82), 37 people | 55 (37 to 72), 21 people |
+| Hand strength (weakest hand muscle) | 56 | 30 | 7 | 71 (59 to 80) | 74 (61 to 83), 154 pairs | 77 (62 to 87), 37 people | 63 (43 to 79), 19 people |
+| Foot strength (weakest foot or ankle muscle) | 59 | 33 | 10 | 67 (56 to 76) | 70 (54 to 82), 154 pairs | 71 (55 to 82), 37 people | 59 (41 to 74), 22 people |
 | Speed, median nerve (motor conduction velocity) | 43 | 25 | 5 | 49 (36 to 61) | 56 (39 to 72), 134 pairs | 52 (36 to 67), 31 people | 42 (22 to 66), 12 people |
 | Speed, ulnar nerve (motor conduction velocity) | 42 | 23 | 3 | 51 (38 to 64) | 51 (32 to 70), 136 pairs | 53 (38 to 68), 32 people | too few to tell |
 | Response, median nerve (motor, CMAP) | 43 | 23 | 3 | 54 (41 to 67) | 51 (37 to 65), 139 pairs | 48 (32 to 64), 33 people | too few to tell |
@@ -51,9 +51,9 @@ The first number is the difference between two people who are ten years apart in
 
 | Test | Ten more years | Usual distance | No response, under 10 years | No response, 10 to 19 years | No response, 20 years or more |
 |---|---|---|---|---|---|
-| Disability score, points | 1 (0.3 to 1.7) | 1.5 | — | — | — |
+| Disability score, points | 1.1 (0.4 to 1.7) | 1.5 | — | — | — |
 | CMT neuropathy score, points | 3.8 (0.9 to 6.3) | 6 | — | — | — |
-| Hand strength, steps | 0.3 (0 to 0.5) | 0.7 | — | — | — |
+| Hand strength, steps | 0.4 (0 to 0.6) | 0.7 | — | — | — |
 | Foot strength, steps | 0 (0 to 0.4) | 0.7 | — | — | — |
 | Speed, median nerve, m/s | 0.1 (−3 to 4.3) | 10.1 | — | — | — |
 | Speed, ulnar nerve, m/s | −0.1 (−3.7 to 3) | 9.4 | — | — | — |
@@ -93,7 +93,7 @@ The first four are siblings ([Yum 2009](https://pmc.ncbi.nlm.nih.gov/articles/PM
 
 ## How it was worked out
 
-- **Who is in it.** People with signs of the disease, a result, an age at the test and an age when the disease began. Each person counts once, with one examination. Where a paper gives a range for the age when it began, the middle is used. Results that a paper gives in words or as a range are left out (4 people).
+- **Who is in it.** People with signs of the disease, a result, an age at the test and an age when the disease began. Each person counts once, with one examination. Where a paper gives a range for the age when it began, the middle is used. Results that a paper gives in words or as a range are left out (6 people).
 - **People from different families.** For every pair, the one who has had the disease longer has the worse result, the better one, or the same, which counts as half. This is the concordance index, or (Somers’ D + 1) / 2. Every two families weigh the same, however many people they hold, so a large family cannot decide the answer.
 - **People with the same gene change**, related or not, are counted the same way, but every pair of people weighs the same.
 - **The 95% range** of these numbers is worked out with a formula that suits small groups, method 5 of [Newcombe 2006](https://pubmed.ncbi.nlm.nih.gov/16217835/), with families in the place of people. Where the families differ from each other more than the formula expects, the range is widened to what they show. In made-up results for the same families, with and without a link to the years, it held the right answer in 96 to 99 of 100 tries.

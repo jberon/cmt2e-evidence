@@ -14,17 +14,17 @@ To compare the people with one change with everyone else, by any test or sign, [
 
 | Change | People | Families | Papers | Age when it began, years | Age when examined | Type the papers give | CMTNS |
 |---|---:|---:|---:|---|---|---|---|
-| [T88P](https://jberon.github.io/cmt2e-evidence/#/change/T88P) | 23 † | 14 | 2 | 50 (20 to 70, n=21); not given in 2 | 64 (34 to 77, n=22) | 9 axonal | — |
-| [N98S](https://jberon.github.io/cmt2e-evidence/#/change/N98S) | 19 † | 18 | 16 | 1.6 (1 to 2, n=6); a range in 4; only a word in 1; not given in 8 | 15 (4 to 40, n=11) | 9 demyelinating, 1 intermediate, 1 axonal | version not named: 7 and 31 (n=2) |
+| [T88P](https://jberon.github.io/cmt2e-evidence/#/change/T88P) | 23 † | 14 | 2 | 50 (20 to 70, n=21); not given in 2 | 63 (34 to 77, n=23) | 9 axonal | — |
+| [N98S](https://jberon.github.io/cmt2e-evidence/#/change/N98S) | 19 † | 18 | 16 | 1.6 (1 to 2, n=6); a range in 4; only a word in 1; not given in 8 | 17 (4 to 49, n=12) | 9 demyelinating, 1 intermediate, 1 axonal | version not named: 7 and 31 (n=2) |
 | [E396K](https://jberon.github.io/cmt2e-evidence/#/change/E396K) | 19 | 14 | 7 | 8 (2 to 40, n=15); a range in 1; not given in 3 | 36 (5 to 60, n=16) | 8 intermediate, 4 axonal, 3 demyelinating | 24 (7 to 29, n=9); version not named: 10, 11 and 16 (n=3) |
 | [I384F](https://jberon.github.io/cmt2e-evidence/#/change/I384F) | 12 | 2 | 1 | 13.5 (8 to 35, n=12) | 41 (19 to 67, n=12) | 12 intermediate | 19 (7 to 34, n=11) |
-| [P440L](https://jberon.github.io/cmt2e-evidence/#/change/P440L) | 10 † | 6 | 6 | 35 and 60 (n=2); not given in 7 | 39 (37 to 63, n=3) | 4 axonal, 2 demyelinating | 3 (n=1) |
+| [P440L](https://jberon.github.io/cmt2e-evidence/#/change/P440L) | 10 † | 6 | 6 | 35 and 60 (n=2); not given in 7 | 39 (37 to 63, n=3) | 6 axonal, 2 demyelinating | 3 (n=1) |
 | [P8R](https://jberon.github.io/cmt2e-evidence/#/change/P8R) | 8 † | 8 | 5 | 10 (n=2); a range in 1; only a word in 1; not given in 4 | 47 (26 to 53, n=3) | 3 axonal, 2 demyelinating, 1 mixed | version not named: 13 and 16 (n=2) |
-| [L312P](https://jberon.github.io/cmt2e-evidence/#/change/L312P) | 7 † | 3 | 2 | 12.5 (5 to 22, n=4); not given in 3 | 30 (6 to 47, n=4) | 4 intermediate | 10.5 (5 to 15, n=4) |
+| [L312P](https://jberon.github.io/cmt2e-evidence/#/change/L312P) | 7 † | 3 | 2 | 12.5 (5 to 22, n=4); not given in 3 | 30 (6 to 47, n=4) | 6 intermediate | 10.5 (5 to 15, n=4) |
 | [Y18\*](https://jberon.github.io/cmt2e-evidence/#/change/Y18%2A) | 6 † | 3 | 3 | 7 (2 to 8, n=5); not given in 1 | 33 (19 to 44, n=5) | 5 demyelinating | 22.5 (21 to 25, n=4) |
 | [E210\*](https://jberon.github.io/cmt2e-evidence/#/change/E210%2A) | 6 | 1 | 1 | 1.5 (1.5 to 1.5, n=4) | 16.5 (13 to 23, n=4) | 4 axonal | version not named: 16, 19, 26 and 27 (n=4) |
-| [Y265C](https://jberon.github.io/cmt2e-evidence/#/change/Y265C) | 6 | 2 | 2 | 33 and 42 (n=2); not given in 4 | 46 and 66 (n=2) | 3 axonal | — |
-| [L268R](https://jberon.github.io/cmt2e-evidence/#/change/L268R) | 6 | 3 | 3 | only a word in 1; not given in 5 | — | 3 axonal | — |
+| [Y265C](https://jberon.github.io/cmt2e-evidence/#/change/Y265C) | 6 | 2 | 2 | 33 and 42 (n=2); not given in 4 | 46 and 66 (n=2) | 6 axonal | — |
+| [L268R](https://jberon.github.io/cmt2e-evidence/#/change/L268R) | 6 | 3 | 3 | only a word in 1; not given in 5 | — | 6 axonal | — |
 | [L94F](https://jberon.github.io/cmt2e-evidence/#/change/L94F) | 5 † | 5 | 3 | 2 (2 to 12, n=4); not given in 1 | 6 and 21 (n=2) | 5 demyelinating | — |
 | [P22R](https://jberon.github.io/cmt2e-evidence/#/change/P22R) | 4 | 1 | 1 | 10.5 (3 to 15, n=4) | 44.5 (20 to 55, n=4) | 4 demyelinating | 27.5 (24 to 32, n=4) |
 | [R367\*](https://jberon.github.io/cmt2e-evidence/#/change/R367%2A) | 4 | 1 | 1 | only a word in 2 | — | 2 demyelinating | — |
@@ -72,19 +72,19 @@ Ten of the 13 T88P families in the Dutch paper share ancestors, and all but one 
 
 ## What the papers call the disease
 
-The disease from NEFL changes goes by many names. Of the 172 people with signs, the standard name closest to the paper's words is CMT type 2E for 16, type 1F for 18 and dominant intermediate G for 25, the three names that OMIM has for this disease. It is hereditary spastic paraplegia for 22, and CMT without one of those types for 29.
+The disease from NEFL changes goes by many names. Of the 172 people with signs, the standard name closest to the paper's words is CMT type 2E for 16, type 1F for 18 and dominant intermediate G for 27, the three names that OMIM has for this disease. It is hereditary spastic paraplegia for 22, and only CMT, without any type, for 27.
 
 **These people are hard to find by name.** They come from 47 papers. On 23 December 2026, a search of PubMed for "CMT2E" found 3 of the 47, and one for "NEFL" found 28.
 
 | Name | People | Families | Mostly in people with |
 |---|---:|---:|---|
-| Charcot-Marie-Tooth disease | 29 | 26 | N98S 9, L97I 3, L312P 3, L94F 3, P8Q 2, D343del 2 |
-| Charcot-Marie-Tooth disease, dominant intermediate G | 25 | 9 | I384F 12, E396K 8, L312P 4, N98S 1 |
+| Charcot-Marie-Tooth disease | 27 | 24 | N98S 9, L97I 3, L94F 3, P8Q 2, D343del 2, P8R 1 |
+| Charcot-Marie-Tooth disease, dominant intermediate G | 27 | 9 | I384F 12, E396K 8, L312P 6, N98S 1 |
 | hereditary spastic paraplegia | 22 | 15 | T88P 19, D99A 3 |
+| Charcot-Marie-Tooth disease type 2 | 20 | 12 | L268R 6, Y265C 4, P440L 3, P8R 2, R23G 1, L333P 1 |
 | Charcot-Marie-Tooth disease, demyelinating, type 1F | 18 | 13 | P22R 4, E396K 3, P22T 2, R367\* 2, L94F 2, N98S 2 |
 | Charcot-Marie-Tooth disease, axonal, type 2E | 16 | 14 | P440L 3, E396K 3, P8R 3, Y265C 2, N98S 2, L333P 1 |
-| hereditary peripheral neuropathy | 15 | 9 | N98S 3, L268R 3, Y265C 3, E90G 2, P440L 2, F104V 1 |
-| Charcot-Marie-Tooth disease type 2 | 12 | 12 | L268R 3, P8R 2, R23G 1, L333P 1, P22S 1, Y265C 1 |
+| hereditary peripheral neuropathy | 7 | 6 | N98S 3, E90G 2, F104V 1, E396K 1 |
 | Charcot-Marie-Tooth disease type 1 | 6 | 6 | P440L 2, N98S 2, P8R 2 |
 | Charcot-Marie-Tooth disease type 4 | 6 | 3 | Y18\* 5, E266\* 1 |
 | peripheral neuropathy | 5 | 4 | P8S 2, E396K 2, F104V 1 |
@@ -100,7 +100,7 @@ The disease from NEFL changes goes by many names. Of the 172 people with signs, 
 
 ## Nerve tests, by gene change
 
-All results of one person come from one examination. 77 of the 178 people have at least one of these six results.
+All results of one person come from one examination. 78 of the 178 people have at least one of these six results.
 
 ![Motor speed in the median nerve, by gene change](figures/nerve-speed.svg)
 
@@ -113,31 +113,32 @@ All results of one person come from one examination. 77 of the 178 people have a
 | [Y18\*](https://jberon.github.io/cmt2e-evidence/#/change/Y18%2A) | 5 | 27.4 (n=1; no test age) | — | 13.5 (12 to 15, n=4; no test age for any) | 0.4 (0.1 to 1.5, n=4) | — | — |
 | [P22R](https://jberon.github.io/cmt2e-evidence/#/change/P22R) | 4 | 15.9 and 20.5 (n=2); no response in 2 | 0.1 and 0.9 (n=2); no response in 2 | 25.3 (25 to 41, n=3); no response in 1 | 1.1 (0.7 to 1.4, n=3); no response in 1 | no response in 4 | no response in 4 |
 | [L312P](https://jberon.github.io/cmt2e-evidence/#/change/L312P) | 4 | 41.8 (36.5 to 46.4, n=4) | 8.9 (1.4 to 13.5, n=4) | 40.7 (33.8 to 47.2, n=4) | 10 (4.1 to 10.3, n=4) | 2.4 (0.3 to 5.5, n=3); no response in 1 | 3.3 (2.4 to 7.6, n=4) |
-| [L97I](https://jberon.github.io/cmt2e-evidence/#/change/L97I) | 3 | 27.4 (n=1; no test age) | 3.7 (n=1) | 34.4 and 45.5 (n=2; no test age for any) | 4 and 12.4 (n=2); in words in 1 | 3.3 and 5 (n=2); no response in 1 | 16.9 (n=1); no response in 2 |
+| [L97I](https://jberon.github.io/cmt2e-evidence/#/change/L97I) | 3 | 27.4 (n=1) | 3.7 (n=1) | 34.4 and 45.5 (n=2; no test age for any) | 4 and 12.4 (n=2); in words in 1 | 3.3 and 5 (n=2); no response in 1 | 16.9 (n=1); no response in 2 |
 | [P8R](https://jberon.github.io/cmt2e-evidence/#/change/P8R) | 2 | 38.2 and 40.8 (n=2) | 0.5 and 1.5 (n=2) | 37.8 and 48.7 (n=2) | 0.6 and 1 (n=2) | no response in 2 | no response in 2 |
 | [P8Q](https://jberon.github.io/cmt2e-evidence/#/change/P8Q) | 2 | 21.6 (n=1); no response in 1 | no response in 1; in words in 1 | no response in 1 | no response in 1; in words in 1 | no response in 2 | no response in 2 |
 | [P22T](https://jberon.github.io/cmt2e-evidence/#/change/P22T) | 2 | 21.4 (n=1); in words in 1 | 3 (n=1); in words in 1 | 32.5 (n=1) | 6.7 (n=1) | 2.5 (n=1); no response in 1 | no response in 2 |
 | [L94F](https://jberon.github.io/cmt2e-evidence/#/change/L94F) | 2 | 30 and 33 (n=2; no test age for any) | 3 and 5 (n=2) | 26 and 29 (n=2; no test age for any) | 3 (n=2) | — | no response in 2 |
 | [Y265C](https://jberon.github.io/cmt2e-evidence/#/change/Y265C) | 2 | 50 and 56 (n=2; no test age for any) | 4 and 4.6 (n=2) | — | — | no response in 1 | no response in 1 |
 | [L333P](https://jberon.github.io/cmt2e-evidence/#/change/L333P) | 2 | 40.6 and 58 (n=2; no test age for 1) | 1 and 3 (n=2) | 32.4 (n=1) | 0.6 (n=1) | no response in 1 | no response in 1 |
-| [P440L](https://jberon.github.io/cmt2e-evidence/#/change/P440L) | 2 | 38.7 and 40.9 (n=2; no test age for 1) | 6 and 10.3 (n=2) | 31.4 and 35.3 (n=2; no test age for 1) | 6.7 and 13.8 (n=2) | 3.8 and 4.8 (n=2) | 0.6 and 4 (n=2) |
+| [P440L](https://jberon.github.io/cmt2e-evidence/#/change/P440L) | 2 | 38.7 and 40.9 (n=2) | 6 and 10.3 (n=2) | 31.4 and 35.3 (n=2) | 6.7 and 13.8 (n=2) | 3.8 and 4.8 (n=2) | 0.6 and 4 (n=2) |
 | [P8L](https://jberon.github.io/cmt2e-evidence/#/change/P8L) | 1 | 28.5 (n=1) | 12.1 (n=1) | 30.2 (n=1) | 4.7 (n=1) | no response in 1 | no response in 1 |
-| [P8S](https://jberon.github.io/cmt2e-evidence/#/change/P8S) | 1 | — | — | — | — | no response in 1 | no response in 1 |
+| [P8S](https://jberon.github.io/cmt2e-evidence/#/change/P8S) | 1 | in words in 1 | in words in 1 | in words in 1 | in words in 1 | no response in 1 | no response in 1 |
 | [P22S](https://jberon.github.io/cmt2e-evidence/#/change/P22S) | 1 | 33 (n=1) | 0.3 (n=1) | 41 (n=1) | 2.4 (n=1) | no response in 1 | no response in 1 |
 | [E266\*](https://jberon.github.io/cmt2e-evidence/#/change/E266%2A) | 1 | — | — | 17 (n=1; no test age) | 0.9 (n=1) | — | — |
 | [L268R](https://jberon.github.io/cmt2e-evidence/#/change/L268R) | 1 | 48 (n=1; no test age) | — | — | — | — | — |
+| [L311P](https://jberon.github.io/cmt2e-evidence/#/change/L311P) | 1 | in words in 1 | — | in words in 1 | — | — | — |
 | [Q332del](https://jberon.github.io/cmt2e-evidence/#/change/Q332del) | 1 | 46 (n=1; no test age) | 9.8 (n=1) | — | — | — | — |
 | [R367\*](https://jberon.github.io/cmt2e-evidence/#/change/R367%2A) | 1 | 21 (n=1) | — | 16 (n=1) | — | — | — |
 | [R421\*](https://jberon.github.io/cmt2e-evidence/#/change/R421%2A) | 1 | — | in words in 1 | — | — | — | — |
 | [Y443N](https://jberon.github.io/cmt2e-evidence/#/change/Y443N) | 1 | 53.2 (n=1) | 11.1 (n=1) | 55.3 (n=1) | 14.7 (n=1) | 0.1 (n=1) | 19.3 (n=1) |
 | [K467N](https://jberon.github.io/cmt2e-evidence/#/change/K467N) | 1 | 56.2 (n=1) | 14.6 (n=1) | 55.1 (n=1) | 11.2 (n=1) | 8.4 (n=1) | 0.9 (n=1) |
-| Everyone here | 77 | 36.5 (15.9 to 58, n=62; no test age for 17); no response in 3; in words in 1 | 6 (0.1 to 16.3, n=56); no response in 3; in words in 3 | 34.7 (12 to 55.3, n=58; no test age for 14); no response in 3 | 5.6 (0.1 to 15, n=57); no response in 3; in words in 2 | 2.5 (0.1 to 8.4, n=26); no response in 30 | 3.5 (0.6 to 19.3, n=19); no response in 42; normal in 2 |
+| Everyone here | 78 | 36.5 (15.9 to 58, n=62; no test age for 15); no response in 3; in words in 3 | 6 (0.1 to 16.3, n=56); no response in 3; in words in 4 | 34.7 (12 to 55.3, n=58; no test age for 13); no response in 3; in words in 2 | 5.6 (0.1 to 15, n=57); no response in 3; in words in 3 | 2.5 (0.1 to 8.4, n=26); no response in 30 | 3.5 (0.6 to 19.3, n=19); no response in 42; normal in 2 |
 
 The sural nerve in the leg carries only feeling. It gave no response in 42 of 63 people tested, and the peroneal nerve, which works the muscles that lift the foot, gave none in 30 of 56.
 
 ### Speeds without an age
 
-In a small child, nerves are still speeding up, so a speed means little without the age at the test. The papers give that age for 45 of the 62 people with a number for the median nerve. Of the other 17, 12 were 5 or older when examined, at a time that need not be that of the test, and for 5 the paper gives no age at all. The middle value is 36.5 for all 62 and 37.8 for the 45 with an age.
+In a small child, nerves are still speeding up, so a speed means little without the age at the test. The papers give that age for 47 of the 62 people with a number for the median nerve. Of the other 15, 11 were 5 or older when examined, at a time that need not be that of the test, and for 4 the paper gives no age at all. The middle value is 36.5 for all 62 and 37.8 for the 47 with an age.
 
 These changes have at least three people with a number for that nerve, one or more of them without an age at the test:
 
@@ -145,7 +146,7 @@ These changes have at least three people with a number for that nerve, one or mo
 |---|---|---|---|---|
 | [E396K](https://jberon.github.io/cmt2e-evidence/#/change/E396K) | 39.5 (19.2 to 49, n=14; no test age for 1) | 40.3 (19.2 to 49, n=13) | 38.4 (24.1 to 45, n=14; no test age for 1) | 36.8 (24.1 to 44.5, n=13) |
 | [N98S](https://jberon.github.io/cmt2e-evidence/#/change/N98S) | 29 (25 to 34, n=7; no test age for 6) | 29 (n=1) | 31 (30 to 48.8, n=3; no test age for any); no response in 1 | — |
-| Everyone here | 36.5 (15.9 to 58, n=62; no test age for 17); no response in 3; in words in 1 | 37.8 (15.9 to 56.2, n=45) | 34.7 (12 to 55.3, n=58; no test age for 14); no response in 3 | 37 (14 to 55.3, n=44) |
+| Everyone here | 36.5 (15.9 to 58, n=62; no test age for 15); no response in 3; in words in 3 | 37.8 (15.9 to 56.2, n=47) | 34.7 (12 to 55.3, n=58; no test age for 13); no response in 3; in words in 2 | 36.8 (14 to 55.3, n=45) |
 
 ## Two ways to have NEFL disease
 
@@ -153,8 +154,8 @@ Most people here have one changed copy of the gene that makes an altered protein
 
 | Group | People | Families | Changes | With signs | Age when it began, years | Age when examined | Type the papers give | Median nerve, motor speed, m/s | Sural response absent | Peroneal response absent | CMTNS |
 |---|---:|---:|---:|---:|---|---|---|---|---|---|---|
-| Altered protein, one copy changed | 85 | 60 | 25 | 84 | 28 (1 to 70, n=51); a range in 6; only a word in 2; not given in 25 | 48.5 (4 to 77, n=52) | 25 axonal, 15 demyelinating, 5 intermediate, 3 mixed | 38.7 (26.1 to 58, n=19; no test age for 12) | 8 of 15 | 4 of 11 | 10.5 (5 to 24, n=6); version not named: 7 and 14 (n=2) |
-| Altered protein, the paper does not say how many copies | 69 | 47 | 24 | 68 | 12 (2 to 51, n=41); a range in 2; only a word in 5; not given in 20 | 40 (5 to 67, n=49) | 20 intermediate, 18 demyelinating, 13 axonal, 1 mixed | 37 (15.9 to 49, n=37; no test age for 4); no response in 3; in words in 1 | 30 of 42 | 22 of 41 | 23 (3 to 34, n=29); version not named: 0 to 31 (n=9) |
+| Altered protein, one copy changed | 86 | 61 | 25 | 85 | 27.5 (1 to 70, n=52); a range in 6; only a word in 2; not given in 25 | 49 (4 to 77, n=55) | 34 axonal, 15 demyelinating, 7 intermediate, 3 mixed | 38.2 (26.1 to 58, n=20; no test age for 12); in words in 2 | 9 of 16 | 4 of 12 | 10.5 (5 to 24, n=6); version not named: 7 and 14 (n=2) |
+| Altered protein, the paper does not say how many copies | 68 | 46 | 24 | 67 | 11.5 (2 to 51, n=40); a range in 2; only a word in 5; not given in 20 | 40.5 (5 to 67, n=48) | 20 intermediate, 18 demyelinating, 12 axonal, 1 mixed | 37.3 (15.9 to 49, n=36; no test age for 2); no response in 3; in words in 1 | 29 of 41 | 22 of 40 | 23 (3 to 34, n=29); version not named: 0 to 31 (n=9) |
 | Protein cut short, both copies changed | 14 | 7 | 6 | 14 | 2 (1 to 8, n=11); only a word in 2; not given in 1 | 23 (10 to 44, n=11) | 9 demyelinating, 4 axonal | 20.5 (18 to 27.4, n=6; no test age for 1) | 4 of 4 | 4 of 4 | 24 (21 to 26, n=5); version not named: 16, 19, 26 and 27 (n=4) |
 | Protein cut short, one copy changed | 8 | 3 | 3 | 4 | 0 (0 to 0, n=4) | — | — | — | 0 of 2 | — | — |
 | Not known: the change, or how many copies of a cut-short protein | 2 | 2 | 1 | 2 | 0.8 (n=1); not given in 1 | 13 (n=1) | — | — | — | — | — |
@@ -165,29 +166,32 @@ One changed copy that cuts the protein short, by family. In two of them the carr
 - E210\*, [Yum 2009](https://pmc.ncbi.nlm.nih.gov/articles/PMC4439312/): 2 without signs
 - R367\*, [Sainio 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5991776/): 2 without signs
 
-## Signs besides weakness
+## Signs
 
 How many of the 178 people have each sign, how many are said not to, and for how many the paper is silent. **Silence is not a no.** Papers mostly name a sign when it is there, so these numbers do not show how common a sign is. 25 of these 178 people come from a paper on spastic paraplegia, 6 from papers on hearing loss, 1 from a paper on primary lateral sclerosis and 1 from a paper on delayed development or intellectual disability, where such signs are bound to turn up.
 
 | Sign | Has it | Said not to | Paper silent | Mostly in people with |
 |---|---:|---:|---:|---|
-| Reduced sense of vibration | 84 | 3 | 91 | T88P 21, I384F 12, E396K 11, N98S 6 |
-| High arches | 78 | 19 | 81 | I384F 12, E396K 11, T88P 10, N98S 8 |
-| Ataxia of any kind | 44 | 17 | 117 | E396K 10, T88P 9, I384F 7, N98S 4 |
-| Hearing loss | 37 | 7 | 134 | N98S 12, E396K 7, L94F 4, P22R 3 |
-| Late motor milestones | 26 | 7 | 145 | N98S 9, R421\* 4, E210\* 4, E396K 3 |
-| Tremor | 25 | 2 | 151 | N98S 4, P22R 4, Y18\* 3, E396K 3 |
-| Pyramidal signs | 24 | 16 | 138 | T88P 20, D99A 3, Y265C 1 |
-| Scoliosis | 16 | 4 | 158 | R421\* 4, E396K 3, I384F 2, N98S 2 |
-| Can no longer walk, or never could | 14 | 74 | 90 | R421\* 4, P22R 3, E396K 2, N98S 2 |
-| Facial weakness | 10 | 3 | 165 | Y18\* 4, R421\* 4, E266\* 1, Y265C 1 |
-| Cognitive or learning problem | 9 | 14 | 155 | R367\* 2, E266\* 1, P22R 1, E396K 1 |
+| Loss of feeling | 93 | 12 | 73 | T88P 21, I384F 12, E396K 11, N98S 7 |
+| Weak feet or ankles | 88 | 22 | 68 | I384F 12, E396K 11, N98S 9, T88P 9 |
+| Reduced sense of vibration | 85 | 4 | 89 | T88P 21, I384F 12, E396K 11, N98S 6 |
+| High arches | 78 | 22 | 78 | I384F 12, E396K 11, T88P 10, N98S 8 |
+| Weak hands | 68 | 13 | 97 | I384F 12, E396K 10, N98S 8, L94F 5 |
+| Ataxia of any kind | 44 | 21 | 113 | E396K 10, T88P 9, I384F 7, N98S 4 |
+| Hearing loss | 37 | 9 | 132 | N98S 12, E396K 7, L94F 4, P22R 3 |
+| Late motor milestones | 26 | 39 | 113 | N98S 9, R421\* 4, E210\* 4, E396K 3 |
+| Tremor | 25 | 5 | 148 | N98S 4, P22R 4, Y18\* 3, E396K 3 |
+| Pyramidal signs | 25 | 19 | 134 | T88P 21, D99A 3, Y265C 1 |
+| Scoliosis | 16 | 6 | 156 | R421\* 4, E396K 3, I384F 2, N98S 2 |
+| Can no longer walk, or never could | 14 | 73 | 91 | R421\* 4, P22R 3, E396K 2, N98S 2 |
+| Facial weakness | 10 | 13 | 155 | Y18\* 4, R421\* 4, E266\* 1, Y265C 1 |
+| Cognitive or learning problem | 9 | 41 | 128 | R367\* 2, E266\* 1, P22R 1, E396K 1 |
 | Positive Romberg test | 7 | 0 | 171 | N98S 3, L97I 1, Y265C 1, P8R 1 |
 | Cerebellar atrophy on MRI | 5 | 21 | 152 | N98S 2, T88P 2, L312P 1 |
-| Cerebellar signs | 4 | 3 | 171 | N98S 3, P440L 1 |
-| Sensory ataxia | 3 | 0 | 175 | L97I 1, Y265C 1, P8S 1 |
+| Sensory ataxia | 4 | 24 | 150 | L97I 1, Y265C 1, P8S 1, T88P 1 |
+| Cerebellar signs | 4 | 23 | 151 | N98S 3, P440L 1 |
 
-**Ataxia means different things in different papers.** Unsteadiness can come from lost feeling in the feet or from the cerebellum. Of the 44 people with ataxia, 3 are said to have the sensory kind and 3 to have cerebellar signs. For 38 the paper does not say which it is.
+**Ataxia means different things in different papers.** Unsteadiness can come from lost feeling in the feet or from the cerebellum. Of the 44 people with ataxia, 4 are said to have the sensory kind and 3 to have cerebellar signs. For 37 the paper does not say which it is, or says it without saying of whom.
 
 The result of a brain scan, an MRI where the paper names the kind, is reported for 26 people: normal in 15, cerebellar atrophy in 5, small vessel disease in 5, mild white matter lesions in 1.
 
@@ -201,7 +205,7 @@ Brisk reflexes point to the pathways in the brain and spinal cord, and lost ones
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | [T88P](https://jberon.github.io/cmt2e-evidence/#/change/T88P) | 22 | — | 1 | 5 | 16 | 15 | 2 | 2 | 3 |
 | [D99A](https://jberon.github.io/cmt2e-evidence/#/change/D99A) | 3 | — | — | — | 3 | 3 | — | — | — |
-| All others | 80 | 51 | 18 | 4 | 3 | 61 | 14 | 2 | 2 |
+| All others | 81 | 51 | 18 | 6 | 1 | 61 | 14 | 4 | 1 |
 
 ## How the columns are worked out
 

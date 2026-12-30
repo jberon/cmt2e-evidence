@@ -9,7 +9,7 @@ was studied more than once, it is the study with the most of the six results, an
 import collections, re, statistics, sys
 from common import checked, counted, data, diseases, may_repeat, not_tested, number, plain, read, write
 
-# A sign counts as present if any of its terms is present, and as absent only if a term is absent and none is present.
+# A sign counts as present if any of its terms is present, and as absent if a term is absent and none is present. RULED_OUT_BY has the two exceptions.
 SIGNS = {
     'hearing_loss': ('Hearing impairment', 'Sensorineural hearing impairment', 'Bilateral sensorineural hearing impairment', 'High-frequency sensorineural hearing impairment'),
     'pes_cavus': ('Pes cavus',),
@@ -23,6 +23,24 @@ SIGNS = {
     'loss_of_ambulation': ('Loss of ambulation', 'Inability to walk'),
     'facial_weakness': ('Weakness of facial musculature',),
     'vibration_sense_reduced': ('Impaired vibratory sensation',),
+}
+# For these two, one absent part is not enough. Someone has neither ataxia nor pyramidal signs only where the paper rules out the whole of it, or every sign of one group here.
+RULED_OUT_BY = {
+    'ataxia': (('Ataxia',), ('Gait ataxia', 'Limb ataxia')),
+    'pyramidal_signs': (('Abnormal pyramidal sign',), ('Upper motor neuron dysfunction',), ('Babinski sign', 'Lower limb spasticity'), ('Babinski sign', 'Hyperreflexia')),
+}
+# Weak hands, weak feet and loss of feeling: papers word these in many ways, and some only grade the strength. Someone has the sign if any term of the first
+# list is present, or if the grades show weakness. Someone does not have it if nothing shows it and every term of one group of the second list is absent, or
+# the grades show full strength. Distal weakness counts for the hands or the feet only where the paper names the limb. Numbness and tingling are what someone
+# feels, not what an examination finds, so they do not count as loss of feeling.
+WIDER = {
+    'hand_weakness': (('Distal upper limb muscle weakness', 'Hand muscle weakness', 'Wrist drop'),
+                      (('Distal upper limb muscle weakness',), ('Distal muscle weakness',), ('Upper limb muscle weakness',), ('Muscle weakness',)), 'distal_arm_weakness'),
+    'foot_weakness': (('Distal lower limb muscle weakness', 'Foot dorsiflexor weakness', 'Peroneal muscle weakness'),
+                      (('Distal lower limb muscle weakness',), ('Distal muscle weakness',), ('Lower limb muscle weakness',), ('Muscle weakness',)), 'distal_leg_weakness'),
+    'sensory_loss': (('Impaired vibratory sensation', 'Impaired pain sensation', 'Impaired temperature sensation', 'Impaired tactile sensation', 'Impaired distal tactile sensation',
+                      'Impaired proprioception', 'Distal sensory impairment', 'Somatic sensory dysfunction'),
+                     (('Somatic sensory dysfunction',), *(('Impaired vibratory sensation', other) for other in ('Impaired pain sensation', 'Impaired tactile sensation', 'Impaired distal tactile sensation'))), None),
 }
 # Tendon reflexes in the legs: absent, reduced and brisk. What is said of the knee or ankle itself counts first, then of the legs, then of the whole body.
 REFLEXES = {
@@ -44,8 +62,8 @@ NERVES = {
 # A paper may say only that no nerve, no sensory nerve or no nerve of the legs gave a response. That holds for each nerve of the group.
 WHOLE = {'all nerves': ('median', 'ulnar', 'peroneal', 'sural'), 'all sensory nerves': ('sural',), 'lower limb (unspecified)': ('peroneal', 'sural')}
 MOTOR, SENSORY = ('CMAP', 'motor nerve conduction velocity'), ('SNAP', 'sensory nerve conduction velocity')
-# Where weakness shows first in this disease. The weakest of the parts listed decides. Where the paper also grades the upper arm or the thigh, and finds
-# weakness there, the last step holds, as it does for the three plus signs of the papers that print steps.
+# Where weakness shows first in this disease. The weakest of the parts listed decides. Where the hand or foot is weak, and the paper also grades the upper arm
+# or the thigh and finds weakness there, the last step holds, as it does for the three plus signs of the papers that print steps.
 STRENGTH = {
     'distal_arm_weakness': ('arm', ('hand muscles', 'finger extension and flexion', 'distal muscles', 'all other muscles'), ('arm abduction', 'arm flexion', 'proximal muscles')),
     'distal_leg_weakness': ('leg', ('ankle dorsiflexion', 'distal muscles'), ('hip flexion', 'knee extension', 'proximal muscles')),
@@ -136,7 +154,9 @@ def build():
     def weakness(person, limb, ends, upper):
         """How far weakness goes in one limb, by the grades of its muscles. Without a grade for the hand or foot it is not known."""
         distal = [w for part in ends for w in strength[person, limb, part]]
-        return 'NR' if not distal else WEAKER[-1] if any(w != 'none' for part in upper for w in strength[person, limb, part]) else max(distal, key=WEAKER.index)
+        if not distal: return 'NR'
+        worst = max(distal, key=WEAKER.index)
+        return WEAKER[-1] if worst != 'none' and any(w != 'none' for part in upper for w in strength[person, limb, part]) else worst
 
     def told(person, sign):
         """What the wordings in maps/central_signs.csv say of one sign. A result counts for more than its absence."""
@@ -184,12 +204,18 @@ def build():
             **{c: weakness(i, *where) for c, where in STRENGTH.items()},
             'muscle_mri': 'yes' if i in scanned else 'no', 'biopsy': 'yes' if i in biopsied else 'no',
         }
+        ruled_out = lambda groups: any(all('absent' in signs[i, t] for t in group) for group in groups)
         for sign, terms in SIGNS.items():
             seen = {s for t in terms for s in signs[i, t]}
-            row[sign] = 'yes' if 'present' in seen else 'conflicting' if 'conflicting' in seen else 'no' if 'absent' in seen else 'NR'
+            row[sign] = 'yes' if 'present' in seen else 'conflicting' if 'conflicting' in seen else 'no' if ruled_out(RULED_OUT_BY.get(sign) or [(t,) for t in terms]) else 'NR'
+        for sign, (shows, clears, grades) in WIDER.items():
+            seen, grade = {s for t in shows for s in signs[i, t]}, row[grades] if grades else 'NR'
+            row[sign] = ('yes' if 'present' in seen or grade not in ('none', 'NR') else 'conflicting' if 'conflicting' in seen
+                         else 'no' if grade == 'none' or ruled_out(clears) else 'NR')
         for column, terms in REFLEXES.items(): row[column] = reflex(terms, lambda term: signs[i, term])
         scan = told(i, 'brain_mri')
-        rows.append(row | {'sensory_ataxia': told(i, 'sensory_ataxia'), 'cerebellar_signs': told(i, 'cerebellar_signs'), 'brain_mri': scan,
+        # Someone without ataxia of any kind has no sensory ataxia either.
+        rows.append(row | {'sensory_ataxia': 'no' if row['ataxia'] == 'no' else told(i, 'sensory_ataxia'), 'cerebellar_signs': told(i, 'cerebellar_signs'), 'brain_mri': scan,
                            'cerebellar_atrophy': 'NR' if scan in ('NR', 'not done') else 'yes' if 'cerebellar atrophy' in scan else 'no'})
     return rows
 

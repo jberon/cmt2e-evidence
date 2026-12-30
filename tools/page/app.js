@@ -93,11 +93,16 @@ for (const [id, s] of Object.entries(D.papers)) enter('Paper', s.name, s.title, 
 for (const [pmid, [m]] of group(D.models, m => m.pmid)) enter('Laboratory study', `${m.first_author} ${m.year}`, m.title, `#/models?find=${encodeURIComponent(`${m.first_author} ${m.year}`)}`, [`${m.first_author} ${m.year}`, pmid, m.title], 3);
 for (const [name, n] of COUNTRIES) enter('Country', name, many(n, 'person', 'people'), `#/people?country=${encodeURIComponent(name)}`, [name, ...(OTHER_NAMES[name] || [])], 60 + n);
 for (const [name, n] of Object.entries(D.tested)) enter('Patient group', name, many(n, 'group of patients', 'groups of patients'), `#/groups?find=${encodeURIComponent(name)}`, [name, ...(OTHER_NAMES[name] || [])], 50 + n);
-const ALSO = { hearing_loss: ['deafness'], pes_cavus: ['pes cavus', 'high arched feet'], motor_delay: ['delayed walking', 'delayed milestones'], pyramidal_signs: ['spasticity', 'upper motor neuron signs'], loss_of_ambulation: ['wheelchair'], cognitive_or_learning_problem: ['intellectual disability', 'learning difficulty'], ataxia: ['unsteady gait'], cerebellar_signs: ['cerebellar ataxia', 'cerebellum'], romberg_sign: ['Romberg sign'], vibration_sense_reduced: ['vibration sense', 'vibratory sensation', 'loss of feeling'] };
+const ALSO = { hearing_loss: ['deafness'], pes_cavus: ['pes cavus', 'high arched feet'], motor_delay: ['delayed walking', 'delayed milestones'], pyramidal_signs: ['spasticity', 'upper motor neuron signs'], loss_of_ambulation: ['wheelchair'], cognitive_or_learning_problem: ['intellectual disability', 'learning difficulty'], cerebellar_signs: ['cerebellar ataxia', 'cerebellum'], romberg_sign: ['Romberg sign'], vibration_sense_reduced: ['vibration sense', 'vibratory sensation'],
+  foot_weakness: ['foot weakness', 'ankle weakness', 'foot drop', 'foot-drop', 'dropfoot', 'drop foot', 'distal weakness of the legs'], hand_weakness: ['hand weakness', 'wrist drop', 'grip strength', 'distal weakness of the arms'],
+  sensory_loss: ['sensory loss', 'loss of sensation', 'sensory impairment', 'hypoesthesia', 'hypoaesthesia', 'hypesthesia'] };
+const TERMS = { Paresthesia: ['paraesthesia', 'numbness', 'tingling', 'pins and needles'], 'Unsteady gait': ['unstable gait', 'balance difficulties', 'balance problems'] };   // other words for signs in standard terms
 for (const [key, name] of D.mainSigns) { const n = COUNTED.filter(p => hasSign(p, key)).length; enter('Sign', name, `${many(n, 'person', 'people')}, however the paper words it`, `#/people?sign=${key}`, [name, key, ...(ALSO[key] || [])], 100 + n); }
 const DISEASES = listOf(p => [p.analysis.disease].filter(Boolean));
 for (const [name, n] of DISEASES) enter('Disease', name, `the closest standard name for ${many(n, 'person', 'people')}`, `#/people?disease=${encodeURIComponent(name)}`, [name, ...(/spastic/.test(name) ? ['HSP'] : [])], 60 + n);
-for (const [name, n] of SIGNS) enter('Sign', name, `${many(n, 'person', 'people')} under this standard term (HPO)`, `#/people?sign=${encodeURIComponent(name)}`, [name], 40 + n);
+for (const [name, n] of SIGNS) enter('Sign', name, `${many(n, 'person', 'people')} under this standard term (HPO)`, `#/people?sign=${encodeURIComponent(name)}`, [name, ...(TERMS[name] || [])], 40 + n);
+/* The sign that some words name: a main sign, or one in standard terms. */
+const signCalled = words => { const is = names => names.some(n => norm(n) === norm(words)); return D.mainSigns.find(([k, name]) => is([name, ...(ALSO[k] || [])])) || SIGNS.map(([name]) => [name, name]).find(([name]) => is([name, ...(TERMS[name] || [])])); };
 /* [name, what it is, where it is, other words for it] */
 const TOPICS = [
   ['Axonal', 'type of nerve disease', '#/people?type=axonal'], ['Demyelinating', 'type of nerve disease', '#/people?type=demyelinating'], ['Intermediate', 'type of nerve disease', '#/people?type=intermediate'],
@@ -386,7 +391,7 @@ function peopleBlocks(list, named) {
 const COLUMNS_NOTE = () => make('p', { cls: 'soft small' }, 'Ages are in years unless the paper’s words say otherwise. A country in grey is where the paper’s patients come from; the paper does not give it for this person. The words in quotes are what the paper calls the person. CMTNS is the CMT neuropathy score, from 0 to 36, where higher is worse. It has two versions that are not the same scale, and a star marks a score whose version the paper does not name. A dash means that the paper does not say.');
 function peopleCsv(list) {
   const words = ['individual_label', 'features', 'quote'];
-  return [['record_id', 'paper', 'source_id', 'counted', 'possible_repeat', ...D.columns, ...words], ...list.map(p => [p.id, paper(p.paper).name, p.paper, p.counted ? 'yes' : 'no', p.repeat ? 'yes' : 'no', ...D.columns.map(k => p.analysis[k] ?? 'NR'), ...words.map(k => tidy(p.printed[k] ?? 'NR'))])];
+  return [['record_id', 'paper', 'source_id', 'counted', 'possible_repeat', ...D.columns, ...words], ...list.map(p => [p.id, paper(p.paper).name, p.paper, p.counted ? 'yes' : 'no', p.repeat === 'maybe' ? 'yes' : 'no', ...D.columns.map(k => p.analysis[k] ?? 'NR'), ...words.map(k => tidy(p.printed[k] ?? 'NR'))])];
 }
 function nerveCsv(list) {
   return [['record_id', 'change', 'study_number', 'age_at_study_years', 'nerve', 'side', 'measure', 'stimulation_site', 'segment', 'value', 'unit'], ...list.flatMap(p => (D.nerves[p.id] || []).map(e => [p.id, p.change, ...e.slice(0, 9)]))];
@@ -484,10 +489,16 @@ function inShort(c, people) {
   if (people.length < 3) return null;
   const and = list => list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} and ${list.at(-1)}`, has = (k, v) => people.filter(p => p.analysis[k] === v).length;
   const types = ['demyelinating', 'axonal', 'intermediate', 'mixed'].map(t => [t, has('neuropathy_group', t)]).filter(x => x[1]).sort((a, b) => b[1] - a[1]), typed = sum(types, x => x[1]);
-  const signs = D.mainSigns.map(([k, name]) => [name.toLowerCase().replace('romberg', 'Romberg').replace('mri', 'MRI'), has(k, 'yes'), has(k, 'no')]).filter(x => x[1] >= 3 && x[1] >= x[2]).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  const usual = ['foot_weakness', 'hand_weakness', 'sensory_loss'], some = keep => D.mainSigns.filter(([k]) => keep(k)).map(([k, name]) => [k === 'loss_of_ambulation' ? 'being unable to walk' : name.toLowerCase().replace('romberg', 'Romberg').replace('mri', 'MRI'), has(k, 'yes'), has(k, 'no')]).sort((a, b) => b[1] - a[1]);
+  const typical = some(k => usual.includes(k)).filter(x => x[1] + x[2] > 0), others = some(k => !usual.includes(k) && k !== 'vibration_sense_reduced').filter(x => x[1] >= 3 && x[1] >= x[2]).filter((x, i, all) => x[1] >= all[Math.min(2, all.length - 1)][1]);   // the first three, and all that are as frequent as the third
+  const told = list => and(list.map(([name, yes, no]) => { const silent = people.length - yes - no; return yes === people.length ? `${name} in all ${yes}` : `${name} in ${yes || 'none'} (${[no && `not there in ${no}`, silent && `not stated for ${silent}`].filter(Boolean).join(', ')})`; }));
+  const well = has('affected', 'no'), spared = people.filter(p => p.analysis.affected !== 'no' && (D.signs[p.id] || []).some(s => s[0] === 'HP:0001271' && s[2] === 'absent')).length, untyped = people.length - typed - well - spared;   // no signs at all, or "no polyneuropathy"
+  const one = uniq(people.map(p => p.paper)).length === 1, papers = one ? 'paper' : 'papers', they = one ? 'it' : 'they', s = one ? 's' : '';
   const said = [
-    signs.length > 0 && `Besides weakness, the papers name these signs most often: ${and(signs.map(([name, yes, no]) => { const silent = people.length - yes - no; return `${name} in ${yes} (${[no && `not there in ${no}`, silent && `not mentioned for ${silent}`].filter(Boolean).join(', ') || 'in all'})`; }))}. ${D.notes.silence}`,
-    typed >= 3 && `The papers call the nerve disease ${and(types.map(([t, n]) => `${t} in ${n}`))}${typed < people.length ? `, and name no type for ${people.length - typed}` : ''}.`,
+    typical.length > 0 && `The ${papers} report${s} ${told(typical)}.`,
+    others.length > 0 && `Of ${typical.length ? `the other signs, ${they}` : `all signs, the ${papers}`} name${s} ${others.length > 1 ? 'these' : 'this one'} most often: ${told(others)}.`,
+    typical.length + others.length > 0 && D.notes.silence,
+    typed >= 3 && `The ${papers} call${s} the nerve disease ${and(types.map(([t, n]) => `${t} in ${n}`))}.${untyped > 0 ? ` For ${untyped} ${they} do${one ? 'es' : ''} not name the type.` : ''}${spared ? ` For ${spared} of the ${people.length} the paper rules out a disease of the nerves in the arms and legs.` : ''}${well ? ` ${well} of the ${people.length} ${well === 1 ? 'has' : 'have'} no signs of the disease.` : ''}`,
   ].filter(Boolean);
   return make('div', { cls: 'short' }, make('h2', {}, 'In short'), [c.when, c.behind, c.reviewed, said].filter(some => some.length).map(some => make('p', {}, some.join(' '))));
 }
@@ -669,9 +680,7 @@ function comparePage(_, asked) {
 
 function signTables(list, sought = []) {
   const count = (k, f) => list.filter(p => p.analysis[k] && f(p.analysis[k])).length;
-  const main = [...D.mainSigns.map(([k, name]) => [name, count(k, v => v === 'yes'), count(k, v => v === 'no')]),
-    ...[['distal_arm_weakness', 'Weak hands, by muscle grade'], ['distal_leg_weakness', 'Weak feet or ankles, by muscle grade']].map(([k, name]) => [name, count(k, v => v !== 'none' && v !== 'conflicting'), count(k, v => v === 'none')])]
-    .filter(r => r[1] || r[2]).sort((a, b) => b[1] - a[1] || b[2] - a[2]);
+  const main = D.mainSigns.map(([k, name]) => [name, count(k, v => v === 'yes'), count(k, v => v === 'no')]).filter(r => r[1] || r[2]).sort((a, b) => b[1] - a[1] || b[2] - a[2]);
   const reflexes = [['knee_reflexes', 'Knee reflexes'], ['ankle_reflexes', 'Ankle reflexes']].map(([k, name]) => [name, ['absent', 'reduced', 'normal', 'brisk'].map(w => [w, count(k, v => v === w)]).filter(r => r[1])])
     .filter(r => r[1].length).map(([name, found]) => `${name}: ${found.map(([w, n]) => `${w} in ${n}`).join(', ')}.`);
   const terms = new Map();
@@ -748,19 +757,24 @@ function nerveTables(list, id) {
 }
 
 const codon = p => (D.changes[p.change] || { codon: 999 }).codon;
+/* What the box for a word looks through: the words of the record, the names of the signs that this person has, and other names of the change and the country. */
+const record = p => [p.id, p.change, paper(p.paper).name, ...Object.values(p.printed), ...Object.values(p.analysis), ...D.mainSigns.filter(([k]) => hasSign(p, k)).flatMap(([k, name]) => [name, ...(ALSO[k] || [])]),
+  ...(D.signs[p.id] || []).filter(s => s[2] === 'present').flatMap(s => [s[1], ...(TERMS[s[1]] || [])]), ...((D.changes[p.change] || {}).find || []), ...(p.analysis.country || '').split('; ').flatMap(x => OTHER_NAMES[x] || [])].join('\n');
 function peoplePage(_, asked) {
   const state = Object.fromEntries(['q', 'change', 'sign', 'disease', 'type', 'onset', 'walks', 'country', 'has', 'sex', 'paper', 'denovo', 'repeats'].map(k => [k, asked.get(k) || '']));
   const words = new Map(), TESTS = {
-    q: (p, v) => v.toLowerCase().split(/\s+/).every(w => (words.get(p) || words.set(p, JSON.stringify([p.id, p.change, p.printed, paper(p.paper).name, p.analysis, (D.changes[p.change] || {}).find, (p.analysis.country || '').split('; ').map(x => OTHER_NAMES[x])]).toLowerCase()).get(p)).includes(w)),
+    q: (p, v) => v.toLowerCase().split(/\s+/).every(w => (words.get(p) || words.set(p, record(p).toLowerCase()).get(p)).includes(w)),
     change: (p, v) => p.change === v, sign: hasSign, type: (p, v) => p.analysis.neuropathy_group === v, disease: (p, v) => p.analysis.disease === v, onset: (p, v) => (p.analysis.onset_group || 'not given') === v, walks: (p, v) => p.analysis.walking === v,
     country: (p, v) => (p.analysis.country || '').split('; ').includes(v), has: (p, v) => p.has.includes(v), sex: (p, v) => p.analysis.sex === v, paper: (p, v) => p.paper === v, denovo: (p, v) => (D.families[p.analysis.family_key] || {}).de_novo === v,
   };
-  const table = make('div', { cls: 'tight' }), count = make('strong');
+  const table = make('div', { cls: 'tight' }), count = make('strong'), hint = make('p', { cls: 'soft small', hidden: true });
   const pool = () => D.people.filter(p => (p.counted || state.repeats) && Object.entries(TESTS).every(([k, f]) => !state[k] || f(p, state[k])));
   const refresh = () => {
     const list = pool().sort((a, b) => codon(a) - codon(b) || a.change.localeCompare(b.change) || paper(a.paper).name.localeCompare(paper(b.paper).name)), asks = new URLSearchParams(Object.entries(state).filter(([, v]) => v)).toString();
     history.replaceState(history.state, '', '#/people' + (asks ? '?' + asks : ''));
     count.textContent = state.repeats ? `${many(list.length, 'row')}, people counted twice included` : `${list.length} of ${many(COUNTED.length, 'person', 'people')}`; say(count.textContent);
+    const sign = state.q && !state.sign && signCalled(state.q), others = Object.entries(state).filter(([k, v]) => v && k !== 'q');
+    hint.hidden = !sign; hint.replaceChildren(...(sign ? ['This finds the words anywhere in a record, also where the paper says that someone does not have the sign. To see only the people who have it: ', link(`#/people?${new URLSearchParams([...others, ['sign', sign[0]]])}`, sign[1]), '.'] : []));
     const buttons = [count,
         make('button', { type: 'button', on: { click: () => save('cmt2e-people.csv', peopleCsv(list)) } }, 'Download these people (CSV)'), list.some(p => D.nerves[p.id]) && make('button', { type: 'button', on: { click: () => save('cmt2e-nerve-tests.csv', nerveCsv(list)) } }, 'Download their nerve tests (CSV)')].filter(Boolean);
     table.replaceChildren(...(list.length && narrow() ? [make('div', { cls: 'tools' }, buttons), ...peopleBlocks(list, true)] : [list.length ? grid([['Change', p => D.changes[p.change] ? link(at('change', p.change), p.change) : 'not named', { sort: codon }], ...PERSON_COLUMNS], list, { trim: true, go: p => 'person/' + p.id, filter: false, count: false, label: '', tools: buttons })
@@ -776,7 +790,7 @@ function peoplePage(_, asked) {
     make('details', { cls: 'less', open: less.some(k => state[k]) }, make('summary', {}, 'More filters'), make('div', { cls: 'tools filters' }, pick('disease', 'Name of the disease', counted(DISEASES)), pick('type', 'Type of nerve disease', counted(one(p => p.analysis.neuropathy_group))), pick('has', 'Has results for', counted(listOf(p => p.has), h => HAS[h])), pick('country', 'Country', counted(COUNTRIES)), pick('sex', 'Sex', counted(one(p => p.analysis.sex))), pick('denovo', 'New in the family', counted(one(p => (D.families[p.analysis.family_key] || {}).de_novo))), pick('repeats', 'People counted twice', [['yes', 'shown']], 'left out'))));
   setTimeout(refresh);
   return [make('h1', {}, 'People'), make('p', { cls: 'lead' }, 'Everyone described one by one, with one row each. Choose a row to see all that the paper says about that person.'),
-    state.paper && make('p', {}, `Only people from ${paper(state.paper).name}: ${paper(state.paper).title} `, paper(state.paper).url && link(paper(state.paper).url, 'Open the paper'), '. ', link('#/people', 'Show everyone'), '.'), bar, table,
+    state.paper && make('p', {}, `Only people from ${paper(state.paper).name}: ${paper(state.paper).title} `, paper(state.paper).url && link(paper(state.paper).url, 'Open the paper'), '. ', link('#/people', 'Show everyone'), '.'), bar, hint, table,
     !narrow() && COLUMNS_NOTE()];
 }
 

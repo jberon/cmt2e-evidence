@@ -159,8 +159,14 @@ paper. Harder cases were judged by Claude Opus against the paper. The settled di
 [`accuracy/adjudication-log.csv`](accuracy/adjudication-log.csv), except those of the pilot and choices of quote. The nine people of the
 second search were settled the same way, and the `adjudication` column of `data/individuals.csv` says how.
 
-Of the 1,133 nerve results, 1,078 were recorded by both of the first two readings and 7 by one of them. The other 48 come from the third
-reading, and each was checked against the paper. The `agreement` column says which is which.
+Of the 1,158 nerve results, 1,078 were recorded by both of the first two readings and 7 by one of them. Another 48 come from the third
+reading, and 25 from the comparison of the gaps for version 0.28.0. Each of these was checked against the paper. The `agreement` column says which is which.
+
+**The gaps.** Where the readings had left something open, Claude Opus went through the papers again for versions 0.27.0 and 0.28.0, more than once, and looked for it. It covered 37 columns of `analysis.csv`.
+[accuracy/README.md](accuracy/README.md#everyone-else-gap-by-gap) names what it found, what it took back, and the rules by which a gap was filled.
+
+**The values.** For version 0.28.0, a script wrote 1,620 values of `analysis.csv` as short claims, made 45 of them wrong and added 40 on things that the paper does not say. Two fresh runs of Claude Opus compared
+them with the papers. They caught 84 of the 85, and none of the other 1,575 turned out to be wrong. [`accuracy/value-check.csv`](accuracy/value-check.csv) has the 34 that they questioned, and what was decided.
 
 ## 6. The other tables
 
@@ -170,7 +176,7 @@ reading, and each was checked against the paper. The `agreement` column says whi
 | `cmt_counts` | Read once by Claude Opus, 24 of the 33 counts from the free abstract. A script compares every quote with the abstract or the paper |
 | `version_evidence` and `where_printed` in `scores` | Read once by Claude Opus. A script then looked up every score in the table, row and column named, or in the sentence quoted |
 | `models_and_therapies` | Two separate readings, settled against the abstract or the paper. The four papers added on 26 December were read once, by Claude Opus |
-| `strength`, `biopsies`, `blood_tests`, `group_results` | Read once by Claude Opus, then read again, blind, by Claude Fable. Six group results were read only once |
+| `strength`, `biopsies`, `blood_tests`, `group_results` | Read once by Claude Opus, then read again, blind, by Claude Fable. Nine group results were read only once |
 | `family_trees` | Read from the pictures by Claude Opus, then read again, blind, by Claude Fable. A script compared them with what the papers say in words. The drawings are made by script from this table |
 | `pictures` | Listed by Claude Opus, then listed again, blind, by Claude Fable |
 | `walking` | For 38 people, worked out by script from the score that they were given (the functional disability scale). For the others, read by Claude Opus. Then Claude Fable read the same 49 papers again, blind. Five rows came later, for version 0.27.0, from words that only fit someone who walks, such as falls or trouble with running |
@@ -186,7 +192,10 @@ reading, and each was checked against the paper. The `agreement` column says whi
 hands also get the term for a weak lower arm and hand, and a weak ankle the one for a weak lower leg and foot, because the ontology does
 not link them. `analysis.csv` groups wording with
 [`tools/maps/analysis_groups.csv`](tools/maps/analysis_groups.csv), and the `disease` column has the standard name closest to the paper's words, from
-[`tools/maps/disease_map.csv`](tools/maps/disease_map.csv), which also says which illness the age at the beginning belongs to. Claude Opus made these lists. Neither table adds a reading of a paper.
+[`tools/maps/disease_map.csv`](tools/maps/disease_map.csv), which also says which illness the age at the beginning belongs to. Claude Opus made these lists.
+Three columns put several terms together: `hand_weakness`, `foot_weakness` and `sensory_loss`. They are `yes` if one of the terms is there, or if a grade is below full strength. Wrist drop counts as weak hands, and one paper's grade for “distal muscles” that names no limb counts for both the hands and the feet.
+They are `no` if the paper rules the weakness out or gives full strength. For feeling, that is where it says that none is lost, or that vibration and either touch or pain are normal.
+Neither `phenotypes.csv` nor `analysis.csv` adds a reading of a paper. They only put into other words what the tables above have.
 The files in [`phenopackets/`](phenopackets/README.md) are made from the same tables.
 
 **How the laboratory papers were found.** 40 of the 51 came up in the first search, which had set most of them aside because they describe no patients. The others came mostly from the papers
@@ -238,15 +247,15 @@ twice? They also look up all 124 scores in the tables of the papers, and see tha
 time, such as a lost zero or a person who may be in twice and is no longer marked. Each of the 26 was caught.
 
 [`tools/make_places.py`](tools/make_places.py) works out where in its paper each quote stands. It makes a link to those words, tries the link on the paper as a browser would, and
-adds the words before or after them where the same words also stand elsewhere. 661 of the 765 different quotes have such a link. The others are in supplementary files or in papers
+adds the words before or after them where the same words also stand elsewhere. 671 of the 777 different quotes have such a link. The others are in supplementary files or in papers
 outside PubMed Central, and their links lead to the file or the publisher's page. 621 of the links were opened in Chromium, on pages rebuilt from PubMed Central's files in the way
 PubMed Central lays them out, and every one led to the right words. On PubMed Central's own pages, 132 of 132 links to two papers did so too. If a browser shows no highlight, it still opens the
 right table or section.
 
 Anyone can [make a chart](https://jberon.github.io/cmt2e-evidence/#/chart) of two results on the web page, and the page works out its numbers. So nobody has looked at each of these charts, but
 [`tools/compare_charts.py`](tools/compare_charts.py) has compared them: [a second program](examples/any-chart.py), written with other tools, works out the numbers of a chart from its link.
-In version 0.27.0 both gave the same numbers for all 4,098 charts with everyone in them, and for 13,169 with only some people or without one paper. The 95% ranges were tried on 300 comparisons, drawn at
-random, with the results dealt out again among the families. On average they held the right answer in 97 of 100 tries, and in the worst of them in 90.
+In version 0.28.0 both gave the same numbers for all 5,083 charts with everyone in them, and for 16,551 with only some people or without one paper. The 95% ranges were last tried in version 0.28.0, on 300 comparisons
+drawn at random, with the results dealt out again among the families. On average they held the right answer in 97 of 100 tries, and in the worst of them in 88.
 
 The cards of [the checking page](https://jberon.github.io/cmt2e-evidence/#/check) are in the order of a hash (SHA-256) of their IDs. Of every eleven
 cards, seven are people, two are patient groups, one is a laboratory study and one is a family tree. A person with
@@ -258,12 +267,12 @@ the size of patient groups. The kinds take turns, every paper comes once before 
 were copied wrongly. It says nothing about signs and symptoms, or about what was left out.
 
 [The list of every case with N98S](https://jberon.github.io/cmt2e-evidence/#/check?list=N98S) is for someone who knows CMT. It has what `analysis.csv` holds on the 20 reports of people with this change, in 240 lines. For each line, Claude Opus
-copied the words of the paper, and wrote down the reason where the value had needed a judgement, which is so for 111 lines. Two scripts keep the list honest. `make_places.py` stops when the words of a line do not stand in the paper, and says
+copied the words of the paper, and wrote down the reason where the value had needed a judgement, which is so for 108 lines. Two scripts keep the list honest. `make_places.py` stops when the words of a line do not stand in the paper, and says
 where they do. [`tools/make_list.py`](tools/make_list.py) writes what we recorded from `analysis.csv` itself, and stops when a value there has no line, when a line does not speak of its value, or when something is left open without a reason. So the list cannot say anything else than the tables, and it leaves no value out except in
 the few columns that the page names. [`tools/add_answers.py`](tools/add_answers.py) takes in what people answer. A fact that two people checked counts once, as wrong if one of them says so.
 
-[`tools/fetch_papers.py`](tools/fetch_papers.py) lets anyone repeat this. With papers freshly downloaded by it, all 2,254 quotes from papers in PubMed Central
-matched. The other 64 come from the four papers that are not there, and matched the copies of the publisher or the university library.
+[`tools/fetch_papers.py`](tools/fetch_papers.py) lets anyone repeat this. With papers freshly downloaded by it, all 2,278 quotes from papers in PubMed Central
+matched. The other 67 come from the four papers that are not there, and matched the copies of the publisher or the university library.
 
 ## 10. An audit from outside
 
@@ -278,7 +287,7 @@ The audit compared 15 people with the 11 papers that describe them, and the valu
 | "178 people" and "78 laboratory studies" can be taken for more than they are | Yes. 12 of the people may be in twice, and one was not tested for the change. The 78 were entries, from 47 papers | [LIMITATIONS.md](LIMITATIONS.md) (5) and the web page give the count by each rule. In every list of people, a remark names who else someone may be |
 | Scores were put with the first version of their scale although the paper names no version | Yes, for 15 scores in five papers. For the scale, three of the papers cite its first version, one cites the second, and one cites nothing | They stand apart as "version not named", and no median mixes versions |
 | The words quoted for eight scores do not show the score | Yes, and it was 15 | New quotes, and for each score the table, row and column where it stands |
-| "Children under 5 are left out" of the nerve speeds hides that the age at the test is often missing | Yes, for 17 of 62 people | The number stands beside each speed, and so does the median of the tests that have an age |
+| "Children under 5 are left out" of the nerve speeds hides that the age at the test is often missing | Yes, for 15 of 62 people | The number stands beside each speed, and so does the median of the tests that have an age |
 | Two laboratory entries do not make clear how many people the cells came from, and two laboratory papers are missing | Yes. Several papers also used cells from the same people | The notes say so, as far as the papers do. The two papers are in, and a search of full texts found two more |
 | A Chinese paper of 2019 with one N98S child is not on the list of papers about N98S that could not be used | Yes | It is on the list, and every paper on such a list now has the reason |
 

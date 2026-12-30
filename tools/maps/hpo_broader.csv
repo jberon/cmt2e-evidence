@@ -33,6 +33,7 @@
 "HP:0001272","Cerebellar atrophy","HP:0012443"
 "HP:0001284","Areflexia","NR"
 "HP:0001288","Gait disturbance","NR"
+"HP:0001310","Dysmetria","HP:0001251; HP:0011443"
 "HP:0001324","Muscle weakness","NR"
 "HP:0001328","Specific learning disability","NR"
 "HP:0001337","Tremor","NR"

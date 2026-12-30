@@ -13,8 +13,8 @@
       "progressStatus": "SOLVED",
       "diagnosis": {
         "disease": {
-          "id": "MONDO:0015626",
-          "label": "Charcot-Marie-Tooth disease"
+          "id": "OMIM:617882",
+          "label": "Charcot-Marie-Tooth disease, dominant intermediate G"
         },
         "genomicInterpretations": [
           {
@@ -69,28 +69,28 @@
           }
         ]
       },
-      "summary": "The paper calls the illness: affected relative. It calls the change: likely pathogenic."
+      "summary": "The paper calls the illness: CMTDIG. It calls the change: likely pathogenic."
     }
   ],
   "diseases": [
     {
       "term": {
-        "id": "MONDO:0015626",
-        "label": "Charcot-Marie-Tooth disease"
+        "id": "OMIM:617882",
+        "label": "Charcot-Marie-Tooth disease, dominant intermediate G"
       }
     }
   ],
   "metaData": {
     "created": "2026-12-30T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.27.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC8830812-39 (read by AI; no person has checked the whole record)",
+    "createdBy": "CMT2E evidence 0.28.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC8830812-39 (read by AI; no person has checked the whole record)",
     "resources": [
       {
-        "id": "mondo",
-        "name": "Mondo Disease Ontology",
-        "url": "http://purl.obolibrary.org/obo/mondo.owl",
-        "version": "2026-12-01",
-        "namespacePrefix": "MONDO",
-        "iriPrefix": "http://purl.obolibrary.org/obo/MONDO_"
+        "id": "omim",
+        "name": "Online Mendelian Inheritance in Man",
+        "url": "https://www.omim.org",
+        "version": "read 2026-12-23",
+        "namespacePrefix": "OMIM",
+        "iriPrefix": "https://www.omim.org/entry/"
       },
       {
         "id": "geno",

@@ -42,6 +42,7 @@ The same people are also in [`phenopackets/`](../phenopackets/README.md), one fi
 2. **Count people, not rows.** The 183 rows are 178 people. Keep the rows of `analysis.csv` where `count_this_person` is `yes`, or
    leave out the 5 rows of `individuals.csv` whose `duplicate_of` starts with `PMC`. Twelve of the 178 may be repeats too, and the
    papers do not settle it: `possible_repeat` marks them, and `possible_repeat_of` says of whom. To see how much a result depends on them, count without them as well.
+   Each row has only what its own paper says. So the high arches that only 32657593-1 mentions are not in the row that counts for this person.
 3. **Relatives are not separate evidence.** They share genes, and often one paper. The 178 people belong to 113 families. Use
    `family_key` to count each family once.
 4. **Not everyone is ill.** `affected` is `no` for 5 people who carry a change without signs, and `NR` for one whose paper does not
@@ -90,7 +91,8 @@ began then. For most people with T88P that was spastic paraplegia, and the paper
 **Nerve results.** In `electrophysiology.csv`, `value` is what the paper prints, a number or a word such as `absent`.
 `value_number` has the numbers alone, and `no_response` is `yes` where a nerve gave no response. Some papers print "NR" for that. It is
 stored as `NR (no response)`, so that it cannot be mistaken for "the paper does not say". One paper (PMC4439312) prints 0 for it, and
-`value` keeps that 0. In `analysis.csv`, all nerve results in a row come from one visit, and `absent` means no response.
+`value` keeps that 0. In `analysis.csv`, all nerve results in a row come from one visit, and `absent` means no response. Where a paper says only what the tests
+mean, such as an axonal neuropathy, there is no result, and `neuropathy_type_reported` has what it says.
 
 **Severity.** The CMT neuropathy score has two versions that are not the same scale. `cmtns_version` in `analysis.csv` is `CMTNSv2` where the paper
 names the second, and `not named` where it does not say which it used, so do not average across them. In `scores.csv`, `version_evidence` says what points to one
@@ -111,13 +113,23 @@ diseases.
 **Strength.** Some papers print the grade from 0 to 5, and others give only categories, such as ++. `weakness` puts both into the same
 four steps.
 
+**Weak feet, weak hands and loss of feeling.** `foot_weakness`, `hand_weakness` and `sensory_loss` in `analysis.csv` put together everything that a paper says of them, as words or as a grade. "Distal weakness"
+counts only where the paper says whether it is in the legs or the arms. One paper grades the distal muscles without saying which, and such a grade counts for both. Numbness and tingling do not count as loss of feeling, because they are what someone feels and not what an examination finds.
+The two on weakness are `no` where the paper says that there is none, or gives full strength. `sensory_loss` is `no` where the paper says that feeling is normal, or that both the sense of vibration and
+the sense of touch or pain are.
+
 **Ataxia.** Most papers do not say which kind of ataxia they saw. `ataxia` in `analysis.csv` is `yes` for any kind, `sensory_ataxia` only
-where the paper calls it sensory or peripheral, and `cerebellar_signs` only where it names a cerebellar sign.
+where the paper calls it sensory or peripheral, and `cerebellar_signs` only where it names a cerebellar sign. `ataxia` is `no` where the paper rules out all of it,
+or both kinds that it names, gait ataxia and limb ataxia. Then `sensory_ataxia` is `no` as well. An unsteady gait has a term of its own in `phenotypes.csv` and does not count as ataxia.
 
 **De novo or inherited.** `families.csv` counts these once for each family, with the paper's words. `inheritance_reported` in
 `individuals.csv` is as printed for each person, so it can hold AD, AR or SPO, short for autosomal dominant, autosomal recessive and
-sporadic. `inheritance_group` in `analysis.csv` puts all wordings into the same few groups. Someone whose paper says that there is no family history is an
-`isolated case` there.
+sporadic. Where a paper prints no such word but shows it, the column says what it shows. `inheritance_group` in `analysis.csv` puts all wordings into the same few groups. Someone whose paper says that there is no family history is an
+`isolated case` there. `inherited, mode not stated` also stands where an affected relative carries the change too and the paper says no more. Where that relative may be a child or grandchild, the change may have
+begun with this person, and then it is `NR`.
+
+Papers also say AD or “dominant” of a gene, a change or the disease, for example beside the name of the gene in a table. That says nothing of this family. `inheritance_reported` then says so, and
+`inheritance_group` leaves it out. So `dominant` there means that the paper says it of this person or this family. AR beside the gene does count, as `recessive`, if both copies are changed in this person.
 
 **The type of nerve disease.** `neuropathy_group` in `analysis.csv` is what the paper calls it, in its text, a table or a figure, and is never worked out from the speeds of the nerves. A paper that sorts its
 patients into CMT1 and CMT2 means demyelinating and axonal by it, so these words count as the two types. Names that go with the gene, such as CMT1F and CMT2E, do not.
@@ -126,7 +138,7 @@ patients into CMT1 and CMT2 means demyelinating and axonal by it, so these words
 shows. `carries_change` is the result of a test, and `NR` there means that the paper gives none. It never means that the person does not carry the change. The columns that
 start with `drawn` keep what the picture shows, even where the words of the paper say something else, and then `notes` says so. `father` and `mother` hold the number of the parent
 in the same tree, so the whole tree can be put together again. In `individuals.csv`, `read_from_tree` names what comes only from the picture. Ten people are known only from
-there, and it says `whole row` for them. Their class, inheritance, country and disease are what the paper says of the whole family.
+there, and it says `whole row` for them. Their class, inheritance, country, disease and type of nerve disease are what the paper says of the whole family.
 
 To join the trees with `individuals.csv`, use `record_id` and nothing else. 147 of the 201 rows have none, because no other table has those people. To count people,
 add up `people`: the 201 rows stand for 206. Someone whose health the paper does not know is `unknown` here and `NR` in `individuals.csv`. `tested` is `no` for

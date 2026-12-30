@@ -7,6 +7,135 @@
     ],
     "sex": "UNKNOWN_SEX"
   },
+  "phenotypicFeatures": [
+    {
+      "type": {
+        "id": "HP:0002495",
+        "label": "Impaired vibratory sensation"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:42010503",
+            "description": "vibration 3 of 4 on the CMT Pediatric Scale (first visit)"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0007328",
+        "label": "Impaired pain sensation"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:42010503",
+            "description": "pinprick 3 of 4 on the CMT Pediatric Scale (first visit)"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0030237",
+        "label": "Hand muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:42010503",
+            "description": "grip strength 2 of 4 on the CMT Pediatric Scale (first visit)"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0008959",
+        "label": "Distal upper limb muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:42010503",
+            "description": "grip strength 2 of 4 on the CMT Pediatric Scale (first visit)"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0009027",
+        "label": "Foot dorsiflexor weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:42010503",
+            "description": "foot dorsiflexion strength 3 of 4 on the CMT Pediatric Scale (first visit)"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0009053",
+        "label": "Distal lower limb muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:42010503",
+            "description": "foot dorsiflexion strength 3 of 4 on the CMT Pediatric Scale (first visit)"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0100543",
+        "label": "Cognitive impairment"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:42010503",
+            "description": "no cognitive or mental health condition (such patients were excluded)"
+          }
+        }
+      ]
+    }
+  ],
   "interpretations": [
     {
       "id": "PMC13227709-1",
@@ -78,8 +207,16 @@
   ],
   "metaData": {
     "created": "2026-12-30T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.27.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC13227709-1 (read by AI; no person has checked the whole record)",
+    "createdBy": "CMT2E evidence 0.28.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC13227709-1 (read by AI; no person has checked the whole record)",
     "resources": [
+      {
+        "id": "hp",
+        "name": "Human Phenotype Ontology",
+        "url": "http://purl.obolibrary.org/obo/hp.owl",
+        "version": "2026-12-09",
+        "namespacePrefix": "HP",
+        "iriPrefix": "http://purl.obolibrary.org/obo/HP_"
+      },
       {
         "id": "mondo",
         "name": "Mondo Disease Ontology",
@@ -95,6 +232,14 @@
         "version": "read 2026-12-23",
         "namespacePrefix": "HGNC",
         "iriPrefix": "https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/HGNC:"
+      },
+      {
+        "id": "eco",
+        "name": "Evidence and Conclusion Ontology",
+        "url": "http://purl.obolibrary.org/obo/eco.owl",
+        "version": "2026-12-15",
+        "namespacePrefix": "ECO",
+        "iriPrefix": "http://purl.obolibrary.org/obo/ECO_"
       }
     ],
     "phenopacketSchemaVersion": "2.0",

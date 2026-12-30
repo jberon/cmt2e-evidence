@@ -35,7 +35,7 @@ Higher is worse on every scale. Values are in [`data/scores.csv`](../data/scores
 
 ![How people walk, by age](figures/walking.svg)
 
-How a person walks was found for 88 people. For 38 of them it comes from the functional disability scale (FDS), and for the others from the words of the paper.
+How a person walks was found for 87 people. For 38 of them it comes from the functional disability scale (FDS), and for the others from the words of the paper.
 
 | Age | People | Without an aid | With braces | With an aid | Aid not stated | Wheelchair or bed |
 |---|---:|---:|---:|---:|---:|---:|
@@ -43,7 +43,7 @@ How a person walks was found for 88 people. For 38 of them it comes from the fun
 | 10 to 19 | 14 | 2 | 4 | 3 | 5 | 0 |
 | 20 to 39 | 22 | 10 | 1 | 5 | 4 | 2 |
 | 40 or over | 39 | 10 | 0 | 5 | 12 | 12 |
-| not given | 7 | 0 | 1 | 0 | 6 | 0 |
+| not given | 6 | 0 | 1 | 0 | 5 | 0 |
 
 An aid is a cane, crutches, a walker, or the arm of another person. The FDS does not record braces, so some people in the first group may wear them. Where the aid is not stated, the paper says only that the person walks, or describes the gait.
 
@@ -93,13 +93,13 @@ Doctors grade strength from 0 (no movement) to 5 (normal). Grades were found for
 | Hands | under 10 | 4 | 1 | 3 | 0 | 0 |
 | Hands | 10 to 19 | 11 | 1 | 5 | 2 | 3 |
 | Hands | 20 to 39 | 18 | 2 | 8 | 4 | 4 |
-| Hands | 40 or over | 24 | 0 | 5 | 14 | 5 |
-| Hands | not given | 4 | 0 | 1 | 0 | 3 |
+| Hands | 40 or over | 25 | 0 | 5 | 14 | 6 |
+| Hands | not given | 3 | 0 | 1 | 0 | 2 |
 | Feet and ankles | under 10 | 4 | 0 | 2 | 2 | 0 |
 | Feet and ankles | 10 to 19 | 11 | 0 | 1 | 4 | 6 |
 | Feet and ankles | 20 to 39 | 19 | 0 | 4 | 8 | 7 |
-| Feet and ankles | 40 or over | 27 | 0 | 0 | 10 | 17 |
-| Feet and ankles | not given | 2 | 0 | 0 | 1 | 1 |
+| Feet and ankles | 40 or over | 28 | 0 | 0 | 10 | 18 |
+| Feet and ankles | not given | 1 | 0 | 0 | 1 | 0 |
 
 Three papers give only steps, defined by the same grades. Every grade, with the muscle and the side, is in [`data/strength.csv`](../data/strength.csv).
 
@@ -227,6 +227,9 @@ These papers report NEFL as a group, so the people cannot be told apart. A few o
 | one large family with CMT2E (E396K) | — | skin biopsy: neurofilament reduced or absent in skin nerve fibres | [Pisciotta 2015](https://pubmed.ncbi.nlm.nih.gov/26109717/) (abstract) | — |
 | affected members of one family (E396K) | 8 | hearing nerve tests: absent or abnormal, although hearing tests were normal | [Butinar 2008](https://pubmed.ncbi.nlm.nih.gov/18023247/) (abstract) | — |
 | affected members of one family (P22S) | 9 | hearing nerve tests: not affected | [Butinar 2008](https://pubmed.ncbi.nlm.nih.gov/18023247/) (abstract) | — |
+| those with hereditary spastic paraplegia (T88P; D99A) | 21 | people with cerebellar signs: 2 of 21 | [Mul 2020](https://pubmed.ncbi.nlm.nih.gov/32979786/) | [Mul 2020](https://pubmed.ncbi.nlm.nih.gov/32979786/): the same people, who have their own rows here |
+| all with NEFL changes (T88P; D99A) | 25 | people with sensory ataxia: 2 of 25 | [Mul 2020](https://pubmed.ncbi.nlm.nih.gov/32979786/) | [Mul 2020](https://pubmed.ncbi.nlm.nih.gov/32979786/): the same people, who have their own rows here |
+| those with hereditary spastic paraplegia and a polyneuropathy (T88P; D99A) | 16 | people with mild weakness of some distal forearm muscles: 2 of 16 | [Mul 2020](https://pubmed.ncbi.nlm.nih.gov/32979786/) | [Mul 2020](https://pubmed.ncbi.nlm.nih.gov/32979786/): the same people, who have their own rows here |
 
 A number after ± is the standard deviation, unless the table says otherwise. A standard error is much smaller than a standard deviation, so do not compare the two. Numbers in brackets are the lowest and highest. Averages are means unless they say median. Where a figure is named beside the paper, the numbers were read from that figure.
 
@@ -236,7 +239,7 @@ Quotes and notes are in [`data/group_results.csv`](../data/group_results.csv).
 
 ## What each measure covers
 
-- **Nerve tests**: 1,133 results from 80 people, each with nerve, side, place and age where given: [`data/electrophysiology.csv`](../data/electrophysiology.csv).
+- **Nerve tests**: 1,158 results from 87 people, each with nerve, side, place and age where given: [`data/electrophysiology.csv`](../data/electrophysiology.csv).
 - **MRI**: 1,110 readings from 9 people in one Korean paper: fat in 23 muscles of the thigh and calf, and the size of the sciatic nerve or its branches.
 - **Not found for single people with NEFL changes**: walking distance or speed, grip measured with a device, quality of life, and data from wearable sensors. One child has a walking test and grip as parts of the children's score. This is what these papers print, not proof that nobody has measured more.
 

@@ -60,6 +60,7 @@ def column(name, shown):
 def chosen(link):
     """What the link of a chart asks for: the people, the value and the row of each, and what is compared."""
     asked = {k: v[0] for k, v in parse_qs(link.split('?', 1)[1]).items()}; show, by, pick = asked['show'], asked.get('by', 'none'), asked.get('pick')
+    if show in ('protein_change', 'paper'): raise ValueError   # there are too many of these for a chart. People can be compared by them
     (kind, value), (sort, row), scale, rows = column(show, show), column(by, show) if by != 'none' else (None, people.record_id), show, by
     if kind in ('yes', 'kinds') and sort in ('number', 'steps'): kind, value, sort, row, scale, rows = sort, row, kind, value, by, show   # a sign or a kind makes the rows, and the number the scale
     states = STEPS.get(rows) or KINDS.get(rows) or (['yes', 'no'] if sort == 'yes' else []); pick = pick or (states[0] if len(states) == 2 else None)

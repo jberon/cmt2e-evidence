@@ -5,6 +5,11 @@
     "alternateIds": [
       "FAM63-1"
     ],
+    "timeAtLastEncounter": {
+      "age": {
+        "iso8601duration": "P49Y"
+      }
+    },
     "sex": "FEMALE"
   },
   "phenotypicFeatures": [
@@ -305,7 +310,7 @@
   ],
   "metaData": {
     "created": "2026-12-30T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.27.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC10174204-1 (read by AI; no person has checked the whole record)",
+    "createdBy": "CMT2E evidence 0.28.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC10174204-1 (read by AI; no person has checked the whole record)",
     "resources": [
       {
         "id": "hp",

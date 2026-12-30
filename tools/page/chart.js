@@ -433,7 +433,7 @@ function ownChart(asked) {
 function kindsOf(w) {
   const { groups, picked } = w, firm = s => sideOf(s.main, 0) && !lostIn(s).length, cell = s => make('tr', {}, make('th', { scope: 'row' }, s.name), make('td', {}, s.main.counts[0]), make('td', {}, s.main.counts[2]), make('td', {}, (firm(s) ? strong : String)(whole(s.main.e) ? points(s.main.e) : '0 more'), make('small', {}, `${points(s.main.of[1])} to ${points(s.main.of[2])}`)));
   return make('div', {}, make('table', { cls: 'shares' }, make('thead', {}, make('tr', {}, ['', groups.states[picked][1], isTwo(w) ? groups.states[1 - picked][1] : 'Others', 'In 100 people'].map(words => make('th', {}, words)))), make('tbody', {}, w.each.map(cell))),
-    make('p', { cls: 'small' }, w.each.some(firm) ? 'Below each number is its 95% range. The difference is clear where the number is bold.' : 'Below each number is its 95% range. None of the differences is clear.'));
+    make('p', { cls: 'small' }, w.each.some(firm) ? 'Below each number is its 95% range. The difference is clear where the number is bold.' : w.each.some(s => sideOf(s.main, 0)) ? 'Below each number is its 95% range. Where the range leaves out 0, the difference does not hold in every check below, so none is clear.' : 'Below each number is its 95% range. None of the differences is clear.'));
 }
 
 /* Whether the answer holds up: the checks as a picture and in words. For kinds, one part for each that has something to tell, to be opened. */

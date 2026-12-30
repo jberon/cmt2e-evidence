@@ -10,16 +10,16 @@ This page is written by `tools/make_datapackage.py` from `tools/tables.py`. `dat
 | [`data/individuals.csv`](#dataindividualscsv) | one person as one paper reports them | 183 | read from the papers |
 | [`data/families.csv`](#datafamiliescsv) | one family. A person whose relatives are not described is a family of one | 113 | read from the papers |
 | [`data/family_trees.csv`](#datafamily_treescsv) | one symbol in a family tree that a paper prints. It stands for one person, or for several where people says so | 201 | read from the papers |
-| [`data/phenotypes.csv`](#dataphenotypescsv) | one sign or symptom of one person, as a term of the Human Phenotype Ontology (HPO) | 1,747 | worked out by script |
+| [`data/phenotypes.csv`](#dataphenotypescsv) | one sign or symptom of one person, as a term of the Human Phenotype Ontology (HPO) | 1,858 | worked out by script |
 | [`data/strength.csv`](#datastrengthcsv) | the strength of one muscle group of one person, on one side where the paper gives sides | 225 | read from the papers |
-| [`data/walking.csv`](#datawalkingcsv) | one fact about how one person walks | 136 | read from the papers |
-| [`data/electrophysiology.csv`](#dataelectrophysiologycsv) | one nerve finding of one person | 1,133 | read from the papers |
+| [`data/walking.csv`](#datawalkingcsv) | one fact about how one person walks | 135 | read from the papers |
+| [`data/electrophysiology.csv`](#dataelectrophysiologycsv) | one nerve finding of one person | 1,158 | read from the papers |
 | [`data/scores.csv`](#datascorescsv) | one severity score of one person | 124 | read from the papers |
 | [`data/imaging.csv`](#dataimagingcsv) | one MRI result: the fat in one muscle, or the area of the sciatic nerve, at one level on one side. A script copied all of them from the supplement of PMC8830812 | 1,110 | read from the papers |
 | [`data/biopsies.csv`](#databiopsiescsv) | one biopsy of one person | 11 | read from the papers |
 | [`data/pictures.csv`](#datapicturescsv) | one figure or video in a paper that shows people with NEFL changes, their scans, nerve tests or tissue. Only its place is given: the picture itself stays in the paper | 23 | read from the papers |
 | [`data/blood_tests.csv`](#datablood_testscsv) | one blood test of one person | 27 | read from the papers |
-| [`data/group_results.csv`](#datagroup_resultscsv) | one result that a paper gives only for a group of people, not for each of them | 114 | read from the papers |
+| [`data/group_results.csv`](#datagroup_resultscsv) | one result that a paper gives only for a group of people, not for each of them | 117 | read from the papers |
 | [`data/variants.csv`](#datavariantscsv) | one NEFL change, on transcript NM_006158.5 and protein NP_006149.2. Every change that a person here carries, that a paper found here names, or that ClinVar lists as disease-causing. Changes that leave the protein as it is are not listed | 122 | looked up |
 | [`data/variant_summary.csv`](#datavariant_summarycsv) | one NEFL change, with what every other table holds on it | 122 | worked out by script |
 | [`data/variant_literature.csv`](#datavariant_literaturecsv) | one NEFL change in one publication | 309 | worked out by script |
@@ -29,7 +29,7 @@ This page is written by `tools/make_datapackage.py` from `tools/tables.py`. `dat
 | [`data/cmt_counts.csv`](#datacmt_countscsv) | one count of how many people in one place have CMT of any type | 33 | read from the papers |
 | [`data/sources.csv`](#datasourcescsv) | one paper that was used, and how much of it was read | 95 | read from the papers |
 | [`data/duplicates.csv`](#dataduplicatescsv) | one comparison: are these rows the same person | 18 | read from the papers |
-| [`data/quote_places.csv`](#dataquote_placescsv) | one quote, with the place in the paper where it stands and a link that opens the paper there | 765 | worked out by script |
+| [`data/quote_places.csv`](#dataquote_placescsv) | one quote, with the place in the paper where it stands and a link that opens the paper there | 777 | worked out by script |
 | [`screening/not-included.csv`](#screeningnot-includedcsv) | one paper about people with NEFL changes, or about a group that was tested for them, that could not be used, and why | 73 | read from the papers |
 | [`screening/second-search.csv`](#screeningsecond-searchcsv) | one paper that the second or the third search turned up, and what became of it | 63 | a record of the work |
 | [`screening/variant_mentions.csv`](#screeningvariant_mentionscsv) | one NEFL change that one paper reports or lists, where its people have no rows here | 97 | read from the papers |
@@ -66,7 +66,7 @@ One row is one person, with values grouped so that papers can be compared. Start
 | `zygosity` | words | heterozygous, homozygous or NR. Filled only where the paper says so, in words or in a family tree |
 | `second_variant_id` | words | A second NEFL change in the same person |
 | `other_genetic_findings` | words | Reported changes in other genes that the paper treats as relevant for this person |
-| `inheritance_group` | words | dominant, recessive, de novo, isolated case and so on, as the paper says it of this person. tools/maps/analysis_groups.csv has the wording behind each group |
+| `inheritance_group` | words | dominant, recessive, de novo, isolated case and so on, as the paper says it of this person or of the family. A mode that the paper prints beside the gene, the change or the name of the disease describes the disease, so it does not count here. "Recessive" does count where both copies of the gene are changed in this person. "inherited, mode not stated" also stands where an affected relative carries the change too and the paper says no more. Where that relative may be a child or grandchild of this person, or the paper does not say how the two are related, the change may be new in this person, so it is NR. tools/maps/analysis_groups.csv has the wording behind each group |
 | `family_de_novo` | words | Whether the change is new in the family, from families.csv: yes, assumed, from a mosaic parent, or NR |
 | `sex` | words | male, female or NR |
 | `country` | words | Country of the person, or of the paper's patients where the paper names none for the person |
@@ -80,7 +80,7 @@ One row is one person, with values grouped so that papers can be compared. Start
 | `years_from_onset_to_exam` | numbers | Age when examined minus age when it began, where both are numbers |
 | `disease` | words | The standard name closest to what the paper calls the disease, from tools/maps/disease_map.csv. NR for a person without signs |
 | `disease_id` | words | Its number in OMIM, for the three names that OMIM has for disease from NEFL changes, or in the Mondo disease list |
-| `neuropathy_group` | words | axonal, demyelinating, intermediate or mixed, as the paper calls it |
+| `neuropathy_group` | words | axonal, demyelinating, intermediate or mixed, as the paper calls it. For someone known only from a family tree, what the paper calls it in the family |
 | `nerve_studies` | whole numbers | How many times the paper gives nerve results for the person |
 | `nerve_study_used` | whole numbers | Which of them the next seven columns come from: the one with the most of the six results, and the earliest of those |
 | `age_at_nerve_study_years` | whole numbers | Age at that nerve study |
@@ -96,25 +96,28 @@ One row is one person, with values grouped so that papers can be compared. Start
 | `other_scores` | words | Any other severity score, with its name |
 | `walking` | words | How the person walks: without an aid, with braces, with an aid, aid not stated, or wheelchair or bed. From walking.csv |
 | `walking_age_years` | whole numbers | Age at which that was so |
-| `distal_arm_weakness` | words | Weakness in the hands: none, grade 4, below grade 4, or reaches the upper arm or thigh. The weakest muscle of the hand decides, and the last step holds where the paper finds weakness in the upper arm too. From strength.csv |
-| `distal_leg_weakness` | words | Weakness at the ankles and in the feet, in the same steps, with the thigh for the last one. From strength.csv |
+| `distal_arm_weakness` | words | Weakness in the hands: none, grade 4, below grade 4, or reaches the upper arm or thigh. The weakest muscle of the hand decides, and the last step holds where the paper finds weakness in the upper arm too. From strength.csv, and so only where the paper grades the muscles. hand_weakness also has what it says in words |
+| `distal_leg_weakness` | words | Weakness at the ankles and in the feet, in the same steps, with the thigh for the last one. foot_weakness also has what the paper says in words |
 | `muscle_mri` | words | yes where imaging.csv has results for the person |
 | `biopsy` | words | yes where biopsies.csv has a result for the person |
 | `hearing_loss` | words | Hearing loss: yes, no, conflicting, or NR where the paper does not say |
 | `pes_cavus` | words | High-arched feet: yes, no, conflicting, or NR where the paper does not say |
 | `scoliosis` | words | Curved spine: yes, no, conflicting, or NR where the paper does not say |
 | `tremor` | words | Tremor: yes, no, conflicting, or NR where the paper does not say |
-| `ataxia` | words | Ataxia of any kind. Most papers do not say which: yes, no, conflicting, or NR where the paper does not say |
+| `ataxia` | words | Ataxia of any kind. Most papers do not say which: yes, no, conflicting, or NR where the paper does not say. no means that the paper rules out ataxia as a whole, or ataxia of both the gait and the limbs |
 | `romberg_sign` | words | Loses balance with the eyes closed (Romberg test), which points to lost position sense: yes, no, conflicting, or NR where the paper does not say |
-| `pyramidal_signs` | words | Upper motor neuron signs, such as spasticity or a Babinski sign: yes, no, conflicting, or NR where the paper does not say |
-| `cognitive_or_learning_problem` | words | Cognitive or learning problem: yes, no, conflicting, or NR where the paper does not say |
+| `pyramidal_signs` | words | Upper motor neuron signs, such as spasticity or a Babinski sign: yes, no, conflicting, or NR where the paper does not say. no means that the paper rules out these signs as a whole, or a Babinski sign together with spasticity or with brisk reflexes |
+| `cognitive_or_learning_problem` | words | Cognitive or learning problem: yes, no, conflicting, or NR where the paper does not say. no can rest on what the paper says of intelligence alone, or of learning alone |
 | `motor_delay` | words | Late motor milestones, such as walking: yes, no, conflicting, or NR where the paper does not say |
 | `loss_of_ambulation` | words | Can no longer walk, or never could: yes, no, conflicting, or NR where the paper does not say. walking has more |
 | `facial_weakness` | words | Weak face muscles: yes, no, conflicting, or NR where the paper does not say |
 | `vibration_sense_reduced` | words | Feels a tuning fork less than normal, most often in the feet: yes, no, conflicting, or NR where the paper does not say |
+| `hand_weakness` | words | Weak hands, by the words or the grades of the paper: yes, no, conflicting, or NR where the paper does not say. "Distal weakness" counts only where the paper says that it is in the arms, and a grade for the distal muscles also where it names no limb. distal_arm_weakness has the grades |
+| `foot_weakness` | words | Weak feet or ankles, by the words or the grades of the paper: yes, no, conflicting, or NR where the paper does not say. "Distal weakness" counts only where the paper says that it is in the legs, and a grade for the distal muscles also where it names no limb. distal_leg_weakness has the grades |
+| `sensory_loss` | words | Loss of feeling of any kind when examined (touch, pain, temperature, vibration or the position of the joints): yes, no, conflicting, or NR where the paper does not say. Numbness and tingling are what someone feels, so they do not count |
 | `knee_reflexes` | words | Tendon reflex at the knee: absent, reduced, normal, brisk or NR. The weaker side decides. What a paper says of all reflexes, or of those in the legs, counts where it does not name the knee |
 | `ankle_reflexes` | words | Tendon reflex at the ankle, in the same words |
-| `sensory_ataxia` | words | yes where the paper calls the ataxia sensory or peripheral. NR where it does not say |
+| `sensory_ataxia` | words | yes where the paper calls the ataxia sensory or peripheral, no where ataxia is no, or NR where it does not say which kind it is |
 | `cerebellar_signs` | words | Signs of cerebellar disease on examination, in those words: yes, no, conflicting, or NR where the paper does not say |
 | `brain_mri` | words | What the paper says of a scan of the brain, an MRI where it names the kind: normal, cerebellar atrophy, small vessel disease, mild white matter lesions, not done, or NR |
 | `cerebellar_atrophy` | words | Cerebellar atrophy on that scan: yes, no where the scan is reported without it, or NR where none is reported |
@@ -132,18 +135,18 @@ One row is one person as one paper reports them. Read from the papers. 183 rows.
 | `individual_label` | words | The paper's own label for the person |
 | `proband` | words | Whether the person was the first of the family to be studied: yes, no or NR. Papers call that person the proband, the index patient or the index person, and all three words mean the same here |
 | `relationship` | words | Relationship to another person in the paper |
-| `consanguinity` | words | Whether the parents are related, as printed |
+| `consanguinity` | words | Whether the parents of this person are related to each other, as printed |
 | `variant_id` | words | The NEFL change. Links to variants.csv |
 | `second_variant_id` | words | A second NEFL change in the same person |
 | `other_genetic_findings` | words | Reported changes in other genes that the paper treats as relevant for this person |
 | `zygosity` | words | heterozygous, homozygous or NR. Filled only where the paper says so, in words or in a family tree |
-| `inheritance_reported` | words | Inheritance, as stated for this person or family |
+| `inheritance_reported` | words | Inheritance, as stated for this person or family, or that an affected relative carries the change too |
 | `variant_classification_reported` | words | The paper's own class for the change, as printed |
 | `classification_normalised` | words | That class in one of six words, from tools/maps/classification_map.csv |
 | `affected` | words | yes, no for carriers whom the paper calls asymptomatic or healthy, or NR for a carrier whose health it does not know |
 | `sex` | words | male, female or NR |
 | `country` | words | Country, only where the paper gives it for this person or family |
-| `ancestry` | words | Ancestry, as printed |
+| `ancestry` | words | Ancestry, as printed, of this person or of everyone in the study. Where a paper only says from which country its patients come, that is in country |
 | `age_at_onset_years` | numbers | Age when the disease began, where a number is printed |
 | `onset_text` | words | Age when the disease began, where only words or a range are printed |
 | `age_at_exam_years` | whole numbers | Age when examined |
@@ -232,7 +235,7 @@ One row is one symbol in a family tree that a paper prints. It stands for one pe
 
 ## `data/phenotypes.csv`
 
-One row is one sign or symptom of one person, as a term of the Human Phenotype Ontology (HPO). Worked out by script. 1,747 rows.
+One row is one sign or symptom of one person, as a term of the Human Phenotype Ontology (HPO). Worked out by script. 1,858 rows.
 
 | Column | Holds | Meaning |
 |---|---|---|
@@ -263,7 +266,7 @@ One row is the strength of one muscle group of one person, on one side where the
 
 ## `data/walking.csv`
 
-One row is one fact about how one person walks. Read from the papers. 136 rows.
+One row is one fact about how one person walks. Read from the papers. 135 rows.
 
 | Column | Holds | Meaning |
 |---|---|---|
@@ -280,7 +283,7 @@ One row is one fact about how one person walks. Read from the papers. 136 rows.
 
 ## `data/electrophysiology.csv`
 
-One row is one nerve finding of one person. Read from the papers. 1,133 rows.
+One row is one nerve finding of one person. Read from the papers. 1,158 rows.
 
 | Column | Holds | Meaning |
 |---|---|---|
@@ -297,7 +300,7 @@ One row is one nerve finding of one person. Read from the papers. 1,133 rows.
 | `age_at_study_years` | numbers | Age at this nerve study. Where the paper gives only the years between two studies, the second age is worked out from them |
 | `study_number` | whole numbers | 1 for the first study of the person, 2 for the next, and so on. PMC8830812-24 and PMC8830812-29 have a second set of numbers at the same age with no label in the paper. It is 2 here, and may be the other side of the body |
 | `quote` | words | Words copied from the paper, so that the passage can be found. Cells of a table in the paper are joined with semicolons |
-| `agreement` | words | Whether both of the first two readings recorded it, or it came from the third |
+| `agreement` | words | Whether both of the first two readings recorded it, or it came from the third, or from the later comparison of every gap with its paper |
 
 ## `data/scores.csv`
 
@@ -387,7 +390,7 @@ One row is one blood test of one person. Read from the papers. 27 rows.
 
 ## `data/group_results.csv`
 
-One row is one result that a paper gives only for a group of people, not for each of them. Read from the papers. 114 rows.
+One row is one result that a paper gives only for a group of people, not for each of them. Read from the papers. 117 rows.
 
 | Column | Holds | Meaning |
 |---|---|---|
@@ -655,7 +658,7 @@ One row is one comparison: are these rows the same person. Read from the papers.
 
 ## `data/quote_places.csv`
 
-One row is one quote, with the place in the paper where it stands and a link that opens the paper there. Worked out by script. 765 rows.
+One row is one quote, with the place in the paper where it stands and a link that opens the paper there. Worked out by script. 777 rows.
 
 | Column | Holds | Meaning |
 |---|---|---|

@@ -3,7 +3,7 @@
  "name": "cmt2e-evidence",
  "title": "CMT2E evidence: published people with NEFL changes",
  "description": "178 published people with a change in the gene NEFL (Charcot-Marie-Tooth disease type 2E, also reported as type 1F and as dominant intermediate G), from 50 papers, with the families, nerve results, strength, scores, scans and signs that the papers give for them, and what is published on each change. Read by AI at least twice, with the words behind each person. A person has compared 60 facts with the papers, and all of them matched. Whole records have not been checked by a person yet. Not a registry and not medical advice.",
- "version": "0.27.0",
+ "version": "0.28.0",
  "created": "2026-12-30T00:00:00Z",
  "homepage": "https://jberon.github.io/cmt2e-evidence/",
  "repository": "https://github.com/jberon/cmt2e-evidence",
@@ -41,8 +41,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 106862,
-   "hash": "sha256:a7af0841d10d2696c95c935ed8e4a9c7b52d6d3e7b2a05030d8203e75ea2439f",
+   "bytes": 110964,
+   "hash": "sha256:ef2ce80402f6c3b77866162c7b4a59dd2e17b596540a77c3bf985fab7337ae58",
    "rowCount": 183,
    "schema": {
     "fields": [
@@ -154,7 +154,7 @@
      {
       "name": "inheritance_group",
       "type": "string",
-      "description": "dominant, recessive, de novo, isolated case and so on, as the paper says it of this person. tools/maps/analysis_groups.csv has the wording behind each group"
+      "description": "dominant, recessive, de novo, isolated case and so on, as the paper says it of this person or of the family. A mode that the paper prints beside the gene, the change or the name of the disease describes the disease, so it does not count here. \"Recessive\" does count where both copies of the gene are changed in this person. \"inherited, mode not stated\" also stands where an affected relative carries the change too and the paper says no more. Where that relative may be a child or grandchild of this person, or the paper does not say how the two are related, the change may be new in this person, so it is NR. tools/maps/analysis_groups.csv has the wording behind each group"
      },
      {
       "name": "family_de_novo",
@@ -224,7 +224,7 @@
      {
       "name": "neuropathy_group",
       "type": "string",
-      "description": "axonal, demyelinating, intermediate or mixed, as the paper calls it"
+      "description": "axonal, demyelinating, intermediate or mixed, as the paper calls it. For someone known only from a family tree, what the paper calls it in the family"
      },
      {
       "name": "nerve_studies",
@@ -304,12 +304,12 @@
      {
       "name": "distal_arm_weakness",
       "type": "string",
-      "description": "Weakness in the hands: none, grade 4, below grade 4, or reaches the upper arm or thigh. The weakest muscle of the hand decides, and the last step holds where the paper finds weakness in the upper arm too. From strength.csv"
+      "description": "Weakness in the hands: none, grade 4, below grade 4, or reaches the upper arm or thigh. The weakest muscle of the hand decides, and the last step holds where the paper finds weakness in the upper arm too. From strength.csv, and so only where the paper grades the muscles. hand_weakness also has what it says in words"
      },
      {
       "name": "distal_leg_weakness",
       "type": "string",
-      "description": "Weakness at the ankles and in the feet, in the same steps, with the thigh for the last one. From strength.csv"
+      "description": "Weakness at the ankles and in the feet, in the same steps, with the thigh for the last one. foot_weakness also has what the paper says in words"
      },
      {
       "name": "muscle_mri",
@@ -344,7 +344,7 @@
      {
       "name": "ataxia",
       "type": "string",
-      "description": "Ataxia of any kind. Most papers do not say which: yes, no, conflicting, or NR where the paper does not say"
+      "description": "Ataxia of any kind. Most papers do not say which: yes, no, conflicting, or NR where the paper does not say. no means that the paper rules out ataxia as a whole, or ataxia of both the gait and the limbs"
      },
      {
       "name": "romberg_sign",
@@ -354,12 +354,12 @@
      {
       "name": "pyramidal_signs",
       "type": "string",
-      "description": "Upper motor neuron signs, such as spasticity or a Babinski sign: yes, no, conflicting, or NR where the paper does not say"
+      "description": "Upper motor neuron signs, such as spasticity or a Babinski sign: yes, no, conflicting, or NR where the paper does not say. no means that the paper rules out these signs as a whole, or a Babinski sign together with spasticity or with brisk reflexes"
      },
      {
       "name": "cognitive_or_learning_problem",
       "type": "string",
-      "description": "Cognitive or learning problem: yes, no, conflicting, or NR where the paper does not say"
+      "description": "Cognitive or learning problem: yes, no, conflicting, or NR where the paper does not say. no can rest on what the paper says of intelligence alone, or of learning alone"
      },
      {
       "name": "motor_delay",
@@ -382,6 +382,21 @@
       "description": "Feels a tuning fork less than normal, most often in the feet: yes, no, conflicting, or NR where the paper does not say"
      },
      {
+      "name": "hand_weakness",
+      "type": "string",
+      "description": "Weak hands, by the words or the grades of the paper: yes, no, conflicting, or NR where the paper does not say. \"Distal weakness\" counts only where the paper says that it is in the arms, and a grade for the distal muscles also where it names no limb. distal_arm_weakness has the grades"
+     },
+     {
+      "name": "foot_weakness",
+      "type": "string",
+      "description": "Weak feet or ankles, by the words or the grades of the paper: yes, no, conflicting, or NR where the paper does not say. \"Distal weakness\" counts only where the paper says that it is in the legs, and a grade for the distal muscles also where it names no limb. distal_leg_weakness has the grades"
+     },
+     {
+      "name": "sensory_loss",
+      "type": "string",
+      "description": "Loss of feeling of any kind when examined (touch, pain, temperature, vibration or the position of the joints): yes, no, conflicting, or NR where the paper does not say. Numbness and tingling are what someone feels, so they do not count"
+     },
+     {
       "name": "knee_reflexes",
       "type": "string",
       "description": "Tendon reflex at the knee: absent, reduced, normal, brisk or NR. The weaker side decides. What a paper says of all reflexes, or of those in the legs, counts where it does not name the knee"
@@ -394,7 +409,7 @@
      {
       "name": "sensory_ataxia",
       "type": "string",
-      "description": "yes where the paper calls the ataxia sensory or peripheral. NR where it does not say"
+      "description": "yes where the paper calls the ataxia sensory or peripheral, no where ataxia is no, or NR where it does not say which kind it is"
      },
      {
       "name": "cerebellar_signs",
@@ -465,8 +480,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 225569,
-   "hash": "sha256:e312d5e0e3c1e65ae440c0fc5db0587ada1af869f70162e5df4a52c37b0e06c6",
+   "bytes": 283537,
+   "hash": "sha256:aacf657f7f90e26c360053500a77032281b37a2e7aa34ff3a70b160cc01670d2",
    "rowCount": 183,
    "schema": {
     "fields": [
@@ -508,7 +523,7 @@
      {
       "name": "consanguinity",
       "type": "string",
-      "description": "Whether the parents are related, as printed"
+      "description": "Whether the parents of this person are related to each other, as printed"
      },
      {
       "name": "variant_id",
@@ -533,7 +548,7 @@
      {
       "name": "inheritance_reported",
       "type": "string",
-      "description": "Inheritance, as stated for this person or family"
+      "description": "Inheritance, as stated for this person or family, or that an affected relative carries the change too"
      },
      {
       "name": "variant_classification_reported",
@@ -563,7 +578,7 @@
      {
       "name": "ancestry",
       "type": "string",
-      "description": "Ancestry, as printed"
+      "description": "Ancestry, as printed, of this person or of everyone in the study. Where a paper only says from which country its patients come, that is in country"
      },
      {
       "name": "age_at_onset_years",
@@ -1049,9 +1064,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 192676,
-   "hash": "sha256:30de25439f93bc2a3a7c9415dfad5a23cc1db30afbd0017cf0151037709ba2fc",
-   "rowCount": 1747,
+   "bytes": 206401,
+   "hash": "sha256:099f43fac67d0d1783eddc84426c27ea1d3a7ac18366245d07a745bd954c0064",
+   "rowCount": 1858,
    "schema": {
     "fields": [
      {
@@ -1201,9 +1216,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 33474,
-   "hash": "sha256:19e8703975d7b4b7c2225efc91bc8add1cae1f60c5f978e7bdfec8081194499b",
-   "rowCount": 136,
+   "bytes": 33058,
+   "hash": "sha256:35575f36177efc19020df7d829348024b945b95fa4ccc5f0f533ee22cd3e724a",
+   "rowCount": 135,
    "schema": {
     "fields": [
      {
@@ -1288,9 +1303,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 243389,
-   "hash": "sha256:09a3290ec43e523726d2e8267157a474dc05d965e790eb240442783464b5c54d",
-   "rowCount": 1133,
+   "bytes": 250642,
+   "hash": "sha256:9f8d6d8aaff666aba41da7b181693ec7ed0d54d784cd321105c3335ff456aff8",
+   "rowCount": 1158,
    "schema": {
     "fields": [
      {
@@ -1361,7 +1376,7 @@
      {
       "name": "agreement",
       "type": "string",
-      "description": "Whether both of the first two readings recorded it, or it came from the third"
+      "description": "Whether both of the first two readings recorded it, or it came from the third, or from the later comparison of every gap with its paper"
      }
     ],
     "missingValues": [
@@ -1822,9 +1837,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 65278,
-   "hash": "sha256:dd6a96a91de981b2a5f6c5d3dd0d2afba90104f7c558e867de3f41a38ca21780",
-   "rowCount": 114,
+   "bytes": 66947,
+   "hash": "sha256:89175837c2bc4b81553fe905f806b6d868a88790cbc3d9d1e81c0902b855ea48",
+   "rowCount": 117,
    "schema": {
     "fields": [
      {
@@ -2865,8 +2880,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 83853,
-   "hash": "sha256:6c3d613d25514201af5b3b58eaea15fb56e127c575fc68b0f779cf4b10d53343",
+   "bytes": 84261,
+   "hash": "sha256:168408df1f9ac7c8d6ae94a8eacc64c2a49b4b29e04b317d7de12e1aed90fd48",
    "rowCount": 95,
    "schema": {
     "fields": [
@@ -3074,9 +3089,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 198306,
-   "hash": "sha256:57e73b89b6cfec0a98cce50f1970dd4589172e9bce66d61647e2bebcc7f0d0c3",
-   "rowCount": 765,
+   "bytes": 201513,
+   "hash": "sha256:6c6e236bdcffcb4ed5fc7887a661916ccf5854c5b6ff9f5e2bf186110d2befad",
+   "rowCount": 777,
    "schema": {
     "fields": [
      {
@@ -3554,8 +3569,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 83439,
-   "hash": "sha256:e12bf503722a417c498633f7070d67f23f0ea24d8ec2ee0ea72cc46869c58d84",
+   "bytes": 84211,
+   "hash": "sha256:d05b5d239c06a0017b40574e953cd8c22da2e9ccaf2ae7051aef38d5d2e02bfc",
    "rowCount": 240,
    "schema": {
     "fields": [

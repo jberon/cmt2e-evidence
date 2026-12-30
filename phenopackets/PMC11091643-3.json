@@ -33,24 +33,6 @@
     },
     {
       "type": {
-        "id": "HP:0001347",
-        "label": "Hyperreflexia"
-      },
-      "evidence": [
-        {
-          "evidenceCode": {
-            "id": "ECO:0007539",
-            "label": "author statement supported from referenced clinical study used in automatic assertion"
-          },
-          "reference": {
-            "id": "PMID:38578900",
-            "description": "brief muscle reflexes in upper extremities and PTR"
-          }
-        }
-      ]
-    },
-    {
-      "type": {
         "id": "HP:0009072",
         "label": "Decreased Achilles reflex"
       },
@@ -120,6 +102,63 @@
           "reference": {
             "id": "PMID:38578900",
             "description": "normal motor development"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0001337",
+        "label": "Tremor"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:38578900",
+            "description": "clinically only feet deformities, additional symptoms none"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0001251",
+        "label": "Ataxia"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:38578900",
+            "description": "clinically only feet deformities, additional symptoms none"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0002650",
+        "label": "Scoliosis"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:38578900",
+            "description": "clinically only feet deformities, additional symptoms none"
           }
         }
       ]
@@ -259,7 +298,7 @@
   ],
   "metaData": {
     "created": "2026-12-30T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.27.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC11091643-3 (read by AI; no person has checked the whole record)",
+    "createdBy": "CMT2E evidence 0.28.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC11091643-3 (read by AI; no person has checked the whole record)",
     "resources": [
       {
         "id": "hp",

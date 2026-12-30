@@ -11,7 +11,7 @@ To keep these papers and the laboratory studies in Zotero, EndNote or another pr
 | Paper | People with an NEFL change that the paper reports | Records here | Country | Also holds | Title |
 |---|---:|---:|---|---|---|
 | [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/) | 37 | 40 * | South Korea | nerve tests, scores, muscle strength, MRI, blood tests, pictures, family trees, numbers tested | Phenotypic heterogeneity in patients with NEFL‐related Charcot–Marie–Tooth disease |
-| [Mul 2020](https://pubmed.ncbi.nlm.nih.gov/32979786/) | 25 | 25 | Netherlands | family trees, numbers tested | A hereditary spastic paraplegia predominant phenotype caused by variants in the NEFL gene |
+| [Mul 2020](https://pubmed.ncbi.nlm.nih.gov/32979786/) | 25 | 25 | Netherlands | family trees, results for a group, numbers tested | A hereditary spastic paraplegia predominant phenotype caused by variants in the NEFL gene |
 | [Drew 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4367087/) | 13 | 13 | Australia | family trees, numbers tested | Improved inherited peripheral neuropathy genetic diagnosis by whole-exome sequencing |
 | [Antoniadi 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4578331/) | 8 | 8 | United Kingdom | numbers tested | Application of targeted multi-gene panel testing for the diagnosis of inherited peripheral neuropathy provides a high diagnostic yield with unexpected phenotype-genotype variability |
 | [Bacquet 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6224714/) | 7 | 7 | France | nerve tests, numbers tested | Molecular diagnosis of inherited peripheral neuropathies by targeted next-generation sequencing: molecular spectrum delineation |

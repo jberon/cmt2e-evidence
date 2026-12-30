@@ -286,25 +286,6 @@
     },
     {
       "type": {
-        "id": "HP:0003487",
-        "label": "Babinski sign"
-      },
-      "excluded": true,
-      "evidence": [
-        {
-          "evidenceCode": {
-            "id": "ECO:0007539",
-            "label": "author statement supported from referenced clinical study used in automatic assertion"
-          },
-          "reference": {
-            "id": "PMID:20039262",
-            "description": "no pathological reflexes, palpably enlarged nerves, ulcerated feet or cranial neuropathies"
-          }
-        }
-      ]
-    },
-    {
-      "type": {
         "id": "HP:0012645",
         "label": "Enlarged peripheral nerve"
       },
@@ -345,6 +326,44 @@
       "type": {
         "id": "HP:0031910",
         "label": "Abnormal cranial nerve physiology"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:20039262",
+            "description": "no pathological reflexes, palpably enlarged nerves, ulcerated feet or cranial neuropathies"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0030319",
+        "label": "Weakness of facial musculature"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:20039262",
+            "description": "no pathological reflexes, palpably enlarged nerves, ulcerated feet or cranial neuropathies"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0007256",
+        "label": "Abnormal pyramidal sign"
       },
       "excluded": true,
       "evidence": [
@@ -498,7 +517,7 @@
   ],
   "metaData": {
     "created": "2026-12-30T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.27.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC4439312-1 (read by AI; no person has checked the whole record)",
+    "createdBy": "CMT2E evidence 0.28.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC4439312-1 (read by AI; no person has checked the whole record)",
     "resources": [
       {
         "id": "hp",

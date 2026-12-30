@@ -18,8 +18,8 @@ FEWEST = 10   # a sign is offered when the papers say for at least so many peopl
 WITHIN = 5    # two people have had the disease "about as long" when the years they have had it differ by no more than this
 SAME_TIME = 5   # two results of one person are set against each other when they are no more than so many years apart
 NEAR = 5      # a difference counts as not seen when the number comes within so many of 50 in a check, and the range of the check rules out the first number. For signs, where the scale is twice as long, within twice as many of 0
-AGREED = '0.27.0', 4098, 13169   # the version in which tools/compare_charts.py last ran, and the charts for which both programs gave the same numbers: with everyone in them, and with some people or a paper left out
-TRIED = 300, 97, 90   # tools/compare_charts.py --try-ranges: comparisons tried with made-up results, and of 100 tries how many ranges held the right answer, on average and in the worst chart
+AGREED = '0.28.0', 5083, 16551   # the version in which tools/compare_charts.py last ran, and the charts for which both programs gave the same numbers: with everyone in them, and with some people or a paper left out
+TRIED = 300, 97, 88, '0.28.0'   # tools/compare_charts.py --try-ranges: comparisons tried with made-up results, of 100 tries how many ranges held the right answer, on average and in the worst chart, and the version in which it last ran
 EXAM, NERVE, WALK = 'exam', 'nerve', 'walk'   # the day a result is from: the examination, the nerve test, or the day when the paper says how they walk
 WHO, BEGAN, SEVERITY, TESTS, SIGN = 'Who they are', 'When it began', 'Severity', 'Nerve tests', 'Signs'
 
@@ -64,9 +64,9 @@ ONLY = ('protein_change', 'illness', 'inheritance_group', 'zygosity', 'protein_r
 
 # Results that go together because of the way they are made. The items of the CMTNS: Murphy 2011 (PMC3754828). The steps of the FDS: Kim 2022 (PMC8830812).
 MADE_TOGETHER = [
-    ('cmtns', ('distal_arm_weakness', 'distal_leg_weakness'), 'The CMT neuropathy score counts the strength of the hands and feet.'),
+    ('cmtns', ('distal_arm_weakness', 'distal_leg_weakness', 'hand_weakness', 'foot_weakness'), 'The CMT neuropathy score counts the strength of the hands and feet.'),
     ('cmtns', ('median_cmap_mv', 'ulnar_cmap_mv'), 'The CMT neuropathy score counts the response of a nerve in the arm.'),
-    ('cmtns', ('vibration_sense_reduced',), 'The CMT neuropathy score counts the sense of vibration.'),
+    ('cmtns', ('vibration_sense_reduced',), 'The CMT neuropathy score counts the sense of vibration.'), ('cmtns', ('sensory_loss',), 'The CMT neuropathy score counts how well someone feels vibration and pinpricks.'),
     ('cmtns', ('walking',), 'The CMT neuropathy score counts walking aids and wheelchairs.'), ('cmtns', ('fds',), 'Both scores count walking aids and wheelchairs.'), ('cmtns', ('cmtns_any',), 'This is the same score.'),
     ('fds', ('walking',), 'The disability score is mostly about walking, and for many people here it is the source of how they walk.'),
     ('neuropathy_group', ('median_motor_velocity_m_s', 'ulnar_motor_velocity_m_s'), 'The type of nerve disease is mostly decided by the speed of these nerves.'),
@@ -74,6 +74,9 @@ MADE_TOGETHER = [
     ('pyramidal_signs', ('knee_reflexes', 'ankle_reflexes'), 'Brisk reflexes are one of the pyramidal signs.'), ('illness', ('pyramidal_signs', 'knee_reflexes', 'ankle_reflexes'), 'Spastic paraplegia is recognized by its pyramidal signs, and brisk reflexes are one of them.'),
     ('zygosity', ('inheritance_group',), 'Recessive means that both copies are changed.'), ('protein_change', ('protein_region', 'consequence'), 'Each gene change lies in one part of the protein, and is of one kind.'),
     ('knee_reflexes', ('ankle_reflexes',), 'Some papers say one thing of all reflexes, such as “no reflexes”, and then it counts for both.'),
+    ('distal_arm_weakness', ('hand_weakness',), 'The grades of the hands are part of what says whether they are weak.'), ('distal_leg_weakness', ('foot_weakness',), 'The grades of the feet are part of what says whether they are weak.'),
+    *((hand, ('distal_leg_weakness', 'foot_weakness'), 'Some papers say one thing of all limbs, and then it counts for the hands and for the feet.') for hand in ('distal_arm_weakness', 'hand_weakness')), ('sensory_loss', ('vibration_sense_reduced',), 'A reduced sense of vibration is one kind of lost feeling.'),
+    ('ataxia', ('sensory_ataxia',), 'Sensory ataxia is one kind of ataxia. Someone without any ataxia counts as not having it.'), ('ataxia', ('cerebellar_signs',), 'Cerebellar ataxia is one of the cerebellar signs, so it counts for both.'),
 ]
 # Questions to start from. The words, the choices, and whether "yes" means more (1) or less (-1) of what is shown in the group that is picked, or in the one with more of what is compared by.
 # For the age when it began, only people described mainly with a nerve disease: in the others the change shows itself mainly in another way, and the age is when that began.
@@ -246,7 +249,7 @@ def in_short(got, want):
     """The answer to a question in a few words, by the same rules as the page: verdict() in chart.js."""
     main, still, checks = got['main'], got['still'], got['checks']; clear = side(main, still)
     if few(main): return 'Too few to say'
-    if not clear: return 'No sign of it' if abs(main.e - still) < (NEAR if still else 2 * NEAR) else 'Not sure'
+    if not clear: return 'No sign of it' if abs(main.e - still) < nearly(still) and not any(side(r, still) for r in checks.values()) else 'Not sure'   # a check that shows a clear difference is a sign
     if clear != want: return 'No, the other way round'
     if gone := [CHECKED[name] for name, r in checks.items() if fate(r, main, still) in ('goes', 'turns')]: return f'Not sure: it is not seen {gone[0]}'
     rests = [(thing, much) for key, thing in (('one', 'paper'), ('gene', 'gene change')) if got[key] and (much := hangs(got[key][1], main, still))]; alone = len(got['papers']) == 1; rests = rests + [('paper', 4)] * alone
@@ -318,7 +321,7 @@ def own_chart_page():
             '- **Without one paper.** A clear result is worked out again without each paper in turn. The page names the paper on which most of the result hangs, and says when too few people are left without it to tell. For the parts of the protein and the kinds of gene change, it does the same with each gene change.',
             f'- **When a difference is not seen.** The page says so when the number of a check comes within {NEAR} of 50, or falls on the other side, and the range of the check rules out the first number. For signs it is within {2 * NEAR} of 0. When the check has too few people to tell, the page says that instead.', '',
             '## How the numbers were tested', '',
-            f'- **On made-up results.** For {TRIED[0]} of these comparisons, drawn at random, the results were dealt out again among the families, once so that nothing is going on and once so that a difference stays. On average the 95% range held the right answer in {TRIED[1]} of 100 tries, and in the worst of them in {TRIED[2]}.',
+            f'- **On made-up results.** For {TRIED[0]} of these comparisons, drawn at random in version {TRIED[3]}, the results were dealt out again among the families, once so that nothing is going on and once so that a difference stays. On average the 95% range held the right answer in {TRIED[1]} of 100 tries, and in the worst of them in {TRIED[2]}.',
             f'- **With a second program.** [`examples/any-chart.py`](../examples/any-chart.py) takes the link of a chart and works out its numbers from the public file, with other tools than the page. In version {AGREED[0]} both gave the same numbers for all {AGREED[1]:,} charts that can be made with everyone in them, and for {AGREED[2]:,} with only some people or without one paper ([`tools/compare_charts.py`](../tools/compare_charts.py)).',
             f'- **What stays open.** A range can be too narrow when there are only four or five families on one side and they are very unlike each other. Up to {word(len(page["repeats"]))} people may be in the data twice, because two papers may describe the same person. The page says so where it matters.', '',
             'The code is in [`tools/page/chart.js`](../tools/page/chart.js), [`tools/answer_chart.py`](../tools/answer_chart.py) and [`tools/answering.py`](../tools/answering.py).', '', made('answer_chart.py')]

@@ -16,12 +16,12 @@ Each of these comes from one chart. Open it to see the people behind the answer,
 |---|---|---|---|---|
 | [Does it begin earlier with N98S?](https://jberon.github.io/cmt2e-evidence/#/chart?show=onset&by=protein_change&pick=N98S&only=illness:nerve) | Yes | 95 (80 to 99) | 93 (62 to 99) | 89 |
 | [Does it begin earlier with a nonsense change?](https://jberon.github.io/cmt2e-evidence/#/chart?show=onset&by=consequence&pick=nonsense&only=illness:nerve) | Not sure | 73 (46 to 89) | too few to compare | 89 |
-| [Does it begin earlier when both copies are changed?](https://jberon.github.io/cmt2e-evidence/#/chart?show=onset&by=zygosity&pick=homozygous&only=illness:nerve) | Not sure | 64 (38 to 84) | too few to compare | 47 |
+| [Does it begin earlier when both copies are changed?](https://jberon.github.io/cmt2e-evidence/#/chart?show=onset&by=zygosity&pick=homozygous&only=illness:nerve) | Not sure | 65 (39 to 84) | too few to compare | 48 |
 | [Does it begin earlier in women than in men?](https://jberon.github.io/cmt2e-evidence/#/chart?show=onset&by=sex&pick=female&only=illness:nerve) | Not sure | 39 (26 to 55) | 42 (24 to 63) | 85 |
 | [Does the demyelinating type begin earlier?](https://jberon.github.io/cmt2e-evidence/#/chart?show=onset&by=neuropathy_group&pick=demyelinating&only=illness:nerve) | Yes, but it is not confirmed inside single papers | 74 (59 to 85) | 63 (38 to 82) | 82 |
 | [Is the response of the ulnar nerve smaller with a change in the head of the protein?](https://jberon.github.io/cmt2e-evidence/#/chart?show=ulnar_cmap_mv&by=protein_region&pick=head) | Yes | 82 (60 to 93) | 82 (51 to 95) | 60 |
 | [Does a smaller response of the ulnar nerve come with more disability?](https://jberon.github.io/cmt2e-evidence/#/chart?show=fds&by=ulnar_cmap_mv) | Not sure | 66 (48 to 79) | 66 (48 to 80) | 28 |
-| [Is hearing loss more common with N98S?](https://jberon.github.io/cmt2e-evidence/#/chart?show=hearing_loss&by=protein_change&pick=N98S) | Not sure | 12 of 13, and 25 of 31 others: 12 more in 100 people (19 fewer to 37 more) | 0 more in 100 people (63 fewer to 63 more) | 44 |
+| [Is hearing loss more common with N98S?](https://jberon.github.io/cmt2e-evidence/#/chart?show=hearing_loss&by=protein_change&pick=N98S) | Not sure | 12 of 14, and 25 of 32 others: 8 more in 100 people (23 fewer to 34 more) | 0 more in 100 people (61 fewer to 61 more) | 46 |
 
 - **Nonsense changes: one family decides.** Four relatives with R421\* were weak from birth and first taken to have a muscle disease, though [Agrawal 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC4227917/) concludes that the weakness comes from the nerves. They are not in this chart. With them it would be 77 (53 to 91), which leaves out “no difference”.
 - **Hearing loss: silence decides.** If the papers that say nothing about hearing meant “no”, it would be 46 more in 100 people (20 more to 65 more), which is clear. But they may say nothing because nobody tested it.
@@ -48,8 +48,8 @@ Each of these comes from one chart. Open it to see the people behind the answer,
 
 ## How the numbers were tested
 
-- **On made-up results.** For 300 of these comparisons, drawn at random, the results were dealt out again among the families, once so that nothing is going on and once so that a difference stays. On average the 95% range held the right answer in 97 of 100 tries, and in the worst of them in 90.
-- **With a second program.** [`examples/any-chart.py`](../examples/any-chart.py) takes the link of a chart and works out its numbers from the public file, with other tools than the page. In version 0.27.0 both gave the same numbers for all 4,098 charts that can be made with everyone in them, and for 13,169 with only some people or without one paper ([`tools/compare_charts.py`](../tools/compare_charts.py)).
+- **On made-up results.** For 300 of these comparisons, drawn at random in version 0.28.0, the results were dealt out again among the families, once so that nothing is going on and once so that a difference stays. On average the 95% range held the right answer in 97 of 100 tries, and in the worst of them in 88.
+- **With a second program.** [`examples/any-chart.py`](../examples/any-chart.py) takes the link of a chart and works out its numbers from the public file, with other tools than the page. In version 0.28.0 both gave the same numbers for all 5,083 charts that can be made with everyone in them, and for 16,551 with only some people or without one paper ([`tools/compare_charts.py`](../tools/compare_charts.py)).
 - **What stays open.** A range can be too narrow when there are only four or five families on one side and they are very unlike each other. Up to 12 people may be in the data twice, because two papers may describe the same person. The page says so where it matters.
 
 The code is in [`tools/page/chart.js`](../tools/page/chart.js), [`tools/answer_chart.py`](../tools/answer_chart.py) and [`tools/answering.py`](../tools/answering.py).

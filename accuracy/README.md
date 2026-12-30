@@ -15,8 +15,11 @@ were scores. Apart from that, the checks found missing results, wrong labels, an
 **After that, the whole dataset was taken apart into sentences**, and the stronger model compared 4,110 of them with the papers. It called 22 wrong, and none of
 those is about a person's gene change, sex, age, signs or test results. To measure how many mistakes this check finds, 175 had been hidden in the list. It caught 167.
 
-**The pictures came last.** All figures of the papers were looked at, and what they show about people with NEFL changes was read twice, by two different models.
+**The pictures came next.** All figures of the papers were looked at, and what they show about people with NEFL changes was read twice, by two different models.
 [What this found](#the-pictures) is below.
+
+**The main table came last.** For versions 0.27.0 and 0.28.0, its gaps were compared with the papers, which filled 232 of them, and so were its values. Of the last 1,575 values none was wrong, and the readers
+caught 84 of 85 mistakes that had been hidden among them. [How that was done](#everyone-else-value-by-value)
 
 ## How the first two readings compared
 
@@ -140,7 +143,7 @@ It is the only check here by an AI that is not one of the same company's models.
 | Checked by | What | What that shows |
 |---|---|---|
 | a person | 60 facts about people and patient groups, and no whole records yet | that these facts are what the paper says |
-| AI | nearly everyone once more after the first two readings, 4,110 sentences, and 15 people by another company's AI | where readings differ, and how many planted mistakes are found |
+| AI | nearly everyone once more after the first two readings, 4,110 sentences, the values and the gaps of the main table, and 15 people by another company's AI | where readings differ, and how many planted mistakes are found |
 | scripts | every quote, the place of every score, and every count | that the words and numbers stand in the papers, and that the pages follow from the tables. Not that the words were understood |
 
 ## Every case with N98S, value by value and gap by gap
@@ -157,7 +160,72 @@ To write it, Claude Opus compared these 20 records with their 17 papers once mor
 
 They are all put right, and so are 25 gaps of people with other changes that the same rules fill. So the values here hold up better than the gaps do: where the tables have nothing, the
 paper mostly has nothing either, but not always. The first look found 8 of the 18 gaps. The other 10 came from two more looks by other runs of the same model, which were told to find
-mistakes. One of them was in a figure.
+mistakes. One of them was in a figure. Version 0.28.0 found three more, in the records of two people.
+
+## Everyone else, gap by gap
+
+For version 0.28.0, Claude Opus compared the gaps of the other 163 records with their 40 papers, in the 37 columns on the person, the disease and the tests. Then other runs of the same model read the
+same papers again, twice. They were told to find what was missed, and what goes further than the paper.
+
+The 163 records had 4,070 gaps in these columns, and 186 of them are filled now. The first look found 82 of these. Three more turned up for two people with N98S, which makes 189:
+
+| What | Filled | What the papers say |
+|---|---:|---|
+| Ataxia and cerebellar signs | 52 | for 29 people, in all but one of these gaps that the sign is not there. 14 of the gaps follow from ataxia that was “no” before, which now counts for sensory ataxia too |
+| Late motor milestones | 32 | the paper that they come from names late walking for five other people, and says that there were five |
+| New or inherited | 27 | for 25, that at least one affected relative carries the change too; for two, how the disease runs in the family |
+| Other signs | 30 | 18 people: the face, the feet, tremor, upper motor neuron signs, reflexes, the sense of vibration, the spine and hearing |
+| Thinking and learning | 27 | no trouble with it |
+| Type of nerve disease | 10 | the type of the whole family, for relatives who are known only from its tree |
+| Nerve tests | 6 | results in words or as a range, for two people |
+| Other | 5 | the sex of one person, the age of two, one changed copy, and that no brain scan was made |
+
+**What went too far.** 22 values said more than their paper, and they are open again. For 15 people, “dominant” was only said of the gene, its change or the disease, and the paper does not say whether
+the change is new in them. The other seven:
+
+- Three people were recorded as having no ataxia. The paper rules out only one part of it, or did not test the other.
+- The reflexes of two people and how one of them walks came from words on several relatives together, or from a word that can mean two things.
+
+16 more people were recorded as dominant because of such a word too. For 15 of them the paper shows or says that it is inherited, and one has no affected relative, so that is what stands there now. Two
+children whose mother was the first in the family with the change are recorded as inherited as well, and not as dominant any more.
+
+These rules decided what fills a gap:
+
+- A sentence that says that nobody in the paper has a sign holds for everyone in it. A sentence that says what a group has does not, because it need not hold for each of them. The ten people who are known only
+  from a family tree are the exception. They have what the paper says of the whole family, because there is nothing else on them.
+- Numbers can settle it. Where the text says how many people have a sign, and the table names it for exactly as many, the others do not have it.
+- Where a table names a sign in the rows of some people, “no” or “none” in the row of another counts for that sign.
+- Where the row of a person and a sentence on the whole group do not agree, the row counts, and a note has the sentence.
+- “Dominant” and “recessive” count only where the paper says it of this person or this family, or of all its families. Beside the name of a gene, of its change or of the disease they are a label. “Recessive”
+  counts there as well if both copies of the gene are changed in this person.
+- “Inherited” is often worked out: an affected relative carries the change too. That does not show it for a parent whose child is the only other person known to have it, because the change may have begun with
+  the parent. So where the others may all be children or grandchildren, or the paper does not say how they are related, it stays open. That is so for nine people.
+- What a paper does not mention stays open, and so does a word that can mean two things.
+
+## Everyone else, value by value
+
+After the gaps came the values. A script wrote what `analysis.csv` says on 98 people as 1,620 short claims, such as “Ankle reflexes: absent”. They come from 38 papers. The two papers whose tables a script had
+compared in full are not among them, and neither are the people with N98S, whose values were compared for version 0.27.0. The script then made 45 of the claims wrong and added 40 on things that the paper does not
+say. Two fresh runs of Claude Opus compared every claim with the paper. They were told that some claims are wrong, but not how many, and they did not see the dataset.
+
+**They caught 84 of the 85 planted mistakes**, which is 99% (likely range 94% to nearly 100%). The one that they missed says of one person what the paper says only of the ill members of a family together.
+
+This is what they said of the other 1,575:
+
+| Values about | Checked | Questioned | Wrong |
+|---|---:|---:|---:|
+| signs, reflexes and brain scans | 508 | 6 | 0 |
+| sex, country, copies changed, inheritance, and the type and name of the disease | 470 | 23 | 0 |
+| ages, and what began at that age | 169 | 2 | 0 |
+| nerve tests | 142 | 0 | 0 |
+| walking, strength and scores | 90 | 1 | 0 |
+| whether there is a biopsy or a scan of the muscles | 196 | 2 | 0 |
+| **All** | **1,575** | **34** | **0** |
+
+[`value-check.csv`](value-check.csv) lists the 34 with what was decided. 24 of them stand in a family tree, in a supplement or in a second paper on the same person, which the readers did not have. The other ten
+hang on what a column means, or the paper can be read both ways. All of them stay as they were, and two people have a new note.
+
+So the values in the main table hold up. This does not rule out a mistake that all models of this company would make in the same way, because the readings and this check come from the same family of models.
 
 ## Checked by a person
 

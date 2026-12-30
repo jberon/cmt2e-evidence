@@ -10,8 +10,8 @@
       "progressStatus": "SOLVED",
       "diagnosis": {
         "disease": {
-          "id": "MONDO:0020127",
-          "label": "hereditary peripheral neuropathy"
+          "id": "MONDO:0018993",
+          "label": "Charcot-Marie-Tooth disease type 2"
         },
         "genomicInterpretations": [
           {
@@ -66,20 +66,20 @@
           }
         ]
       },
-      "summary": "The paper calls the illness: IPN. It calls the change: Likely to cause disease: +."
+      "summary": "The paper calls the illness: CMT2. It calls the change: Likely to cause disease: +."
     }
   ],
   "diseases": [
     {
       "term": {
-        "id": "MONDO:0020127",
-        "label": "hereditary peripheral neuropathy"
+        "id": "MONDO:0018993",
+        "label": "Charcot-Marie-Tooth disease type 2"
       }
     }
   ],
   "metaData": {
     "created": "2026-12-30T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.27.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC4367087-7 (read by AI; no person has checked the whole record)",
+    "createdBy": "CMT2E evidence 0.28.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC4367087-7 (read by AI; no person has checked the whole record)",
     "resources": [
       {
         "id": "mondo",

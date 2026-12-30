@@ -19,10 +19,10 @@ SKIPPED = {'country', 'country_known_from', 'disease', 'disease_id', 'muscle_mri
 PARTS = ('line', 'heading', 'words', 'note', 'recorded', 'why', 'columns', 'place', 'link')   # of a line, for the web page. LINE in page/list.js takes them apart
 silent = lambda v: v in ('', 'NR')
 SIGN = {'hearing_loss': 'Hearing loss', 'pes_cavus': 'High arches (pes cavus)', 'scoliosis': 'Scoliosis', 'tremor': 'Tremor', 'ataxia': 'Ataxia', 'sensory_ataxia': 'Sensory ataxia', 'romberg_sign': 'Romberg’s test positive', 'pyramidal_signs': 'Pyramidal signs',
-        'cognitive_or_learning_problem': 'A problem with thinking, memory or learning', 'motor_delay': 'Motor milestones came late', 'facial_weakness': 'Weakness of the face', 'vibration_sense_reduced': 'Vibration sense reduced', 'cerebellar_signs': 'Cerebellar signs'}
-OPEN = {'hearing_loss': 'hearing', 'pes_cavus': 'whether the arches are high', 'sensory_ataxia': 'whether the ataxia comes from lost feeling', 'vibration_sense_reduced': 'vibration sense', 'facial_weakness': 'the strength of the face', 'cognitive_or_learning_problem': 'thinking, memory and learning'}
-NOT = {'romberg_sign': 'Romberg’s test not positive', 'motor_delay': 'Motor milestones on time', 'vibration_sense_reduced': 'Vibration sense not reduced', 'cognitive_or_learning_problem': 'No problem with thinking, memory or learning'}
-WEAK = {'distal_arm_weakness': ('Hands', 'Arms: weakness reaches the upper arm'), 'distal_leg_weakness': ('Feet', 'Legs: weakness reaches the thigh')}
+        'cognitive_or_learning_problem': 'A problem with thinking, memory or learning', 'motor_delay': 'Motor milestones came late', 'facial_weakness': 'Weakness of the face', 'cerebellar_signs': 'Cerebellar signs'}
+OPEN = {'hearing_loss': 'hearing', 'pes_cavus': 'whether the arches are high', 'sensory_ataxia': 'whether the ataxia comes from lost feeling', 'facial_weakness': 'the strength of the face', 'cognitive_or_learning_problem': 'thinking, memory and learning'}
+NOT = {'romberg_sign': 'Romberg’s test not positive', 'motor_delay': 'Motor milestones on time', 'cognitive_or_learning_problem': 'No problem with thinking, memory or learning'}
+WEAK = {'hand_weakness': ('distal_arm_weakness', 'Hands', 'Hands: weak, and the weakness reaches the upper arm'), 'foot_weakness': ('distal_leg_weakness', 'Feet', 'Feet: weak, and the weakness reaches the thigh')}   # yes or no, the column with the grades, and the words
 SCALE = {'CMTES': 'CMT examination score (CMTES)', 'CMTESv2': 'CMT examination score, version 2 (CMTESv2)'}
 
 
@@ -48,7 +48,7 @@ def person(a, on):
 
 def family(a, on):
     if a['inheritance_group'] == 'de novo': return {'yes': 'New in this person: neither parent has the change', 'assumed': 'Taken to be new in this person'}[a['family_de_novo']]
-    return {'isolated case': 'Nobody else in the family is known to have the disease', 'dominant': 'Inheritance: dominant', 'NR': 'Left open: whether others in the family have it'}[a['inheritance_group']]
+    return {'isolated case': 'Nobody else in the family is known to have the disease', 'dominant': 'Inheritance: dominant', 'inherited, mode not stated': 'Others in the family carry the change too', 'NR': 'Left open: whether others in the family have it'}[a['inheritance_group']]
 
 
 def began(a, on):
@@ -67,9 +67,17 @@ def walks(a, on):
 
 
 def weak(a, on):
-    limbs = [(*names, a[c]) for c, names in WEAK.items() if c in on]
-    if all(silent(v) for *_, v in limbs): return 'Left open: the strength of the ' + ' and '.join(part.lower() for part, *_ in limbs)
-    return '. '.join({'none': f'{part}: no weakness', 'grade 4': f'{part}: weak, grade 4', 'below grade 4': f'{part}: weak, below grade 4', 'reaches the upper arm or thigh': far}[v] for part, far, v in limbs)
+    limbs = [(part, far, a[sign] if silent(a[grades]) else a[grades]) for sign, (grades, part, far) in WEAK.items() if on & {sign, grades}]; steps = {v for *_, v in limbs}; both = ' and '.join(part.lower() for part, *_ in limbs)
+    if all(map(silent, steps)): return f'Left open: the strength of the {both}'
+    if steps == {'yes'}: return f'{both[0].upper()}{both[1:]}: weak, no grade given'
+    known = [{'none': f'{part}: no weakness', 'no': f'{part}: no weakness', 'yes': f'{part}: weak, no grade given', 'grade 4': f'{part}: weak, grade 4', 'below grade 4': f'{part}: weak, below grade 4', 'reaches the upper arm or thigh': far, 'conflicting': f'{part}: the paper says both'}[v] for part, far, v in limbs if not silent(v)]
+    return '. '.join(known + [f'Left open: the strength of the {part.lower()}' for part, _, v in limbs if silent(v)])
+
+
+def feeling(a, on):
+    loss, vibration = {'yes': 'Loss of feeling', 'no': 'No loss of feeling'}.get(a['sensory_loss']), {'yes': ', vibration sense reduced', 'no': ', vibration sense not reduced'}
+    if not loss: return ('Vibration sense not reduced. ' if a['vibration_sense_reduced'] == 'no' else '') + 'Left open: whether feeling is lost'
+    return loss + vibration.get(a['vibration_sense_reduced'], '. Left open: vibration sense')
 
 
 def reflexes(a, on):
@@ -117,7 +125,7 @@ def other_gene(a, on): return 'Taken to be another person, so not recorded for t
 
 # The columns that one sentence speaks of, and the function that says it. A line can hold several sentences.
 SAYS = [({'protein_change', 'zygosity'}, change), ({'sex', 'age_at_exam_years'}, person), ({'inheritance_group', 'family_de_novo'}, family), *(({c}, sign(c)) for c in SIGN), ({'onset_min_years', 'onset_max_years', 'onset_known_as', 'onset_group'}, began),
-        ({'walking', 'walking_age_years', 'loss_of_ambulation'}, walks), (set(WEAK), weak), ({'knee_reflexes', 'ankle_reflexes'}, reflexes), ({'cmtns', 'cmtns_version', 'fds', 'other_scores'}, scores), ({'brain_mri', 'cerebellar_atrophy'}, scan),
+        ({'walking', 'walking_age_years', 'loss_of_ambulation'}, walks), ({c for sign, (grades, *_) in WEAK.items() for c in (sign, grades)}, weak), ({'sensory_loss', 'vibration_sense_reduced'}, feeling), ({'knee_reflexes', 'ankle_reflexes'}, reflexes), ({'cmtns', 'cmtns_version', 'fds', 'other_scores'}, scores), ({'brain_mri', 'cerebellar_atrophy'}, scan),
         ({c for columns in NERVES.values() for c in columns} | {'age_at_nerve_study_years'}, nerves), ({'possible_repeat', 'possible_repeat_of'}, twice), ({'count_this_person'}, again), ({'affected'}, counted_in), ({'neuropathy_group'}, kind), ({'other_genetic_findings'}, other_gene)]
 
 
@@ -125,7 +133,7 @@ SAYS = [({'protein_change', 'zygosity'}, change), ({'sex', 'age_at_exam_years'},
 SPEAKS = {'protein_change': '98|293', 'zygosity': '98|het', 'sex': r'\b[mf]\b|male|woman|son|circle', 'age_at_exam_years': r'\d', 'inheritance_group': 'inherit|fam|novo|dominant|spor|origin', 'onset': 'onset|aao|walk|gait', 'motor_delay': 'motor|walk|dmm',
           'hearing_loss': 'hear|hl|cranial', 'facial_weakness': 'cranial', 'pes_cavus': 'cavus|foot|feet', 'scoliosis': 'scoliosis', 'tremor': 'tremor', 'ataxia': 'atax|drunken', 'sensory_ataxia': 'sensory ataxia', 'romberg_sign': 'romberg', 'pyramidal_signs': 'pyramidal',
           'cognitive_or_learning_problem': 'cognitive|memory|development', 'vibration_sense_reduced': 'vibration|modalit|sensory loss', 'cerebellar_signs': 'cerebellar', 'walking': 'walk|gait|ambul|mobility|scooter|falls', 'loss_of_ambulation': 'walk|gait|ambul|scooter|falls',
-          'distal_arm_weakness': r'\b(ul|ue|muscles|muscular|upper)\b', 'distal_leg_weakness': r'\b(ll|le|muscles|muscular|lower)\b', 'reflexes': 'reflex|dtr', 'cmtns': 'cmtns', 'fds': 'fds', 'other_scores': 'cmtes', 'brain_mri': 'mri|imaging', 'median': 'median|mncv', 'ulnar': 'ulnar|mncv', 'peroneal': 'peroneal|mncv|cmap', 'sural': 'sural|sensory nerves|mncv',
+          'distal_arm_weakness': (arms := r'\b(ul|ue|muscles|muscular|upper)\b'), 'hand_weakness': arms, 'distal_leg_weakness': (legs := r'\b(ll|le|muscles|muscular|lower)\b'), 'foot_weakness': legs, 'sensory_loss': 'vibration|modalit|sensory loss', 'reflexes': 'reflex|dtr', 'cmtns': 'cmtns', 'fds': 'fds', 'other_scores': 'cmtes', 'brain_mri': 'mri|imaging', 'median': 'median|mncv', 'ulnar': 'ulnar|mncv', 'peroneal': 'peroneal|mncv|cmap', 'sural': 'sural|sensory nerves|mncv',
           'affected': 'disease|disorder|diagnosis|phenotype', 'neuropathy_group': 'neuropath|cmt|charcot|type', 'count_this_person': 'characterized', 'other_genetic_findings': 'ush2a'}
 PRINTED = {'age_at_exam_years', 'cmtns', 'fds', 'other_scores', 'age_at_nerve_study_years', *(c for columns in NERVES.values() for c in columns)}
 

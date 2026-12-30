@@ -213,6 +213,25 @@
     },
     {
       "type": {
+        "id": "HP:0031936",
+        "label": "Delayed ability to walk"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:35044100",
+            "description": "delayed walking not named among the other findings (counted as no)"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0002505",
         "label": "Loss of ambulation"
       },
@@ -307,7 +326,7 @@
   ],
   "metaData": {
     "created": "2026-12-30T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.27.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC8830812-12 (read by AI; no person has checked the whole record)",
+    "createdBy": "CMT2E evidence 0.28.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC8830812-12 (read by AI; no person has checked the whole record)",
     "resources": [
       {
         "id": "hp",

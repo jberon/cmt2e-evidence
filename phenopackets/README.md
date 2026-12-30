@@ -21,8 +21,8 @@ person has checked a whole record yet**.
 
 ## What to know before you use them
 
-1. **Papers often do not say whether one or both copies are changed.** They say it for 108 of the 180 changes in these files. For the
-   other 72, `allelicState` is left out, and GPSEA skips such a change. The code below fills it in, if you decide to assume one
+1. **Papers often do not say whether one or both copies are changed.** They say it for 109 of the 180 changes in these files. For the
+   other 71, `allelicState` is left out, and GPSEA skips such a change. The code below fills it in, if you decide to assume one
    changed copy.
 2. **A sign that is not in a file is a sign that the paper does not mention.** The person may still have it. Only `excluded: true`
    means that it was looked for and not found.
@@ -41,7 +41,7 @@ person has checked a whole record yet**.
    nerve disease began. In one more, what began was a suspected mitochondrial disease, so the file gives no age for the nerve disease.
    The `summary` says so in all 23.
 9. **There is more about most people in `data/`.** Nerve tests, severity scores, how people walk, strength, scans, biopsies and blood
-   tests are not in these files. 44 people have no signs here, because their paper gives none that has a standard name.
+   tests are not in these files. 42 people have no signs here, because their paper gives none that has a standard name.
 
 ## Loading them in GPSEA
 
@@ -68,7 +68,7 @@ cohort, report = load_phenopackets(people, configure_caching_cohort_creator(hpo)
 report.summarize()
 ```
 
-GPSEA leaves out people without a sign or without a place on the genome for their change, so 129 people remain. It also passes over the 8
+GPSEA leaves out people without a sign or without a place on the genome for their change, so 131 people remain. It also passes over the 8
 ages at which the disease began that are ranges, such as 10 to 19.
 
 ## How the files were checked

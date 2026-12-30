@@ -100,7 +100,11 @@
                   "clinvar:66671",
                   "dbsnp:rs62636503"
                 ],
-                "moleculeContext": "genomic"
+                "moleculeContext": "genomic",
+                "allelicState": {
+                  "id": "GENO:0000135",
+                  "label": "heterozygous"
+                }
               }
             }
           }
@@ -124,7 +128,7 @@
   ],
   "metaData": {
     "created": "2026-12-30T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.27.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC8340036-1 (read by AI; no person has checked the whole record)",
+    "createdBy": "CMT2E evidence 0.28.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC8340036-1 (read by AI; no person has checked the whole record)",
     "resources": [
       {
         "id": "hp",
@@ -141,6 +145,14 @@
         "version": "2026-12-01",
         "namespacePrefix": "MONDO",
         "iriPrefix": "http://purl.obolibrary.org/obo/MONDO_"
+      },
+      {
+        "id": "geno",
+        "name": "Genotype Ontology",
+        "url": "http://purl.obolibrary.org/obo/geno.owl",
+        "version": "2026-02-02",
+        "namespacePrefix": "GENO",
+        "iriPrefix": "http://purl.obolibrary.org/obo/GENO_"
       },
       {
         "id": "hgnc",

@@ -1,5 +1,57 @@
 # Changes
 
+## 0.28.0 (2026-12-30)
+
+**The gaps in the main table have now been compared with the papers**
+
+For version 0.27.0 this was done for the 20 reports of people with N98S, and now it is done for the other 163. They had 4,070 gaps in the 37 columns on the person, the disease and the tests, and 186
+of them are filled now. So where the main table has nothing, the paper mostly has nothing either. One look does not find every gap: the first found 82 of the 186, and two more, by other runs of the same
+AI model, led to the rest. Three more turned up for two people with N98S. [How it was done, and by which rules](accuracy/README.md#everyone-else-gap-by-gap)
+
+- **Ataxia and cerebellar signs:** 52 gaps of 29 people. All but one of these say that it is not there. Where a paper rules out ataxia as a whole, that now counts for sensory ataxia too, which fills 14 of
+  them.
+- **Late motor milestones:** 32 people did not walk late. Their paper names late walking for five others, and says that there were five.
+- **New or inherited:** 27 people. For 25 of them, at least one affected relative carries the change too, so they are recorded as inherited, and how stays open. Where that relative may be this person's own
+  child or grandchild, the change may be new in this person, and then it stays open whether it was inherited.
+- **Thinking and learning:** 27 people. Their papers say that they have no trouble with it.
+- **The type of nerve disease:** ten people who are known only from a family tree. It is the type that the paper names for the family.
+- **Other signs:** 30 gaps of 18 people, among them the strength of the face in ten.
+- **Nerve tests:** 25 more results of eleven people, nearly all in words, such as “reduced” or “normal”. 83 older results of three people now have the age at the test.
+- **Other:** the age of two people when examined, the sex of one, one changed copy of another, and that one had no brain scan. With one of the ages, the answer on
+  [results over time](https://jberon.github.io/cmt2e-evidence/#/over-time) has one more person. The disability score is now worse in the one who has had it longer in 77 of 100 pairs, and not in 76.
+- `individuals.csv` also says of 15 more people whether they were the first of their family to be found, of five whether their parents are related, of three where their family is from, and of two what was
+  noticed first. `group_results.csv` has three more results.
+
+**The values that were there already have been compared once more, too**
+
+Two readers, again AI, went through 1,575 values of 98 people and found none that was wrong. To see how well such a reader finds mistakes, 85 had been hidden among them, and they caught 84. For the people with
+N98S this was done for version 0.27.0, and two large tables had been compared by a script. [What they questioned](accuracy/README.md#everyone-else-value-by-value)
+
+**Put right**
+
+- **“Dominant” was sometimes only a label.** Papers also say it of a gene, a change or the disease, for example with “AD” beside the name of the gene in a table. That tells how the disease runs in
+  general, and not how it runs in this family. 31 people were recorded as dominant for no other reason. For 15 of them the paper shows or says that it is inherited, and one has no affected relative, so
+  that is what stands there now. For the other 15 it is open again. `inheritance_reported` says what the word was said of, or what the paper shows.
+- Two children whose mother was the first in the family with the change are now recorded as inherited, and not as dominant.
+- Seven more values went further than their papers and are open again: that three people have no ataxia, the reflexes of two, and how one of these two walks. The paper on this last person (PMC4367087-4)
+  describes the ill members of the family together, so none of the nine signs that stood here for this person can be tied to them, and all are taken out.
+- Whether the parents are related is open again for four people. Their papers do not say it.
+- The ten people who are known only from a family tree now have the name of the disease that goes with its type, such as CMT type 2.
+- **The box for a word on the page People also searched the names of our columns.** So it found people for “hearing loss” who are recorded as having none. Now it searches what stands in the record, and
+  for the name of a sign it leads to the people who have it.
+- In the search, “numbness” led to loss of feeling and “unsteady gait” to ataxia, which are not the same. Each now leads to its own standard term.
+- On a phone, the pages of six gene changes were wider than the screen.
+
+**New: weak feet, weak hands and loss of feeling**
+
+These are the core of the disease, but papers word them in many ways, and some give only a grade. `analysis.csv` now says yes or no to each of them: `foot_weakness` for 110 people, `hand_weakness` for 81
+and `sensory_loss` for 105. [What counts as what](data/README.md#columns-that-need-care). The three stand between older columns, so read columns by name.
+
+- The box “In short” on the page of a gene change names them, with how many people have each, how many do not, and of how many the papers do not say. [T88P](https://jberon.github.io/cmt2e-evidence/#/change/T88P)
+  is an example.
+- They can be picked for [your own chart](https://jberon.github.io/cmt2e-evidence/#/chart?show=walking&by=hand_weakness), and to find people.
+- In [the list of every case with N98S](https://jberon.github.io/cmt2e-evidence/#/check?list=N98S), 24 of the 240 lines have changed. The numbers of the lines are the same.
+
 ## 0.27.0 (2026-12-30)
 
 **New: [every case with N98S, line by line](https://jberon.github.io/cmt2e-evidence/#/check?list=N98S)**

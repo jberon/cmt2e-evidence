@@ -5,9 +5,32 @@
     "alternateIds": [
       "9"
     ],
+    "timeAtLastEncounter": {
+      "age": {
+        "iso8601duration": "P56Y"
+      }
+    },
     "sex": "MALE"
   },
   "phenotypicFeatures": [
+    {
+      "type": {
+        "id": "HP:0002493",
+        "label": "Upper motor neuron dysfunction"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:37133535",
+            "description": "met the criteria for definite PLS (upper motor neuron disease)"
+          }
+        }
+      ]
+    },
     {
       "type": {
         "id": "HP:0000012",
@@ -23,6 +46,25 @@
           "reference": {
             "id": "PMID:37133535",
             "description": "urinary urgency absent"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0100543",
+        "label": "Cognitive impairment"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:37133535",
+            "description": "no cognitive changes"
           }
         }
       ]
@@ -108,7 +150,7 @@
   ],
   "metaData": {
     "created": "2026-12-30T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.27.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC10345048-1 (read by AI; no person has checked the whole record)",
+    "createdBy": "CMT2E evidence 0.28.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC10345048-1 (read by AI; no person has checked the whole record)",
     "resources": [
       {
         "id": "hp",

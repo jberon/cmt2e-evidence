@@ -273,6 +273,25 @@
     },
     {
       "type": {
+        "id": "HP:0030319",
+        "label": "Weakness of facial musculature"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:31788662",
+            "description": "cranial nerves unremarkable"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0034052",
         "label": "Impaired toe-walking ability"
       },
@@ -390,7 +409,7 @@
   ],
   "metaData": {
     "created": "2026-12-30T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.27.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC6859411-2 (read by AI; no person has checked the whole record)",
+    "createdBy": "CMT2E evidence 0.28.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC6859411-2 (read by AI; no person has checked the whole record)",
     "resources": [
       {
         "id": "hp",

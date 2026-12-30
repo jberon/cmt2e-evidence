@@ -162,7 +162,7 @@ summary:hover { color: var(--deep); text-decoration: underline; }
 .sourced:hover { color: var(--stain); }
 .said dt, .said dd { padding: 8px 0; border-top: 1px solid var(--hair); margin: 0; }
 .said dt { color: var(--soft); padding-right: 18px; }
-.said dd { max-width: 76ch; }
+.said dd { max-width: 76ch; overflow-wrap: anywhere; }
 ul.columns { margin: 0; columns: 2 300px; column-gap: 40px; }
 ul.columns li { margin: 0 0 4px; break-inside: avoid; }
 blockquote { margin: 14px 0; padding: 2px 0 2px 18px; border-left: 4px solid #a9c8ea; max-width: 76ch; white-space: pre-line; overflow-wrap: anywhere; }

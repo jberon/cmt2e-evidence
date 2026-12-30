@@ -9,7 +9,8 @@ Read this before you use any number in it.
 2. **Readings that agree can still be wrong.** They all come from models of one company, so a mistake that one tends to make,
    another may make too. The later checks found mistakes that two readings had shared: nerve results left out, "no response" stored
    as if nothing was reported, results for all nerves stored as results for the legs, and a wrong detail in 20 of 64 patient
-   groups. A later check, of 4,110 sentences, found 22 wrong, most of them about groups or in notes. A person would probably find more.
+   groups. A later check, of 4,110 sentences, found 22 wrong, most of them about groups or in notes. The newest one, of 1,575 values in the main
+   table, found none that was wrong. A person would probably still find some.
    [accuracy/README.md](accuracy/README.md) says what was found.
 
 3. **It is only part of what has been published, and thin on the older papers.** A 2017 review counted 320 people published up
@@ -43,22 +44,23 @@ Read this before you use any number in it.
    | Field | Filled |
    |---|---:|
    | sex | 84% |
-   | inheritance | 68% |
-   | age when examined | 63% |
-   | type of neuropathy | 63% |
-   | one or two copies changed | 60% |
+   | whether the change is new, or how it is passed on | 70% |
+   | age when examined | 65% |
+   | type of neuropathy | 69% |
+   | one or two copies changed | 61% |
    | age when it began, as a number | 58% |
    | walking | 49% |
-   | brain or spinal cord | 36% |
+   | brain or spinal cord | 37% |
    | hearing | 25% |
-   | ancestry | 14% |
+   | ancestry | 16% |
 
-   So do not calculate a rate from these columns. "Hearing loss in x% of carriers" cannot be worked out from this dataset. 31 people are
+   So do not calculate a rate from these columns. "Hearing loss in x% of carriers" cannot be worked out from this dataset. 30 people are
    known by little more than their change: no age, no nerve test and no sign. 10 of them are only in a family tree, where a filled
    symbol is all that says that they are ill. `only_in_family_tree` in `analysis.csv` marks them.
 
-   A few gaps are not the paper's but ours. For version 0.27.0, the 20 reports of people with N98S were compared with their papers once more, value by value and gap by gap. The papers
-   give 299 values for the columns of `analysis.csv` that were compared, and 18 of them had been left open. They are filled now, and so are 25 gaps of other people that the same rules fill. Nobody has gone through the other records gap by gap, so more of their gaps will be ours.
+   Some gaps are not the paper's but ours. So for versions 0.27.0 and 0.28.0, the gaps on the person, the disease and the tests were compared with the papers once more. Of about 4,700 gaps, 232 are filled
+   now: 21 of people with N98S, and 211 of everyone else. One look does not find them all. The first found 8 of those 21, and 82 of the 186 that version 0.28.0 filled for the others. So some of the gaps
+   that are left will be ours too.
 
 7. **Published people are not typical people.** The unusual and the severe are more likely to be written up. Two papers supply 65
    of the 178 people, and many of the others are relatives of each other.
@@ -99,7 +101,7 @@ Read this before you use any number in it.
     from their full texts was then removed, except how many people each one describes.
 
 14. **`analysis.csv` and `phenotypes.csv` involve choices.** They group the papers' wording and give signs standard names, so some
-    detail is lost. An AI made the choices, and they can be corrected in [`tools/maps/`](tools/maps/). 198 of the 805 wordings have
+    detail is lost. An AI made the choices, and they can be corrected in [`tools/maps/`](tools/maps/). 198 of the 822 wordings have
     no standard name, because they are normal results, details of a test, or too vague. A sign with no row was not reported, which is
     not the same as absent.
 

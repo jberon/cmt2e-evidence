@@ -23,7 +23,7 @@ left out. [Where the papers came from](#where-the-papers-came-from)
 
 New to this? **[Watch the one-minute video](https://jberon.github.io/cmt2e-evidence/video/cmt2e-evidence.mp4)**. Its numbers are those of version 0.22.0.
 
-> **Status: version 0.27.0, a pre-release.** AI read the papers. A person has compared 60 facts with the words of the papers so far, and all of them matched.
+> **Status: version 0.28.0, a pre-release.** AI read the papers. A person has compared 60 facts with the words of the papers so far, and all of them matched.
 > **Whole records have not been checked by a person yet**, and no clinician or geneticist has reviewed the data.
 > Scripts check that every quote stands in its paper, which does not show that a value was read correctly. Open the paper before you rely on one. Corrections are very welcome: [how to report one](CONTRIBUTING.md).
 >
@@ -51,8 +51,8 @@ signs of the disease, 5 without, and one whose health the paper does not know. T
 them are, and [LIMITATIONS.md](LIMITATIONS.md) (5) has it by every rule. Where the papers say so, you will find:
 
 - the age when it began, the family, and whether the change was new (de novo) or inherited
-- how 88 of them walk, and at what age: without an aid, with braces, with an aid, or in a wheelchair
-- 1,133 nerve test results, 124 severity scores, 225 muscle strength grades and 1,110 MRI measurements of muscles and nerves
+- how 87 of them walk, and at what age: without an aid, with braces, with an aid, or in a wheelchair
+- 1,158 nerve test results, 124 severity scores, 225 muscle strength grades and 1,110 MRI measurements of muscles and nerves
 - signs and symptoms, biopsies and blood tests
 
 Around those people:
@@ -74,7 +74,7 @@ Around those people:
   22 of the 23 come from one paper on hereditary spastic paraplegia, and only 2 of the 21 ages are given for a nerve disease alone. The papers do not
   say when the nerves of the others were first affected.
 - **People who have had it longer are weaker and more disabled, but the speed of their nerves shows no clear link with the years.** Take two people from different families.
-  In 76 of 100 such pairs, the one who has had the disease for longer has the worse disability score, and in 49 the slower median
+  In 77 of 100 such pairs, the one who has had the disease for longer has the worse disability score, and in 49 the slower median
   nerve. So strength and disability are better leads for a study than nerve speed. Most of these numbers come from one paper.
   [How it was worked out, and how sure it is](summaries/OVER_TIME.md).
 - **Most people in the largest study walked for decades before they depended on a wheelchair, but it differs a lot.** None of the 23 seen in their
@@ -86,7 +86,7 @@ Around those people:
   these papers, so the real number there is probably higher. [How it was worked out, how sure it is, and other places](summaries/HOW_MANY.md).
 - **A search for "CMT2E" finds hardly any of these papers.** The 172 affected people come from 47 papers. A search of
   PubMed for "CMT2E" finds 3 of the 47, and one for "NEFL" finds 28. The disease also goes by many names. The standard name closest to
-  the paper's words is type 2E for 16 people, type 1F for 18, dominant intermediate G for 25 and hereditary spastic paraplegia for 22.
+  the paper's words is type 2E for 16 people, type 1F for 18, dominant intermediate G for 27 and hereditary spastic paraplegia for 22.
 - **For half of the changes, no laboratory study was found.** That is 21 of the 43, carried by 69 people. Of the 51
   laboratory papers, 32 look at N98S, E396K or P8R.
 - **More than half are uncertain, disputed or missing in ClinVar**, the public record of what gene changes do. That is 24 of
@@ -192,7 +192,7 @@ python3 tools/check.py
 ```
 
 The first command downloads the papers from the open data of PubMed Central into a folder called `papers/`. It takes a few minutes. The
-second compares 2,254 of the 2,318 quotes with them, letter by letter, and runs every other check. The other 64 quotes come from four papers that
+second compares 2,278 of the 2,345 quotes with them, letter by letter, and runs every other check. The other 67 quotes come from four papers that
 are not in PubMed Central. They are skipped, and the script says where to find those papers.
 
 `sh tools/build.sh` rebuilds every file that is worked out from the others and then runs the same checks. You need Python 3, the package
