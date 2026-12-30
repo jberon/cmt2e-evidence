@@ -59,12 +59,12 @@ How many of the 178 people have each of these. Anyone who writes up a new person
 | What | People | Share | What makes it useful to others |
 |---|---:|---:|---|
 | Sex | 149 | 84% | For each person, also in a table of many |
-| How it was inherited | 117 | 66% | Which relatives were tested, and what each test showed |
-| Age when examined | 112 | 63% | In years, beside each test result |
+| How it was inherited | 121 | 68% | Which relatives were tested, and what each test showed |
+| Age when examined | 113 | 63% | In years, beside each test result |
+| Type of nerve disease | 113 | 63% | With the motor speed that it rests on, and in which nerve it was measured |
 | One or two copies changed | 107 | 60% | Also when it is one copy |
 | Age when it began, as a number | 103 | 58% | A number instead of a word such as "childhood", and what came first |
-| Type of nerve disease | 96 | 54% | With the motor speed that it rests on, and in which nerve it was measured |
-| How the person walks | 83 | 47% | Alone, with which aid, or not at all, and since what age |
+| How the person walks | 88 | 49% | Alone, with which aid, or not at all, and since what age |
 | Brain and spinal cord, normal or not | 64 | 36% | Also when all is normal: reflexes, muscle tone, MRI |
 | Hearing, normal or not | 44 | 25% | Also when it is normal, and how it was tested |
 | Ancestry | 25 | 14% | As the person describes it |
@@ -79,7 +79,7 @@ Two more things help:
 ## Reports that do not agree
 
 - **Neurofilament light in the blood.** One paper found it no higher than in healthy people (9 people, changes not named), and another found it raised (3 people, all with L97I). They used different tests. The numbers are in [OUTCOMES.md](OUTCOMES.md).
-- **The type of nerve disease.** Papers give more than one type for the same change, so a study that takes one type only would leave out some of the people who carry it: E396K (8 intermediate, 4 axonal, 3 demyelinating); N98S (7 demyelinating, 1 axonal); P440L (4 axonal, 1 demyelinating); P8R (3 axonal, 1 mixed); L97I (2 mixed, 1 demyelinating).
+- **The type of nerve disease.** Papers give more than one type for the same change, so a study that takes one type only would leave out some of the people who carry it: E396K (8 intermediate, 4 axonal, 3 demyelinating); N98S (9 demyelinating, 1 intermediate, 1 axonal); P440L (4 axonal, 2 demyelinating); P8R (3 axonal, 2 demyelinating, 1 mixed); L97I (2 mixed, 1 demyelinating).
 - **What ClinVar says.** Its records disagree for T88P and P440L. [CURATION.md](CURATION.md) has the evidence for every change that ClinVar leaves open.
 
 ## Where groups have been tested

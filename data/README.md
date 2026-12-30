@@ -116,7 +116,11 @@ where the paper calls it sensory or peripheral, and `cerebellar_signs` only wher
 
 **De novo or inherited.** `families.csv` counts these once for each family, with the paper's words. `inheritance_reported` in
 `individuals.csv` is as printed for each person, so it can hold AD, AR or SPO, short for autosomal dominant, autosomal recessive and
-sporadic. `inheritance_group` in `analysis.csv` puts all wordings into the same few groups.
+sporadic. `inheritance_group` in `analysis.csv` puts all wordings into the same few groups. Someone whose paper says that there is no family history is an
+`isolated case` there.
+
+**The type of nerve disease.** `neuropathy_group` in `analysis.csv` is what the paper calls it, in its text, a table or a figure, and is never worked out from the speeds of the nerves. A paper that sorts its
+patients into CMT1 and CMT2 means demyelinating and axonal by it, so these words count as the two types. Names that go with the gene, such as CMT1F and CMT2E, do not.
 
 **Family trees.** One row of `family_trees.csv` is one symbol that a paper draws, and `people` says how many people it stands for. `affected` is what the symbol
 shows. `carries_change` is the result of a test, and `NR` there means that the paper gives none. It never means that the person does not carry the change. The columns that

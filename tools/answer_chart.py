@@ -18,7 +18,7 @@ FEWEST = 10   # a sign is offered when the papers say for at least so many peopl
 WITHIN = 5    # two people have had the disease "about as long" when the years they have had it differ by no more than this
 SAME_TIME = 5   # two results of one person are set against each other when they are no more than so many years apart
 NEAR = 5      # a difference counts as not seen when the number comes within so many of 50 in a check, and the range of the check rules out the first number. For signs, where the scale is twice as long, within twice as many of 0
-AGREED = '0.26.0', 4083, 13081   # the version in which tools/compare_charts.py last ran, and the charts for which both programs gave the same numbers: with everyone in them, and with some people or a paper left out
+AGREED = '0.27.0', 4098, 13169   # the version in which tools/compare_charts.py last ran, and the charts for which both programs gave the same numbers: with everyone in them, and with some people or a paper left out
 TRIED = 300, 97, 90   # tools/compare_charts.py --try-ranges: comparisons tried with made-up results, and of 100 tries how many ranges held the right answer, on average and in the worst chart
 EXAM, NERVE, WALK = 'exam', 'nerve', 'walk'   # the day a result is from: the examination, the nerve test, or the day when the paper says how they walk
 WHO, BEGAN, SEVERITY, TESTS, SIGN = 'Who they are', 'When it began', 'Severity', 'Nerve tests', 'Signs'
@@ -95,7 +95,7 @@ def onset(p):
     return (None, False) if None in (first, last) else ((first + last) / 2, first != last)
 
 
-def small(p): return any((age := number(p[c])) is not None and age < 5 for c in ('age_at_nerve_study_years', 'age_at_exam_years'))
+def small(p): return (age := number(p['age_at_exam_years' if p['age_at_nerve_study_years'] in SILENT else 'age_at_nerve_study_years'])) is not None and age < 5
 
 
 def listed(key, states, values):

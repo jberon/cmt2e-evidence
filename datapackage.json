@@ -3,7 +3,7 @@
  "name": "cmt2e-evidence",
  "title": "CMT2E evidence: published people with NEFL changes",
  "description": "178 published people with a change in the gene NEFL (Charcot-Marie-Tooth disease type 2E, also reported as type 1F and as dominant intermediate G), from 50 papers, with the families, nerve results, strength, scores, scans and signs that the papers give for them, and what is published on each change. Read by AI at least twice, with the words behind each person. A person has compared 60 facts with the papers, and all of them matched. Whole records have not been checked by a person yet. Not a registry and not medical advice.",
- "version": "0.26.0",
+ "version": "0.27.0",
  "created": "2026-12-30T00:00:00Z",
  "homepage": "https://jberon.github.io/cmt2e-evidence/",
  "repository": "https://github.com/jberon/cmt2e-evidence",
@@ -41,8 +41,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 106664,
-   "hash": "sha256:1002a2f8b11b4096cbf300883033450b1afb8b8d1f4572883ccd88479f7a398f",
+   "bytes": 106862,
+   "hash": "sha256:a7af0841d10d2696c95c935ed8e4a9c7b52d6d3e7b2a05030d8203e75ea2439f",
    "rowCount": 183,
    "schema": {
     "fields": [
@@ -404,12 +404,12 @@
      {
       "name": "brain_mri",
       "type": "string",
-      "description": "What the paper says of a brain MRI: normal, cerebellar atrophy, small vessel disease, mild white matter lesions, not done, or NR"
+      "description": "What the paper says of a scan of the brain, an MRI where it names the kind: normal, cerebellar atrophy, small vessel disease, mild white matter lesions, not done, or NR"
      },
      {
       "name": "cerebellar_atrophy",
       "type": "string",
-      "description": "Cerebellar atrophy on that MRI: yes, no where the MRI is reported without it, or NR where none is reported"
+      "description": "Cerebellar atrophy on that scan: yes, no where the scan is reported without it, or NR where none is reported"
      }
     ],
     "missingValues": [
@@ -465,8 +465,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 221736,
-   "hash": "sha256:8f481c45c4f9e0423ab4326b12c1705fad9b0b87060d8ce3defd4297c5aad094",
+   "bytes": 225569,
+   "hash": "sha256:e312d5e0e3c1e65ae440c0fc5db0587ada1af869f70162e5df4a52c37b0e06c6",
    "rowCount": 183,
    "schema": {
     "fields": [
@@ -1049,9 +1049,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 189378,
-   "hash": "sha256:8cce9201f890efad3d21d3a0c6b93b904d70f9bec1b55fbd396347bd2980fc7b",
-   "rowCount": 1721,
+   "bytes": 192676,
+   "hash": "sha256:30de25439f93bc2a3a7c9415dfad5a23cc1db30afbd0017cf0151037709ba2fc",
+   "rowCount": 1747,
    "schema": {
     "fields": [
      {
@@ -1201,9 +1201,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 31741,
-   "hash": "sha256:ec75337dead5e7f113a0457c88ce1bfb086ee888dacb50be820377c87243920a",
-   "rowCount": 131,
+   "bytes": 33474,
+   "hash": "sha256:19e8703975d7b4b7c2225efc91bc8add1cae1f60c5f978e7bdfec8081194499b",
+   "rowCount": 136,
    "schema": {
     "fields": [
      {
@@ -3074,9 +3074,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 197917,
-   "hash": "sha256:5e72fab03b8250a2353a81a21daa0405c2d81e5d3be543ce6a95049732638b04",
-   "rowCount": 762,
+   "bytes": 198306,
+   "hash": "sha256:57e73b89b6cfec0a98cce50f1970dd4589172e9bce66d61647e2bebcc7f0d0c3",
+   "rowCount": 765,
    "schema": {
     "fields": [
      {
@@ -3518,8 +3518,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 2939,
-   "hash": "sha256:1534bc16cf51801531f30b06853bdda810403ba43db0e51b2d38535b996cd6e4",
+   "bytes": 2956,
+   "hash": "sha256:cbbf5c67a6e7739cf45ce253bf342f8cadefb0ac00e7fa564dcc02a58de90658",
    "rowCount": 19,
    "schema": {
     "fields": [
@@ -3542,6 +3542,92 @@
     "missingValues": [
      "",
      "NR"
+    ]
+   }
+  },
+  {
+   "profile": "tabular-data-resource",
+   "name": "list-n98s",
+   "path": "accuracy/list-n98s.csv",
+   "title": "One row is one line of the checking list for N98S: what is recorded on a person with this change, beside the words of the paper",
+   "description": "Worked out by script.",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "bytes": 83439,
+   "hash": "sha256:e12bf503722a417c498633f7070d67f23f0ea24d8ec2ee0ea72cc46869c58d84",
+   "rowCount": 240,
+   "schema": {
+    "fields": [
+     {
+      "name": "line",
+      "type": "integer",
+      "description": "Its number, as on the web page and on paper"
+     },
+     {
+      "name": "record_id",
+      "type": "string",
+      "description": "The person: the paper's ID plus a number. Links to individuals.csv"
+     },
+     {
+      "name": "person",
+      "type": "string",
+      "description": "The paper, and what it calls the person"
+     },
+     {
+      "name": "heading",
+      "type": "string",
+      "description": "Where the words are cells of a table: the headings of these cells, joined with semicolons. Empty where the words are a sentence"
+     },
+     {
+      "name": "words",
+      "type": "string",
+      "description": "The words of the paper. Cells of a table are joined with semicolons. Empty where no paper says it, because it comes from comparing two of them"
+     },
+     {
+      "name": "note",
+      "type": "string",
+      "description": "What the paper says of a sign or a short form in these words"
+     },
+     {
+      "name": "recorded",
+      "type": "string",
+      "description": "What the tables here say, worked out from analysis.csv. \"Left open\" means that the paper does not say it, so the tables hold nothing there"
+     },
+     {
+      "name": "why",
+      "type": "string",
+      "description": "The reason, where the value needed a judgement"
+     },
+     {
+      "name": "columns",
+      "type": "string",
+      "description": "The columns of analysis.csv that rest on these words"
+     },
+     {
+      "name": "place",
+      "type": "string",
+      "description": "Where the words stand: a table, a section of the text, the abstract or a supplementary file"
+     },
+     {
+      "name": "link",
+      "type": "string",
+      "description": "Opens the paper there"
+     }
+    ],
+    "missingValues": [
+     "",
+     "NR"
+    ],
+    "primaryKey": "line",
+    "foreignKeys": [
+     {
+      "fields": "record_id",
+      "reference": {
+       "resource": "individuals",
+       "fields": "record_id"
+      }
+     }
     ]
    }
   },

@@ -143,6 +143,22 @@ It is the only check here by an AI that is not one of the same company's models.
 | AI | nearly everyone once more after the first two readings, 4,110 sentences, and 15 people by another company's AI | where readings differ, and how many planted mistakes are found |
 | scripts | every quote, the place of every score, and every count | that the words and numbers stand in the papers, and that the pages follow from the tables. Not that the words were understood |
 
+## Every case with N98S, value by value and gap by gap
+
+[The list of every case with N98S](https://jberon.github.io/cmt2e-evidence/#/check?list=N98S) has what `analysis.csv` holds on the 20 reports of people with this change, in 240 lines, beside
+the words of the papers. The few columns that it leaves out are named at its end. It is there for someone who knows CMT to go through in one sitting. No person has done that yet. [`list-n98s.csv`](list-n98s.csv) is the same list as a table.
+
+To write it, Claude Opus compared these 20 records with their 17 papers once more, for version 0.27.0. It looked at every gap as well as at every value:
+
+- **Values, 283:** two went further than their papers. One person was recorded with absent reflexes at the knees and the ankles, and the paper speaks only of the biceps and the knees. The record of another had a second
+  finding in the genes that most likely belongs to somebody else: the paper gives two people the same label, and draws a family tree for each.
+- **Gaps, 597:** the papers do give 18 of them. Six are on how two people walk. The others are the type of nerve disease of three, the family history of two, the sense of vibration of two, the feet of two, the age of
+  one, and a brain scan of one more (two columns).
+
+They are all put right, and so are 25 gaps of people with other changes that the same rules fill. So the values here hold up better than the gaps do: where the tables have nothing, the
+paper mostly has nothing either, but not always. The first look found 8 of the 18 gaps. The other 10 came from two more looks by other runs of the same model, which were told to find
+mistakes. One of them was in a figure.
+
 ## Checked by a person
 
 A person has compared 60 facts with the words of the papers so far, and all of them matched. That was

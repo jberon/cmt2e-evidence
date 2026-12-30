@@ -1,5 +1,5 @@
 """Work out where in its paper each quote stands: the table, the section or the supplementary file, and a link that opens the paper there
-with the quoted words highlighted. Writes data/quote_places.csv.
+with the quoted words highlighted. Writes data/quote_places.csv. It does the same for the lines of a checking list, tools/maps/list_words.csv.
 
 It needs the papers, so it is not part of build.sh. Run fetch_papers.py first, and this again after a quote was added or changed. The links
 use text fragments, which current versions of Chrome, Edge, Safari and Firefox understand. An older browser opens the same table or section
@@ -7,8 +7,8 @@ without the highlight.
 """
 import glob, os, re, urllib.parse
 import xml.etree.ElementTree as ET
-from itertools import islice
-from common import ROOT, quoted, read, url, write
+from itertools import islice, product
+from common import ROOT, data, quoted, read, url, write
 
 PAPERS = os.path.join(ROOT, 'papers')
 DASH = str.maketrans({c: '-' for c in '\u2010\u2011\u2012\u2013\u2014\u2212'})
@@ -53,7 +53,7 @@ def blocks_of(root):
         inside = e.tag in INSIDE
         if not inside: flush(place, anchor)
         floating = e.tag in ('table-wrap', 'fig')
-        if e.tag == 'sec': place, anchor = ('text', name) if name else place, e.get('id') or anchor
+        if e.tag == 'sec': place, anchor = ('text', name) if name and place[0] != 'abstract' else place, e.get('id') or anchor
         elif e.tag == 'abstract': place, anchor = ('abstract', ''), e.get('id') or anchor
         elif e.tag == 'article-title': place = ('title', '')
         elif e.tag == 'table-wrap': place, anchor = ('table', label()), e.get('id') or anchor
@@ -223,9 +223,70 @@ def build():
     return list({(r['source_id'], r['quote']): r for r in rows}.values()), missed   # the same words can stand behind a person and a family
 
 
+# People whose column in a table is not headed with the name that the paper gives them.
+COLUMN = {'PMC11707620-2': ('table 3', 'NEFL')}
+REACH = 700   # letters, about the length of the longest row
+close = lambda s: re.sub(r'[\s,;|]', '', s.translate(DASH)).casefold()
+same_heading = lambda typed, printed: any(close(''.join(p)).endswith(close(typed)) for p in product(*((x, x[:-1]) for x in printed.split(', '))))   # a small letter or a star at the end leads to a note
+in_cell = lambda words, cell: bool(re.search(r'(?<!\w)' + r'\s*'.join(map(re.escape, bare(words))) + r'(?!\w)', re.sub('[;|]', ' ', cell.translate(DASH)))) if letters(words) > 1 else bare(words) == bare(cell)
+
+
+def list_places():
+    """The lines of the checking lists, each with its place and link. A line is a sentence of the text, or cells of a table with their headings, in the row
+    or the column of its person. Stops when the words or the note of a line do not stand in the paper."""
+    from make_questions import headings, short, tables   # which reads the places that this script writes
+    lines, called, books = read('tools', 'maps', 'list_words.csv'), {p['record_id']: p for p in data('individuals')}, {}
+    by_hand, missed = read('tools', 'maps', 'places_by_hand.csv'), []
+
+    def find(source_id, person, heading, words):
+        root, page = books[source_id] if source_id in books else books.setdefault(source_id, opened(source_id))
+        address, label = url(source_id), called[person]['individual_label']
+        def link(spot): block = page.blocks[spot[0]]; return named(block.place), address + '#' + block.anchor + (fragment(page, spot)[0] or '')
+        if not heading and (spots := page.spots(words)): return link(max(spots, key=lambda s: fragment(page, s)[1]))
+        heads_, cells = heading.split(' ; '), words.split(' ; ')
+        for name, rows, heads in tables(source_id) if heading else ():
+            table, column = COLUMN.get(person, (name.lower(), label))
+            if name.lower() != table: continue
+            mine = {c for r in rows[:heads] for c in range(1, len(r)) if label != 'NR' or person in COLUMN if short(r[c]) and short(r[c]) == short(column)}
+            for r in rows[heads:]:
+                pairs = [(r[0], r[c]) for c in mine if c < len(r)] or [(headings(rows, heads, c), x) for c, x in enumerate(r)] * any(short(x).startswith(short(label)[:5]) for x in r[:4])
+                if all(any(same_heading(h, a) and in_cell(w, b) for a, b in pairs) for h, w in zip(heads_, cells, strict=True)): return link(page.spots(' ; '.join(r))[0])
+        for f in sorted(glob.glob(f'{PAPERS}/supplementary/{source_id}__*.txt')):
+            name, text = os.path.basename(f)[:-4].split('__', 1)[1], bare(open(f, encoding='utf-8', errors='replace').read())
+            for marks in (cells, words.split()):   # a PDF breaks a cell into lines, with the lines of the next cells between them
+                if any(in_order(text, m.start(), marks) and (label == 'NR' or bare(label) in text[max(0, m.start() - REACH):m.start() + REACH]) for m in re.finditer(re.escape(bare(marks[0])), text)):
+                    return f'the supplementary file {name}', address + supplement(root, name)
+        if known := [r for r in by_hand if r['source_id'] == source_id and words.startswith(r['quote_begins'])]: return known[0]['place'], known[0]['link']
+
+    def in_order(text, k, marks):
+        """Whether these words follow each other from a place on, as the cells of one row do in a file without columns."""
+        for m in map(bare, marks):
+            at = text.find(m, k, k + REACH)
+            if at < 0: return False
+            k = at + len(m)
+        return True
+
+    for l in lines:
+        source_id = l['record_id'].rsplit('-', 1)[0]
+        if l['words']: found = find(source_id, l['record_id'], l['heading'], l['words'])
+        else: found = '', ''   # the paper has no words on this
+        if not found: missed.append((l['record_id'], l['heading'], l['words'][:80])); continue
+        l['place'], l['link'] = found
+        if ('supplementary file' in l['place']) != bool(l['table']): missed.append((l['record_id'], l['heading'], 'the table of a supplementary file has to be named, and no other')); continue
+        texts = [books[source_id][1].joined] if source_id in books else []
+        texts += [bare(open(f, encoding='utf-8', errors='replace').read()) for f in glob.glob(f'{PAPERS}/supplementary/{source_id}__*.txt')]
+        missed += [(l['record_id'], 'the note', part[:80]) for part in l['note'].split(' ; ') if not any(bare(part) in t for t in texts)] if l['note'] else []
+        if l['table'] and not any(bare(l['table']) in t for t in texts): missed.append((l['record_id'], 'the table', l['table']))
+        if l['table']: l['place'] = f"{l['table']}, in {l['place']}"
+    return lines, missed
+
+
 if __name__ == '__main__':
-    rows, missed = build()
-    for m in missed: print('No place found:', *m)
-    if missed: raise SystemExit('Nothing was written.')
-    write('data/quote_places.csv', rows)
-    print(f'data/quote_places.csv: {len(rows)} quotes, {sum(":~:text=" in r["link"] for r in rows)} with a link to the exact words')
+    import sys
+    rows, missed = ([], []) if sys.argv[1:] == ['list'] else build()   # "list" does the checking lists only
+    lines, gone = list_places()
+    for m in missed + gone: print('No place found:', *m)
+    if missed + gone: raise SystemExit('Nothing was written.')
+    if rows: write('data/quote_places.csv', rows); print(f'data/quote_places.csv: {len(rows)} quotes, {sum(":~:text=" in r["link"] for r in rows)} with a link to the exact words')
+    write('tools/maps/list_words.csv', lines)
+    print(f'tools/maps/list_words.csv: {len(lines)} lines, {sum(":~:text=" in l["link"] for l in lines)} with a link to the exact words')

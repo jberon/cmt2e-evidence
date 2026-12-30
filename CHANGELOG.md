@@ -1,5 +1,38 @@
 # Changes
 
+## 0.27.0 (2026-12-30)
+
+**New: [every case with N98S, line by line](https://jberon.github.io/cmt2e-evidence/#/check?list=N98S)**
+
+A checking list for someone who knows CMT and has one sitting to spare. It has what our main table holds on the 20 published reports of people with this change: 240 lines, with the words of the papers
+beside what we made of them. AI read these papers, and whether it understood them is for a person to say.
+
+- One button marks everything on a person as right, so the time goes to the lines that need it. A shorter list has only the 111 lines where we had to judge, each with the reason.
+- At the end the page counts the main signs again without the lines that were called wrong. So you see what a mistake would change.
+- It works on a phone and on paper. The answers stay in the browser until you copy or download them, and a second person at the same computer can start with an empty list.
+- Two scripts tie each line to its paper and to the tables. [How that works](METHODS.md#9-checks), and [the list as a table](accuracy/list-n98s.csv).
+
+**New in the tables**
+
+Writing the list meant comparing these records with their papers once more, value by value and gap by gap. [What that found](accuracy/README.md#every-case-with-n98s-value-by-value-and-gap-by-gap) also filled
+gaps of people with other changes:
+
+- The type of nerve disease of 17 people. The papers of seven sort them into CMT1 and CMT2, which stand for demyelinating and axonal. For nine in a paper on spastic paraplegia, its text and its table say it
+  together, and for one a figure does.
+- The family history of four people. Nobody else in their families is known to have the disease.
+- A reduced sense of vibration in four people, whose papers say that feeling is reduced or lost in general, without naming vibration.
+- How five people walk. Their papers say that they fall, run badly, walk on their heels or began to walk at 25 months. So they do walk, but whether they use an aid is not said.
+- That two people do not have high arches, the age of one person when examined, and a normal brain scan of another.
+
+**Put right**
+
+- One person was recorded with absent reflexes at the knees and the ankles. The paper gives only the biceps and the knees, so the ankles are open again.
+- One record held a second finding that most likely belongs to somebody else. The paper gives two people the same label, and draws a family tree for each.
+- On the page of a change, the box on changes that are new in the family now also says what the papers show of the other families. For P8S it said that neither parent has the change. It arose in a parent, who
+  has it in only part of the cells.
+- On the checking page, an answer that is chosen again is taken back, and what you type beside an answer is kept when you go on. Two open tabs no longer overwrite each other, and the page says so when a browser
+  does not keep the answers.
+
 ## 0.26.0 (2026-12-30)
 
 **New: [make your own chart](https://jberon.github.io/cmt2e-evidence/#/chart)**

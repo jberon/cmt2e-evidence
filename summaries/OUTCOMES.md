@@ -35,15 +35,15 @@ Higher is worse on every scale. Values are in [`data/scores.csv`](../data/scores
 
 ![How people walk, by age](figures/walking.svg)
 
-How a person walks was found for 83 people. For 38 of them it comes from the functional disability scale (FDS), and for the others from the words of the paper.
+How a person walks was found for 88 people. For 38 of them it comes from the functional disability scale (FDS), and for the others from the words of the paper.
 
 | Age | People | Without an aid | With braces | With an aid | Aid not stated | Wheelchair or bed |
 |---|---:|---:|---:|---:|---:|---:|
-| under 10 | 4 | 3 | 1 | 0 | 0 | 0 |
+| under 10 | 6 | 3 | 1 | 0 | 2 | 0 |
 | 10 to 19 | 14 | 2 | 4 | 3 | 5 | 0 |
-| 20 to 39 | 21 | 10 | 1 | 5 | 3 | 2 |
+| 20 to 39 | 22 | 10 | 1 | 5 | 4 | 2 |
 | 40 or over | 39 | 10 | 0 | 5 | 12 | 12 |
-| not given | 5 | 0 | 1 | 0 | 4 | 0 |
+| not given | 7 | 0 | 1 | 0 | 6 | 0 |
 
 An aid is a cane, crutches, a walker, or the arm of another person. The FDS does not record braces, so some people in the first group may wear them. Where the aid is not stated, the paper says only that the person walks, or describes the gait.
 

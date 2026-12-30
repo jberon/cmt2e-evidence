@@ -169,8 +169,10 @@ def onset(page=False, narrow=False):
 
 
 def young(p):
-    """Known to be under 5, at the nerve test or when examined. Nerves are still speeding up at that age, so these speeds are left out of comparisons."""
-    return any(number(p[c]) is not None and number(p[c]) < 5 for c in ('age_at_nerve_study_years', 'age_at_exam_years'))
+    """Known to be under 5 at the nerve test, or when examined where the paper gives no age at the test. Nerves are still speeding up at that age, so
+    these speeds are left out of comparisons."""
+    age = number(p['age_at_nerve_study_years' if dated(p) else 'age_at_exam_years'])
+    return age is not None and age < 5
 
 
 def dated(p):

@@ -14,23 +14,23 @@ To compare the people with one change with everyone else, by any test or sign, [
 
 | Change | People | Families | Papers | Age when it began, years | Age when examined | Type the papers give | CMTNS |
 |---|---:|---:|---:|---|---|---|---|
-| [T88P](https://jberon.github.io/cmt2e-evidence/#/change/T88P) | 23 † | 14 | 2 | 50 (20 to 70, n=21); not given in 2 | 64 (34 to 77, n=22) | 1 axonal | — |
-| [N98S](https://jberon.github.io/cmt2e-evidence/#/change/N98S) | 19 † | 18 | 16 | 1.6 (1 to 2, n=6); a range in 4; only a word in 1; not given in 8 | 17 (8 to 40, n=10) | 7 demyelinating, 1 axonal | version not named: 7 and 31 (n=2) |
+| [T88P](https://jberon.github.io/cmt2e-evidence/#/change/T88P) | 23 † | 14 | 2 | 50 (20 to 70, n=21); not given in 2 | 64 (34 to 77, n=22) | 9 axonal | — |
+| [N98S](https://jberon.github.io/cmt2e-evidence/#/change/N98S) | 19 † | 18 | 16 | 1.6 (1 to 2, n=6); a range in 4; only a word in 1; not given in 8 | 15 (4 to 40, n=11) | 9 demyelinating, 1 intermediate, 1 axonal | version not named: 7 and 31 (n=2) |
 | [E396K](https://jberon.github.io/cmt2e-evidence/#/change/E396K) | 19 | 14 | 7 | 8 (2 to 40, n=15); a range in 1; not given in 3 | 36 (5 to 60, n=16) | 8 intermediate, 4 axonal, 3 demyelinating | 24 (7 to 29, n=9); version not named: 10, 11 and 16 (n=3) |
 | [I384F](https://jberon.github.io/cmt2e-evidence/#/change/I384F) | 12 | 2 | 1 | 13.5 (8 to 35, n=12) | 41 (19 to 67, n=12) | 12 intermediate | 19 (7 to 34, n=11) |
-| [P440L](https://jberon.github.io/cmt2e-evidence/#/change/P440L) | 10 † | 6 | 6 | 35 and 60 (n=2); not given in 7 | 39 (37 to 63, n=3) | 4 axonal, 1 demyelinating | 3 (n=1) |
-| [P8R](https://jberon.github.io/cmt2e-evidence/#/change/P8R) | 8 † | 8 | 5 | 10 (n=2); a range in 1; only a word in 1; not given in 4 | 47 (26 to 53, n=3) | 3 axonal, 1 mixed | version not named: 13 and 16 (n=2) |
+| [P440L](https://jberon.github.io/cmt2e-evidence/#/change/P440L) | 10 † | 6 | 6 | 35 and 60 (n=2); not given in 7 | 39 (37 to 63, n=3) | 4 axonal, 2 demyelinating | 3 (n=1) |
+| [P8R](https://jberon.github.io/cmt2e-evidence/#/change/P8R) | 8 † | 8 | 5 | 10 (n=2); a range in 1; only a word in 1; not given in 4 | 47 (26 to 53, n=3) | 3 axonal, 2 demyelinating, 1 mixed | version not named: 13 and 16 (n=2) |
 | [L312P](https://jberon.github.io/cmt2e-evidence/#/change/L312P) | 7 † | 3 | 2 | 12.5 (5 to 22, n=4); not given in 3 | 30 (6 to 47, n=4) | 4 intermediate | 10.5 (5 to 15, n=4) |
 | [Y18\*](https://jberon.github.io/cmt2e-evidence/#/change/Y18%2A) | 6 † | 3 | 3 | 7 (2 to 8, n=5); not given in 1 | 33 (19 to 44, n=5) | 5 demyelinating | 22.5 (21 to 25, n=4) |
 | [E210\*](https://jberon.github.io/cmt2e-evidence/#/change/E210%2A) | 6 | 1 | 1 | 1.5 (1.5 to 1.5, n=4) | 16.5 (13 to 23, n=4) | 4 axonal | version not named: 16, 19, 26 and 27 (n=4) |
 | [Y265C](https://jberon.github.io/cmt2e-evidence/#/change/Y265C) | 6 | 2 | 2 | 33 and 42 (n=2); not given in 4 | 46 and 66 (n=2) | 3 axonal | — |
-| [L268R](https://jberon.github.io/cmt2e-evidence/#/change/L268R) | 6 | 3 | 3 | only a word in 1; not given in 5 | — | 2 axonal | — |
+| [L268R](https://jberon.github.io/cmt2e-evidence/#/change/L268R) | 6 | 3 | 3 | only a word in 1; not given in 5 | — | 3 axonal | — |
 | [L94F](https://jberon.github.io/cmt2e-evidence/#/change/L94F) | 5 † | 5 | 3 | 2 (2 to 12, n=4); not given in 1 | 6 and 21 (n=2) | 5 demyelinating | — |
 | [P22R](https://jberon.github.io/cmt2e-evidence/#/change/P22R) | 4 | 1 | 1 | 10.5 (3 to 15, n=4) | 44.5 (20 to 55, n=4) | 4 demyelinating | 27.5 (24 to 32, n=4) |
 | [R367\*](https://jberon.github.io/cmt2e-evidence/#/change/R367%2A) | 4 | 1 | 1 | only a word in 2 | — | 2 demyelinating | — |
 | [R421\*](https://jberon.github.io/cmt2e-evidence/#/change/R421%2A) | 4 | 1 | 1 | 0 (0 to 0, n=4) | — | — | — |
 | [L97I](https://jberon.github.io/cmt2e-evidence/#/change/L97I) | 3 | 2 | 1 | 32 (n=1); only a word in 2 | 40 (5 to 50, n=3) | 2 mixed, 1 demyelinating | version not named: 0, 14 and 22 (n=3) |
-| [D99A](https://jberon.github.io/cmt2e-evidence/#/change/D99A) | 3 | 1 | 1 | 46 (35 to 49, n=3) | 51 (49 to 69, n=3) | — | — |
+| [D99A](https://jberon.github.io/cmt2e-evidence/#/change/D99A) | 3 | 1 | 1 | 46 (35 to 49, n=3) | 51 (49 to 69, n=3) | 1 axonal | — |
 
 The other 24 altered proteins have one or two people each. [VARIANTS.md](VARIANTS.md) has them all.
 
@@ -153,8 +153,8 @@ Most people here have one changed copy of the gene that makes an altered protein
 
 | Group | People | Families | Changes | With signs | Age when it began, years | Age when examined | Type the papers give | Median nerve, motor speed, m/s | Sural response absent | Peroneal response absent | CMTNS |
 |---|---:|---:|---:|---:|---|---|---|---|---|---|---|
-| Altered protein, one copy changed | 85 | 60 | 25 | 84 | 28 (1 to 70, n=51); a range in 6; only a word in 2; not given in 25 | 49 (6 to 77, n=51) | 16 axonal, 14 demyelinating, 4 intermediate, 3 mixed | 38.7 (26.1 to 58, n=19; no test age for 12) | 8 of 15 | 4 of 11 | 10.5 (5 to 24, n=6); version not named: 7 and 14 (n=2) |
-| Altered protein, the paper does not say how many copies | 69 | 47 | 24 | 68 | 12 (2 to 51, n=41); a range in 2; only a word in 5; not given in 20 | 40 (5 to 67, n=49) | 20 intermediate, 14 demyelinating, 11 axonal, 1 mixed | 37 (15.9 to 49, n=37; no test age for 4); no response in 3; in words in 1 | 30 of 42 | 22 of 41 | 23 (3 to 34, n=29); version not named: 0 to 31 (n=9) |
+| Altered protein, one copy changed | 85 | 60 | 25 | 84 | 28 (1 to 70, n=51); a range in 6; only a word in 2; not given in 25 | 48.5 (4 to 77, n=52) | 25 axonal, 15 demyelinating, 5 intermediate, 3 mixed | 38.7 (26.1 to 58, n=19; no test age for 12) | 8 of 15 | 4 of 11 | 10.5 (5 to 24, n=6); version not named: 7 and 14 (n=2) |
+| Altered protein, the paper does not say how many copies | 69 | 47 | 24 | 68 | 12 (2 to 51, n=41); a range in 2; only a word in 5; not given in 20 | 40 (5 to 67, n=49) | 20 intermediate, 18 demyelinating, 13 axonal, 1 mixed | 37 (15.9 to 49, n=37; no test age for 4); no response in 3; in words in 1 | 30 of 42 | 22 of 41 | 23 (3 to 34, n=29); version not named: 0 to 31 (n=9) |
 | Protein cut short, both copies changed | 14 | 7 | 6 | 14 | 2 (1 to 8, n=11); only a word in 2; not given in 1 | 23 (10 to 44, n=11) | 9 demyelinating, 4 axonal | 20.5 (18 to 27.4, n=6; no test age for 1) | 4 of 4 | 4 of 4 | 24 (21 to 26, n=5); version not named: 16, 19, 26 and 27 (n=4) |
 | Protein cut short, one copy changed | 8 | 3 | 3 | 4 | 0 (0 to 0, n=4) | — | — | — | 0 of 2 | — | — |
 | Not known: the change, or how many copies of a cut-short protein | 2 | 2 | 1 | 2 | 0.8 (n=1); not given in 1 | 13 (n=1) | — | — | — | — | — |
@@ -171,25 +171,25 @@ How many of the 178 people have each sign, how many are said not to, and for how
 
 | Sign | Has it | Said not to | Paper silent | Mostly in people with |
 |---|---:|---:|---:|---|
-| Reduced sense of vibration | 80 | 3 | 95 | T88P 21, I384F 12, E396K 11, Y18\* 4 |
-| High arches | 78 | 17 | 83 | I384F 12, E396K 11, T88P 10, N98S 8 |
+| Reduced sense of vibration | 84 | 3 | 91 | T88P 21, I384F 12, E396K 11, N98S 6 |
+| High arches | 78 | 19 | 81 | I384F 12, E396K 11, T88P 10, N98S 8 |
 | Ataxia of any kind | 44 | 17 | 117 | E396K 10, T88P 9, I384F 7, N98S 4 |
 | Hearing loss | 37 | 7 | 134 | N98S 12, E396K 7, L94F 4, P22R 3 |
 | Late motor milestones | 26 | 7 | 145 | N98S 9, R421\* 4, E210\* 4, E396K 3 |
 | Tremor | 25 | 2 | 151 | N98S 4, P22R 4, Y18\* 3, E396K 3 |
 | Pyramidal signs | 24 | 16 | 138 | T88P 20, D99A 3, Y265C 1 |
 | Scoliosis | 16 | 4 | 158 | R421\* 4, E396K 3, I384F 2, N98S 2 |
-| Can no longer walk, or never could | 14 | 69 | 95 | R421\* 4, P22R 3, E396K 2, N98S 2 |
+| Can no longer walk, or never could | 14 | 74 | 90 | R421\* 4, P22R 3, E396K 2, N98S 2 |
 | Facial weakness | 10 | 3 | 165 | Y18\* 4, R421\* 4, E266\* 1, Y265C 1 |
 | Cognitive or learning problem | 9 | 14 | 155 | R367\* 2, E266\* 1, P22R 1, E396K 1 |
 | Positive Romberg test | 7 | 0 | 171 | N98S 3, L97I 1, Y265C 1, P8R 1 |
-| Cerebellar atrophy on MRI | 5 | 20 | 153 | N98S 2, T88P 2, L312P 1 |
+| Cerebellar atrophy on MRI | 5 | 21 | 152 | N98S 2, T88P 2, L312P 1 |
 | Cerebellar signs | 4 | 3 | 171 | N98S 3, P440L 1 |
 | Sensory ataxia | 3 | 0 | 175 | L97I 1, Y265C 1, P8S 1 |
 
 **Ataxia means different things in different papers.** Unsteadiness can come from lost feeling in the feet or from the cerebellum. Of the 44 people with ataxia, 3 are said to have the sensory kind and 3 to have cerebellar signs. For 38 the paper does not say which it is.
 
-A result of a brain MRI is reported for 25 people: normal in 14, cerebellar atrophy in 5, small vessel disease in 5, mild white matter lesions in 1.
+The result of a brain scan, an MRI where the paper names the kind, is reported for 26 people: normal in 15, cerebellar atrophy in 5, small vessel disease in 5, mild white matter lesions in 1.
 
 Every sign in standard terms (Human Phenotype Ontology) is in [`data/phenotypes.csv`](../data/phenotypes.csv).
 
@@ -201,7 +201,7 @@ Brisk reflexes point to the pathways in the brain and spinal cord, and lost ones
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | [T88P](https://jberon.github.io/cmt2e-evidence/#/change/T88P) | 22 | — | 1 | 5 | 16 | 15 | 2 | 2 | 3 |
 | [D99A](https://jberon.github.io/cmt2e-evidence/#/change/D99A) | 3 | — | — | — | 3 | 3 | — | — | — |
-| All others | 80 | 51 | 18 | 4 | 3 | 62 | 14 | 2 | 2 |
+| All others | 80 | 51 | 18 | 4 | 3 | 61 | 14 | 2 | 2 |
 
 ## How the columns are worked out
 

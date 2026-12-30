@@ -43,12 +43,12 @@ Read this before you use any number in it.
    | Field | Filled |
    |---|---:|
    | sex | 84% |
-   | inheritance | 66% |
+   | inheritance | 68% |
    | age when examined | 63% |
+   | type of neuropathy | 63% |
    | one or two copies changed | 60% |
    | age when it began, as a number | 58% |
-   | type of neuropathy | 54% |
-   | walking | 47% |
+   | walking | 49% |
    | brain or spinal cord | 36% |
    | hearing | 25% |
    | ancestry | 14% |
@@ -56,6 +56,9 @@ Read this before you use any number in it.
    So do not calculate a rate from these columns. "Hearing loss in x% of carriers" cannot be worked out from this dataset. 31 people are
    known by little more than their change: no age, no nerve test and no sign. 10 of them are only in a family tree, where a filled
    symbol is all that says that they are ill. `only_in_family_tree` in `analysis.csv` marks them.
+
+   A few gaps are not the paper's but ours. For version 0.27.0, the 20 reports of people with N98S were compared with their papers once more, value by value and gap by gap. The papers
+   give 299 values for the columns of `analysis.csv` that were compared, and 18 of them had been left open. They are filled now, and so are 25 gaps of other people that the same rules fill. Nobody has gone through the other records gap by gap, so more of their gaps will be ours.
 
 7. **Published people are not typical people.** The unusual and the severe are more likely to be written up. Two papers supply 65
    of the 178 people, and many of the others are relatives of each other.
@@ -96,7 +99,7 @@ Read this before you use any number in it.
     from their full texts was then removed, except how many people each one describes.
 
 14. **`analysis.csv` and `phenotypes.csv` involve choices.** They group the papers' wording and give signs standard names, so some
-    detail is lost. An AI made the choices, and they can be corrected in [`tools/maps/`](tools/maps/). 199 of the 804 wordings have
+    detail is lost. An AI made the choices, and they can be corrected in [`tools/maps/`](tools/maps/). 198 of the 805 wordings have
     no standard name, because they are normal results, details of a test, or too vague. A sign with no row was not reported, which is
     not the same as absent.
 

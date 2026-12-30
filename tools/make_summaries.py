@@ -442,7 +442,7 @@ def phenotypes():
     scans = collections.Counter(p['brain_mri'] for p in people if p['brain_mri'] not in ('NR', 'not done'))
     out += ['', f'**Ataxia means different things in different papers.** Unsteadiness can come from lost feeling in the feet or from the cerebellum. Of the {len(unsteady)} people with ataxia, '
             f'{sum(p["sensory_ataxia"] == "yes" for p in unsteady)} are said to have the sensory kind and {sum(p["cerebellar_signs"] == "yes" for p in unsteady)} to have cerebellar signs. For {len(open_)} the paper does not say which it is.', '',
-            f'A result of a brain MRI is reported for {sum(scans.values())} people: ' + ', '.join(f'{k} in {n}' for k, n in scans.most_common()) + '.', '',
+            f'The result of a brain scan, an MRI where the paper names the kind, is reported for {sum(scans.values())} people: ' + ', '.join(f'{k} in {n}' for k, n in scans.most_common()) + '.', '',
             'Every sign in standard terms (Human Phenotype Ontology) is in [`data/phenotypes.csv`](../data/phenotypes.csv).', '', '## Reflexes in the legs', '',
             'Brisk reflexes point to the pathways in the brain and spinal cord, and lost ones to the nerves.', '']
     words = ('absent', 'reduced', 'normal', 'brisk'); spastic = ('T88P', 'D99A'); told = [p for p in people if p['knee_reflexes'] != 'NR' or p['ankle_reflexes'] != 'NR']

@@ -45,7 +45,7 @@
     const to = a.href, host = a.hostname.replace(/^www\./, '');
     if (a.protocol === 'mailto:') send('email');
     else if (/\.xlsx$/.test(a.pathname)) send('excel', a.pathname.split('/').pop());
-    else if (a.hasAttribute('download') || /\/raw\/|\.(zip|ris|svg|csv)$/.test(a.pathname)) send('download', (a.getAttribute('download') || a.pathname.split('/').pop()).replace(/^NEFL-.*/, 'one-change.csv')); // never the gene change in the name of a file
+    else if (a.hasAttribute('download') || /\/raw\/|\.(zip|ris|svg|csv)$/.test(a.pathname)) send('download', (a.getAttribute('download') || a.pathname.split('/').pop()).replace(/^(NEFL|list)-.*/, 'one-change.csv')); // never the gene change in the name of a file
     else if (a.protocol !== 'https:' || host === location.hostname) return;
     else if (/github\.com\/.*\/issues\/new/.test(to)) send('contribute');
     else if (host === 'github.com') send('github');

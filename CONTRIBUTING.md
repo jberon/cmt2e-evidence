@@ -6,7 +6,7 @@ All of these are also on [one page of the web page](https://jberon.github.io/cmt
 free. On the [web page](https://jberon.github.io/cmt2e-evidence/), the link under each person opens the form with the first part filled in. One wrong cell is worth reporting.
 
 **Want to check some of it?** [The checking page](https://jberon.github.io/cmt2e-evidence/#/check) has a quick check that needs no medical knowledge, and whole cards for people who know the field. At the end, one button copies your answers and another opens
-an issue to paste them into. Answers of "right" matter as much as mistakes, because together they show how far the dataset can be trusted.
+an issue to paste them into. If you know CMT and have one sitting to spare, [the list of every case with N98S](https://jberon.github.io/cmt2e-evidence/#/check?list=N98S) helps most. You can send its answers by email. Answers of "right" matter as much as mistakes, because together they show how far the dataset can be trusted.
 
 **Know a paper that is missing?** Look for it on the [list of papers](summaries/LITERATURE.md) first, which also has the ones that could not be used. If it is not there, [suggest it](https://github.com/jberon/cmt2e-evidence/issues/new?template=missing-paper.yml)
 with its PubMed ID or DOI.

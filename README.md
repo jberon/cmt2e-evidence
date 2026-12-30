@@ -23,7 +23,7 @@ left out. [Where the papers came from](#where-the-papers-came-from)
 
 New to this? **[Watch the one-minute video](https://jberon.github.io/cmt2e-evidence/video/cmt2e-evidence.mp4)**. Its numbers are those of version 0.22.0.
 
-> **Status: version 0.26.0, a pre-release.** AI read the papers. A person has compared 60 facts with the words of the papers so far, and all of them matched.
+> **Status: version 0.27.0, a pre-release.** AI read the papers. A person has compared 60 facts with the words of the papers so far, and all of them matched.
 > **Whole records have not been checked by a person yet**, and no clinician or geneticist has reviewed the data.
 > Scripts check that every quote stands in its paper, which does not show that a value was read correctly. Open the paper before you rely on one. Corrections are very welcome: [how to report one](CONTRIBUTING.md).
 >
@@ -51,7 +51,7 @@ signs of the disease, 5 without, and one whose health the paper does not know. T
 them are, and [LIMITATIONS.md](LIMITATIONS.md) (5) has it by every rule. Where the papers say so, you will find:
 
 - the age when it began, the family, and whether the change was new (de novo) or inherited
-- how 83 of them walk, and at what age: without an aid, with braces, with an aid, or in a wheelchair
+- how 88 of them walk, and at what age: without an aid, with braces, with an aid, or in a wheelchair
 - 1,133 nerve test results, 124 severity scores, 225 muscle strength grades and 1,110 MRI measurements of muscles and nerves
 - signs and symptoms, biopsies and blood tests
 
@@ -121,6 +121,7 @@ Around those people:
 | want to run your own analysis | [`data/analysis.csv`](data/analysis.csv), one row per person, after [how to read the data](data/README.md). There are [short scripts in R and Python](examples/README.md) to start from |
 | use a genome browser, or work with VCF files | [every change on both versions of the genome map](docs/genome/README.md), with links that open them |
 | use genetics software | [a Phenopacket file for each person](phenopackets/README.md), the format that programs for rare diseases read, and [the family trees as a PED file](docs/genome/README.md) |
+| know CMT, and have one sitting to spare | [every case with N98S, line by line](https://jberon.github.io/cmt2e-evidence/#/check?list=N98S), beside the words of the papers. You say what is right and what is wrong, on the screen or on paper |
 | wrote one of these papers, or know one well | [check what is said about it here](https://jberon.github.io/cmt2e-evidence/#/check). Your corrections are worth the most |
 | write software | [`datapackage.json`](datapackage.json), which describes every table and column in the Frictionless Data format |
 
@@ -134,10 +135,10 @@ Around those people:
 | Is that the same as being right? | No. All the readers are models from one company, so they can share a mistake |
 | Has anyone else looked at it? | An AI of another company, ChatGPT, audited version 0.21.0 on 25 December 2026. It compared 15 people with their papers and found no wrong value, but several numbers that were easy to misread. Each point was tested against the papers, and [this is what was done](METHODS.md#10-an-audit-from-outside) |
 | Has a person checked it? | A first, small part. A person has compared 60 facts with the words of the papers so far, and all of them matched. No whole row has been checked, and no clinician or geneticist has reviewed any of it |
-| Can I check it myself? | Yes. [The quick check](https://jberon.github.io/cmt2e-evidence/#/check) needs no medical knowledge: it shows one fact at a time beside the words of the paper, and you say whether the two match. People who know the field can check whole cards there. There is also [a check by script](#check-it-yourself) |
+| Can I check it myself? | Yes. [The quick check](https://jberon.github.io/cmt2e-evidence/#/check) needs no medical knowledge: it shows one fact at a time beside the words of the paper, and you say whether the two match. People who know the field can go through [every case with N98S](https://jberon.github.io/cmt2e-evidence/#/check?list=N98S) in one sitting, or check whole cards. There is also [a check by script](#check-it-yourself) |
 | Is it complete? | No. A 2017 review counted 320 people published up to July 2016. This dataset has only 51 of the people published in those years, from the review itself or from papers that may be reused, and 127 from later papers. [The 73 papers that belong here but could not be used](screening/not-included.csv) are listed with the reason |
 | How current is it? | [A script](tools/new_papers.py) looks for new papers about once a month. The last search was on 23 December 2026. [CHANGELOG.md](CHANGELOG.md) says what each version added |
-| How long did it take? | Two days, 22 and 23 December 2026, and two more for corrections. That is fast for so many papers, and one more reason to check a value before you use it |
+| How long did it take? | Two days for the first version, 22 and 23 December 2026, and four more since then, for corrections and for what was added. That is fast for so many papers, and one more reason to check a value before you use it |
 
 Read [LIMITATIONS.md](LIMITATIONS.md) before you rely on any number, and [METHODS.md](METHODS.md) for how it was made.
 
@@ -176,8 +177,9 @@ genetic counsellor. Please do not post anything about your own health here: ever
 
 ## Check it yourself
 
-**In your browser.** [The checking page](https://jberon.github.io/cmt2e-evidence/#/check) has a quick check for anyone and whole cards for people who know the field. The quick check shows
-one fact at a time beside the words of the paper, and you say whether the two match. A card is one person, patient group, laboratory study or family tree, with short
+**In your browser.** [The checking page](https://jberon.github.io/cmt2e-evidence/#/check) has a quick check for anyone, a list of every case with N98S for someone who knows CMT, and whole cards for people who know the field.
+The quick check shows one fact at a time beside the words of the paper, and you say whether the two match. [The list](https://jberon.github.io/cmt2e-evidence/#/check?list=N98S) has what our main
+table holds on the 20 reports of people with N98S, 240 lines for one sitting. At the end it shows what a mistake would change. It is also here [as a table](accuracy/list-n98s.csv). A card is one person, patient group, laboratory study or family tree, with short
 sentences that are right or wrong. A button opens the paper, in most cases at the exact words. The 367 cards come in a random order that nobody chose, so
 the answers give a fair estimate of how often the dataset is wrong. They stay in your browser until you copy or send them. If you wrote one of the papers, you can
 check just that one.
@@ -190,7 +192,7 @@ python3 tools/check.py
 ```
 
 The first command downloads the papers from the open data of PubMed Central into a folder called `papers/`. It takes a few minutes. The
-second compares 2,249 of the 2,313 quotes with them, letter by letter, and runs every other check. The other 64 quotes come from four papers that
+second compares 2,254 of the 2,318 quotes with them, letter by letter, and runs every other check. The other 64 quotes come from four papers that
 are not in PubMed Central. They are skipped, and the script says where to find those papers.
 
 `sh tools/build.sh` rebuilds every file that is worked out from the others and then runs the same checks. You need Python 3, the package

@@ -55,10 +55,10 @@ function save(name, rows) {
 }
 
 function copyButton(label, text) {
+  const byHand = make('label', { cls: 'by-hand', hidden: true }, 'This browser does not let the button copy. Select these words and copy them:', make('textarea', { rows: 5, readonly: true, on: { focus: () => { box.value = text(); box.select(); } } })), box = byHand.lastChild;
   const b = make('button', { type: 'button', on: { click: async () => {
-    try { await navigator.clipboard.writeText(text()); b.textContent = 'Copied'; }
-    catch { b.textContent = 'Copying is blocked here'; }
-    say(b.textContent); setTimeout(() => { b.textContent = label; }, 1800);
+    try { await navigator.clipboard.writeText(text()); b.textContent = 'Copied'; say('Copied'); byHand.hidden = true; setTimeout(() => { b.textContent = label; }, 1800); }
+    catch { (b.closest('.actions') || b).after(byHand); byHand.hidden = false; box.blur(); box.focus(); } // it takes the words when it is clicked, so they are never older than the answers
   } } }, label);
   return b;
 }
@@ -107,7 +107,7 @@ const TOPICS = [
   ['Age when it began', 'by gene change', '#/phenotypes', ['age at onset', 'age of onset', 'onset']],
   ['CMTNS', 'CMT neuropathy score', '#/people?has=scores', ['severity']], ['Scores', 'CMTNS, FDS, CMTPedS and others', '#/measures', ['FDS', 'functional disability scale', 'CMTPedS', 'ONLS', 'outcome measures', 'natural history', 'progression', 'follow-up']],
   ['Blood tests', 'neurofilament light and creatine kinase', '#/measures', ['neurofilament light in blood', 'NfL', 'serum', 'plasma', 'creatine kinase', 'CK', 'biomarker']],
-  ['MRI of the legs', 'muscle fat and nerve size', '#/people?has=imaging', ['muscle MRI', 'fat fraction']], ['MRI of the brain', `what it showed, in ${many(COUNTED.filter(p => p.analysis.brain_mri && p.analysis.brain_mri !== 'not done').length, 'person', 'people')}`, '#/phenotypes', ['brain MRI', 'cerebellar atrophy', 'white matter']],
+  ['MRI of the legs', 'muscle fat and nerve size', '#/people?has=imaging', ['muscle MRI', 'fat fraction']], ['Scan of the brain', `what it showed, in ${many(COUNTED.filter(p => p.analysis.brain_mri && p.analysis.brain_mri !== 'not done').length, 'person', 'people')}`, '#/phenotypes', ['brain MRI', 'MRI of the brain', 'cerebellar atrophy', 'white matter']],
   ['Walking', 'aids, braces, wheelchair and first steps, by age', '#/measures?at=walking', ['gait', 'ambulation', 'ambulatory', 'wheelchair', 'braces', 'orthoses', 'orthotics', 'ankle foot orthosis', 'AFO', 'walking aid', 'cane', 'crutches', 'walker', 'foot surgery']], ['People with walking described', 'one row each', '#/people?has=walking'],
   ['Reflexes in the legs', 'knee and ankle: absent, reduced, normal or brisk', '#/phenotypes', ['tendon reflexes', 'knee jerk', 'ankle jerk', 'areflexia', 'hyperreflexia']],
   ['Muscle strength', 'MRC grades', '#/people?has=strength'], ['Biopsy', 'nerve and muscle', '#/people?has=biopsies', ['sural nerve biopsy', 'muscle biopsy', 'onion bulbs']],
@@ -121,6 +121,7 @@ const TOPICS = [
   ['ClinVar', 'changes it leaves open', '#/curators', ['uncertain significance', 'VUS', 'variant classification', 'ACMG']],
   ['De novo', 'new in the family', '#/people?denovo=yes', ['new mutation', 'sporadic']], ['Recessive', 'both copies changed', '#/people?q=homozygous', ['homozygous', 'biallelic', 'both copies']],
   ['What is still missing', 'changes nobody has studied and measures nobody has taken', '#/gaps', ['gaps', 'research questions']], ['Writing up a new patient', 'what others need to know, and a form for it', '#/gaps?at=what-papers-leave-out-about-a-person', ['form', 'case report', 'template', 'minimum data set', 'common data elements']], ['Download', 'Excel, CSV and how to cite', '#/about', ['cite', 'citation', 'Excel', 'CSV', 'licence', 'license']],
+  ['Check it yourself', 'compare the data with the words of the papers', '#/check', ['quick check', 'verify', 'validate', 'validation', 'accuracy', 'quality', 'review', 'expert review', 'how reliable']], ...Object.keys(D.lists).map(name => [`Check every case with ${name}`, 'line by line, beside the words of the papers', '#/check?list=' + name, ['expert review', 'checklist', 'verify', 'validate']]),
   ['Contribute', 'mistakes, missing papers, ideas and email', '#/contribute', ['mistake', 'error', 'correction', 'feature', 'request', 'suggest', 'missing paper', 'contact', 'email', 'feedback', 'help']],
 ];
 for (const [name, words, go, more = []] of TOPICS) enter('Topic', name, words, go, [name, words, ...more], 30);
@@ -355,7 +356,7 @@ function grid(columns, rows, options = {}) {
 // ------------------------------------------------------------------ what is shown about a person
 const began = p => p.printed.age_at_onset_years || p.printed.onset_text || '';
 const range = p => p.analysis.onset_min_years === undefined ? null : [Number(p.analysis.onset_min_years), Number(p.analysis.onset_max_years ?? p.analysis.onset_min_years)];
-const child = p => [p.analysis.age_at_nerve_study_years, p.analysis.age_at_exam_years].some(a => num(a) !== null && num(a) < 5);
+const child = p => { const age = num(p.analysis.age_at_nerve_study_years) ?? num(p.analysis.age_at_exam_years); return age !== null && age < 5; }; // under 5 at the nerve test, or when examined where the paper gives no age at the test
 /* The speeds that are compared, as a pair like range(), and whether the age at the test is missing: then nobody can tell whether the person was a small child. */
 const armSpeed = p => child(p) || num(p.analysis.median_motor_velocity_m_s) === null ? null : [num(p.analysis.median_motor_velocity_m_s), num(p.analysis.median_motor_velocity_m_s)], undated = p => !p.analysis.age_at_nerve_study_years;
 const YOUNG = ' Children known to be under 5 are left out, because nerves are still speeding up.';
@@ -395,7 +396,7 @@ const REPEAT = { sure: 'This person is also in another paper here, and is counte
 
 // ------------------------------------------------------------------ pages
 /* Josh's own words. README.md has the same ones. */
-const MAIL = 'mailto:josh@joshuaberon.com';
+const MAIL = 'mailto:josh@joshuaberon.com', MOSAIC = 'from a mosaic parent', NEW_IN = ['yes', 'assumed', MOSAIC];
 const whyBuilt = () => make('section', { cls: 'why-built', id: 'why', tabindex: '-1' }, make('h2', {}, 'Why I built this'),
   make('p', {}, 'I built this in honor of my younger sister, Julia. What’s been published about CMT2E is scattered across dozens of papers, often just a few patients at a time. I’m not a scientist, but I work with AI, so I used it to bring together what I could, in one place that anyone can check. I hope it saves researchers time and helps bring a treatment or cure closer.'),
   make('p', { cls: 'signed' }, link(MAIL, 'Josh Beron')),
@@ -496,9 +497,15 @@ function changePage(name, asked) {
   if (!c) return [make('h1', {}, name), notFound(name), finder(make('form', { cls: 'find big-find', role: 'search' }), true)];
   const mine = D.people.filter(p => p.change === c.name), counted = mine.filter(p => p.counted), total = k => sum(c.dna, d => d[k]);
   const beside = D.people.filter(p => p.counted && c.dna.some(d => d.id === p.printed.second_variant_id));
-  const kin = Object.entries(D.families).filter(([, f]) => f.change === c.name), fresh = kin.filter(([, f]) => ['yes', 'assumed', 'from a mosaic parent'].includes(f.de_novo));
+  const kin = Object.entries(D.families).filter(([, f]) => f.change === c.name), fresh = kin.filter(([, f]) => NEW_IN.includes(f.de_novo));
   const other = D.literature.filter(r => r.protein_change === c.name || c.dna.some(d => d.dna === r.protein_change)).filter(r => !['laboratory study', 'second change of a person here'].includes(r.kind)), studies = D.models.filter(m => m.change === c.name);
   const told = kin.filter(([, f]) => f.de_novo || f.segregation), silent = kin.length - told.length, origin = [...group(kin.filter(([, f]) => f.shared_ancestor).map(([, f]) => f), f => f.source_id)];
+  const rest = kin.filter(x => !fresh.includes(x)).map(([, f]) => f.runs), ways = k => rest.filter(w => w === k).length, only = kin.length === 1;
+  const every = `${rest.length === 2 ? 'both' : `all ${rest.length}`}${fresh.length ? ' other' : ''} families`;
+  const also = !rest.length ? '' : only ? { inherited: 'The paper shows that it runs in the family.', without: 'An affected relative does not carry it.', dominant: 'The paper calls it dominant.', recessive: 'The paper calls it recessive.', alone: 'The paper says that nobody else in the family has the disease.', open: 'The paper does not say whether it is inherited.' }[rest[0]]
+    : rest.length === 1 ? { inherited: 'In the other family it is inherited.', without: 'In the other family an affected relative does not carry it.', dominant: 'The paper on the other family calls it dominant.', recessive: 'The paper on the other family calls it recessive.', alone: 'In the other family nobody else is known to have the disease.', open: 'The paper on the other family does not say whether it is inherited.' }[rest[0]]
+    : uniq(rest).length === 1 ? { inherited: `In ${every} it is inherited.`, without: `In ${every} an affected relative does not carry it.`, dominant: `For ${every} the paper just calls it dominant.`, recessive: `For ${every} the paper just calls it recessive.`, alone: `In ${every} nobody else is known to have the disease.`, open: `For ${every} nothing is said about inheritance.` }[rest[0]]
+    : `${fresh.length ? `Of the other ${rest.length} families` : `Of the ${rest.length} families`}, ${[ways('inherited') && `it is inherited in ${ways('inherited')}`, ways('without') && `an affected relative does not carry it in ${ways('without')}`, ...['dominant', 'recessive'].map(k => ways(k) && `the paper just calls it ${k} in ${ways(k)}`), ways('alone') && `nobody else is known to have the disease in ${ways('alone')}`, ways('open') && `nothing is said about inheritance in ${ways('open')}`].filter(Boolean).join(', ').replace(/, (?=[^,]*$)/, ' and ')}.`;
   const untested = counted.filter(p => p.analysis.change_assumed === 'yes').length, review = total('review_people'), closed = total('closed'), i = SEEN.indexOf(c), before = SEEN[(i >= 0 ? i : SEEN.findIndex(x => x.codon >= c.codon)) - 1], after = i >= 0 ? SEEN[i + 1] : SEEN.find(x => x.codon >= c.codon);
   const spot = CHANGES.filter(x => x !== c && x.codon === c.codon), papers = uniq(counted.map(p => p.paper));
   const fact = (label, value, small) => make('div', {}, make('dt', {}, label), make('dd', {}, value, small && make('small', {}, small)));
@@ -518,7 +525,7 @@ function changePage(name, asked) {
       fact('ClinVar', says.length ? each(says, d => d.vcv ? link(`https://www.ncbi.nlm.nih.gov/clinvar/variation/${d.vcv}/`, cap(d.class)) : cap(d.class)) : 'Cannot be looked up', `Read ${D.clinvarRead}`),
       fact('In the general population', seen.length ? each(seen, d => cap(d.rare)) : 'Cannot be looked up', `${seen.some(d => d.rare !== 'not seen') ? 'Share of chromosomes among' : 'Among'} the ${D.gnomad.toLocaleString('en-US')} people in gnomAD`),
       c.predicted.length ? fact('Prediction programs', c.predicted.flatMap((x, j) => j ? [make('br'), x] : [x]), ['PP3 speaks for disease, BP4 against it. ', c.early && 'Near the start of the protein, a score that does not speak for disease says little. ', link('#/curators?at=what-prediction-programs-say', 'What this means')]) : null,
-      kin.length ? fact('New in the family (de novo)', fresh.length ? `${fresh.length} of ${many(kin.length, 'family', 'families')}` : 'not reported', [fresh.length ? 'The paper says neither parent has it, or assumes so. ' : '', silent ? `Nothing is said about inheritance in ${silent === kin.length ? (kin.length === 1 ? 'the only family' : 'any family') : `the other ${many(silent, 'family', 'families')}`}` : '']) : null,
+      kin.length ? fact('New in the family (de novo)', fresh.length ? `${fresh.length} of ${many(kin.length, 'family', 'families')}` : 'not reported', [fresh.some(([, f]) => f.de_novo !== MOSAIC) && 'The paper says neither parent has it, or assumes so. ', fresh.some(([, f]) => f.de_novo === MOSAIC) && 'It arose in a parent, who has it in only part of the cells (a mosaic). ', also]) : null,
       ...origin.map(([paperId, list]) => fact('One shared ancestor', `${list[0].shared_ancestor === 'no' ? 'no' : 'likely'}, in ${many(list.length, 'family', 'families')}`, [`“${tidy(list[0].shared_ancestor_quote)}” `, list[0].shared_ancestor_place ? [cite(paperId), ', ', there(list[0].shared_ancestor_place)] : cite(paperId)])),
       fact('Laboratory studies', lab.length ? many(uniq(studies.map(m => m.pmid)).length, 'paper') : 'none found', lab.map(([n, w]) => `${n} ${w}`).join(', '))),
     ...c.dna.filter(d => d.note).map(d => make('p', { cls: 'note' }, `${d.dna || d.printed}: ${d.note}`)),
@@ -527,7 +534,7 @@ function changePage(name, asked) {
   const plainPage = make('a', { cls: 'button', href: `change/${c.name.replace(/\*/g, 'ter').replace(/\W+/g, '_')}.html` }, 'Plain page to print or send');
   if (counted.length) out.push(make('div', { cls: 'actions' }, make('a', { cls: 'button', href: `#/compare?${new URLSearchParams({ a: c.name, b: partner(c.name) })}` }, 'Compare with another change'), make('button', { type: 'button', on: { click: () => save(file('people') + '.csv', peopleCsv(mine)) } }, 'Download these people (CSV)'),
     mine.some(p => D.nerves[p.id]) && make('button', { type: 'button', on: { click: () => save(file('nerve-tests') + '.csv', nerveCsv(mine)) } }, 'Download their nerve tests (CSV)'),
-    copyButton('Copy PubMed numbers', () => pmids([...papers, ...other.map(r => r.source_id)]).join(', ')), plainPage));
+    copyButton('Copy PubMed numbers', () => pmids([...papers, ...other.map(r => r.source_id)]).join(', ')), plainPage, D.lists[c.name] && make('a', { cls: 'button', href: listAt(c.name) }, 'Check these cases line by line')));
   else out.push(make('div', { cls: 'actions' }, plainPage));
   out.push(make('details', { cls: 'names' }, make('summary', {}, 'Names and genome positions'), c.dna.map(d => make('dl', { cls: 'said' }, namesOf(c, d).flatMap(([k, v]) => [make('dt', {}, k), make('dd', {}, v)])))));
   if (spot.length) out.push(make('h2', {}, `Other changes at position ${c.codon}`), make('ul', { cls: 'chips' }, spot.map(x => make('li', {}, link(at('change', x.name), `${x.name}${sum(x.dna, d => d.people) ? ', ' + many(sum(x.dna, d => d.people), 'person', 'people') : ''}`)))));
@@ -608,7 +615,7 @@ function versus(sides) {
       row('Families and papers', s => `${many(total(s, 'families'), 'family', 'families')}, ${many(uniq(s.people.map(p => p.paper)).length, 'paper')}`),
       row('Paper with the most people', s => { const [id, n, whom] = s.c.from[0]; return [cite(id), `, ${n} of ${s.people.length}`, whom && make('span', { cls: 'soft' }, `: ${whom}`)]; }),
       row('Carriers without signs', s => String(total(s, 'well'))),
-      row('New in the family (de novo)', s => { const kin = Object.values(D.families).filter(f => f.change === s.c.name), n = kin.filter(f => ['yes', 'assumed', 'from a mosaic parent'].includes(f.de_novo)).length; return n ? `${n} of ${many(kin.length, 'family', 'families')}` : 'not reported'; }),
+      row('New in the family (de novo)', s => { const kin = Object.values(D.families).filter(f => f.change === s.c.name), n = kin.filter(f => NEW_IN.includes(f.de_novo)).length; return n ? `${n} of ${many(kin.length, 'family', 'families')}` : 'not reported'; }),
       row('Disease in the papers, by closest standard name', s => listOf(p => p.change === s.c.name ? [p.analysis.disease].filter(Boolean) : []).map(([name, n]) => make('div', {}, `${name} (${n})`)))],
     ['When it began', 'Ages in years, for people with signs. The middle value counts only those whose paper gives one age.',
       row('One age given: middle age, lowest and highest', s => middle(exact(s))),
@@ -802,7 +809,7 @@ function aboutPage() {
     make('h2', {}, 'How it was made'), make('p', {}, `AI models read every paper with people in it twice, separately, and settled the differences against the paper. Then everyone had one more check: a third reading by a stronger model, or a comparison with a separate copy of the printed tables. The exception is ${COUNTED.filter(p => p.printed.read_from_tree === 'whole row').length} people who are only in family trees, which two different models read separately. Scripts check that every quote stands word for word in its paper.`),
     make('p', {}, 'More on ', link(`${D.repo}/blob/main/METHODS.md`, 'how it was made'), ' and ', link(`${D.repo}/blob/main/accuracy/README.md`, 'what the checks found'), '. On 25 December 2026, an AI of another company audited it, and ', link(`${D.repo}/blob/main/METHODS.md#10-an-audit-from-outside`, 'this is what came of it'), '.'),
     make('p', {}, `New papers are looked for about once a month. The last search was on ${D.searched}.`),
-    make('h2', {}, 'What to be careful about'), make('ul', {}, make('li', {}, make('strong', {}, `A person has checked ${D.human.facts} facts so far, and ${D.human.whole ? many(D.human.whole, 'whole record') : 'no whole records yet'}.`), ' Scripts check that every quote stands in its paper, but that does not show that a value was read correctly. Open the paper before you rely on one.'), make('li', {}, `It is only part of what has been published. A 2017 review counted ${D.review.people} people up to July 2016. Only ${D.review.here} of the people here come from papers of those years or from that review, because most of the older papers are not open for reuse. `, link('#/papers', 'They are listed'), '.'), make('li', {}, 'Papers pick unusual patients, and relatives are related cases. The numbers here are not rates.'), make('li', {}, 'A dash means that the paper does not say. It never means no.'), make('li', {}, 'This is not medical advice, and it does not say whether a change causes disease.'), make('li', {}, 'More in ', link(`${D.repo}/blob/main/LIMITATIONS.md`, 'LIMITATIONS.md'), '.')),
+    make('h2', {}, 'What to be careful about'), make('ul', {}, make('li', {}, make('strong', {}, `${D.human.who} checked ${D.human.facts} facts so far, and ${D.human.whole ? many(D.human.whole, 'whole record') : 'no whole records yet'}.`), ' Scripts check that every quote stands in its paper, but that does not show that a value was read correctly. Open the paper before you rely on one.'), make('li', {}, `It is only part of what has been published. A 2017 review counted ${D.review.people} people up to July 2016. Only ${D.review.here} of the people here come from papers of those years or from that review, because most of the older papers are not open for reuse. `, link('#/papers', 'They are listed'), '.'), make('li', {}, 'Papers pick unusual patients, and relatives are related cases. The numbers here are not rates.'), make('li', {}, 'A dash means that the paper does not say. It never means no.'), make('li', {}, 'This is not medical advice, and it does not say whether a change causes disease.'), make('li', {}, 'More in ', link(`${D.repo}/blob/main/LIMITATIONS.md`, 'LIMITATIONS.md'), '.')),
     make('h2', { id: 'counting' }, 'How people are counted'), make('p', {}, 'The number depends on the rule:'), grid([['Counted', r => cap(r[0])], ['Number', r => r[1], { n: true }]], D.counting, { bare: true }),
     make('p', {}, `So ${D.counting.at(-1)[1]} to ${COUNTED.length} shows what the rule does to the count. It is not a margin of error, and the true number can lie outside it, because a repeat that the papers give no sign of would not have been noticed. The Remark column in a list of people says whom someone may repeat.`),
     make('p', {}, `The list of laboratory work has ${D.tally['laboratory entries']} entries from ${D.tally['laboratory papers']} papers: one for each change and each kind of model that a paper studied.`),
@@ -822,8 +829,9 @@ function contributePage() {
     [form('missing-paper'), 'Suggest a paper', ['Opens a form on GitHub. Papers about people with an NEFL change and laboratory studies both count. Please look at ', link('#/papers', 'the list'), ' first. It also has the ones that could not be used.']],
     [form('feature'), 'Request a feature', 'Opens a form on GitHub. It can be a chart, a column, a file format, or a question that you could not answer here. It helps most to know what you are trying to do.'],
     ['new-patient.xlsx', 'Get the form for a new patient', 'If you are writing up someone with an NEFL change, this Excel form asks for the facts that papers often leave out. Put it in the supplement of your paper, and suggest the paper here once it is out.'],
-    ['#/check', 'Check some of it', 'The quick check shows one fact at a time beside the words of the paper. You need no medical knowledge.'],
-    [MAIL, 'Write an email', 'To Josh Beron, who built this. You need no GitHub account, and what you write is not public.']];
+    ['#/check', 'Check some of it', `The quick check shows one fact at a time beside the words of the paper. You need no medical knowledge. `],
+    ...Object.keys(D.lists).map(name => [listAt(name), `Go through every case with ${name}`, 'For someone who knows CMT and has one sitting to spare: each line of our data beside the words of the paper, on the screen or on paper.']),
+    [MAIL, 'Write an email', ['To Josh Beron, who built this: ', make('span', { cls: 'whole' }, MAIL.slice(7)), '. You need no GitHub account, and what you write is not public.']]];
   return [make('h1', {}, 'Contribute'), make('p', { cls: 'lead' }, 'Corrections, missing papers and ideas are all welcome. You do not have to be a researcher.'),
     make('p', { cls: 'note' }, make('strong', {}, 'Only published cases go in.'), ' Please never send details about a patient that are not already published, on GitHub or by email. That includes your own and those of a relative. ', make('strong', {}, 'What you post on GitHub is public'), ', and you need a free account for it.'),
     make('ul', { cls: 'doors' }, ways.map(([to, name, words]) => make('li', {}, make('a', to.startsWith('https') ? { href: to, target: '_blank', rel: 'noopener' } : to.endsWith('.xlsx') ? { href: to, download: 'cmt2e-new-patient.xlsx' } : { href: to }, name), make('span', {}, words)))),
@@ -921,5 +929,5 @@ document.addEventListener('pointerover', e => {
   tip.style.top = `${box.top - h - 8 > 4 ? box.top - h - 8 : box.bottom + 8}px`;
 });
 addEventListener('scroll', () => { tip.hidden = true; }, { passive: true });
-matchMedia('(max-width: 760px)').addEventListener('change', render); // a phone turned sideways gets the wide charts
+matchMedia('(max-width: 760px)').addEventListener('change', () => document.querySelector('.checklist') || render()); // a phone turned sideways gets the wide charts. Paper is narrow too, and a checking list stays as it is
 render();

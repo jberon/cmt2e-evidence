@@ -174,7 +174,7 @@ def nerve_tests():
     for name, some, them in GROUPS:
         for column in SPEEDS:
             age = {i: tested[i, KNOWN[i]['nerve_study_used']] - {None} for i in some if KNOWN[i][column] != 'NR'}
-            age = {i: test for i, test in age.items() if all(years is None or years >= 5 for years in (*test, number(PEOPLE[i]['age_at_exam_years'])))}   # small children are left out
+            age = {i: test for i, test in age.items() if all(years >= 5 for years in test or {number(PEOPLE[i]['age_at_exam_years'])} - {None})}   # small children are left out
             speeds = {i: v for i in age if (v := number(KNOWN[i][column])) is not None}; dated = [v for i, v in speeds.items() if age[i]]; unknown, none = len(speeds) - len(dated), sum(KNOWN[i][column] == 'absent' for i in age)
             told, only = nerve(them, column), with_age(them, column)
             want = summed_up(list(speeds.values())) + [unknown] * (0 < unknown < len(speeds)) + [k for k in (none, len(age) - len(speeds) - none) if k]
@@ -209,8 +209,8 @@ def counts():
     differs = lambda s: s['individuals_extracted'] != '0' and s['individuals_reported'] not in ('NR', s['individuals_extracted'])
     yield 'where a paper counts more or fewer people than are held from it, sources.csv says why', [(s['source_id'], s['individuals_reported'], s['individuals_extracted'], s['why_numbers_differ']) for s in data('sources') if differs(s) != (s['why_numbers_differ'] != 'NR')]
 
-    facts = collections.Counter(r['about'] for r in read('accuracy', 'human-check.csv')); whole = sum(p['verified'] == 'yes' for p in ROWS)
-    yield 'facts that a person checked, and records checked as a whole, are counted apart', [(i, p['facts_checked'], facts[i]) for i, p in KNOWN.items() if p['facts_checked'] != str(facts[i])] + [words for words in (by_people()['warns'],) if figures(words) != [sum(facts.values())] + [whole] * bool(whole)]
+    facts = collections.Counter(i for i, _ in {(r['about'], r['fact']) for r in read('accuracy', 'human-check.csv')}); whole = sum(p['verified'] == 'yes' for p in ROWS)
+    yield 'facts that a person checked, and records checked as a whole, are counted apart', [(i, p['facts_checked'], facts[i]) for i, p in KNOWN.items() if p['facts_checked'] != str(facts[i])] + [words for words in (by_people()['warns'],) if figures(words) != [by_people()['crowd']] * (by_people()['crowd'] > 12) + [sum(facts.values())] + [whole] * bool(whole)]
 
 
 def not_used():

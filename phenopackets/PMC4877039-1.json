@@ -156,6 +156,60 @@
     },
     {
       "type": {
+        "id": "HP:0002495",
+        "label": "Impaired vibratory sensation"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:27206872",
+            "description": "sensory functions diminished to all modalities in limbs"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0007328",
+        "label": "Impaired pain sensation"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:27206872",
+            "description": "sensory functions diminished to all modalities in limbs"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0010830",
+        "label": "Impaired tactile sensation"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:27206872",
+            "description": "sensory functions diminished to all modalities in limbs"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0001284",
         "label": "Areflexia"
       },
@@ -282,6 +336,25 @@
     },
     {
       "type": {
+        "id": "HP:0001761",
+        "label": "Pes cavus"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:27206872",
+            "description": "flat feet with hammer toes"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0002078",
         "label": "Truncal ataxia"
       },
@@ -390,7 +463,7 @@
   ],
   "metaData": {
     "created": "2026-12-30T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.26.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC4877039-1 (read by AI; no person has checked the whole record)",
+    "createdBy": "CMT2E evidence 0.27.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC4877039-1 (read by AI; no person has checked the whole record)",
     "resources": [
       {
         "id": "hp",

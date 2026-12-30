@@ -10,9 +10,9 @@ This page is written by `tools/make_datapackage.py` from `tools/tables.py`. `dat
 | [`data/individuals.csv`](#dataindividualscsv) | one person as one paper reports them | 183 | read from the papers |
 | [`data/families.csv`](#datafamiliescsv) | one family. A person whose relatives are not described is a family of one | 113 | read from the papers |
 | [`data/family_trees.csv`](#datafamily_treescsv) | one symbol in a family tree that a paper prints. It stands for one person, or for several where people says so | 201 | read from the papers |
-| [`data/phenotypes.csv`](#dataphenotypescsv) | one sign or symptom of one person, as a term of the Human Phenotype Ontology (HPO) | 1,721 | worked out by script |
+| [`data/phenotypes.csv`](#dataphenotypescsv) | one sign or symptom of one person, as a term of the Human Phenotype Ontology (HPO) | 1,747 | worked out by script |
 | [`data/strength.csv`](#datastrengthcsv) | the strength of one muscle group of one person, on one side where the paper gives sides | 225 | read from the papers |
-| [`data/walking.csv`](#datawalkingcsv) | one fact about how one person walks | 131 | read from the papers |
+| [`data/walking.csv`](#datawalkingcsv) | one fact about how one person walks | 136 | read from the papers |
 | [`data/electrophysiology.csv`](#dataelectrophysiologycsv) | one nerve finding of one person | 1,133 | read from the papers |
 | [`data/scores.csv`](#datascorescsv) | one severity score of one person | 124 | read from the papers |
 | [`data/imaging.csv`](#dataimagingcsv) | one MRI result: the fat in one muscle, or the area of the sciatic nerve, at one level on one side. A script copied all of them from the supplement of PMC8830812 | 1,110 | read from the papers |
@@ -29,13 +29,14 @@ This page is written by `tools/make_datapackage.py` from `tools/tables.py`. `dat
 | [`data/cmt_counts.csv`](#datacmt_countscsv) | one count of how many people in one place have CMT of any type | 33 | read from the papers |
 | [`data/sources.csv`](#datasourcescsv) | one paper that was used, and how much of it was read | 95 | read from the papers |
 | [`data/duplicates.csv`](#dataduplicatescsv) | one comparison: are these rows the same person | 18 | read from the papers |
-| [`data/quote_places.csv`](#dataquote_placescsv) | one quote, with the place in the paper where it stands and a link that opens the paper there | 762 | worked out by script |
+| [`data/quote_places.csv`](#dataquote_placescsv) | one quote, with the place in the paper where it stands and a link that opens the paper there | 765 | worked out by script |
 | [`screening/not-included.csv`](#screeningnot-includedcsv) | one paper about people with NEFL changes, or about a group that was tested for them, that could not be used, and why | 73 | read from the papers |
 | [`screening/second-search.csv`](#screeningsecond-searchcsv) | one paper that the second or the third search turned up, and what became of it | 63 | a record of the work |
 | [`screening/variant_mentions.csv`](#screeningvariant_mentionscsv) | one NEFL change that one paper reports or lists, where its people have no rows here | 97 | read from the papers |
 | [`screening/screened.csv`](#screeningscreenedcsv) | one paper of the first search, with the decision on its title and abstract | 621 | a record of the work |
 | [`screening/second-screen.csv`](#screeningsecond-screencsv) | one of the 62 papers of the first search that were screened a second time, without sight of the first decision | 62 | a record of the work |
 | [`accuracy/third-reading.csv`](#accuracythird-readingcsv) | one kind of difference that the third reading found, or the second reading of the pictures, and what was done | 19 | a record of the work |
+| [`accuracy/list-n98s.csv`](#accuracylist-n98scsv) | one line of the checking list for N98S: what is recorded on a person with this change, beside the words of the paper | 240 | worked out by script |
 | [`accuracy/adjudication-log.csv`](#accuracyadjudication-logcsv) | one difference between the first two readings, and how it was settled | 745 | a record of the work |
 
 ## `data/analysis.csv`
@@ -115,8 +116,8 @@ One row is one person, with values grouped so that papers can be compared. Start
 | `ankle_reflexes` | words | Tendon reflex at the ankle, in the same words |
 | `sensory_ataxia` | words | yes where the paper calls the ataxia sensory or peripheral. NR where it does not say |
 | `cerebellar_signs` | words | Signs of cerebellar disease on examination, in those words: yes, no, conflicting, or NR where the paper does not say |
-| `brain_mri` | words | What the paper says of a brain MRI: normal, cerebellar atrophy, small vessel disease, mild white matter lesions, not done, or NR |
-| `cerebellar_atrophy` | words | Cerebellar atrophy on that MRI: yes, no where the MRI is reported without it, or NR where none is reported |
+| `brain_mri` | words | What the paper says of a scan of the brain, an MRI where it names the kind: normal, cerebellar atrophy, small vessel disease, mild white matter lesions, not done, or NR |
+| `cerebellar_atrophy` | words | Cerebellar atrophy on that scan: yes, no where the scan is reported without it, or NR where none is reported |
 
 ## `data/individuals.csv`
 
@@ -231,7 +232,7 @@ One row is one symbol in a family tree that a paper prints. It stands for one pe
 
 ## `data/phenotypes.csv`
 
-One row is one sign or symptom of one person, as a term of the Human Phenotype Ontology (HPO). Worked out by script. 1,721 rows.
+One row is one sign or symptom of one person, as a term of the Human Phenotype Ontology (HPO). Worked out by script. 1,747 rows.
 
 | Column | Holds | Meaning |
 |---|---|---|
@@ -262,7 +263,7 @@ One row is the strength of one muscle group of one person, on one side where the
 
 ## `data/walking.csv`
 
-One row is one fact about how one person walks. Read from the papers. 131 rows.
+One row is one fact about how one person walks. Read from the papers. 136 rows.
 
 | Column | Holds | Meaning |
 |---|---|---|
@@ -654,7 +655,7 @@ One row is one comparison: are these rows the same person. Read from the papers.
 
 ## `data/quote_places.csv`
 
-One row is one quote, with the place in the paper where it stands and a link that opens the paper there. Worked out by script. 762 rows.
+One row is one quote, with the place in the paper where it stands and a link that opens the paper there. Worked out by script. 765 rows.
 
 | Column | Holds | Meaning |
 |---|---|---|
@@ -764,6 +765,24 @@ One row is one kind of difference that the third reading found, or the second re
 | `source_id` | words | The papers concerned |
 | `difference` | words | What the third reading found |
 | `decision` | words | What was changed, after looking at the paper |
+
+## `accuracy/list-n98s.csv`
+
+One row is one line of the checking list for N98S: what is recorded on a person with this change, beside the words of the paper. Worked out by script. 240 rows.
+
+| Column | Holds | Meaning |
+|---|---|---|
+| `line` | whole numbers | Its number, as on the web page and on paper |
+| `record_id` | words | The person: the paper's ID plus a number. Links to individuals.csv |
+| `person` | words | The paper, and what it calls the person |
+| `heading` | words | Where the words are cells of a table: the headings of these cells, joined with semicolons. Empty where the words are a sentence |
+| `words` | words | The words of the paper. Cells of a table are joined with semicolons. Empty where no paper says it, because it comes from comparing two of them |
+| `note` | words | What the paper says of a sign or a short form in these words |
+| `recorded` | words | What the tables here say, worked out from analysis.csv. "Left open" means that the paper does not say it, so the tables hold nothing there |
+| `why` | words | The reason, where the value needed a judgement |
+| `columns` | words | The columns of analysis.csv that rest on these words |
+| `place` | words | Where the words stand: a table, a section of the text, the abstract or a supplementary file |
+| `link` | words | Opens the paper there |
 
 ## `accuracy/adjudication-log.csv`
 

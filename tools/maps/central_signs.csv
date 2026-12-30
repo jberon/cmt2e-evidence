@@ -39,5 +39,5 @@
 "MRI (brain) not done","brain_mri","not done"
 "brain MRI not done","brain_mri","not done"
 "MRI brain n/a","brain_mri","NR"
-"neuro-imaging −","brain_mri","NR"
-"neuroimaging −","brain_mri","NR"
+"neuro-imaging −","brain_mri","normal"
+"neuroimaging −","brain_mri","normal"

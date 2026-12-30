@@ -27,6 +27,7 @@ li { margin: 5px 0; }
 code { font: 400 .9em/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--wash); padding: .1em .3em; border-radius: 3px; }
 .soft { color: var(--soft); }
 .small { font-size: 15px; }
+.on-paper { display: none; }
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .skip { position: absolute; left: 24px; top: -60px; z-index: 9; }
 .skip:focus { top: 8px; }
@@ -121,7 +122,7 @@ tbody tr[data-go] { cursor: pointer; }
 tbody tr[data-go]:hover { background: var(--wash); }
 tbody .quote, .quote { color: var(--soft); }
 tbody .long { min-width: 260px; }
-tbody .whole { white-space: nowrap; }
+.whole { white-space: nowrap; }
 .fit { margin-top: 12px; }
 .fit table { width: auto; min-width: min(440px, 100%); }
 .fit th, .fit td { padding-right: 30px; }
@@ -254,9 +255,9 @@ details .pairs { font-size: 16px; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media print {
-  .top nav, .find, .tools, .actions, .next, .skip, .hint, .caution a { display: none !important; }
+  .top nav, .find, .tools, .actions, .next, .skip, .hint, .ways { display: none !important; }
   body { font-size: 11pt; } main { padding: 0; } a { color: inherit; }
-  table { font-size: 9pt; } tr { break-inside: avoid; }
+  h2, h3 { break-after: avoid; } table { font-size: 9pt; } tr { break-inside: avoid; } #foot { margin-top: 12pt; padding-block: 8pt 0; } #foot p + p { display: none; }
 }
 
 /* The start of a long page */
@@ -484,4 +485,74 @@ button.inline:hover { color: var(--deep); text-decoration-thickness: 2px; }
 .shares small { display: block; color: var(--soft); font-size: 13.5px; }
 .mine details { margin-top: 14px; }
 .mine pre { margin: 10px 0 12px; padding: 12px 14px; border-radius: 6px; background: #f2f6fa; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* The checking list of one gene change: a table on a wide screen and on paper, one block for each line on a phone */
+.which .button { flex-direction: column; align-items: flex-start; padding-block: 8px; }
+.which .button small { color: var(--soft); font-size: 14px; }
+.which [aria-current] { border-color: var(--stain); background: var(--pick); font-weight: 600; }
+.which [aria-current] small { font-weight: 400; }
+.which > button { align-self: stretch; }
+.whom { margin-top: 18px; }
+.whom ul { columns: 3 250px; list-style: none; margin: 4px 0 8px; padding: 0; }
+.whom li { margin: 0; padding: 4px 0; break-inside: avoid; }
+.bar { position: sticky; top: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding: 8px 0; background: var(--paper); border-bottom: 1px solid var(--line); }
+.bar progress { flex: 1 1 60px; min-width: 40px; height: 10px; accent-color: var(--stain); }
+.bar span { font-size: 16px; }
+.bar strong { flex: 1 0 100%; color: var(--warn); font-size: 16px; } .bar strong:empty { display: none; }
+.case h2 { margin-top: 44px; margin-bottom: 4px; }
+.case h2, .bar ~ h2, .checklist tr { scroll-margin-top: calc(var(--bar, 58px) + 12px); }
+.case h2 small { margin-left: 10px; font-size: 16px; font-weight: 400; color: var(--soft); white-space: nowrap; }
+.case > .actions { margin-top: 12px; }
+.checklist { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: 10px; }
+.checklist th:first-child { width: 46px; }
+.checklist th:last-child { width: 288px; }
+.checklist tr > :last-child { padding-right: 0; }
+.checklist th:nth-child(2) { width: 42%; }
+.checklist td, .checklist th { overflow-wrap: anywhere; }
+.checklist tbody th { color: var(--soft); font-variant-numeric: tabular-nums; }
+.checklist p { margin: 0; }
+.checklist p + p { margin-top: 3px; }
+.checklist .ours { font-weight: 600; }
+.checklist .picks { padding: 0; gap: 6px; }
+.checklist .pick { min-height: 34px; padding: 3px 10px 3px 8px; gap: 6px; font-size: 15px; }
+.checklist textarea { font: inherit; font-size: 15px; line-height: 1.35; width: 100%; margin-top: 8px; padding: 5px 10px; border: 1.5px solid var(--edge); border-radius: 7px; background: var(--paper); color: inherit; }
+.checklist textarea, .wide-field textarea { display: block; box-sizing: border-box; resize: vertical; overflow: hidden; field-sizing: content; }
+.checklist textarea[hidden] { display: none; }
+.wide-field textarea[rows="3"] { min-height: 100px; }
+.sums { max-width: 720px; }
+.sums .moved th, .sums .moved td { background: var(--warn-wash); }
+.sums small { font-weight: 400; }
+.fields { display: grid; gap: 18px; max-width: 720px; margin-top: 14px; }
+.wide-field { display: grid; gap: 4px; }
+.by-hand { display: grid; gap: 6px; max-width: 720px; margin-top: 12px; }
+.by-hand textarea { font: 14px/1.4 ui-monospace, monospace; width: 100%; padding: 8px 12px; border: 1.5px solid var(--edge); border-radius: 8px; background: var(--paper); color: inherit; }
+.anew[hidden], .note[hidden] { display: none; }
+.note .anew { margin: 8px 0 4px; }
+.wide-field small { font-size: 15px; color: var(--soft); }
+.wide-field textarea { font: inherit; width: 100%; padding: 8px 12px; border: 1.5px solid var(--edge); border-radius: 8px; background: var(--paper); color: inherit; }
+@media (pointer: coarse) { .checklist .pick { min-height: 44px; } }
+@media screen and (max-width: 960px) {
+  .checklist, .checklist tbody, .checklist tr, .checklist td { display: block; width: auto; }
+  .checklist thead { display: none; }
+  .checklist tr { padding: 12px 0 14px; border-bottom: 1px solid var(--line); }
+  .checklist tr > * { border: 0; padding: 0; }
+  .checklist tbody th:first-child { float: right; width: auto; font-size: 15px; white-space: nowrap; }
+  .checklist tbody th .unseen { position: static; width: auto; height: auto; clip: auto; clip-path: none; }
+  .checklist td + td { margin-top: 9px; }
+  .checklist td[data-label]::before { content: attr(data-label); display: block; font-size: 14px; color: var(--soft); }
+  .checklist .picks { display: grid; grid-template-columns: repeat(3, auto); max-width: 480px; }
+  .checklist .pick { justify-content: center; }
+  .checklist textarea { font-size: 16px; }
+  .whom li { padding: 7px 0; }
+}
+@media print {
+  .on-paper { display: block; } body:has(.checklist) #foot { display: none; } .case { margin: 0 -14px; } .off-paper { display: none; }
+  .bar, .whom, .shorthand, .by-hand, .count-note, .case > .actions, textarea.filled, .typed:empty { display: none !important; } .typed { white-space: pre-line; }
+  .case h2 { margin: 12pt 0 1pt; font-size: 12pt; } .case h2 small { font-size: 9pt; } .case > p { font-size: 8.5pt; max-width: none; } .case h2, .case > p { break-after: avoid; break-inside: avoid; }
+  .checklist { font-size: 8.5pt; line-height: 1.25; margin-top: 3pt; } .checklist p + p { margin-top: 1pt; } .checklist .small { font-size: 7.5pt; } .checklist a { text-decoration: none; }
+  .checklist th:first-child { width: 26pt; } .checklist th:last-child { width: 126pt; } .checklist th, .checklist td { padding: 2.5pt 8pt 2pt 0; }
+  .checklist .picks { gap: 0 7pt; flex-wrap: nowrap; } .checklist .pick { min-height: 0; padding: 0; border: 0; font-size: 8pt; gap: 2pt; background: none; white-space: nowrap; } .checklist .pick input { width: 9pt; height: 9pt; }
+  #adds-up { break-before: page; } .sums th, .sums td { padding-block: 2pt; } .fields { margin-top: 6pt; gap: 8pt; } .wide-field { break-inside: avoid; } .wide-field textarea[rows="3"] { min-height: 64px; }
+  .checklist textarea { font-size: 8pt; margin-top: 2pt; padding: 1pt 4pt; } .checklist .typed { font-weight: 600; font-size: 8pt; margin-top: 1pt; }
+}
 svg.fig{font-family:inherit,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:13px;background:#fff}svg.fig text{fill:#5b6875}svg.fig .ink{fill:#16222e}svg.fig .title{fill:#16222e;font-size:17px;font-weight:600}svg.fig .rule{stroke:#e6e9ec;stroke-width:1}svg.fig .axis{stroke:#bcc4cb;stroke-width:1}svg.fig .dot{stroke:#fff;stroke-width:1.5}svg.fig .number{font-size:11px}svg.fig .record{fill:#2370cd;font-weight:600}svg.fig .limit{stroke:#5b6875;stroke-width:1.5;stroke-dasharray:6 4}

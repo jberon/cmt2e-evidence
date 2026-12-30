@@ -7,7 +7,7 @@ All nerve results in a row come from one study of that person, so the age beside
 was studied more than once, it is the study with the most of the six results, and the earliest of those.
 """
 import collections, re, statistics, sys
-from common import counted, data, diseases, may_repeat, not_tested, number, plain, read, write
+from common import checked, counted, data, diseases, may_repeat, not_tested, number, plain, read, write
 
 # A sign counts as present if any of its terms is present, and as absent only if a term is absent and none is present.
 SIGNS = {
@@ -114,7 +114,7 @@ def build():
     for s in data('phenotypes'): signs[s['record_id'], s['hpo_label']].append(s['status'])
     scanned = {i['record_id'] for i in data('imaging')}
     biopsied = {b['record_id'] for b in data('biopsies')}
-    facts = collections.Counter(c['about'] for c in read('accuracy', 'human-check.csv'))
+    facts = collections.Counter(about for about, _ in checked())
     walks, called, twins = {w['record_id']: w for w in data('walking') if w['fact'] == 'how they walk'}, diseases(), may_repeat()
 
     def nerve_study(person):

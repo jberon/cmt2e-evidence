@@ -173,7 +173,7 @@ reading, and each was checked against the paper. The `agreement` column says whi
 | `strength`, `biopsies`, `blood_tests`, `group_results` | Read once by Claude Opus, then read again, blind, by Claude Fable. Six group results were read only once |
 | `family_trees` | Read from the pictures by Claude Opus, then read again, blind, by Claude Fable. A script compared them with what the papers say in words. The drawings are made by script from this table |
 | `pictures` | Listed by Claude Opus, then listed again, blind, by Claude Fable |
-| `walking` | For 38 people, worked out by script from the score that they were given (the functional disability scale). For the others, read by Claude Opus. Then Claude Fable read the same 49 papers again, blind |
+| `walking` | For 38 people, worked out by script from the score that they were given (the functional disability scale). For the others, read by Claude Opus. Then Claude Fable read the same 49 papers again, blind. Five rows came later, for version 0.27.0, from words that only fit someone who walks, such as falls or trouble with running |
 | `centre` in `sources` and in `screening/not-included` | Read once by Claude Opus, from the paper, its address lines, or its record in PubMed or at the journal |
 | `families` | Put together by Claude Opus from the readings and the papers, with a quote for each statement |
 | `imaging` | Copied by script from the supplementary tables of PMC8830812 |
@@ -182,7 +182,7 @@ reading, and each was checked against the paper. The `agreement` column says whi
 | `phenotypes`, `analysis`, `variant_summary`, `variant_literature` | Worked out by script from the tables above |
 
 `phenotypes.csv` gives each wording of a sign or symptom its Human Phenotype Ontology term (release 2026-12-09), from
-[`tools/maps/phenotype_map.csv`](tools/maps/phenotype_map.csv). A muscle grade below full strength counts as weakness of that part. Weak
+[`tools/maps/phenotype_map.csv`](tools/maps/phenotype_map.csv). A muscle grade below full strength counts as weakness of that part, and feeling that is reduced “in all modalities”, or a “loss of all sensations”, as a reduced sense of vibration, pain and touch. Weak
 hands also get the term for a weak lower arm and hand, and a weak ankle the one for a weak lower leg and foot, because the ontology does
 not link them. `analysis.csv` groups wording with
 [`tools/maps/analysis_groups.csv`](tools/maps/analysis_groups.csv), and the `disease` column has the standard name closest to the paper's words, from
@@ -238,14 +238,14 @@ twice? They also look up all 124 scores in the tables of the papers, and see tha
 time, such as a lost zero or a person who may be in twice and is no longer marked. Each of the 26 was caught.
 
 [`tools/make_places.py`](tools/make_places.py) works out where in its paper each quote stands. It makes a link to those words, tries the link on the paper as a browser would, and
-adds the words before or after them where the same words also stand elsewhere. 658 of the 762 different quotes have such a link. The others are in supplementary files or in papers
+adds the words before or after them where the same words also stand elsewhere. 661 of the 765 different quotes have such a link. The others are in supplementary files or in papers
 outside PubMed Central, and their links lead to the file or the publisher's page. 621 of the links were opened in Chromium, on pages rebuilt from PubMed Central's files in the way
 PubMed Central lays them out, and every one led to the right words. On PubMed Central's own pages, 132 of 132 links to two papers did so too. If a browser shows no highlight, it still opens the
 right table or section.
 
 Anyone can [make a chart](https://jberon.github.io/cmt2e-evidence/#/chart) of two results on the web page, and the page works out its numbers. So nobody has looked at each of these charts, but
 [`tools/compare_charts.py`](tools/compare_charts.py) has compared them: [a second program](examples/any-chart.py), written with other tools, works out the numbers of a chart from its link.
-In version 0.26.0 both gave the same numbers for all 4,083 charts with everyone in them, and for 13,081 with only some people or without one paper. The 95% ranges were tried on 300 comparisons, drawn at
+In version 0.27.0 both gave the same numbers for all 4,098 charts with everyone in them, and for 13,169 with only some people or without one paper. The 95% ranges were tried on 300 comparisons, drawn at
 random, with the results dealt out again among the families. On average they held the right answer in 97 of 100 tries, and in the worst of them in 90.
 
 The cards of [the checking page](https://jberon.github.io/cmt2e-evidence/#/check) are in the order of a hash (SHA-256) of their IDs. Of every eleven
@@ -257,7 +257,12 @@ column of the person can be shown with its headings, and when the number or word
 the size of patient groups. The kinds take turns, every paper comes once before one comes again, and a hash decides the rest. So the quick check shows how often plain facts
 were copied wrongly. It says nothing about signs and symptoms, or about what was left out.
 
-[`tools/fetch_papers.py`](tools/fetch_papers.py) lets anyone repeat this. With papers freshly downloaded by it, all 2,249 quotes from papers in PubMed Central
+[The list of every case with N98S](https://jberon.github.io/cmt2e-evidence/#/check?list=N98S) is for someone who knows CMT. It has what `analysis.csv` holds on the 20 reports of people with this change, in 240 lines. For each line, Claude Opus
+copied the words of the paper, and wrote down the reason where the value had needed a judgement, which is so for 111 lines. Two scripts keep the list honest. `make_places.py` stops when the words of a line do not stand in the paper, and says
+where they do. [`tools/make_list.py`](tools/make_list.py) writes what we recorded from `analysis.csv` itself, and stops when a value there has no line, when a line does not speak of its value, or when something is left open without a reason. So the list cannot say anything else than the tables, and it leaves no value out except in
+the few columns that the page names. [`tools/add_answers.py`](tools/add_answers.py) takes in what people answer. A fact that two people checked counts once, as wrong if one of them says so.
+
+[`tools/fetch_papers.py`](tools/fetch_papers.py) lets anyone repeat this. With papers freshly downloaded by it, all 2,254 quotes from papers in PubMed Central
 matched. The other 64 come from the four papers that are not there, and matched the copies of the publisher or the university library.
 
 ## 10. An audit from outside

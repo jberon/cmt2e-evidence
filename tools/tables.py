@@ -72,8 +72,8 @@ TABLES = {
     'hearing_loss': f'Hearing loss: {SIGN}', 'pes_cavus': f'High-arched feet: {SIGN}', 'scoliosis': f'Curved spine: {SIGN}', 'tremor': f'Tremor: {SIGN}',
     'ataxia': f'Ataxia of any kind. Most papers do not say which: {SIGN}', 'romberg_sign': f'Loses balance with the eyes closed (Romberg test), which points to lost position sense: {SIGN}', 'pyramidal_signs': f'Upper motor neuron signs, such as spasticity or a Babinski sign: {SIGN}',
     'sensory_ataxia': 'yes where the paper calls the ataxia sensory or peripheral. NR where it does not say', 'cerebellar_signs': f'Signs of cerebellar disease on examination, in those words: {SIGN}',
-    'brain_mri': 'What the paper says of a brain MRI: normal, cerebellar atrophy, small vessel disease, mild white matter lesions, not done, or NR',
-    'cerebellar_atrophy': 'Cerebellar atrophy on that MRI: yes, no where the MRI is reported without it, or NR where none is reported', 'cognitive_or_learning_problem': f'Cognitive or learning problem: {SIGN}',
+    'brain_mri': 'What the paper says of a scan of the brain, an MRI where it names the kind: normal, cerebellar atrophy, small vessel disease, mild white matter lesions, not done, or NR',
+    'cerebellar_atrophy': 'Cerebellar atrophy on that scan: yes, no where the scan is reported without it, or NR where none is reported', 'cognitive_or_learning_problem': f'Cognitive or learning problem: {SIGN}',
     'motor_delay': f'Late motor milestones, such as walking: {SIGN}', 'loss_of_ambulation': f'Can no longer walk, or never could: {SIGN}. walking has more',
     'facial_weakness': f'Weak face muscles: {SIGN}', 'vibration_sense_reduced': f'Feels a tuning fork less than normal, most often in the feet: {SIGN}',
     'knee_reflexes': 'Tendon reflex at the knee: absent, reduced, normal, brisk or NR. The weaker side decides. What a paper says of all reflexes, or of those in the legs, counts where it does not name the knee', 'ankle_reflexes': 'Tendon reflex at the ankle, in the same words'}),
@@ -265,6 +265,12 @@ TABLES = {
     'id': 'The paper: its PubMed Central ID or its PubMed ID', 'first_decision': 'The first decision: include, maybe or exclude', 'second_decision': 'The second decision', 'reason': 'Why, at the second time', 'confidence': 'How sure the second decision was', 'note': 'Anything else'}),
 'accuracy/third-reading.csv': ('one kind of difference that the third reading found, or the second reading of the pictures, and what was done', LOG, {
     'source_id': 'The papers concerned', 'difference': 'What the third reading found', 'decision': 'What was changed, after looking at the paper'}),
+'accuracy/list-n98s.csv': ('one line of the checking list for N98S: what is recorded on a person with this change, beside the words of the paper', WORKED_OUT, {
+    'line': 'Its number, as on the web page and on paper', 'person': 'The paper, and what it calls the person',
+    'heading': 'Where the words are cells of a table: the headings of these cells, joined with semicolons. Empty where the words are a sentence',
+    'words': 'The words of the paper. Cells of a table are joined with semicolons. Empty where no paper says it, because it comes from comparing two of them',
+    'note': 'What the paper says of a sign or a short form in these words', 'recorded': 'What the tables here say, worked out from analysis.csv. "Left open" means that the paper does not say it, so the tables hold nothing there',
+    'why': 'The reason, where the value needed a judgement', 'columns': 'The columns of analysis.csv that rest on these words', 'place': 'Where the words stand: a table, a section of the text, the abstract or a supplementary file', 'link': 'Opens the paper there'}),
 'accuracy/adjudication-log.csv': ('one difference between the first two readings, and how it was settled', LOG, {
     'round': 'Which batch of papers: 2, 3, 5 or 6. The first was the pilot, and the papers of the fourth were removed in version 0.10.0', 'field': 'The column that differed', 'pass_a': 'What the first reading had', 'pass_b': 'What the second reading had', 'kept': 'What was kept', 'why': 'Why'}),
 }

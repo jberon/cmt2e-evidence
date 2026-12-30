@@ -84,6 +84,60 @@
     },
     {
       "type": {
+        "id": "HP:0002495",
+        "label": "Impaired vibratory sensation"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:27206872",
+            "description": "sensation to all modalities reduced in feet"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0007328",
+        "label": "Impaired pain sensation"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:27206872",
+            "description": "sensation to all modalities reduced in feet"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0010830",
+        "label": "Impaired tactile sensation"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:27206872",
+            "description": "sensation to all modalities reduced in feet"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0001284",
         "label": "Areflexia"
       },
@@ -228,6 +282,25 @@
           }
         }
       ]
+    },
+    {
+      "type": {
+        "id": "HP:0002505",
+        "label": "Loss of ambulation"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:27206872",
+            "description": "Frequent falls"
+          }
+        }
+      ]
     }
   ],
   "interpretations": [
@@ -301,7 +374,7 @@
   ],
   "metaData": {
     "created": "2026-12-30T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.26.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC4877039-2 (read by AI; no person has checked the whole record)",
+    "createdBy": "CMT2E evidence 0.27.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC4877039-2 (read by AI; no person has checked the whole record)",
     "resources": [
       {
         "id": "hp",

@@ -118,8 +118,26 @@
     },
     {
       "type": {
-        "id": "HP:0001284",
-        "label": "Areflexia"
+        "id": "HP:0006844",
+        "label": "Absent patellar reflexes"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:37180992",
+            "description": "DTR (biceps / knee) -/- (absent)"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0012046",
+        "label": "Areflexia of upper limbs"
       },
       "evidence": [
         {
@@ -287,7 +305,7 @@
   ],
   "metaData": {
     "created": "2026-12-30T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.26.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC10174204-1 (read by AI; no person has checked the whole record)",
+    "createdBy": "CMT2E evidence 0.27.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC10174204-1 (read by AI; no person has checked the whole record)",
     "resources": [
       {
         "id": "hp",

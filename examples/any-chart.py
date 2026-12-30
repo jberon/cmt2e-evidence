@@ -50,7 +50,7 @@ def column(name, shown):
     if name == 'cmtns_any': return 'number', number('cmtns')
     if name == 'cmtns': return 'number', number('cmtns').where(people.cmtns_version == 'CMTNSv2')   # the first version is another scale
     if name == 'fds': return 'number', number('fds')
-    if 'velocity' in name: return 'number', number(name).where(~((number('age_at_nerve_study_years') < 5) | (number('age_at_exam_years') < 5)))   # nerves are still speeding up in small children
+    if 'velocity' in name: return 'number', number(name).where(~(number('age_at_nerve_study_years').fillna(number('age_at_exam_years')) < 5))   # nerves are still speeding up in small children
     if name.endswith(('_mv', '_uv')): return 'number', pd.to_numeric(people[name].replace('absent', '0'), errors='coerce')                             # no response counts as 0
     if name in STEPS: return 'steps', people[name].map({step: i for i, step in enumerate(STEPS[name])})
     if name in KINDS: return 'kinds', people[name] if KINDS[name] is None else people[name].where(people[name].isin(KINDS[name]))

@@ -1,6 +1,6 @@
 """Write docs/index.html, the whole dataset as one web page. It loads nothing from anywhere else, so it also works offline. On the web it counts visits (count.js).
 
-Run after make_summaries.py. The parts are in tools/page/: page.html (the frame), style.css, app.js, check.js, count.js and the typeface.
+Run after make_summaries.py. The parts are in tools/page/: page.html (the frame), style.css, app.js, check.js, list.js, answers.js, chart.js, count.js and the typeface.
 The pages in summaries/ are shown as they are, so the web page and GitHub never say different things.
 """
 import base64, collections, functools, hashlib, html, json, os, re
@@ -11,6 +11,7 @@ from answer_how_many import for_page as how_many
 from answer_over_time import over_time
 from answer_walking import for_page as help_walking
 from make_answers import PAGES as ANSWERS
+from make_list import for_page as checking_lists
 from make_figures import FIGURES, NARROW, STYLE, cells, mostly_spastic
 from make_summaries import CLINVAR_READ, KINDS_OF_PICTURE, PAGE, PAGES, PROGRAMS, PUBMED, REPO_ONLY, RESULTS, SCORES, SIGNS, SILENCE, SPEEDS, WALK_HEADS, WARNING, about_people, behind, came_from, clinvar, counting, found_by_sign, judged, listed, nerve_profile, people_here, predicted, rare, remark, review, reviewed_onset, severity, shown_in, walk_words, ways, when
 from make_trees import FIGURES as TREES, names as tree_names, parents, person, trees
@@ -189,6 +190,16 @@ def where():
     return out
 
 
+def runs(family):
+    """What the papers show of a change in one family: that it is inherited, because someone else there has it or they say so, that someone else there has the disease without it, only the word dominant or recessive, which may be about the disorder, that the person is alone with the disease, or nothing."""
+    key = family['family_key']; mine = [a for a in data('analysis') if a['family_key'] == key]; printed = {p['record_id']: p['inheritance_reported'] for p in data('individuals')}; said = ' ; '.join(printed[a['record_id']] for a in mine); ways = {a['inheritance_group'] for a in mine}
+    carry = sum(number(family[c]) or 0 for c in ('affected_carriers', 'unaffected_carriers', 'carriers_health_unknown')); ill = sum(number(p['people']) or 0 for p in trees().get(key, []) if p['affected'] == 'yes')
+    if family['segregation'] in ('yes', 'affected relatives carry it') or max(carry, ill) > 1 or 'inherited, mode not stated' in ways or re.search('inherited|Fam/', said): return 'inherited'
+    if (number(family['affected_relatives_without_it']) or 0) > 0: return 'without'
+    if 'isolated case' in ways or 'sporadic' in said: return 'alone'
+    return next((w for w in ('dominant', 'recessive') if w in ways), 'open')
+
+
 def pedigrees():
     """The family trees: where each is printed, what is said about single people, everyone in words, and what can be checked against the picture."""
     return {key: {'paper': P[0]['source_id'], 'name': tree_names()[key][0], 'figure': P[0]['figure'], 'change': tree_names()[key][1], 'link': P[0]['figure_link'], 'notes': about_people(P),
@@ -264,12 +275,12 @@ def everything():
         'scores': by_person('scores', ('scale', 'value', 'visit', 'where_printed', 'version_evidence')), 'walking': walking(), 'strength': by_person('strength', ('limb', 'part', 'side', 'grade', 'scale', 'notes')),
         'imaging': by_person('imaging', ('scan_number', 'age_at_scan_years', 'body_part', 'level', 'structure', 'side', 'measure', 'value', 'unit')),
         'biopsies': by_person('biopsies', ('site', 'tissue', 'age_at_biopsy_years', 'findings', 'quote')), 'blood': by_person('blood_tests', ('test', 'value', 'unit', 'reference_as_printed', 'raised')), 'signs': signs(),
-        'families': {f['family_key']: kept(f, 'family_key') | {'change': dna.get(f['variant_id'], 'NR')} | {c.replace('_quote', '_place'): place(f, c) for c in QUOTES['families'] if place(f, c)} for f in data('families')},
+        'families': {f['family_key']: kept(f, 'family_key') | {'change': dna.get(f['variant_id'], 'NR'), 'runs': runs(f)} | {c.replace('_quote', '_place'): place(f, c) for c in QUOTES['families'] if place(f, c)} for f in data('families')},
         'literature': literature, 'groups': [kept(c, 'overlaps_with', 'read_from', 'centre', 'period', 'method', 'notes') | {k: place(c, q) for k, q in (('tested_place', 'quote_tested'), ('nefl_place', 'quote_nefl')) if place(c, q)} for c in data('cohorts')], 'cards': cards(), 'quick': [{k: v for k, v in q.items() if k != 'value'} for q in asked()['questions']],
         'models': [kept(m, 'pmcid', 'doi', 'journal') | {'change': dna.get(m['variant_id'], 'NR'), 'url': url(m['pmcid']) or url(m['pmid']), 'place': place(m)} for m in data('models_and_therapies')],
         'trees': pedigrees(), 'pictures': pictures(), 'compared': comparisons(), 'where': where(), 'results': [name for name, _ in RESULTS], 'notes': {'speeds': SPEEDS, 'scores': SCORES, 'silence': SILENCE}, 'tally': tally(), 'counting': counting(), 'spastic': mostly_spastic(), 'everyone': profile(people_here()), 'columns': [c for c in data('analysis')[0] if c not in LEFT_OUT],
         'mainSigns': SIGNS, 'tested': collections.Counter(x for c in data('cohorts') for x in c['country'].split('; ') if x != 'NR' and not re.match(r'\d|several', x)),
-        'cds': coding(), 'answers': answered(),
+        'cds': coding(), 'answers': answered(), 'lists': checking_lists(),
     }
 
 
@@ -300,7 +311,7 @@ def build():
     style = part('style.css').replace('__LATIN__', font('atkinson-latin.woff2')).replace('__LATIN_EXT__', font('atkinson-latin-ext.woff2')) + STYLE.replace('system-ui,', 'inherit,system-ui,')
     script = lambda what: json.dumps(what, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     page = part('page.html')
-    for mark, text in (('/*STYLE*/', style), ('<!--WARNING-->', WARNING), ('<!--VIEWS-->', views), ('<!--FIGURES-->', figures), ('/*DATASET*/', script(described())), ('/*DATA*/', script(everything())), ('/*COUNT*/', part('count.js')), ('/*APP*/', part('app.js').replace('/*CHECK*/', part('check.js')).replace('/*ANSWERS*/', part('answers.js')).replace('/*CHART*/', part('chart.js')))):
+    for mark, text in (('/*STYLE*/', style), ('<!--WARNING-->', WARNING), ('<!--VIEWS-->', views), ('<!--FIGURES-->', figures), ('/*DATASET*/', script(described())), ('/*DATA*/', script(everything())), ('/*COUNT*/', part('count.js')), ('/*APP*/', part('app.js').replace('/*CHECK*/', part('check.js') + part('list.js')).replace('/*ANSWERS*/', part('answers.js')).replace('/*CHART*/', part('chart.js')))):
         assert page.count(mark) == 1, mark
         page = page.replace(mark, text)
     return page

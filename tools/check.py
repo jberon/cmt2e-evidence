@@ -82,6 +82,9 @@ check('fetch_papers.py gets every supplementary file in PubMed Central that a qu
 if glob.glob(f'{PAPERS}/xml/*.xml'):
     found = make_places.build()[0]
     check(f'quote_places.csv is what make_places.py finds in the papers ({len(found)} compared)', [(r['source_id'], r['quote'][:70]) for r in found if r not in places])
+    lines, missed = make_places.list_places()
+    check(f'the words of every line of a checking list stand in its paper, where list_words.csv says ({len(lines)} compared)', missed + [(l['record_id'], l['words'][:70]) for l, held in zip(lines, read('tools', 'maps', 'list_words.csv'), strict=True) if l != held])
+else: print('SKIP  the places of the quotes and the words of the checking lists not compared: papers/ is empty')
 
 # ---- 2. rows point at rows that exist
 ids, vids, sids = {r['record_id'] for r in people}, {v['variant_id'] for v in variants}, {s['source_id'] for s in sources}
@@ -298,11 +301,16 @@ for folder, module in (('summaries', 'make_summaries'), ('summaries/figures', 'm
 
 kept = lambda name: open(os.path.join(ROOT, name), encoding='utf-8').read()
 import answer_chart as own
-import make_change_pages, make_datapackage, make_genome_files, make_page, make_phenopackets, make_questions, make_reading_list
+import make_change_pages, make_datapackage, make_genome_files, make_list, make_page, make_phenopackets, make_questions, make_reading_list
 tables = make_datapackage.describe()
 check('datapackage.json and SCHEMA.md are what make_datapackage.py builds', [n for n, now in (('datapackage.json', json.dumps(make_datapackage.package(tables), indent=1, ensure_ascii=False) + '\n'), ('SCHEMA.md', '\n'.join(make_datapackage.schema(tables)) + '\n')) if kept(n) != now])
 known = {(about, kind, value if '{}' in words else words) for about, _, kind, words, value, _ in make_questions.facts()}
 check('every question of the quick check is about a fact that is still in the data', [q['says'] for q in make_questions.asked()['questions'] if (q['about'], q['kind'], q['value']) not in known])
+for name, lines in make_list.lists().items():   # it stops when a value on one of these people has no line
+    check(f'the checking list for {name} is what make_list.py builds: {len(lines)} lines, one or more for everything that analysis.csv has on these people', [] if read('accuracy', f'list-{name.lower()}.csv') == [{k: str(v) for k, v in l.items()} for l in lines] else ['run tools/make_list.py'])
+    studied = collections.Counter(short for short, _ in {(v['protein_short'], m['pmid']) for m in models for v in variants if v['variant_id'] == m['variant_id']})
+    check(f'more laboratory papers look at {name} than at any other change, as the page says', [(c, n) for c, n in studied.items() if c != name and n >= studied[name]])
+check('list.js takes a line apart in the order in which make_list.py gives it', [] if ['line', *re.findall(r"'(\w+)'", re.search(r'const LINE = \[(.*?)\]', kept('tools/page/list.js'))[1])[1:]] == list(make_list.PARTS) else ['LINE is not PARTS'])
 page = make_page.build(); part = lambda view: page.split(f'id="view-{view}"')[-1].split('</template>')[0]
 check('docs/index.html is what make_page.py builds', [] if kept('docs/index.html') == page else ['run tools/make_page.py'])
 # app.js and check.js take rows apart by position, and the last part, k, says where the quote stands. A new column that one of them misses would move k.

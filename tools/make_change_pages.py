@@ -109,7 +109,7 @@ def page(c, S, ps, more, labels, papers, families, other, studies, beside):
     total = lambda column: sum(int(s[column]) for s in S); name, dna = c['name'], [d.get('dna', 'printed as ' + d.get('printed', '')) for d in c['dna']]
     several = len(c['dna']) > 1; each = lambda show: '<br>'.join(f'{show(d)}' + (f' <small>{esc(d.get("dna", ""))}</small>' if several else '') for d in c['dna'] if show(d))
     look = lambda d: a(f"https://www.ncbi.nlm.nih.gov/clinvar/variation/{d['vcv']}/", cap(d['class'])) if 'vcv' in d else esc(cap(d['class']))
-    also = [x for d in c['dna'] for x in d.get('also', '').split('; ') if x]; fresh = sum(f['de_novo'] in ('yes', 'assumed', 'from a mosaic parent') for f in families)
+    also = [x for d in c['dna'] for x in d.get('also', '').split('; ') if x]; new_in = [f['de_novo'] for f in families if f['de_novo'] in ('yes', 'assumed', 'from a mosaic parent')]; fresh = len(new_in)
     untested, lab = sum(p['change_assumed'] == 'yes' for p in ps), collections.Counter(m['study_kind'] for m in {(m['pmid'], m['study_kind']): m for m in studies}.values())
     out = [f'<div class="name"><div><h1>NEFL {esc(name)}</h1><p>{esc(", ".join(known(c["protein"], *[d for d in dna if d != name])))}</p>',
            f'<p class="soft small">{esc(cap(c["kind"]))}, in the {esc(c["region"])} of the protein, position {c["codon"]} of 543.{" Also printed as " + esc(", ".join(also)) + "." if also else ""}</p></div></div>',
@@ -121,7 +121,7 @@ def page(c, S, ps, more, labels, papers, families, other, studies, beside):
     out.append(fact('ClinVar', each(look) if any(d['class'] != 'cannot be looked up' for d in c['dna']) else 'Cannot be looked up', f'Read {CLINVAR_READ}'))
     rare = each(lambda d: esc(cap(d.get('rare', '')))); out.append(fact('In the general population', rare or 'Cannot be looked up', f"{'Among' if all(d.get('rare', 'not seen') == 'not seen' for d in c['dna']) else 'Share of chromosomes among'} the {GNOMAD:,} people in gnomAD"))
     if c['predicted']: out.append(fact('Prediction programs', '<br>'.join(map(esc, c['predicted'])), 'PP3 speaks for disease, BP4 against it. ' + ('Near the start of the protein, a score that does not speak for disease says little. ' if c['early'] else '') + a(f'{PAGE}#/curators?at=what-prediction-programs-say', 'What this means')))
-    if families: out.append(fact('New in the family (de novo)', f"{fresh} of {many(len(families), 'family', 'families')}" if fresh else 'not reported', 'The paper says neither parent has it, or assumes so' if fresh else ''))
+    if families: out.append(fact('New in the family (de novo)', f"{fresh} of {many(len(families), 'family', 'families')}" if fresh else 'not reported', '. '.join(words for words, said in (('The paper says neither parent has it, or assumes so', set(new_in) & {'yes', 'assumed'}), ('It arose in a parent, who has it in only part of the cells (a mosaic)', 'from a mosaic parent' in new_in)) if said)))
     out += [fact('Laboratory studies', many(len({m['pmid'] for m in studies}), 'paper') if studies else 'none found', esc(', '.join(f'{lab[k]} {where}' for k, where in STUDIED.items() if lab[k]))), '</dl>']
     if ps:
         everyone, walks = people_here(), lambda some: ', '.join(f'{n} {k}' for k, n in collections.Counter(p['walking'] for p in some if p['walking'] != 'NR').most_common())

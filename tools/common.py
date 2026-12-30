@@ -29,17 +29,30 @@ GNOMAD, GNOMAD_READ = 807162, '29 December 2026'   # the people in version 4.1.2
 SEARCHED_ON = datetime.date.fromisoformat(SEARCHED).strftime('%d %B %Y').lstrip('0')
 
 
+def checked():
+    """What people said of each fact that they compared with its paper, by record and fact. A fact that two people checked counts once: as wrong if one
+    of them says so, and otherwise as right if one of them does."""
+    said = collections.defaultdict(set)
+    for r in read('accuracy', 'human-check.csv'): said[r['about'], r['fact']].add(r['answer'])
+    return {fact: next(v for v in ('wrong', 'right', 'unsure') if v in answers) for fact, answers in said.items()}
+
+
+WORD = 'no one two three four five six seven eight nine ten eleven twelve'.split()
+word = lambda n: WORD[n] if n < len(WORD) else f'{n:,}'
+
+
 @functools.cache
 def by_people():
     """The single facts that people have compared with the papers, how many matched, how many records they have checked as a whole, and the sentences
     that say so. These are checks by people. The checks by script, that every quote stands in its paper for example, are something else."""
-    n = collections.Counter(r['answer'] for r in read('accuracy', 'human-check.csv')); facts = sum(n.values())
+    n = collections.Counter(checked().values()); facts = sum(n.values()); crowd = len({r['checked_by'] for r in read('accuracy', 'human-check.csv')})
+    who = 'A person has' if crowd == 1 else f'{word(crowd).capitalize()} people have'
     parts = [f"{n['right']} matched", {0: 'none was wrong', 1: '1 was marked as not matching'}.get(n['wrong'], f"{n['wrong']} were marked as not matching")] + ([f"{n['unsure']} could not be judged"] if n['unsure'] else [])
     whole = sum(p['verified'] == 'yes' for p in data('individuals')); records = many(whole, 'whole record') if whole else ''
     unread = f'A person has checked {records} so far' if whole else 'Whole records have not been checked by a person yet'
     how = ', and all of them matched' if n['right'] == facts else f": {', '.join(parts[:-1])}{',' if len(parts) > 2 else ''} and {parts[-1]}"
-    return {'facts': facts, 'right': n['right'], 'wrong': n['wrong'], 'unsure': n['unsure'], 'whole': whole, 'warns': f"AI read the papers, and a person has checked {facts} facts{records and ' and ' + records} so far.", 'says': f'A person has compared {facts} facts with the words of the papers so far{how}.',
-            'short': f"A person has compared {facts} facts with the papers, and {'all of them' if n['right'] == facts else n['right']} matched. {unread}.", 'unread': unread}
+    return {'crowd': crowd, 'facts': facts, 'right': n['right'], 'wrong': n['wrong'], 'unsure': n['unsure'], 'whole': whole, 'who': who, 'warns': f"AI read the papers, and {who.lower()} checked {facts} facts{records and ' and ' + records} so far.", 'says': f'{who} compared {facts} facts with the words of the papers so far{how}.',
+            'short': f"{who} compared {facts} facts with the papers, and {'all of them' if n['right'] == facts else n['right']} matched. {unread}.", 'unread': unread}
 
 
 @functools.cache
