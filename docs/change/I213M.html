@@ -44,7 +44,7 @@ Questions about your own results belong with your doctor or a genetic counsellor
 <dl class="said"><dt>DNA, NM_006158.5</dt><dd>c.639C&gt;G</dd><dt>Protein, NP_006149.2</dt><dd>p.Ile213Met</dd><dt>Also printed as</dt><dd>I214M</dd><dt>Genome, GRCh38</dt><dd>NC_000008.11:g.24955877G&gt;C</dd><dt>Genome, GRCh37</dt><dd>NC_000008.10:g.24813391G&gt;C</dd><dt>SPDI</dt><dd>NC_000008.11:24955876:G:C</dd><dt>dbSNP</dt><dd>rs62636522</dd><dt>ClinVar</dt><dd>VCV000066695</dd><dt>Note</dt><dd>the paper numbers from a different first residue; renumbered on NP_006149.2</dd></dl>
 <p>See it in the UCSC Genome Browser: <a href="https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&amp;position=chr8%3A24955857-24955897&amp;highlight=hg38.chr8%3A24955877-24955877%23ffe9a8&amp;hgct_customText=https%3A%2F%2Fjberon.github.io%2Fcmt2e-evidence%2Fgenome%2Fnefl-changes.hg38.bed">GRCh38</a> or <a href="https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg19&amp;position=chr8%3A24813371-24813411&amp;highlight=hg19.chr8%3A24813391-24813391%23ffe9a8&amp;hgct_customText=https%3A%2F%2Fjberon.github.io%2Fcmt2e-evidence%2Fgenome%2Fnefl-changes.hg19.bed">GRCh37</a>.</p>
 </main>
-<footer class="wide"><p>Version 0.25.0. Free to use under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, with credit. <a href="https://github.com/jberon/cmt2e-evidence">Files and method on GitHub</a>. Found a mistake? <a href="https://github.com/jberon/cmt2e-evidence/issues">Tell us there</a>. Not medical advice.</p></footer>
+<footer class="wide"><p>Version 0.25.1. Free to use under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, with credit. <a href="https://github.com/jberon/cmt2e-evidence">Files and method on GitHub</a>. Found a mistake? <a href="https://github.com/jberon/cmt2e-evidence/issues">Tell us there</a>. Not medical advice.</p></footer>
 <script>
 /* Counts visits, on the published page only. It sets no cookie and sends no name, no search words and no answers from the checking page.
    Which gene change was opened goes in a note of its own, and is kept only as a total for the day. The counter is on the maker's own website.
@@ -77,7 +77,7 @@ Questions about your own results belong with your doctor or a genetic counsellor
     if (plain) { const file = location.pathname.split('/').pop().replace(/\.html$/, ''); name = file && file !== 'index' ? 'plain-page' : 'plain-list'; if (name === 'plain-page') about = [file]; }
     else {
       const [path, query = ''] = location.hash.replace(/^#/, '').split('?'), [, page = '', id = ''] = path.split('/'), words = new URLSearchParams(query);
-      name = /^[a-z]*$/.test(page) ? page : 'missing';
+      name = /^[a-z-]*$/.test(page) ? page : 'missing';
       try { about = page === 'change' ? [decodeURIComponent(id)] : page === 'compare' ? [words.get('a'), words.get('b')] : []; } catch { /* a stray % in the address */ }
       about.key = page === 'person' ? id : '';
     }
@@ -93,7 +93,7 @@ Questions about your own results belong with your doctor or a genetic counsellor
     const to = a.href, host = a.hostname.replace(/^www\./, '');
     if (a.protocol === 'mailto:') send('email');
     else if (/\.xlsx$/.test(a.pathname)) send('excel', a.pathname.split('/').pop());
-    else if (a.hasAttribute('download') || /\/raw\/|\.(zip|ris|svg|csv)$/.test(a.pathname)) send('download', a.getAttribute('download') || a.pathname.split('/').pop());
+    else if (a.hasAttribute('download') || /\/raw\/|\.(zip|ris|svg|csv)$/.test(a.pathname)) send('download', (a.getAttribute('download') || a.pathname.split('/').pop()).replace(/^NEFL-.*/, 'one-change.csv')); // never the gene change in the name of a file
     else if (a.protocol !== 'https:' || host === location.hostname) return;
     else if (/github\.com\/.*\/issues\/new/.test(to)) send('contribute');
     else if (host === 'github.com') send('github');

@@ -1,5 +1,13 @@
 # Changes
 
+## 0.25.1 (2026-12-29)
+
+**Put right**
+
+- The visit counter kept the name of a file that was downloaded, and the files with the people of one gene change have that change in their name. The page says that a gene change is never kept beside a visit,
+  so the counter now leaves it out. No download had been counted until then.
+- Visits to the new pages with answers were counted as visits to a missing page.
+
 ## 0.25.0 (2026-12-29)
 
 **A third answer: [how many people may have CMT2E?](https://jberon.github.io/cmt2e-evidence/#/how-many)**

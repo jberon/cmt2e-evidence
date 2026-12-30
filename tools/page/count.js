@@ -29,7 +29,7 @@
     if (plain) { const file = location.pathname.split('/').pop().replace(/\.html$/, ''); name = file && file !== 'index' ? 'plain-page' : 'plain-list'; if (name === 'plain-page') about = [file]; }
     else {
       const [path, query = ''] = location.hash.replace(/^#/, '').split('?'), [, page = '', id = ''] = path.split('/'), words = new URLSearchParams(query);
-      name = /^[a-z]*$/.test(page) ? page : 'missing';
+      name = /^[a-z-]*$/.test(page) ? page : 'missing';
       try { about = page === 'change' ? [decodeURIComponent(id)] : page === 'compare' ? [words.get('a'), words.get('b')] : []; } catch { /* a stray % in the address */ }
       about.key = page === 'person' ? id : '';
     }
@@ -45,7 +45,7 @@
     const to = a.href, host = a.hostname.replace(/^www\./, '');
     if (a.protocol === 'mailto:') send('email');
     else if (/\.xlsx$/.test(a.pathname)) send('excel', a.pathname.split('/').pop());
-    else if (a.hasAttribute('download') || /\/raw\/|\.(zip|ris|svg|csv)$/.test(a.pathname)) send('download', a.getAttribute('download') || a.pathname.split('/').pop());
+    else if (a.hasAttribute('download') || /\/raw\/|\.(zip|ris|svg|csv)$/.test(a.pathname)) send('download', (a.getAttribute('download') || a.pathname.split('/').pop()).replace(/^NEFL-.*/, 'one-change.csv')); // never the gene change in the name of a file
     else if (a.protocol !== 'https:' || host === location.hostname) return;
     else if (/github\.com\/.*\/issues\/new/.test(to)) send('contribute');
     else if (host === 'github.com') send('github');

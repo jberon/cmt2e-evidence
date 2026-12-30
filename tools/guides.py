@@ -207,8 +207,7 @@ def pieces():
             f'| the paper\'s name for the disease | {differed("phenotype_reported")} |', f'| signs and symptoms | {differed("features")} |',
             f'It called {asked["wrong"]} wrong, and none of those', f'| **All** | **4,110** | **{asked["wrong"]}** | **{asked["not exact"]}** | **53** |', f'**Wrong or not exact, {sum(asked.values())}:**',
             f'(9 people and {repeats - 1} confirmed repeats)', f'| script | {now_in["PMC8830812"] - sum(i.startswith("PMC8830812") for i in only_drawn)}, including those {c[0]} | {k[0]:,} of {k[1]:,} |'],
-        'CHANGELOG.md': [f'which would be roughly {at_home} people in the United States.', RANGE[0].lower() + RANGE[1:-1], f'The page works it out for {countries} countries, with', f'{len(cmt)} published counts of how many people in one place have CMT of any type.', f'for all {len(looked_up)} changes that have a place on the genome.', f'{absent} of the {len(looked_up)} have no confirmed copy among its {GNOMAD:,} people.',
-                         f'now counts with its {next(c for c in cohorts if c["cohort_id"] == "PMC3058597-C1")["n_tested"]} people who had CMT'],
+        'CHANGELOG.md': [],
         'CITATION.cff': [
             f'{P} published people with a change in the gene NEFL (Charcot-Marie-Tooth disease type 2E, also reported as 1F and as dominant intermediate G), from {papers} papers',
             f'Also {one_tree} family trees, {len(variants)} NEFL changes, {len(cohorts)} groups of patients who were tested, and {len(studies)} laboratory entries from {lab} papers.', by_people()['short'], 'cff-version: 1.2.0'],
@@ -238,7 +237,7 @@ TOLD = {
         '**It caught 167 of the 175 planted mistakes**, which is 95% (likely range 91% to 98%).', 'said of the other 4,110:', '| 2,995 | 0 | 3 | 22 |', '| 110 | 7 | 3 | 1 |', '| 427 | 7 | 6 | 1 |', '| 289 | 0 | 1 | 13 |', '| 45 | 2 | 1 | 3 |', '| 244 | 6 | 2 | 13 |',
         '**Could not tell, 53:**', '**Not in the sentences, 206:**', 'looked at all 247 figures of the papers and at the 112 supplementary files of the open copies.', '1,631 facts: the shape of each symbol', 'the 40 others that were added at the same time',
         '16 strength grades, for eight movements on both sides', 'It opened 11 of the papers and compared 15 people with them', 'The 15 were chosen because', '(10) has what it found', '4,110 sentences, and 15 people by another', 'it covered only 15 people'],
-    'CHANGELOG.md': ['**21 more groups of patients who were tested**', 'Until now only 16 had a number.', 'in [Saporta 2011]', 'and not with all 1,024 who were seen there.', 'had one with 251 people.'],
+    'CHANGELOG.md': [],
 }
 # Digits that are not counts: code, links, IDs, versions, dates, names of changes and diseases, and the numbers of headings and lists.
 NAMES = (r'10\.5281/zenodo\.\d+', r'```.*?```', r'`[^`]*`', r'\]\([^)]*\)', r'PMC\d+(-\d+)?', r'N[CMP]_\d+\.\d+', r'\b\d{8}(-\d+)?\b', r'\b\d+\.\d+\.\d+\b', r'\b\d{4}-\d\d-\d\d\b', r'\b(\d{1,2}( and \d{1,2})? )?(December|July) \d{4}\b', r'\b[cp]\.\S+',
