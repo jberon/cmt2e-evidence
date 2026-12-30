@@ -12,4 +12,8 @@ The disability score is higher, and hands and feet are weaker, in people who hav
 
 It differs a lot between people. In the largest study, most people walked for decades before they depended on a wheelchair: none of the 23 seen in their first 30 years with the disease did, and 7 of the 14 seen later did. A cane, crutches or a walker can come much sooner: 6 of those 23 already used one. Nobody in that study has N98S, which begins in the first years of life. In other papers, one person with the rarer recessive form, in which both copies of the gene are changed, stopped walking at 25. Three relatives, weak from birth and first taken to have a muscle disease, needed a wheelchair as children or teenagers.
 
+## [How many people may have CMT2E?](HOW_MANY.md)
+
+About one person in a million, as far as can be told. CMT is a group of inherited nerve diseases, and CMT2E is the kind that comes from a change in the NEFL gene. No count of people with CMT2E was found for any country, and [Orphanet](https://www.orpha.net/en/disease/detail/99939), the European database of rare diseases, lists the number as unknown. But two other things have been counted: how many people have CMT of any kind, and how many of those tested have an NEFL change. Multiplied, they give roughly 390 people in the United States and 510 in the European Union. Less than half as many, or nearly three times as many, would fit these counts too.
+
 Written by `tools/make_answers.py` from the files in `data/`. Do not edit by hand. <!-- not on the web page -->

@@ -184,8 +184,8 @@ TABLES = {
     'genomic_grch38': 'Position on genome build GRCh38. NEFL lies on the minus strand, so the letters are the opposite ones',
     'genomic_grch37': 'Position on genome build GRCh37 (hg19)', 'spdi': 'The change in SPDI notation, on GRCh38', 'dbsnp': 'dbSNP ID',
     'clinvar_id': 'ClinVar record', 'clinvar_submissions': 'How many laboratories or others submitted it to ClinVar',
-    'gnomad_exomes_af': "Share of alleles that carry it among gnomAD's exomes (version 4), as dbSNP or EBI shows it. NR means that no figure was found, which does not prove that nobody carries it",
-    'gnomad_exomes_alleles': 'How many times it was seen there: the number of alleles that carry it, not of all alleles read', 'gnomad_genomes_af': "The same share, among gnomAD's genomes", 'gnomad_genomes_alleles': 'How many times it was seen there',
+    'gnomad_exomes_af': 'Share of alleles that carry it among the exomes of gnomAD, version 4.1.2, read on 29 December 2026. 0 means that it has no confirmed copy there. NR: it has no agreed place on the genome, so it could not be looked up. How each was looked up is in tools/maps/gnomad.csv',
+    'gnomad_exomes_alleles': 'How many times it was seen there: the number of alleles that carry it, not of all alleles read', 'gnomad_genomes_af': 'The same share, among the genomes of gnomAD', 'gnomad_genomes_alleles': 'How many times it was seen there',
     'other_frequencies': 'Frequencies from other population studies',
     'alphamissense': 'Score of the prediction program AlphaMissense, from 0 to 1, where higher is more likely to cause disease. Only for a change of one building block into another (missense)',
     'alphamissense_class': "The program's own class for that score: likely pathogenic (above 0.564), likely benign (below 0.34) or ambiguous",
@@ -218,14 +218,21 @@ TABLES = {
     'model': 'What was studied', 'intervention_tested': 'What was tested to undo the effect of the change, or none', 'evidence_source': 'full text with its ID, or abstract where only that was read', 'license': 'The licence or the text-mining notice that the paper is under. Where none was found, only its abstract was used',
     'variant_named_in': 'same: the text that was read names it. Otherwise the review or the full paper that names it, with its words'}),
 'data/cohorts.csv': ('one group of people who were tested, and how many of them had an NEFL change', READ, {
-    'source_id': 'The paper. Links to sources.csv, or to screening/not-included.csv where only the abstract was read', 'cohort_id': "The group: the paper's ID plus C and a number", 'read_from': 'full text, or abstract only where the paper could not be used', 'country': 'Where the people come from',
+    'source_id': 'The paper. Links to sources.csv, or to screening/not-included.csv where only the abstract was read', 'cohort_id': "The group: the paper's ID plus C and a number", 'read_from': 'full text, or abstract only where the paper could not be used. For eleven groups the number with an NEFL change comes from a table of earlier studies in another open paper, PMC8329958 (eight groups), PMC4516002 (two) or PMC9312503 (one), as in: abstract, and a table in PMC8329958', 'country': 'Where the people come from',
     'country_from': "Where that is known from: the paper, its abstract, or the authors' addresses", 'centre': 'Hospital or laboratory', 'period': 'When they were seen or tested',
     'condition': 'What they were tested for', 'who_was_tested': 'Who they were', 'ruled_out_first': 'What had been ruled out before this test, so that people with it are not in the group. A share is higher than it would be among everyone with the condition where a common cause was ruled out', 'age_group': 'children, adults, all ages or NR', 'method': 'How they were tested',
     'kind_of_count': 'screened: everyone counted was tested for NEFL, in some groups after commoner causes had been ruled out (see ruled_out_first), so a share can be worked out. screened unless solved: everyone was tested for NEFL except people in whom another cause was found first, and those people are in the count, so a share can be worked out here too. partly screened: some were not tested for it, or it is not clear. solved only: only people with a known genetic cause are counted. chosen for NEFL: picked because they have a change. not given: the paper does not say how many',
     'n_tested': 'How many were tested or counted', 'n_tested_unit': 'people, index patients or families', 'n_solved': 'How many got a genetic diagnosis of any kind',
     'n_nefl': 'How many had an NEFL change that the authors hold responsible', 'n_nefl_unit': 'people, index patients or families', 'n_nefl_uncertain': 'How many more had an NEFL change of uncertain meaning',
-    'nefl_variants': 'The changes found', 'overlaps_with': 'Other papers that may include some of the same people. Do not add these groups together',
+    'nefl_variants': 'The changes found', 'overlaps_with': 'Other papers, or the same paper with another group, that may include some of the same people. Do not add these groups together',
     'quote_tested': 'The words behind the number tested. NR where only the abstract was read, or no number is given', 'quote_nefl': 'The words behind the number with an NEFL change. NR where only the abstract was read'}),
+'data/cmt_counts.csv': ('one count of how many people in one place have CMT of any type', READ, {
+    'pmid': 'The paper that made the count: its PubMed ID', 'pmcid': 'Its PubMed Central ID. NR where it has none',
+    'place': 'Where people were counted', 'country': 'The country that the place is in', 'region': 'Europe, East Asia or elsewhere', 'counted_in': 'The year, or the years, for which people were counted. NR where the text that was read does not say',
+    'who': 'Which part of the population was counted', 'how_found': 'How the people were found', 'people': 'How many people with CMT were found',
+    'per_100000': 'People with CMT of any type for every 100,000 inhabitants, as printed, or worked out from what the paper prints, for example without the people who have liability to pressure palsies (HNPP). The notes say so', 'low': 'The lower end of the 95% range, where one is printed', 'high': 'The upper end',
+    'used': 'yes if it is one of the counts behind summaries/HOW_MANY.md', 'why_not': 'Why it is not. NR where it is used',
+    'read_from': 'abstract, full text, or the full text of another paper that cites it'}),
 'data/sources.csv': ('one paper that was used, and how much of it was read', READ, {
     'source_id': 'The paper: its PubMed Central ID, or its PubMed ID where it has none', 'design': 'case report, family study, cohort, diagnostic yield or review',
     'country': 'Where its patients come from', 'country_from': "Where that is known from: the paper or the authors' addresses",
@@ -233,7 +240,7 @@ TABLES = {
     'centre_from': "Where that is known from: paper, or author's address", 'individuals_reported': 'How many NEFL carriers the paper itself reports',
     'individuals_extracted': 'How many people from this paper have a row in individuals.csv', 'why_numbers_differ': 'Why that is not the number that the paper reports, for papers with people described one by one', 'cohort_only_data': 'Results that the paper gives only for the group',
     'full_text_source': 'Where the full text came from', 'supplement': 'What was done with the supplementary files', 'license': 'The licence, or the text-mining notice, that allows its use here',
-    'found_in': 'first search or second search', 'screening_decision': 'What was decided from the title and abstract in the first search: include or maybe, or exclude for three papers that the second search brought back. NR for papers that only the second search found'}),
+    'found_in': 'first, second or third search', 'screening_decision': 'What was decided from the title and abstract in the first search: include or maybe, or exclude for seven papers that the second and the third search brought back. NR for papers that only the second search found'}),
 'data/duplicates.csv': ('one comparison: are these rows the same person', READ, {
     'pair': 'Number of the comparison', 'papers': 'The papers compared', 'variants': 'The NEFL change that both sides carry', 'first_records': 'The rows on one side', 'second_records': 'The rows on the other side',
     'verdict': 'same person, different people, cannot tell, or cannot tell, probably the same person', 'confidence': 'How sure the judgement is: high, medium or low',
@@ -242,17 +249,17 @@ TABLES = {
     'source_id': 'The paper that the quote is from. Links to sources.csv, or to models_and_therapies.csv for a laboratory study of which only the abstract was read', 'quote': 'The quote, exactly as it stands in the other tables. Match on source_id and quote',
     'place': 'Where it stands: a table, a section of the text, the abstract or a supplementary file',
     'link': 'Opens the paper there. Where the part after # has :~:text= in it, a current browser also scrolls to the quoted words and highlights them. The words of a supplementary file cannot be opened that way, so those links lead to the list of files'}),
-'screening/not-included.csv': ('one paper about people with NEFL changes that could not be used, and why', READ, {
+'screening/not-included.csv': ('one paper about people with NEFL changes, or about a group that was tested for them, that could not be used, and why', READ, {
     'centre': 'Hospital or institute, city and country: the address of the first author, from PubMed or the journal. NR where none was found', 'centre_from': "author's address, or NR",
     'id': 'The paper: its PubMed Central ID, its PubMed ID or another key. The pmid column links it to screened.csv, which uses the PubMed ID for some of them', 'status': 'subscription only, excluded on rights grounds, supplement not reached, preprint or thesis, or not online',
-    'nefl_people': 'What its abstract or another paper says about the people in it', 'nefl_changes': 'The NEFL changes in it, where known', 'changes_named_in': 'Where that is known from', 'note': 'Anything else'}),
-'screening/second-search.csv': ('one paper that the second search turned up, and what became of it', LOG, {
+    'nefl_people': 'What its abstract or another paper says about the people in it. none: a group was tested for NEFL, and nobody had a change', 'nefl_changes': 'The NEFL changes in it, where known', 'changes_named_in': 'Where that is known from', 'note': 'Anything else'}),
+'screening/second-search.csv': ('one paper that the second or the third search turned up, and what became of it', LOG, {
     'id': 'The paper: its PubMed Central ID or its PubMed ID', 'found_by': 'How it was found', 'result': 'people added, counts added, change listed, frequency added, cannot be used, or not used', 'reason': 'Why'}),
 'screening/variant_mentions.csv': ('one NEFL change that one paper reports or lists, where its people have no rows here', READ, {
     'source_id': 'The paper', 'kind': 'people not readable here (the paper describes people but could not be used), or counted or named only', 'variant_as_printed': 'The change as printed',
     'people': 'How many people, where it says', 'families': 'How many families, where it says', 'known_from': 'full text, abstract, title, supplementary data, or another source', 'note': 'Anything else'}),
 'screening/screened.csv': ('one paper of the first search, with the decision on its title and abstract', LOG, {
-    'id': 'The paper: its PubMed Central ID or its PubMed ID', 'decision': 'include, maybe or exclude', 'first_decision': 'What was decided at first. Three papers that were excluded then were included after their full text or supplement had been read', 'reason': 'Why it was left out. protocol/SCREENING.md explains the words',
+    'id': 'The paper: its PubMed Central ID or its PubMed ID', 'decision': 'include, maybe or exclude', 'first_decision': 'What was decided at first. Nine papers that were excluded then were included later', 'reason': 'Why it was left out. protocol/SCREENING.md explains the words. For the nine papers that were included later: found_in_full_text, or tested_for_nefl where the abstract tells of a group in which nobody had a change',
     'confidence': 'How sure the decision was', 'note': 'Anything else', 'batch': 'Which batch it was screened in', 'oa': 'Y where Europe PMC marks it open access', 'inEPMC': 'Y where Europe PMC holds its full text'}),
 'screening/second-screen.csv': ('one of the 62 papers of the first search that were screened a second time, without sight of the first decision', LOG, {
     'id': 'The paper: its PubMed Central ID or its PubMed ID', 'first_decision': 'The first decision: include, maybe or exclude', 'second_decision': 'The second decision', 'reason': 'Why, at the second time', 'confidence': 'How sure the second decision was', 'note': 'Anything else'}),

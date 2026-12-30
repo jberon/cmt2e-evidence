@@ -101,4 +101,69 @@ function walks(people, curves) {
   add('line', { x1: 0, x2: W - R, y1: y, y2: y, class: 'rule' }); return svg;
 }
 
-const LIVE = { 'over-time': overTime, 'help-walking': helpWalking };
+/* How many people may have CMT2E: the estimate and what has been found, and beside them the same estimate for one place, with numbers that can be changed. */
+const FIRST_PLACE = 'United States', REACHED = 20, WORLD = 'World';
+const about = n => n < 10 ? n.toFixed(0) : Number(n.toPrecision(2)).toLocaleString('en');
+const inThe = place => place === WORLD ? 'in the world' : (/^(United|European|Netherlands|Czech|Philippines)/.test(place) ? 'in the ' : 'in ') + place;
+const BOXES = { cmt: ['People with CMT, in 100,000', 1000], share: ['With an NEFL change, % of those', 100], reach: ['A study could reach, % of them', 100] };
+
+function howMany(asked) {
+  const M = D.answers.many, places = new Map(M.places.map(([name, region, people, least]) => [name, { people, least, region: region || 'Europe', lent: !region }])), base = () => M.regions[places.get(now.place).region];
+  const read = (key, text) => { const typed = String(text ?? '').replace(/[%\s]/g, ''), words = /^[1-9]\d{0,2}(,\d{3})+$/.test(typed) ? typed.replaceAll(',', '') : typed.replace(',', '.'), v = Number(words); return !words ? null : v >= 0 && v <= BOXES[key][1] ? v : NaN; };   // 1,000 is a thousand, and 1,5 is 1.5
+  const linked = key => { const v = read(key, asked.get(key)); return Number.isNaN(v) ? null : v; }, wrong = new Set();
+  const now = { place: places.has(asked.get('place')) ? asked.get('place') : FIRST_PLACE, cmt: linked('cmt'), share: linked('share'), change: M.changes.some(([c]) => c === asked.get('change')) ? asked.get('change') : '', reach: linked('reach') ?? REACHED };
+  const strange = ['place', 'change'].map(key => asked.get(key)).filter((v, i) => v && v !== [now.place, now.change][i]).map(v => `“${v.slice(0, 40)}”`);
+  const here = () => { const q = new URLSearchParams(Object.entries({ place: now.place === FIRST_PLACE ? null : now.place, cmt: now.cmt, share: now.share, change: now.change || null, reach: now.reach === REACHED ? null : now.reach }).filter(([, v]) => v !== null)); return '#/how-many' + (String(q) ? '?' + q : ''); };
+  const usual = { cmt: () => Number(base().middle.toFixed(1)), share: () => Number(base().share[0].toFixed(2)), reach: () => REACHED };
+  const field = key => { const box = make('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', on: { input: () => { const v = read(key, box.value); wrong[Number.isNaN(v) ? 'add' : 'delete'](key); box.setAttribute('aria-invalid', wrong.has(key)); if (!wrong.has(key)) now[key] = v === null || v === usual[key]() ? (key === 'reach' ? REACHED : null) : v; show(true); }, change: () => wrong.has(key) || fill() } }); return [box, make('label', {}, BOXES[key][0], box)]; };
+  const choose = (key, words, options) => { const box = make('select', { on: { change: () => { now[key] = box.value; fill(); show(true); } } }, options.map(([v, text]) => make('option', { value: v }, text))); return [box, make('label', {}, words, box)]; };
+  const first = [WORLD, 'European Union'], names = [...first, ...[...places.keys()].filter(p => !first.includes(p)).sort((a, b) => a.localeCompare(b, 'en'))];
+  const [where, whereLabel] = choose('place', 'Place', names.map(p => [p, p === WORLD ? 'The whole world' : p])), [cmt, cmtLabel] = field('cmt'), [share, shareLabel] = field('share'), [change, changeLabel] = choose('change', 'Gene change', [['', 'Any'], ...M.changes.map(([c]) => [c, c])]), [reach, reachLabel] = field('reach'), boxes = { cmt, share, reach };
+  const fill = () => { where.value = now.place; change.value = now.change; wrong.clear(); for (const [key, box] of Object.entries(boxes)) { box.value = now[key] ?? usual[key](); box.setAttribute('aria-invalid', false); } };
+  const said = make('div', { 'aria-live': 'polite' }), from = make('p', { cls: 'small soft' }), few = n => n < 1 ? 'fewer than one' : about(n), between = (a, b) => few(a) === few(b) ? few(a) : a < 1 ? `up to ${about(b)}` : `${about(a)} to ${about(b)}`;
+  const show = moved => {
+    if (wrong.size) { said.replaceChildren(...[...wrong].map(key => make('p', { cls: 'wrong' }, `“${BOXES[key][0]}” takes a number from 0 to ${BOXES[key][1].toLocaleString('en')}.`))); return; }
+    const p = places.get(now.place), r = base(), own = now.cmt !== null || now.share !== null, millions = p.people / 1e6, [n, low, high] = (own ? [(now.cmt ?? r.middle) * (now.share ?? r.share[0]) / 10] : r.rate).map(v => v * millions), reached = v => v * now.reach / 100;
+    const known = p.least > n, [size, least, most] = [n, low, high].map(v => own ? v : Math.max(v, p.least));   // where more people were found than the numbers give, the found ones count
+    const alone = !own && M.alone.find(([c]) => c === now.place), parts = now.change && M.changes.find(([c]) => c === now.change).slice(1).map(v => v / 100);
+    said.replaceChildren(...(strange.length && !moved ? [make('p', { cls: 'wrong' }, `The link names ${strange.join(' and ')}, which ${strange.length > 1 ? 'are' : 'is'} not in the lists here.`)] : []),
+      make('p', { cls: 'total' }, known && !own ? `At least ${p.least} people` : n < 1 ? 'Fewer than one person' : `About ${about(n)} ${about(n) === '1' ? 'person' : 'people'}`, make('span', {}, ` ${inThe(now.place)}`)),
+      make('p', {}, own ? 'This is for the numbers you chose, so there is no range. ' : known ? `That many have been found already. The numbers of ${p.region} would give about ${about(n)}, and anything from ${about(low)} to ${about(high)} fits them. ` : `Anything from ${about(low)} to ${about(high)} fits these numbers${first.includes(now.place) ? '' : ', and a single country can lie outside that'}. `, alone ? `With only the counts made there, it would be about ${about(alone[1] * millions)}. ` : '',
+        known && !own ? '' : p.least ? `At least ${p.least === 1 ? 'one person has' : `${p.least} people have`} been found already${known ? ', which is more than your numbers give' : !own && p.least > low ? ', so the real number can hardly be lower than that' : ''}.` : 'The papers here have nobody from there.'),
+      make('p', {}, `A study that reached ${now.reach}% of them would have ${reached(size) < 1 ? 'fewer than one person' : `about ${about(reached(size))}`}.`, parts && ` With ${now.change} there would be ${between(...parts.map(v => v * size))} in all, and ${between(...parts.map(v => reached(v * size)))} in the study.${own ? '' : ` With the doubt about the total as well, it could be ${least * parts[0] < 1 ? '' : 'anything from '}${between(least * parts[0], most * parts[1])} in all.`} The share of ${now.change} comes from the families and people here and in a review of 2017, and one country can differ a lot.`));
+    from.replaceChildren(now.place === WORLD ? 'These are the numbers of East Asia for the places there and those of Europe for every other place, weighted by how many people live there. '
+      : `${p.lent ? `We found no count of both ${inThe(now.place)}, so the numbers of Europe stand in. ` : `These are the numbers of ${p.region} as a whole. `}${usual.cmt()} is ${r.cmt.length === 2 ? `halfway between the only two counts of CMT in ${p.region}, ${r.cmt.join(' and ')}` : `the middle one of ${r.cmt.length} counts of CMT in ${p.region}, which go from ${round(r.cmt[0], 1)} to ${round(r.cmt.at(-1), 1)}`}. ${usual.share()}% stands for ${r.found} of ${r.tested.toLocaleString('en')} tested there, and ${round(r.share[1], 2)}% to ${round(r.share[2], 2)}% would fit too. `, 'Put in your own numbers if you have better ones. What a study could reach is only a guess to start from.');
+    if (moved) history.replaceState(history.state, '', here());
+  };
+  fill(); show();
+  const every = () => [['place', 'inhabitants', 'people_with_cmt2e', 'low', 'high', 'already_found_at_least', 'worked_out_with_the_numbers_of'], ...names.map(name => { const p = places.get(name); return [name, p.people, ...M.regions[p.region].rate.map(v => (v * p.people / 1e6).toFixed(1)), p.least, p.region === WORLD ? 'Europe and East Asia' : p.region]; })];
+  return make('figure', { cls: 'live' }, make('figcaption', {}, 'People with CMT2E in every million inhabitants', make('span', {}, 'Worked out from how many people have CMT and how many of those tested have an NEFL change, and compared with how many have been found.')),
+    make('div', { cls: 'over' }, make('div', {}, inMillion(M), M.beside.map(words => make('p', { cls: 'small soft' }, words)), make('p', { cls: 'small' }, link(`${D.repo}/raw/main/summaries/figures/how-many.svg`, 'Download this chart (SVG)'), make('span', { cls: 'soft' }, ' Free to use with credit.'))),
+      make('section', { cls: 'reckon', 'aria-label': 'Work it out for one place' }, make('h2', {}, 'Work it out for one place'), make('div', { cls: 'tools' }, whereLabel, cmtLabel, shareLabel, changeLabel, reachLabel), said, from,
+        make('div', { cls: 'actions' }, copyButton('Copy a link to this estimate', () => location.href.split('#')[0] + here()), make('button', { type: 'button', on: { click: () => { Object.assign(now, { place: FIRST_PLACE, cmt: null, share: null, change: '', reach: REACHED }); fill(); show(true); } } }, 'Start again'), make('button', { type: 'button', on: { click: () => save('cmt2e-how-many.csv', every()) } }, 'Every place (CSV)')))));
+}
+
+function inMillion(M) {
+  const small = innerWidth < 560 || (innerWidth > 760 && innerWidth < 1080), regions = Object.entries(M.regions).filter(([c]) => c !== WORLD), perMillion = ([c, n]) => 1e6 * n / M.places.find(([name]) => name === c)[2], own = v => v.toFixed(1);
+  const W = small ? 350 : 540, L = small ? 104 : 118, R = small ? 100 : 112, most = Math.ceil(Math.max(...regions.map(([, r]) => r.rate[2]), ...M.alone.map(([, v]) => v), ...M.found.map(perMillion))), step = small ? 1 : .5, high = small ? 24 : 25, X = v => L + v / most * (W - L - R);
+  const blocks = [['Worked out, with its range', regions.map(([c, r]) => ({ c, v: r.rate, words: own(r.rate[0]), more: `${own(r.rate[1])} to ${own(r.rate[2])}`, tip: `${c}: ${round(r.middle, 1)} of 100,000 people have CMT (${r.cmt.length === 2 ? 'halfway between the only two counts' : `the middle one of ${r.cmt.length} counts`}), and ${r.found} of ${r.tested.toLocaleString('en')} tested had an NEFL change. Together that is ${own(r.rate[0])} in a million, from ${own(r.rate[1])} to ${own(r.rate[2])}.` }))],
+    ['The same with one country’s own counts', M.alone.map(([c, v, some, k, n]) => ({ c, v: [v], words: own(v), tip: `${c}: ${some.map(x => round(x, 1)).join(', ')} of 100,000 people have CMT, and ${k} of ${n.toLocaleString('en')} tested had an NEFL change. Together that is ${own(v)} in a million.` }))],
+    ['Already found, where that is ten or more', M.found.map(([c, n, how, source]) => ({ c, bar: perMillion([c, n]), words: own(perMillion([c, n])), more: `${n} people`, go: how === 'one by one' ? `people?country=${encodeURIComponent(c)}` : `${how === 'in a group' ? 'groups' : 'papers'}?find=${encodeURIComponent(paper(source).name)}`, tip: `${c}: at least ${n} people, ${how === 'one by one' ? 'described one by one' : how === 'in a group' ? `counted in a group by ${paper(source).name}` : `counted in the abstract of ${paper(source).name}, a paper that could not be used`}. That is ${own(perMillion([c, n]))} in a million.` }))]];
+  const end = blocks.reduce((y, [, rows]) => y + 38 + high * rows.length, 6), { svg, add } = draw(W, end + 44, `People with CMT2E in every million inhabitants. ${blocks.map(([title, rows]) => `${title}: ${rows.map(r => `${r.c} ${r.words}${r.more ? ` (${r.more})` : ''}`).join(', ')}`).join('. ')}.`), text = (x, y, words, a = {}) => add('text', { x, y, ...a }, words);
+  for (let v = 0; v <= most; v += step) text(X(v), end + 18, v, { 'text-anchor': 'middle' });
+  text(X(1), end + 37, 'one person in a million', { 'text-anchor': 'middle', class: 'ink' });
+  let y = 6;
+  for (const [title, rows] of blocks) {
+    text(0, y + 23, title, { class: 'ink', style: 'font-weight:650' }); y += 38;
+    for (let v = 0; v <= most; v += step) add('line', { x1: X(v), x2: X(v), y1: y - 2, y2: y + high * rows.length, class: v === 1 ? 'limit' : 'rule' });
+    for (const r of rows) {
+      const at = y + high / 2, tip = { 'data-tip': r.tip, ...(r.go ? { 'data-go': r.go } : {}) }; text(L - 12, at + 4.5, r.c, { class: 'ink', 'text-anchor': 'end', ...(r.go ? tip : {}) });
+      if (r.bar) add('rect', { x: L, y: at - 6, width: Math.max(2, X(r.bar) - L), height: 12, fill: TINTS[1], opacity: .85, ...tip });
+      else { if (r.v.length > 1) add('line', { x1: X(r.v[1]), x2: X(r.v[2]), y1: at, y2: at, stroke: 'var(--stain)', 'stroke-width': 4, 'stroke-linecap': 'round', opacity: .35, ...tip }); add('circle', { cx: X(r.v[0]), cy: at, r: r.v.length > 1 ? 7 : 5, fill: r.v.length > 1 ? 'var(--stain)' : 'var(--paper)', stroke: 'var(--stain)', 'stroke-width': 2, ...tip }); }
+      text(W - (small ? 70 : 72), at + 4.5, r.words, { class: 'ink', 'text-anchor': 'end' }); if (r.more) text(W, at + 4.5, r.more, { 'text-anchor': 'end' }); y += high;
+    }
+  }
+  return alive(svg);
+}
+
+const LIVE = { 'over-time': overTime, 'help-walking': helpWalking, 'how-many': howMany };

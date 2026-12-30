@@ -1944,6 +1944,25 @@ N1  - In the CMT2E evidence dataset for this: 1005 apparently unrelated patients
 ER  - 
 
 TY  - JOUR
+AU  - Liu, X.
+AU  - Duan, X.
+AU  - Zhang, Y.
+AU  - Fan, D.
+TI  - Clinical and Genetic Diversity of PMP22 Mutations in a Large Cohort of Chinese Patients With Charcot-Marie-Tooth Disease
+PY  - 2020
+T2  - Frontiers in neurology
+J2  - Front Neurol
+VL  - 11
+IS  - 
+SP  - 630
+DO  - 10.3389/fneur.2020.00630
+AN  - 32719652
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7347970/
+KW  - NEFL: people only as a group
+N1  - In the CMT2E evidence dataset for this: 246 families with demyelinating CMT: 137 with the PMP22 duplication, 22 with another cause, one of them in NEFL. No variant is named.
+ER  - 
+
+TY  - JOUR
 AU  - Wang, H.
 AU  - Davison, M.
 AU  - Wang, K.
@@ -2063,6 +2082,53 @@ AN  - 35884855
 UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC9312503/
 KW  - NEFL: people only as a group
 N1  - In the CMT2E evidence dataset for this: 30 of 2,695 patients (1.1%) had a pathogenic or likely pathogenic NEFL variant. No variant is named.
+ER  - 
+
+TY  - JOUR
+AU  - Candayan, A.
+AU  - Parman, Y.
+AU  - Battaloğlu, E.
+TI  - Clinical and Genetic Survey for Charcot-Marie-Tooth Neuropathy Based on the Findings in Turkey, a Country with a High Rate of Consanguineous Marriages
+PY  - 2022
+T2  - Balkan medical journal
+J2  - Balkan Med J
+VL  - 39
+IS  - 1
+SP  - 3
+EP  - 11
+DO  - 10.4274/balkanmedj.galenos.2021.2021-11-13
+AN  - 35325986
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC8941236/
+KW  - NEFL: people only as a group
+N1  - In the CMT2E evidence dataset for this: 645 people with CMT seen in 30 years, 302 with a known cause, two of them in NEFL. No variant is named.
+ER  - 
+
+TY  - JOUR
+AU  - Du, K.
+AU  - Chu, X.
+AU  - Tang, Y.
+AU  - Zhao, X.
+AU  - Yu, M.
+AU  - Zheng, Y.
+AU  - Deng, J.
+AU  - Lv, H.
+AU  - Zhang, W.
+AU  - Wang, Z.
+AU  - Yuan, Y.
+AU  - Meng, L.
+TI  - Patterns of myelinated nerve fibers loss in transthyretin amyloid polyneuropathy and mimics
+PY  - 2022
+T2  - Annals of clinical and translational neurology
+J2  - Ann Clin Transl Neurol
+VL  - 9
+IS  - 7
+SP  - 1059
+EP  - 1068
+DO  - 10.1002/acn3.51599
+AN  - 35665499
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC9268867/
+KW  - NEFL: people only as a group
+N1  - In the CMT2E evidence dataset for this: Six people with late-onset axonal CMT and a nerve biopsy, one of them with an NEFL change. No variant is named.
 ER  - 
 
 TY  - JOUR
@@ -2678,6 +2744,30 @@ N1  - Read in full for the CMT2E evidence dataset. It gives nobody with NEFL dis
 ER  - 
 
 TY  - JOUR
+AU  - Nam, S. H.
+AU  - Hong, Y. B.
+AU  - Hyun, Y. S.
+AU  - Nam da, E.
+AU  - Kwak, G.
+AU  - Hwang, S. H.
+AU  - Choi, B. O.
+AU  - Chung, K. W.
+TI  - Identification of Genetic Causes of Inherited Peripheral Neuropathies by Targeted Gene Panel Sequencing
+PY  - 2016
+T2  - Molecules and cells
+J2  - Mol Cells
+VL  - 39
+IS  - 5
+SP  - 382
+EP  - 388
+DO  - 10.14348/molcells.2016.2288
+AN  - 27025386
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC4870185/
+KW  - NEFL: read, nobody with NEFL disease
+N1  - Read in full for the CMT2E evidence dataset. It gives nobody with NEFL disease.
+ER  - 
+
+TY  - JOUR
 AU  - McCreary, D.
 AU  - Omoyinmi, E.
 AU  - Hong, Y.
@@ -2732,6 +2822,39 @@ EP  - 1816
 DO  - 10.1002/acn3.51432
 AN  - 34323022
 UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC8419398/
+KW  - NEFL: read, nobody with NEFL disease
+N1  - Read in full for the CMT2E evidence dataset. It gives nobody with NEFL disease.
+ER  - 
+
+TY  - JOUR
+AU  - Ferese, R.
+AU  - Campopiano, R.
+AU  - Scala, S.
+AU  - D'Alessio, C.
+AU  - Storto, M.
+AU  - Buttari, F.
+AU  - Centonze, D.
+AU  - Logroscino, G.
+AU  - Zecca, C.
+AU  - Zampatti, S.
+AU  - Fornai, F.
+AU  - Cianci, V.
+AU  - Manfroi, E.
+AU  - Giardina, E.
+AU  - Magnani, M.
+AU  - Suppa, A.
+AU  - Novelli, G.
+AU  - Gambardella, S.
+TI  - Cohort Analysis of 67 Charcot-Marie-Tooth Italian Patients: Identification of New Mutations and Broadening of Phenotype Expression Produced by Rare Variants
+PY  - 2021
+T2  - Frontiers in genetics
+J2  - Front Genet
+VL  - 12
+IS  - 
+SP  - 682050
+DO  - 10.3389/fgene.2021.682050
+AN  - 34354735
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC8329958/
 KW  - NEFL: read, nobody with NEFL disease
 N1  - Read in full for the CMT2E evidence dataset. It gives nobody with NEFL disease.
 ER  - 
@@ -4503,7 +4626,7 @@ AN  - 12566280
 UR  - https://pubmed.ncbi.nlm.nih.gov/12566280/
 KW  - NEFL: not used here
 KW  - NEFL P8L
-N1  - Belongs in the CMT2E evidence dataset but could not be used. Behind a subscription, and no free copy found.
+N1  - Belongs in the CMT2E evidence dataset but could not be used. Free to read, but without permission for this use.
 ER  - 
 
 TY  - JOUR
@@ -4660,7 +4783,7 @@ AN  - 22730194
 UR  - https://pubmed.ncbi.nlm.nih.gov/22730194/
 KW  - NEFL: not used here
 KW  - NEFL I384F
-N1  - Belongs in the CMT2E evidence dataset but could not be used. Behind a subscription, and no free copy found.
+N1  - Belongs in the CMT2E evidence dataset but could not be used. Free to read, but without permission for this use.
 ER  - 
 
 TY  - JOUR
@@ -4759,7 +4882,7 @@ DO  - 10.1111/jns.12092
 AN  - 25429913
 UR  - https://pubmed.ncbi.nlm.nih.gov/25429913/
 KW  - NEFL: not used here
-N1  - Belongs in the CMT2E evidence dataset but could not be used. Behind a subscription, and no free copy found.
+N1  - Belongs in the CMT2E evidence dataset but could not be used. Free to read, but without permission for this use.
 ER  - 
 
 TY  - JOUR
@@ -4979,7 +5102,7 @@ DO  - 10.1111/jnc.14217
 AN  - 28902413
 UR  - https://pubmed.ncbi.nlm.nih.gov/28902413/
 KW  - NEFL: not used here
-N1  - Belongs in the CMT2E evidence dataset but could not be used. Behind a subscription, and no free copy found.
+N1  - Belongs in the CMT2E evidence dataset but could not be used. Free to read, but without permission for this use.
 ER  - 
 
 TY  - JOUR
@@ -5382,4 +5505,322 @@ DO  - 10.1101/2021.06.09.447796
 UR  - https://doi.org/10.1101/2021.06.09.447796
 KW  - NEFL: not used here
 N1  - Belongs in the CMT2E evidence dataset but could not be used. Preprint of PMC8415563, which is in the dataset.
+ER  - 
+
+TY  - JOUR
+AU  - Zhang, F. F.
+AU  - Tang, B. S.
+AU  - Zhao, G. H.
+AU  - Luo, W.
+AU  - Xia, K.
+AU  - Liu, X. M.
+AU  - Xiao, J. F.
+AU  - Zhang, R. X.
+AU  - Chen, B.
+AU  - Hang, C.
+AU  - Pan, Q.
+AU  - Cai, F.
+AU  - Guo, P.
+TI  - The characteristics of gene mutations in Chinese patients with Charcot-Marie-Tooth disease
+PY  - 2005
+T2  - Zhonghua yi xue za zhi
+J2  - Zhonghua Yi Xue Za Zhi
+VL  - 85
+IS  - 26
+SP  - 1809
+EP  - 1812
+AN  - 16253183
+UR  - https://pubmed.ncbi.nlm.nih.gov/16253183/
+KW  - NEFL: not used here
+N1  - Belongs in the CMT2E evidence dataset but could not be used. Behind a subscription, and no free copy found.
+ER  - 
+
+TY  - JOUR
+AU  - Bienfait, H. M.
+AU  - Baas, F.
+AU  - Koelman, J. H.
+AU  - de Haan, R. J.
+AU  - van Engelen, B. G.
+AU  - Gabreëls-Festen, A. A.
+AU  - Ongerboer de Visser, B. W.
+AU  - Meggouh, F.
+AU  - Weterman, M. A.
+AU  - De Jonghe, P.
+AU  - Timmerman, V.
+AU  - de Visser, M.
+TI  - Phenotype of Charcot-Marie-Tooth disease Type 2
+PY  - 2007
+T2  - Neurology
+J2  - Neurology
+VL  - 68
+IS  - 20
+SP  - 1658
+EP  - 1667
+DO  - 10.1212/01.wnl.0000263479.97552.94
+AN  - 17502546
+UR  - https://pubmed.ncbi.nlm.nih.gov/17502546/
+KW  - NEFL: not used here
+N1  - Belongs in the CMT2E evidence dataset but could not be used. Behind a subscription, and no free copy found.
+ER  - 
+
+TY  - JOUR
+AU  - Gess, B.
+AU  - Schirmacher, A.
+AU  - Boentert, M.
+AU  - Young, P.
+TI  - Charcot-Marie-Tooth disease: frequency of genetic subtypes in a German neuromuscular center population
+PY  - 2013
+T2  - Neuromuscular disorders : NMD
+J2  - Neuromuscul Disord
+VL  - 23
+IS  - 8
+SP  - 647
+EP  - 651
+DO  - 10.1016/j.nmd.2013.05.005
+AN  - 23743332
+UR  - https://pubmed.ncbi.nlm.nih.gov/23743332/
+KW  - NEFL: not used here
+N1  - Belongs in the CMT2E evidence dataset but could not be used. Behind a subscription, and no free copy found.
+ER  - 
+
+TY  - JOUR
+AU  - Høyer, H.
+AU  - Busk, Ø. L.
+AU  - Holla, Ø. L.
+AU  - Strand, L.
+AU  - Russell, M. B.
+AU  - Skjelbred, C. F.
+AU  - Braathen, G. J.
+TI  - Hereditary peripheral neuropathies diagnosed by next-generation sequencing
+PY  - 2015
+T2  - Tidsskrift for den Norske laegeforening : tidsskrift for praktisk medicin, ny raekke
+J2  - Tidsskr Nor Laegeforen
+VL  - 135
+IS  - 20
+SP  - 1838
+EP  - 1844
+DO  - 10.4045/tidsskr.14.1002
+AN  - 26534810
+UR  - https://pubmed.ncbi.nlm.nih.gov/26534810/
+KW  - NEFL: not used here
+N1  - Belongs in the CMT2E evidence dataset but could not be used. Free to read, but without permission for this use.
+ER  - 
+
+TY  - JOUR
+AU  - Lupo, V.
+AU  - García-García, F.
+AU  - Sancho, P.
+AU  - Tello, C.
+AU  - García-Romero, M.
+AU  - Villarreal, L.
+AU  - Alberti, A.
+AU  - Sivera, R.
+AU  - Dopazo, J.
+AU  - Pascual-Pascual, S. I.
+AU  - Márquez-Infante, C.
+AU  - Casasnovas, C.
+AU  - Sevilla, T.
+AU  - Espinós, C.
+TI  - Assessment of Targeted Next-Generation Sequencing as a Tool for the Diagnosis of Charcot-Marie-Tooth Disease and Hereditary Motor Neuropathy
+PY  - 2016
+T2  - The Journal of molecular diagnostics : JMD
+J2  - J Mol Diagn
+VL  - 18
+IS  - 2
+SP  - 225
+EP  - 234
+DO  - 10.1016/j.jmoldx.2015.10.005
+AN  - 26752306
+UR  - https://pubmed.ncbi.nlm.nih.gov/26752306/
+KW  - NEFL: not used here
+N1  - Belongs in the CMT2E evidence dataset but could not be used. Free to read, but without permission for this use.
+ER  - 
+
+TY  - JOUR
+AU  - Vaeth, S.
+AU  - Christensen, R.
+AU  - Dunø, M.
+AU  - Lildballe, D. L.
+AU  - Thorsen, K.
+AU  - Vissing, J.
+AU  - Svenstrup, K.
+AU  - Hertz, J. M.
+AU  - Andersen, H.
+AU  - Jensen, U. B.
+TI  - Genetic analysis of Charcot-Marie-Tooth disease in Denmark and the implementation of a next generation sequencing platform
+PY  - 2019
+T2  - European journal of medical genetics
+J2  - Eur J Med Genet
+VL  - 62
+IS  - 1
+SP  - 1
+EP  - 8
+DO  - 10.1016/j.ejmg.2018.04.003
+AN  - 29653220
+UR  - https://pubmed.ncbi.nlm.nih.gov/29653220/
+KW  - NEFL: not used here
+N1  - Belongs in the CMT2E evidence dataset but could not be used. Behind a subscription, and no free copy found.
+ER  - 
+
+TY  - JOUR
+AU  - Hoebeke, C.
+AU  - Bonello-Palot, N.
+AU  - Audic, F.
+AU  - Boulay, C.
+AU  - Tufod, D.
+AU  - Attarian, S.
+AU  - Chabrol, B.
+TI  - Retrospective study of 75 children with peripheral inherited neuropathy: Genotype-phenotype correlations
+PY  - 2018
+T2  - Archives de pediatrie : organe officiel de la Societe francaise de pediatrie
+J2  - Arch Pediatr
+VL  - 25
+IS  - 8
+SP  - 452
+EP  - 458
+DO  - 10.1016/j.arcped.2018.09.006
+AN  - 30340945
+UR  - https://pubmed.ncbi.nlm.nih.gov/30340945/
+KW  - NEFL: not used here
+N1  - Belongs in the CMT2E evidence dataset but could not be used. Behind a subscription, and no free copy found.
+ER  - 
+
+TY  - JOUR
+AU  - Xie, Y.
+AU  - Lin, Z.
+AU  - Liu, L.
+AU  - Li, X.
+AU  - Huang, S.
+AU  - Zhao, H.
+AU  - Wang, B.
+AU  - Zeng, S.
+AU  - Cao, W.
+AU  - Li, L.
+AU  - Zhu, X.
+AU  - Huang, S.
+AU  - Yang, H.
+AU  - Wang, M.
+AU  - Hu, Z.
+AU  - Wang, J.
+AU  - Guo, J.
+AU  - Shen, L.
+AU  - Jiang, H.
+AU  - Zuchner, S.
+AU  - Tang, B.
+AU  - Zhang, R.
+TI  - Genotype and phenotype distribution of 435 patients with Charcot-Marie-Tooth disease from central south China
+PY  - 2021
+T2  - European journal of neurology
+J2  - Eur J Neurol
+VL  - 28
+IS  - 11
+SP  - 3774
+EP  - 3783
+DO  - 10.1111/ene.15024
+AN  - 34255403
+UR  - https://pubmed.ncbi.nlm.nih.gov/34255403/
+KW  - NEFL: not used here
+N1  - Belongs in the CMT2E evidence dataset but could not be used. Behind a subscription, and no free copy found.
+ER  - 
+
+TY  - JOUR
+AU  - Lousa, M.
+AU  - Vázquez-Huarte-Mendicoa, C.
+AU  - Gutiérrez, A. J.
+AU  - Saavedra, P.
+AU  - Navarro, B.
+AU  - Tugores, A.
+TI  - Genetic epidemiology, demographic, and clinical characteristics of Charcot-Marie-tooth disease in the island of Gran Canaria (Spain)
+PY  - 2019
+T2  - Journal of the peripheral nervous system : JPNS
+J2  - J Peripher Nerv Syst
+VL  - 24
+IS  - 1
+SP  - 131
+EP  - 138
+DO  - 10.1111/jns.12299
+AN  - 30569560
+UR  - https://pubmed.ncbi.nlm.nih.gov/30569560/
+KW  - NEFL: not used here
+N1  - Belongs in the CMT2E evidence dataset but could not be used. Behind a subscription, and no free copy found.
+ER  - 
+
+TY  - JOUR
+AU  - Luo, W.
+AU  - Tang, B.
+AU  - Zhao, G.
+AU  - Li, Q.
+AU  - Xiao, J.
+AU  - Yang, Q.
+AU  - Xia, J.
+TI  - Mutation analysis of neurofilament-light gene in Chinese Charcot-Marie-Tooth disease
+PY  - 2003
+T2  - Zhonghua yi xue yi chuan xue za zhi = Zhonghua yixue yichuanxue zazhi = Chinese journal of medical genetics
+J2  - Zhonghua Yi Xue Yi Chuan Xue Za Zhi
+VL  - 20
+IS  - 2
+SP  - 169
+EP  - 170
+AN  - 12673592
+UR  - https://pubmed.ncbi.nlm.nih.gov/12673592/
+KW  - NEFL: not used here
+N1  - Belongs in the CMT2E evidence dataset but could not be used. Behind a subscription, and no free copy found.
+ER  - 
+
+TY  - JOUR
+AU  - Rudnik-Schöneborn, S.
+AU  - Tölle, D.
+AU  - Senderek, J.
+AU  - Eggermann, K.
+AU  - Elbracht, M.
+AU  - Kornak, U.
+AU  - von der Hagen, M.
+AU  - Kirschner, J.
+AU  - Leube, B.
+AU  - Müller-Felber, W.
+AU  - Schara, U.
+AU  - von Au, K.
+AU  - Wieczorek, D.
+AU  - Bußmann, C.
+AU  - Zerres, K.
+TI  - Diagnostic algorithms in Charcot-Marie-Tooth neuropathies: experiences from a German genetic laboratory on the basis of 1206 index patients
+PY  - 2016
+T2  - Clinical genetics
+J2  - Clin Genet
+VL  - 89
+IS  - 1
+SP  - 34
+EP  - 43
+DO  - 10.1111/cge.12594
+AN  - 25850958
+UR  - https://pubmed.ncbi.nlm.nih.gov/25850958/
+KW  - NEFL: not used here
+N1  - Belongs in the CMT2E evidence dataset but could not be used. Behind a subscription, and no free copy found.
+ER  - 
+
+TY  - JOUR
+AU  - Latour, P.
+AU  - Gonnaud, P. M.
+AU  - Ollagnon, E.
+AU  - Chan, V.
+AU  - Perelman, S.
+AU  - Stojkovic, T.
+AU  - Stoll, C.
+AU  - Vial, C.
+AU  - Ziegler, F.
+AU  - Vandenberghe, A.
+AU  - Maire, I.
+TI  - SIMPLE mutation analysis in dominant demyelinating Charcot-Marie-Tooth disease: three novel mutations
+PY  - 2006
+T2  - Journal of the peripheral nervous system : JPNS
+J2  - J Peripher Nerv Syst
+VL  - 11
+IS  - 2
+SP  - 148
+EP  - 155
+DO  - 10.1111/j.1085-9489.2006.00080.x
+AN  - 16787513
+UR  - https://pubmed.ncbi.nlm.nih.gov/16787513/
+KW  - NEFL: not used here
+N1  - Belongs in the CMT2E evidence dataset but could not be used. Free to read, but without permission for this use.
 ER  - 

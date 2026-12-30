@@ -25,12 +25,13 @@ This page is written by `tools/make_datapackage.py` from `tools/tables.py`. `dat
 | [`data/variant_literature.csv`](#datavariant_literaturecsv) | one NEFL change in one publication | 309 | worked out by script |
 | [`data/published_counts.csv`](#datapublished_countscsv) | one NEFL change, as counted by Horga and colleagues in 2017 in everything published up to July 2016 | 30 | read from the papers |
 | [`data/models_and_therapies.csv`](#datamodels_and_therapiescsv) | one NEFL change studied in one kind of model in one paper, so a paper can have several rows | 94 | read from the papers |
-| [`data/cohorts.csv`](#datacohortscsv) | one group of people who were tested, and how many of them had an NEFL change | 79 | read from the papers |
-| [`data/sources.csv`](#datasourcescsv) | one paper that was used, and how much of it was read | 90 | read from the papers |
+| [`data/cohorts.csv`](#datacohortscsv) | one group of people who were tested, and how many of them had an NEFL change | 100 | read from the papers |
+| [`data/cmt_counts.csv`](#datacmt_countscsv) | one count of how many people in one place have CMT of any type | 33 | read from the papers |
+| [`data/sources.csv`](#datasourcescsv) | one paper that was used, and how much of it was read | 95 | read from the papers |
 | [`data/duplicates.csv`](#dataduplicatescsv) | one comparison: are these rows the same person | 18 | read from the papers |
-| [`data/quote_places.csv`](#dataquote_placescsv) | one quote, with the place in the paper where it stands and a link that opens the paper there | 748 | worked out by script |
-| [`screening/not-included.csv`](#screeningnot-includedcsv) | one paper about people with NEFL changes that could not be used, and why | 61 | read from the papers |
-| [`screening/second-search.csv`](#screeningsecond-searchcsv) | one paper that the second search turned up, and what became of it | 54 | a record of the work |
+| [`data/quote_places.csv`](#dataquote_placescsv) | one quote, with the place in the paper where it stands and a link that opens the paper there | 762 | worked out by script |
+| [`screening/not-included.csv`](#screeningnot-includedcsv) | one paper about people with NEFL changes, or about a group that was tested for them, that could not be used, and why | 73 | read from the papers |
+| [`screening/second-search.csv`](#screeningsecond-searchcsv) | one paper that the second or the third search turned up, and what became of it | 63 | a record of the work |
 | [`screening/variant_mentions.csv`](#screeningvariant_mentionscsv) | one NEFL change that one paper reports or lists, where its people have no rows here | 97 | read from the papers |
 | [`screening/screened.csv`](#screeningscreenedcsv) | one paper of the first search, with the decision on its title and abstract | 621 | a record of the work |
 | [`screening/second-screen.csv`](#screeningsecond-screencsv) | one of the 62 papers of the first search that were screened a second time, without sight of the first decision | 62 | a record of the work |
@@ -436,9 +437,9 @@ One row is one NEFL change, on transcript NM_006158.5 and protein NP_006149.2. E
 | `clinvar_class` | words | ClinVar's class for the change, read on 2026-12-23. NR for one change that could not be looked up, because the paper prints a DNA change that is not possible |
 | `clinvar_review_status` | words | How well supported that class is, in ClinVar's words. "Criteria provided, multiple submitters, no conflicts" is two stars |
 | `clinvar_submissions` | whole numbers | How many laboratories or others submitted it to ClinVar |
-| `gnomad_exomes_af` | numbers | Share of alleles that carry it among gnomAD's exomes (version 4), as dbSNP or EBI shows it. NR means that no figure was found, which does not prove that nobody carries it |
+| `gnomad_exomes_af` | numbers | Share of alleles that carry it among the exomes of gnomAD, version 4.1.2, read on 29 December 2026. 0 means that it has no confirmed copy there. NR: it has no agreed place on the genome, so it could not be looked up. How each was looked up is in tools/maps/gnomad.csv |
 | `gnomad_exomes_alleles` | whole numbers | How many times it was seen there: the number of alleles that carry it, not of all alleles read |
-| `gnomad_genomes_af` | numbers | The same share, among gnomAD's genomes |
+| `gnomad_genomes_af` | numbers | The same share, among the genomes of gnomAD |
 | `gnomad_genomes_alleles` | whole numbers | How many times it was seen there |
 | `other_frequencies` | words | Frequencies from other population studies |
 | `alphamissense` | numbers | Score of the prediction program AlphaMissense, from 0 to 1, where higher is more likely to cause disease. Only for a change of one building block into another (missense) |
@@ -549,13 +550,13 @@ One row is one NEFL change studied in one kind of model in one paper, so a paper
 
 ## `data/cohorts.csv`
 
-One row is one group of people who were tested, and how many of them had an NEFL change. Read from the papers. 79 rows.
+One row is one group of people who were tested, and how many of them had an NEFL change. Read from the papers. 100 rows.
 
 | Column | Holds | Meaning |
 |---|---|---|
 | `cohort_id` | words | The group: the paper's ID plus C and a number |
 | `source_id` | words | The paper. Links to sources.csv, or to screening/not-included.csv where only the abstract was read |
-| `read_from` | words | full text, or abstract only where the paper could not be used |
+| `read_from` | words | full text, or abstract only where the paper could not be used. For eleven groups the number with an NEFL change comes from a table of earlier studies in another open paper, PMC8329958 (eight groups), PMC4516002 (two) or PMC9312503 (one), as in: abstract, and a table in PMC8329958 |
 | `country` | words | Where the people come from |
 | `country_from` | words | Where that is known from: the paper, its abstract, or the authors' addresses |
 | `centre` | words | Hospital or laboratory |
@@ -573,14 +574,40 @@ One row is one group of people who were tested, and how many of them had an NEFL
 | `n_nefl_unit` | words | people, index patients or families |
 | `n_nefl_uncertain` | whole numbers | How many more had an NEFL change of uncertain meaning |
 | `nefl_variants` | words | The changes found |
-| `overlaps_with` | words | Other papers that may include some of the same people. Do not add these groups together |
+| `overlaps_with` | words | Other papers, or the same paper with another group, that may include some of the same people. Do not add these groups together |
 | `quote_tested` | words | The words behind the number tested. NR where only the abstract was read, or no number is given |
 | `quote_nefl` | words | The words behind the number with an NEFL change. NR where only the abstract was read |
 | `notes` | words | Doubts, contradictions in the paper, and anything else needed to read the row |
 
+## `data/cmt_counts.csv`
+
+One row is one count of how many people in one place have CMT of any type. Read from the papers. 33 rows.
+
+| Column | Holds | Meaning |
+|---|---|---|
+| `pmid` | words | The paper that made the count: its PubMed ID |
+| `pmcid` | words | Its PubMed Central ID. NR where it has none |
+| `first_author` | words | First author |
+| `year` | whole numbers | Year of publication |
+| `place` | words | Where people were counted |
+| `country` | words | The country that the place is in |
+| `region` | words | Europe, East Asia or elsewhere |
+| `counted_in` | words | The year, or the years, for which people were counted. NR where the text that was read does not say |
+| `who` | words | Which part of the population was counted |
+| `how_found` | words | How the people were found |
+| `people` | whole numbers | How many people with CMT were found |
+| `per_100000` | numbers | People with CMT of any type for every 100,000 inhabitants, as printed, or worked out from what the paper prints, for example without the people who have liability to pressure palsies (HNPP). The notes say so |
+| `low` | numbers | The lower end of the 95% range, where one is printed |
+| `high` | numbers | The upper end |
+| `used` | words | yes if it is one of the counts behind summaries/HOW_MANY.md |
+| `why_not` | words | Why it is not. NR where it is used |
+| `read_from` | words | abstract, full text, or the full text of another paper that cites it |
+| `quote` | words | Words copied from the paper, so that the passage can be found. Cells of a table in the paper are joined with semicolons |
+| `notes` | words | Doubts, contradictions in the paper, and anything else needed to read the row |
+
 ## `data/sources.csv`
 
-One row is one paper that was used, and how much of it was read. Read from the papers. 90 rows.
+One row is one paper that was used, and how much of it was read. Read from the papers. 95 rows.
 
 | Column | Holds | Meaning |
 |---|---|---|
@@ -600,13 +627,13 @@ One row is one paper that was used, and how much of it was read. Read from the p
 | `full_text_source` | words | Where the full text came from |
 | `supplement` | words | What was done with the supplementary files |
 | `license` | words | The licence, or the text-mining notice, that allows its use here |
-| `screening_decision` | words | What was decided from the title and abstract in the first search: include or maybe, or exclude for three papers that the second search brought back. NR for papers that only the second search found |
+| `screening_decision` | words | What was decided from the title and abstract in the first search: include or maybe, or exclude for seven papers that the second and the third search brought back. NR for papers that only the second search found |
 | `notes` | words | Doubts, contradictions in the paper, and anything else needed to read the row |
 | `country` | words | Where its patients come from |
 | `country_from` | words | Where that is known from: the paper or the authors' addresses |
 | `centre` | words | Hospital or institute, city and country: where the paper says that the patients were seen or tested, or else the address of the corresponding author, or of the first author where none is marked. Every place has the same name in all papers |
 | `centre_from` | words | Where that is known from: paper, or author's address |
-| `found_in` | words | first search or second search |
+| `found_in` | words | first, second or third search |
 
 ## `data/duplicates.csv`
 
@@ -627,7 +654,7 @@ One row is one comparison: are these rows the same person. Read from the papers.
 
 ## `data/quote_places.csv`
 
-One row is one quote, with the place in the paper where it stands and a link that opens the paper there. Worked out by script. 748 rows.
+One row is one quote, with the place in the paper where it stands and a link that opens the paper there. Worked out by script. 762 rows.
 
 | Column | Holds | Meaning |
 |---|---|---|
@@ -638,7 +665,7 @@ One row is one quote, with the place in the paper where it stands and a link tha
 
 ## `screening/not-included.csv`
 
-One row is one paper about people with NEFL changes that could not be used, and why. Read from the papers. 61 rows.
+One row is one paper about people with NEFL changes, or about a group that was tested for them, that could not be used, and why. Read from the papers. 73 rows.
 
 | Column | Holds | Meaning |
 |---|---|---|
@@ -653,14 +680,14 @@ One row is one paper about people with NEFL changes that could not be used, and 
 | `centre` | words | Hospital or institute, city and country: the address of the first author, from PubMed or the journal. NR where none was found |
 | `centre_from` | words | author's address, or NR |
 | `status` | words | subscription only, excluded on rights grounds, supplement not reached, preprint or thesis, or not online |
-| `nefl_people` | words | What its abstract or another paper says about the people in it |
+| `nefl_people` | words | What its abstract or another paper says about the people in it. none: a group was tested for NEFL, and nobody had a change |
 | `nefl_changes` | words | The NEFL changes in it, where known |
 | `changes_named_in` | words | Where that is known from |
 | `note` | words | Anything else |
 
 ## `screening/second-search.csv`
 
-One row is one paper that the second search turned up, and what became of it. A record of the work. 54 rows.
+One row is one paper that the second or the third search turned up, and what became of it. A record of the work. 63 rows.
 
 | Column | Holds | Meaning |
 |---|---|---|
@@ -701,8 +728,8 @@ One row is one paper of the first search, with the decision on its title and abs
 |---|---|---|
 | `id` | words | The paper: its PubMed Central ID or its PubMed ID |
 | `decision` | words | include, maybe or exclude |
-| `first_decision` | words | What was decided at first. Three papers that were excluded then were included after their full text or supplement had been read |
-| `reason` | words | Why it was left out. protocol/SCREENING.md explains the words |
+| `first_decision` | words | What was decided at first. Nine papers that were excluded then were included later |
+| `reason` | words | Why it was left out. protocol/SCREENING.md explains the words. For the nine papers that were included later: found_in_full_text, or tested_for_nefl where the abstract tells of a group in which nobody had a change |
 | `confidence` | words | How sure the decision was |
 | `note` | words | Anything else |
 | `batch` | words | Which batch it was screened in |

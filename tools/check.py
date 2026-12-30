@@ -49,7 +49,7 @@ def quotes(name, triples):
 people, nerves, scores, families = data('individuals'), data('electrophysiology'), data('scores'), data('families')
 variants, sources, models, cohorts = data('variants'), data('sources'), data('models_and_therapies'), data('cohorts')
 images, biopsies, groups, counts = data('imaging'), data('biopsies'), data('group_results'), data('published_counts')
-blood, strength, walking, pictures = data('blood_tests'), data('strength'), data('walking'), data('pictures')
+blood, strength, walking, pictures, cmt = data('blood_tests'), data('strength'), data('walking'), data('pictures'), data('cmt_counts')
 of = lambda record_id: record_id.rsplit('-', 1)[0]
 quotes('individuals.csv', ((r['source_id'], r['record_id'], r['quote']) for r in people))
 quotes('electrophysiology.csv', ((of(r['record_id']), r['record_id'], r['quote']) for r in nerves))
@@ -64,6 +64,8 @@ quotes('strength.csv', ((r['source_id'], r['record_id'], r['quote']) for r in st
 quotes('walking.csv', ((r['source_id'], r['record_id'], r['quote']) for r in walking))
 quotes('pictures.csv', ((r['source_id'], r['picture_id'], r['quote']) for r in pictures))
 quotes('published_counts.csv', ((r['source_id'], r['variant_id'], r['quote']) for r in counts))
+# How common CMT is, where someone counted. The number stands in the paper itself, in its abstract, or in another paper that cites it.
+quotes('cmt_counts.csv', (((re.search(r'PMC\d+', r['read_from']) or [r['pmcid'] if r['read_from'] == 'full text' else r['pmid']])[0], r['pmid'], r['quote']) for r in cmt))
 quotes('models_and_therapies.csv', ((re.search(r'PMC\d+', r['evidence_source'])[0] if 'PMC' in r['evidence_source'] else r['pmid'], r['study_row_id'], r['quote']) for r in models))
 quotes('models_and_therapies.csv, variant_named_in', ((r['variant_named_in'].split(',')[0].split(':')[0], r['study_row_id'], r['variant_named_in'].split('"', 1)[1][:-1]) for r in models if r['variant_named_in'] != 'same'))
 
@@ -84,6 +86,40 @@ if glob.glob(f'{PAPERS}/xml/*.xml'):
 # ---- 2. rows point at rows that exist
 ids, vids, sids = {r['record_id'] for r in people}, {v['variant_id'] for v in variants}, {s['source_id'] for s in sources}
 closed = {r['id'] for r in read('screening', 'not-included.csv')} | {r['pmid'] for r in read('screening', 'not-included.csv')}
+in_table = lambda r: (re.search(r'a table in (PMC\d+)$', r.get('read_from', '')) or ['', ''])[1]   # the paper whose table of earlier studies gives the number, where the group's own paper does not
+earlier = {i: r for r in read('screening', 'not-included.csv') for i in (r['id'], r['pmid'])}
+
+
+def from_table(path, groups):
+    """The groups whose NEFL count comes from the table of PMC8329958, where that table says something else. It has a row for each paper, such as Dohrn et al.,2017 (Germany), and cells such as 0,6% (4)."""
+    with open(path, encoding='utf-8') as f: rows = [line.rstrip('\n').split('\t') for line in f]
+    column = next(r for r in rows if 'NEFL' in r).index('NEFL')
+    named = [(m[1], int(m[2]), r[column]) for r in rows if (m := re.match(r'(\S+) et al\.,\s*(\d{4})', r[0]))]
+    for c in groups:
+        author, year = earlier[c['source_id']]['first_author'], int(earlier[c['source_id']]['year'])
+        cell = min(((abs(y - year), said) for name, y, said in named if author.startswith(name[:4])), default=(9, 'no such row'))[1]
+        if (re.search(r'\((\d+)\)', cell) or [cell, cell])[1] != c['n_nefl']: yield c['cohort_id'], c['n_nefl'], cell
+
+
+def from_shares(path, groups):
+    """The same for Table 2 of PMC9312503. It prints a line for each paper, such as China, 2021 (N = 435), and after it one for each gene, such as [0.7%]."""
+    with open(path, encoding='utf-8') as f: lines = [line.strip(' ;|\n') for line in f]
+    first = lines.index('PMP22 CNVs'); gene = lines.index('NEFL', first) - first
+    for c in groups:
+        name = f"{c['country']}, {earlier[c['source_id']]['year']} (N = {c['n_tested']})"; row = next((i for i, line in enumerate(lines) if line.startswith(name)), None)
+        cell = 'no such row' if row is None else lines[row + 1 + gene]
+        if f"[{100 * int(c['n_nefl']) / int(c['n_tested']):.1f}%]" not in cell: yield c['cohort_id'], c['n_nefl'], cell
+
+
+def from_series(path, groups):
+    """The same for Supplementary Table 6 of PMC4516002. It has a column for each earlier paper, such as 16 Gess et, and a row for each gene in each form of the disease, such as CMT1F NEFL 0%."""
+    with open(path, encoding='utf-8') as f: lines = f.read().split('Supplementary Table 6')[1].split('\n')
+    named = re.findall(r'\d\d ?([A-Z][a-z]+)', next(line for line in lines if 'Boerkoel' in line)); said = [re.findall(r'[\d.]+%|ND|\(\d+/\d+\)', line) for line in lines if re.match(r'(CMT1F|CMT2E) +NEFL ', line)]
+    for c in groups:
+        cells = [row[named.index(earlier[c['source_id']]['first_author'])] for row in said if len(row) == len(named)]
+        if len(cells) != 2 or sorted(f'{float(x[:-1]):.1f}' for x in cells if x[-1] == '%' and float(x[:-1])) != ([f"{100 * int(c['n_nefl']) / int(c['n_tested']):.1f}"] if int(c['n_nefl']) else []): yield c['cohort_id'], c['n_nefl'], cells
+
+
 for name, rows in (('electrophysiology', nerves), ('scores', scores), ('imaging', images), ('biopsies', biopsies), ('blood_tests', blood), ('strength', strength), ('walking', walking), ('phenotypes', data('phenotypes')), ('family_trees', [r for r in data('family_trees') if r['record_id'] != 'NR']), ('pictures', [{'record_id': i} for r in pictures for i in r['record_ids'].split('; ') if i != 'NR'])):
     check(f'{name}.csv: every record_id is a person in individuals.csv', sorted({r['record_id'] for r in rows} - ids))
 check('every variant named in a table is in variants.csv',
@@ -91,7 +127,12 @@ check('every variant named in a table is in variants.csv',
               ('published_counts', counts, 'variant_id'), ('variant_mentions', read('screening', 'variant_mentions.csv'), 'variant_id')) for r in rows if r[c] not in vids | {'NR'}}))
 check('every paper named in a table is in sources.csv, or in screening/not-included.csv for an abstract',
       sorted({(n, r['source_id']) for n, rows in (('individuals', people), ('families', families), ('cohorts', cohorts), ('group_results', groups), ('published_counts', counts), ('imaging', images), ('biopsies', biopsies), ('blood_tests', blood), ('strength', strength), ('walking', walking), ('family_trees', data('family_trees')), ('pictures', pictures))
-              for r in rows if r['source_id'] not in (sids | closed if r.get('read_from') == 'abstract only' else sids)}))
+              for r in rows if r['source_id'] not in (sids | closed if r.get('read_from') == 'abstract only' or in_table(r) else sids)}))
+for paper, compare, place in (('PMC8329958', from_table, 'supplementary/PMC8329958__*.txt'), ('PMC9312503', from_shares, 'full/PMC9312503.txt'), ('PMC4516002', from_series, 'supplementary/PMC4516002__*.txt')):
+    there = [r for r in cohorts if in_table(r) == paper]
+    if table := glob.glob(f'{PAPERS}/{place}'): check(f'the NEFL counts taken from a table in {paper} are what it says ({len(there)} compared)', compare(table[0], there))
+    else: skipped += len(there)
+check('every table that gives an NEFL count is one of these three', sorted({in_table(r) for r in cohorts} - {'', 'PMC8329958', 'PMC9312503', 'PMC4516002'}))
 for name, rows, key in (('individuals', people, 'record_id'), ('families', families, 'family_key'), ('variants', variants, 'variant_id'), ('sources', sources, 'source_id'), ('cohorts', cohorts, 'cohort_id'),
                         ('models_and_therapies', models, 'study_row_id'), ('group_results', groups, 'result_id'), ('pictures', pictures, 'picture_id')):
     check(f'{name}.csv: {key} is unique', [k for k, n in collections.Counter(r[key] for r in rows).items() if n > 1])
@@ -232,6 +273,14 @@ for v in variants:
 check('every single-letter DNA change has its place on both builds of the genome', bad)
 places = lambda text: [int(n) for n in re.findall(r'(?<=[._])\d{7,}', text.split(':', 1)[1])]
 check('every other DNA change has the same place on both builds', [v['variant_id'] for v in variants if v['spdi'] != 'NR' and [on_37(n) for n in places(v['genomic_grch38'])] != places(v['genomic_grch37'])])
+from make_phenopackets import vcf
+looked_up = {g['variant_id']: g for g in read('tools', 'maps', 'gnomad.csv')}
+check('every change with a place on the genome was looked up in gnomAD, at that place', sorted(looked_up.keys() ^ {v['variant_id'] for v in variants if v['spdi'] != 'NR'}) + [
+    i for v in variants if (i := v['variant_id']) in looked_up and looked_up[i]['place'] != '8-{pos}-{ref}-{alt}'.format(**vcf(v['spdi']))])
+seen = lambda g, kind: (g[f'{kind}_alleles'], int(g[f'{kind}_alleles']) and int(g[f'{kind}_alleles']) / int(g[f'{kind}_read']))
+check('variants.csv says what gnomAD had: how often each change was seen, and the share', [
+    (v['variant_id'], kind) for v in variants if v['variant_id'] in looked_up for kind in ('exomes', 'genomes')
+    if v[f'gnomad_{kind}_alleles'] != (times := seen(looked_up[v['variant_id']], kind))[0] or abs(float(v[f'gnomad_{kind}_af']) - times[1]) > .006 * times[1]])
 check('every variant with a wrong or impossible printed form says so', [v['variant_id'] for v in variants if v['consistent'] == 'no' and v['normalisation_note'] == 'NR'])
 
 # ---- 9. the tables and pages worked out from the others are up to date

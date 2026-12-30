@@ -25,7 +25,7 @@ AI read the papers, and a person has checked 60 facts so far. Open the paper bef
 - **Relatives are alike.** In 6 of the 8 families with more than one person in that study, everyone used an aid or nobody did. Whether the gene change is the reason cannot be told. With E396K, one person used an aid 14 years after it began, and someone from another family walked without one after 41.
 - **The papers say how each person walked on one day.** If someone walks without an aid on that day, the need starts later. If they use one, it started earlier. The curve is worked out from that, as if the day had nothing to do with walking. If people come to a clinic because walking gets harder, aids look more common than they are.
 - **When it began is often a memory,** and the years are counted from there.
-- **Many people are missing.** 61 papers that belong here could not be used. Of the 72 people with P22S that a review of 2017 counted, one is here.
+- **Many people are missing.** 66 papers that belong here could not be used. Of the 72 people with P22S that a review of 2017 counted, one is here.
 - **The question was chosen after the data had been read.** Take the answer as a lead that a study could test, not as proof.
 
 ## The numbers

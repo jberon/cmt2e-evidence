@@ -36,13 +36,17 @@ def drawn(n, draws=DRAWS):
     return out
 
 
+def student(v):
+    """The 97.5% point of Student's t with v degrees of freedom, from its usual expansion in 1 / v."""
+    z = NormalDist().inv_cdf(.975)
+    return z + (z ** 3 + z) / (4 * v) + (5 * z ** 5 + 16 * z ** 3 + 3 * z) / (96 * v ** 2) + (3 * z ** 7 + 19 * z ** 5 + 17 * z ** 3 - 15 * z) / (384 * v ** 3)
+
+
 @functools.cache
 def tail(n):
     """The share of samples to leave out on each side for a 95% range from n families: 2.5% if they were many, less if they are few, by as much as Student's t is
-    wider than the normal curve (Hesterberg, Am Stat 2015;69:371-386, doi 10.1080/00031305.2015.1089789). t comes from its usual expansion in 1 / (n - 1)."""
-    v, z = n - 1, NormalDist().inv_cdf(.975)
-    t = z + (z ** 3 + z) / (4 * v) + (5 * z ** 5 + 16 * z ** 3 + 3 * z) / (96 * v ** 2) + (3 * z ** 7 + 19 * z ** 5 + 17 * z ** 3 - 15 * z) / (384 * v ** 3)
-    return NormalDist().cdf(-t * math.sqrt(n / v))
+    wider than the normal curve (Hesterberg, Am Stat 2015;69:371-386, doi 10.1080/00031305.2015.1089789)."""
+    return NormalDist().cdf(-student(n - 1) * math.sqrt(n / (n - 1)))
 
 
 def middle_95(values, n):

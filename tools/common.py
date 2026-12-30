@@ -25,6 +25,7 @@ DOI = '10.5281/zenodo.25584001'
 
 # The day of the last search with new_papers.py. The web page, README.md and METHODS.md name it.
 SEARCHED = '2026-12-23'
+GNOMAD, GNOMAD_READ = 807162, '29 December 2026'   # the people in version 4.1.2, and the day on which it was read
 SEARCHED_ON = datetime.date.fromisoformat(SEARCHED).strftime('%d %B %Y').lstrip('0')
 
 

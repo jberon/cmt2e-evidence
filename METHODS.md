@@ -1,7 +1,7 @@
 # How this was made
 
 Most of it was done on 22 and 23 December 2026 with AI models from Anthropic. Corrections followed on 25 and 26 December, after an AI of
-another company had audited it ([section 10](#10-an-audit-from-outside)). Claude Sonnet 5.6 made the first two readings.
+another company had audited it ([section 10](#10-an-audit-from-outside)), and more groups of patients on 29 December ([section 2](#2-the-second-and-the-third-search)). Claude Sonnet 5.6 made the first two readings.
 Claude Opus, mostly version 5.6, wrote the rules and the scripts and settled the differences. Claude Fable 5.2 made the third
 reading, the second reading of the pictures, and the check of every sentence. A person has compared 60 facts with the words of the papers so far, and all of them matched.
 
@@ -18,7 +18,7 @@ It returned 621 records. AI read the titles and abstracts against written criter
 decision and the reason for every record are in [`screening/screened.csv`](screening/screened.csv), and the second screen is in
 [`screening/second-screen.csv`](screening/second-screen.csv).
 
-## 2. The second search
+## 2. The second and the third search
 
 A title and an abstract do not show everyone. In large studies, a person with an NEFL change is often one line in a supplementary table.
 So on 23 December, scripts looked for NEFL changes inside papers, and every hit was then read:
@@ -44,6 +44,18 @@ found in any of them.
 The second search turned up 54 papers. [`screening/second-search.csv`](screening/second-search.csv) says how each was found and what became of
 it: 24 are used, 12 belong here but could not be used, 1 gave a frequency, and 17 had nothing to add.
 
+**A third search, on 29 December, was for groups in which nobody had a change.** The first two were for people with a change. A study that tested NEFL and found
+nothing could be missed, and then the share of patients with an NEFL change looks higher than it is. So a script went through the full text of 286 of the excluded
+papers for groups that were tested, and another through the abstracts of 778 papers about groups of patients with inherited neuropathies. Eight more papers belong here
+after all, which makes 124 that went forward. One of the eight, PMC8329958, has a table of 23 earlier studies, nearly all from Europe, with the number of people with an NEFL change
+in each. Nine of the 23 had been read for this dataset, and the table agrees with all nine. So it gave the number for eight other groups, whose own papers do not say it
+where it can be read. Five papers in that table were on no list here before. Two shorter tables of the same kind gave the number for three more groups, one in PMC9312503 and two in the supplement of
+PMC4516002. One of these two is a French paper that had been excluded, the last of the eight. The tables, the references and the search below led to four more papers that were on no list. One is used (PMC4870185), and three belong here but could not be used.
+
+**On the same day, a search for another number** was for papers that count how many people in a place have CMT of any type. That is one half of
+[the estimate of how many people may have CMT2E](summaries/HOW_MANY.md). 17 questions to Europe PMC turned up 977 papers, and [`data/cmt_counts.csv`](data/cmt_counts.csv) has the 33 counts that were found
+([the questions](protocol/SCREENING.md#the-search-for-counts-of-cmt)).
+
 **What may still be missing:** people who are named only in the supplement of a paper whose open copy lacks it, or only inside a figure of a paper that is not
 used here; papers not in English; conference abstracts; and papers behind a subscription whose abstract does not mention NEFL.
 
@@ -58,12 +70,12 @@ full, name no NEFL change.
 
 | | Papers |
 |---|---:|
-| **Used** | **90** |
+| **Used** | **95** |
 | with people described one by one | 50 |
-| with numbers only, or with NEFL changes only named | 40 |
-| **Belong here but could not be used** | **61** |
-| behind a subscription | 39 |
-| left out for rights reasons | 17 |
+| with numbers only, or with NEFL changes only named | 45 |
+| **Belong here but could not be used** | **73** |
+| behind a subscription | 44 |
+| left out for rights reasons | 24 |
 | a preprint of a paper that is used (2), or a thesis (1) | 3 |
 | the supplement that holds the person could not be reached | 1 |
 | not online | 1 |
@@ -73,24 +85,25 @@ they were found:
 
 | | Used | Belong here but could not be used |
 |---|---:|---:|
-| Went forward from the first search (116) | 69 | 47 |
-| Found only by the second search | 21 | 12 |
+| Went forward from the first search (124) | 73 | 51 |
+| Found only by the second or the third search | 22 | 20 |
 | Set aside at first for their language | 0 | 2 |
 
-Three of the 69 had first been set aside, and the second search brought them back. They were read with its papers, so the table in
-section 4 has 66 papers from the first search and 24 from the second.
+Seven of the 73 had first been set aside. The second search brought back three of them, and the third search four. They were read with the papers of those
+searches, so the table in section 4 has 66 papers from the first search, 24 from the second and 5 from the third.
 
 The first search set three papers aside because they are in Chinese or French. They were looked at again on 26 December. Two describe people or patient groups with an
-NEFL change and are now on the list (PMC7389102 and 19942244). The third names only a silent change (12673592).
+NEFL change and are now on the list (PMC7389102 and 19942244). The third names only a silent change (12673592). It tells of a group
+in which nobody had a change that causes disease, so since 29 December it is on the list too.
 
 **The rights rule.** A paper is used only if it has an open licence, or a notice in its PubMed Central copy that it is available for text
 mining. Being free to read is not enough. A paper with neither is left out, and so is one whose publisher reserves text-and-data-mining
-or AI rights for it. The terms of the 86 papers taken from PubMed Central were compared with PubMed Central's own records on 23 December.
-All were as recorded here. The terms of the other 4 were read on the page of the publisher or of the university library that offers them.
-PubMed marks none of the 90 papers as retracted. Two have a published correction, and neither touches NEFL: PMC3242783 (the spelling of an
+or AI rights for it. The terms of the 91 papers taken from PubMed Central were compared with PubMed Central's own records on 23 December,
+and on 29 December for the five newest. All were as recorded here. The terms of the other 4 were read on the page of the publisher or of the university library that offers them.
+PubMed marks none of the 95 papers as retracted. Two have a published correction, and neither touches NEFL: PMC3242783 (the spelling of an
 author's name) and PMC4082881 (another gene).
 
-Of the 90 papers, 76 have a Creative Commons licence: 47 allow any use with credit, and 29 forbid commercial use, of which 11 also forbid
+Of the 95 papers, 81 have a Creative Commons licence: 50 allow any use with credit, and 31 forbid commercial use, of which 12 also forbid
 changed versions. The other 14 have PubMed Central's text-mining notice. This dataset takes facts and short quotes from them, not their
 tables or figures. For two papers the facts cover whole tables: Tables 2 and 3 and supplementary Tables S2 to S4 of PMC8830812, and
 Table 1 of 32979786. They are arranged in this dataset's own columns.
@@ -111,6 +124,9 @@ fact.
 | First search, without such people | 25 | In full, 6 of them twice. The other 19 were first searched for every mention of NEFL and then read once |
 | Second search, with people described one by one | 9 | Three times: every passage and table row that names NEFL, and everything said about the person |
 | Second search, without such people | 15 | Once: every passage and table row that names NEFL |
+| Third search, without such people | 5 | Once: every passage and table row that names NEFL, and what is said about the group |
+
+The papers of the third search describe nobody with an NEFL change, and the checks below were made before they were added.
 
 Before this, five of the papers were read twice as a pilot, to test the instructions: PMC6859411, PMC8830812, PMC11707620, PMC13033916
 and PMC13100818. They were then read again with the rest, and only the later readings are used.
@@ -150,7 +166,8 @@ reading, and each was checked against the paper. The `agreement` column says whi
 
 | Table | How it was filled |
 |---|---|
-| `cohorts` | Two separate readings, settled against the paper. Then 64 of the 79 groups were read a third time, blind |
+| `cohorts` | Two separate readings, settled against the paper. Then 64 of the 100 groups were read a third time, blind. The 21 groups added on 29 December were read once, by Claude Opus |
+| `cmt_counts` | Read once by Claude Opus, 24 of the 33 counts from the free abstract. A script compares every quote with the abstract or the paper |
 | `version_evidence` and `where_printed` in `scores` | Read once by Claude Opus. A script then looked up every score in the table, row and column named, or in the sentence quoted |
 | `models_and_therapies` | Two separate readings, settled against the abstract or the paper. The four papers added on 26 December were read once, by Claude Opus |
 | `strength`, `biopsies`, `blood_tests`, `group_results` | Read once by Claude Opus, then read again, blind, by Claude Fable. Six group results were read only once |
@@ -190,7 +207,9 @@ On 23 December 2026, PubMed was searched for "CMT2E" and for "NEFL" to see how m
 - **Positions on the genome** were worked out from the exons of the transcript, for both builds. The 89 single-letter changes for which ClinVar gives a
   position all agree with it. The files in [`docs/genome/`](docs/genome/README.md) were compared with the reference sequence of both builds (NC_000008.11 and
   NC_000008.10): each of the 121 changes in them gives the same altered sequence as its name does.
-- **Frequencies** are gnomAD's, as dbSNP shows them, or as the European Bioinformatics Institute does where dbSNP has none.
+- **Frequencies** were read from gnomAD itself, version 4.1.2, on 29 December 2026. It holds 807,162 people who were not chosen for having this
+  disease. Of the 121 changes with a place on the genome, 74 have no confirmed copy. `tools/maps/gnomad.csv` has the counts, and says
+  where a change of several letters had to be looked up in parts. The numbers under `other_frequencies` come from dbSNP.
 - **Prediction programs.** The scores of AlphaMissense and ESM1b for the 80 changes of one building block into another were read from ProtVar,
   of the European Bioinformatics Institute, on 23 December 2026. ProtVar uses UniProt P07196, which is letter for letter the same as NP_006149.2.
   How far a score counts as evidence was worked out by script with the limits in Table 1 of PMC12208618. Both programs are shown for every
@@ -219,7 +238,7 @@ twice? They also look up all 124 scores in the tables of the papers, and see tha
 time, such as a lost zero or a person who may be in twice and is no longer marked. Each of the 26 was caught.
 
 [`tools/make_places.py`](tools/make_places.py) works out where in its paper each quote stands. It makes a link to those words, tries the link on the paper as a browser would, and
-adds the words before or after them where the same words also stand elsewhere. 645 of the 748 different quotes have such a link. The others are in supplementary files or in papers
+adds the words before or after them where the same words also stand elsewhere. 658 of the 762 different quotes have such a link. The others are in supplementary files or in papers
 outside PubMed Central, and their links lead to the file or the publisher's page. 621 of the links were opened in Chromium, on pages rebuilt from PubMed Central's files in the way
 PubMed Central lays them out, and every one led to the right words. On PubMed Central's own pages, 132 of 132 links to two papers did so too. If a browser shows no highlight, it still opens the
 right table or section.
@@ -233,7 +252,7 @@ column of the person can be shown with its headings, and when the number or word
 the size of patient groups. The kinds take turns, every paper comes once before one comes again, and a hash decides the rest. So the quick check shows how often plain facts
 were copied wrongly. It says nothing about signs and symptoms, or about what was left out.
 
-[`tools/fetch_papers.py`](tools/fetch_papers.py) lets anyone repeat this. With papers freshly downloaded by it, all 2,235 quotes from papers in PubMed Central
+[`tools/fetch_papers.py`](tools/fetch_papers.py) lets anyone repeat this. With papers freshly downloaded by it, all 2,249 quotes from papers in PubMed Central
 matched. The other 64 come from the four papers that are not there, and matched the copies of the publisher or the university library.
 
 ## 10. An audit from outside

@@ -25,6 +25,7 @@ Every table is a plain CSV file. It opens in Excel, and in any statistics progra
 | how many people a 2017 review counted for each change | `published_counts.csv` | `variant_id` |
 | laboratory work and tested treatments, one row for each change and kind of model in a paper | `models_and_therapies.csv` | `variant_id` |
 | who was tested, where, and how many had an NEFL change | `cohorts.csv` | `source_id` |
+| how many people in one place have CMT of any type, where someone counted | `cmt_counts.csv` | `pmid` |
 | the papers, and the terms for reusing each | `sources.csv` | `source_id` |
 | whether two papers describe the same person | `duplicates.csv` | in the text |
 | where in its paper each quote stands, with a link that opens it there | `quote_places.csv` | `source_id` and the quote |
@@ -137,8 +138,9 @@ Do not add those together. A standard error (SEM) is much smaller than a standar
 **Country.** In `individuals.csv` it is filled only where the paper gives it for that person or family. `analysis.csv` falls back on the paper's
 country, and `country_known_from` says so.
 
-**How rare a change is.** `gnomad_exomes_af` and `gnomad_genomes_af` are shares of alleles, as dbSNP or the European
-Bioinformatics Institute shows them. `NR` means that no figure was found, which does not prove that nobody carries the change.
+**How rare a change is.** `gnomad_exomes_af` and `gnomad_genomes_af` are shares of alleles in gnomAD, read there on 29
+December 2026. `0` means that gnomAD has no confirmed copy of the change among its 807,162 people. `NR` stands only where the change has no agreed
+place on the genome. The pages add up both, the exomes and the genomes.
 
 **Groups that were tested.** Work out a share from `cohorts.csv` only where `kind_of_count` starts with `screened`, `n_tested` and `n_nefl` are
 both numbers, and `n_tested_unit` is the same as `n_nefl_unit`. For people tested because of CMT, also keep only the rows whose `condition`

@@ -113,6 +113,7 @@ const TOPICS = [
   ['Pictures and videos', 'photographs, scans and tissue, and where to see them', '#/measures?at=pictures-and-videos', ['photograph', 'photo', 'image', 'video', 'X-ray', 'CT scan', 'histology', 'electron microscopy']],
   ['Laboratory studies', 'mice, patient cells and the altered protein', '#/models', ['mouse models', 'animal model', 'knock-in mouse', 'iPSC', 'stem cells', 'motor neurons', 'treatment', 'therapy', 'gene editing', 'CRISPR', 'antisense', 'gene therapy']],
   ['How common NEFL changes are', 'among people tested for CMT', '#/groups', ['prevalence', 'frequency', 'epidemiology', 'cohorts', 'yield']],
+  ['How many people may have CMT2E', 'an estimate for any place', '#/how-many', ['how many people have CMT2E', 'prevalence', 'epidemiology', 'how common', 'how rare', 'rare disease', 'number of patients', 'recruitment', 'trial size', 'gnomAD', 'allele frequency']],
   ['Compare two changes', 'side by side', '#/compare', ['comparison', 'versus', 'difference between two changes']],
   ['Family trees', 'who is affected and who carries the change', '#/trees', ['pedigree', 'family tree', 'segregation', 'cosegregation', 'PP1', 'penetrance', 'inheritance', 'relatives']],
   ['ClinVar', 'changes it leaves open', '#/curators', ['uncertain significance', 'VUS', 'variant classification', 'ACMG']],
@@ -471,7 +472,7 @@ const onGenome = (build, place) => { const [, from, to = from] = place.match(/g\
 const namesOf = (c, d) => [
   ['DNA, NM_006158.5', d.dna || `not certain; the paper prints ${d.printed}`], ['Protein, NP_006149.2', c.protein !== 'NR' && c.protein], ['Also printed as', d.also], ['Genome, GRCh38', d.g38], ['Genome, GRCh37', d.g37], ['On the genome', d.spdi && ['UCSC Genome Browser, ', link(onGenome('hg38', d.g38), 'GRCh38'), ' or ', link(onGenome('hg19', d.g37), 'GRCh37')]], ['SPDI', d.spdi],
   ['dbSNP', d.rs && link(`https://www.ncbi.nlm.nih.gov/snp/${d.rs}`, d.rs)], ['ClinVar', d.vcv && link(`https://www.ncbi.nlm.nih.gov/clinvar/variation/${d.vcv}/`, `VCV${d.vcv.padStart(9, '0')}`)], ['ClinVar’s review', d.review],
-  ['Share of chromosomes', [...d.frequencies.map(([n, share, times]) => `${n} ${share}${times !== 'NR' ? ` (seen ${many(Number(times), 'time')})` : ''}`), d.other].filter(Boolean).join('; ')],
+  ['Share of chromosomes', [...d.frequencies.map(([n, share, times]) => Number(times) ? `${n} ${share} (seen ${many(Number(times), 'time')})` : `${n}: not seen`), d.other].filter(Boolean).join('; ')], ['gnomAD', d.gnomad && link(`https://gnomad.broadinstitute.org/variant/${d.gnomad}?dataset=gnomad_r4`, d.gnomad)],
 ].filter(x => x[1]);
 
 /* The first thing to read about a change: counts from its people, in sentences. Nothing where fewer than three people are here. */
@@ -512,7 +513,7 @@ function changePage(name, asked) {
       fact('Everyone published up to July 2016', review ? many(review, 'person', 'people') : 'not in that count', review ? [`in ${many(total('review_families'), 'family', 'families')}, counted by `, link(paper('PMC5580821').url, 'Horga 2017')] : ['The count is by ', link(paper('PMC5580821').url, 'Horga 2017')]),
       fact('Papers we could not use', closed ? many(closed, 'more paper') : 'none found', closed ? 'They report people with it, and are listed below' : 'that report people with it'),
       fact('ClinVar', says.length ? each(says, d => d.vcv ? link(`https://www.ncbi.nlm.nih.gov/clinvar/variation/${d.vcv}/`, cap(d.class)) : cap(d.class)) : 'Cannot be looked up', `Read ${D.clinvarRead}`),
-      fact('In the general population', seen.length ? each(seen, d => d.rare) : 'no figure found', seen.length ? 'Share of chromosomes in gnomAD' : 'That does not prove that nobody has it'),
+      fact('In the general population', seen.length ? each(seen, d => cap(d.rare)) : 'Cannot be looked up', `${seen.some(d => d.rare !== 'not seen') ? 'Share of chromosomes among' : 'Among'} the ${D.gnomad.toLocaleString('en-US')} people in gnomAD`),
       c.predicted.length ? fact('Prediction programs', c.predicted.flatMap((x, j) => j ? [make('br'), x] : [x]), ['PP3 speaks for disease, BP4 against it. ', c.early && 'Near the start of the protein, a score that does not speak for disease says little. ', link('#/curators?at=what-prediction-programs-say', 'What this means')]) : null,
       kin.length ? fact('New in the family (de novo)', fresh.length ? `${fresh.length} of ${many(kin.length, 'family', 'families')}` : 'not reported', [fresh.length ? 'The paper says neither parent has it, or assumes so. ' : '', silent ? `Nothing is said about inheritance in ${silent === kin.length ? (kin.length === 1 ? 'the only family' : 'any family') : `the other ${many(silent, 'family', 'families')}`}` : '']) : null,
       ...origin.map(([paperId, list]) => fact('One shared ancestor', `${list[0].shared_ancestor === 'no' ? 'no' : 'likely'}, in ${many(list.length, 'family', 'families')}`, [`“${tidy(list[0].shared_ancestor_quote)}” `, list[0].shared_ancestor_place ? [cite(paperId), ', ', there(list[0].shared_ancestor_place)] : cite(paperId)])),
@@ -844,7 +845,7 @@ function summary(route, asked) {
 
 /* A long page starts with a list of its parts. */
 function contents(path) {
-  const heads = [...main.querySelectorAll('h2')].filter(h => !h.closest('.short, .versus, .why-built, .match')); if (heads.length < 4 || main.scrollHeight < innerHeight * 3) return;
+  const heads = [...main.querySelectorAll('h2')].filter(h => !h.closest('.short, .versus, .why-built, .match, .live')); if (heads.length < 4 || main.scrollHeight < innerHeight * 3) return;
   const go = h => e => { e.preventDefault(); h.scrollIntoView(); h.tabIndex = -1; h.focus({ preventScroll: true }); };
   for (const h of heads) if (!h.id) h.id = h.textContent.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const list = make('nav', { cls: 'contents', 'aria-label': 'On this page' }, make('details', { open: !narrow() }, make('summary', {}, 'On this page'), make('ul', {}, heads.map(h => make('li', {}, make('a', { href: `#${path}?at=${h.id}`, on: { click: go(h) } }, h.textContent))))));
@@ -882,7 +883,7 @@ function render() {
   document.body.classList.toggle('home', name === '');
   const title = main.firstElementChild.dataset?.title || heading.textContent;
   document.title = name === '' ? 'CMT2E evidence: published people with NEFL changes' : `${title} | CMT2E evidence`;
-  for (const a of document.querySelectorAll('#nav a')) a.getAttribute('href') === '#/' + ({ change: 'changes', person: 'people', 'over-time': 'answers' }[name] || name) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+  for (const a of document.querySelectorAll('#nav a')) a.getAttribute('href') === '#/' + ({ change: 'changes', person: 'people' }[name] || (LIVE[name] ? 'answers' : name)) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   more.classList.toggle('here', !!more.querySelector('[aria-current]'));
   document.querySelector('#nav > li:not(.more) > a[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'instant' });
   tip.hidden = true;

@@ -4,8 +4,9 @@ Run after make_summaries.py. The parts are in tools/page/: page.html (the frame)
 The pages in summaries/ are shown as they are, so the web page and GitHub never say different things.
 """
 import base64, collections, functools, hashlib, html, json, os, re
-from common import DOI, JULIA, QUOTES, ROOT, SEARCHED_ON, by_people, coding, counted, data, number, place, read, tally, url
+from common import DOI, GNOMAD, JULIA, QUOTES, ROOT, SEARCHED_ON, by_people, coding, counted, data, number, place, read, tally, url
 from make_questions import asked
+from answer_how_many import for_page as how_many
 from answer_over_time import over_time
 from answer_walking import for_page as help_walking
 from make_answers import PAGES as ANSWERS
@@ -16,7 +17,8 @@ from make_trees import FIGURES as TREES, names as tree_names, parents, person, t
 REPO = 'https://github.com/jberon/cmt2e-evidence'
 ROUTES = {'VARIANTS.md': ('changes', 'Every change'), 'PHENOTYPES.md': ('phenotypes', 'What each change looks like'), 'OUTCOMES.md': ('measures', 'What has been measured'), 'COHORTS.md': ('groups', 'Where people were tested'),
           'TREES.md': ('trees', 'Family trees'), 'MODELS.md': ('models', 'Laboratory studies'), 'CURATION.md': ('curators', 'Changes ClinVar leaves open'), 'LITERATURE.md': ('papers', 'The papers'), 'GAPS.md': ('gaps', 'What is still missing'),
-          'ANSWERS.md': ('answers', 'Answers from the data'), 'OVER_TIME.md': ('over-time', 'Which test results are worse in people who have had it longer?'), 'HELP_WALKING.md': ('help-walking', 'When do people start to need help walking?')}
+          'ANSWERS.md': ('answers', 'Answers from the data'), 'OVER_TIME.md': ('over-time', 'Which test results are worse in people who have had it longer?'), 'HELP_WALKING.md': ('help-walking', 'When do people start to need help walking?'),
+          'HOW_MANY.md': ('how-many', 'How many people may have CMT2E?')}
 THREE = dict(zip('ARNDCQEGHILKMFPSTWYV', 'Ala Arg Asn Asp Cys Gln Glu Gly His Ile Leu Lys Met Phe Pro Ser Thr Trp Tyr Val'.split()))
 
 
@@ -103,19 +105,19 @@ def profile(ps):
 
 
 def changes():
-    S = {s['variant_id']: s for s in data('variant_summary')}
+    S, G = ({r['variant_id']: r for r in rows} for rows in (data('variant_summary'), read('tools', 'maps', 'gnomad.csv')))
     out, by, start = {}, cells([p | {'change': called(p)} for p in people_here()], 'change'), int(judged()[0][0]['codon'])
     for v in data('variants'):
         s, key = S[v['variant_id']], v['protein_short'] if v['protein_short'] != 'NR' else v['cdna_normalised']
         c = out.setdefault(key, {'name': key, 'protein': v['protein_normalised'], 'kind': v['consequence'], 'region': v['domain'], 'codon': int(v['codon']), 'predicted': [f'{name} {predicted(v, p)}' for p, (name, _) in PROGRAMS.items() if v[p] != 'NR'], 'early': int(v['codon']) < start, 'find': [], 'dna': [], 'nerves': profile(by[key]) if key in by else [],
                                 'began': ways(by.get(key, [])), 'when': when(by.get(key, [])), 'behind': behind(by.get(key, [])), 'reviewed': reviewed_onset(key, by.get(key, [])), 'sought': found_by_sign(by.get(key, [])), 'from': [[i, n, whom.replace('NR', '')] for i, _, n, whom in came_from(by.get(key, []))]})
         c['find'] += [n for n in names(v) if n not in c['find']]
-        words = re.match(r'\[(.*?)\]', clinvar(v)); n = lambda column: int(s[column])
+        words = re.match(r'\[(.*?)\]', clinvar(v)); n = lambda column: int(s[column]); g = G.get(v['variant_id'], {'listed': 'no', 'notes': 'NR'})
         frequencies = [[name, v[f'{column}_af'], v[f'{column}_alleles']] for column, name in (('gnomad_exomes', 'gnomAD exomes'), ('gnomad_genomes', 'gnomAD genomes')) if v[f'{column}_af'] not in ('NR', '')]
         c['dna'].append(kept({
             'id': v['variant_id'], 'dna': v['cdna_normalised'], 'printed': v['cdna_as_printed'] if v['cdna_normalised'] == 'NR' else 'NR', 'g38': v['genomic_grch38'], 'g37': v['genomic_grch37'], 'spdi': v['spdi'], 'rs': v['dbsnp'],
             'vcv': v['clinvar_id'].lstrip('VC0') if v['clinvar_id'].startswith('VCV') else 'NR', 'class': words[1] if words else clinvar(v), 'review': v['clinvar_review_status'],
-            'rare': rare(v) if rare(v) != '—' else 'NR', 'other': v['other_frequencies'], 'also': v['also_written_as'], 'note': v['normalisation_note'] if v['consistent'] == 'no' or 'numbers from' in v['normalisation_note'] else 'NR'})
+            'rare': rare(v) if rare(v) != '—' else 'NR', 'gnomad': g['place'] if g['listed'] == 'yes' and 'apart' not in g['notes'] else 'NR', 'other': '; '.join(x for x in (v['other_frequencies'], g['notes'] if rare(v) != 'not seen' else 'NR') if x != 'NR') or 'NR', 'also': v['also_written_as'], 'note': v['normalisation_note'] if v['consistent'] == 'no' or 'numbers from' in v['normalisation_note'] else 'NR'})
             | {'frequencies': frequencies, 'why': s['why_listed'], 'people': n('people'), 'repeats': n('possible_repeats'), 'families': n('families'), 'second': n('people_with_it_as_second_change'), 'affected': n('affected'), 'well': n('unaffected_carriers'),
                'papers': n('papers_here'), 'closed': n('papers_not_readable_here'), 'review_people': n('review_people_to_2016'), 'review_families': n('review_families_to_2016')})
     return out
@@ -248,14 +250,14 @@ def answered():
     """What the charts of the pages that answer a question need: for each test the two estimates with their ranges, and the people behind them."""
     whole = lambda values: [round(v) for v in values]
     return {'time': [{'key': k, 'name': r['name'], 'scale': r['scale'], 'unit': r['unit'], 'worse': r['worse'], 'group': r['group'], 'families': r['families'], 'apart': whole(r['apart']), 'same': whole(r['same']), 'pairs': r['same pairs'],
-                      'points': [[x.person, round(x.years, 2), x.value] for x in r['rows']]} for k, r in over_time().items()], 'walking': help_walking()}
+                      'points': [[x.person, round(x.years, 2), x.value] for x in r['rows']]} for k, r in over_time().items()], 'walking': help_walking(), 'many': how_many()}
 
 
 def everything():
     literature = [kept(r, 'variant_id', 'pmid', 'doi') | {'url': url(r['source_id']) or url(r['pmid'])} for r in data('variant_literature') if r['kind'] != 'people here']
     dna = {v['variant_id']: v['protein_short'] if v['protein_short'] != 'NR' else v['cdna_normalised'] for v in data('variants')}
     return {
-        'version': json.load(open(os.path.join(ROOT, 'datapackage.json'), encoding='utf-8'))['version'], 'repo': REPO, 'doi': DOI, 'julia': JULIA, 'human': by_people(), 'site': PAGE, 'clinvarRead': CLINVAR_READ, 'searched': SEARCHED_ON, 'pubmed': PUBMED, 'review': dict(zip(('people', 'families', 'here'), review())),
+        'version': json.load(open(os.path.join(ROOT, 'datapackage.json'), encoding='utf-8'))['version'], 'repo': REPO, 'doi': DOI, 'julia': JULIA, 'human': by_people(), 'site': PAGE, 'clinvarRead': CLINVAR_READ, 'gnomad': GNOMAD, 'searched': SEARCHED_ON, 'pubmed': PUBMED, 'review': dict(zip(('people', 'families', 'here'), review())),
         'changes': changes(), 'people': people(), 'papers': papers(),
         'nerves': by_person('electrophysiology', ('study_number', 'age_at_study_years', 'nerve', 'side', 'measure', 'stimulation_site', 'segment', 'value', 'unit')),
         'scores': by_person('scores', ('scale', 'value', 'visit', 'where_printed', 'version_evidence')), 'walking': walking(), 'strength': by_person('strength', ('limb', 'part', 'side', 'grade', 'scale', 'notes')),

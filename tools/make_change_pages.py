@@ -4,7 +4,7 @@ They are for people who come from a web search, print a page or send a link. The
 Run after make_datapackage.py. Every number comes from the same functions as the pages in summaries/.
 """
 import collections, html, json, os, re, shutil
-from common import ROOT, data, many, middle, number, place, url
+from common import GNOMAD, ROOT, data, many, middle, number, place, url
 from make_figures import STYLE, cells
 from make_genome_files import browser, letters
 from make_page import called, changes, pictures
@@ -119,7 +119,7 @@ def page(c, S, ps, more, labels, papers, families, other, studies, beside):
     out.append(fact('Everyone published up to July 2016', many(reviewed, 'person', 'people') if reviewed else 'not in that count', ('in ' + many(total('review_families_to_2016'), 'family', 'families') + ', counted by ' if reviewed else 'The count is by ') + a(url(REVIEW), 'Horga 2017')))
     closed = total('papers_not_readable_here'); out.append(fact('Papers we could not use', many(closed, 'more paper') if closed else 'none found', 'They report people with it, and are listed below' if closed else 'that report people with it'))
     out.append(fact('ClinVar', each(look) if any(d['class'] != 'cannot be looked up' for d in c['dna']) else 'Cannot be looked up', f'Read {CLINVAR_READ}'))
-    rare = each(lambda d: esc(d.get('rare', ''))); out.append(fact('In the general population', rare or 'no figure found', 'Share of chromosomes in gnomAD' if rare else 'That does not prove that nobody has it'))
+    rare = each(lambda d: esc(cap(d.get('rare', '')))); out.append(fact('In the general population', rare or 'Cannot be looked up', f"{'Among' if all(d.get('rare', 'not seen') == 'not seen' for d in c['dna']) else 'Share of chromosomes among'} the {GNOMAD:,} people in gnomAD"))
     if c['predicted']: out.append(fact('Prediction programs', '<br>'.join(map(esc, c['predicted'])), 'PP3 speaks for disease, BP4 against it. ' + ('Near the start of the protein, a score that does not speak for disease says little. ' if c['early'] else '') + a(f'{PAGE}#/curators?at=what-prediction-programs-say', 'What this means')))
     if families: out.append(fact('New in the family (de novo)', f"{fresh} of {many(len(families), 'family', 'families')}" if fresh else 'not reported', 'The paper says neither parent has it, or assumes so' if fresh else ''))
     out += [fact('Laboratory studies', many(len({m['pmid'] for m in studies}), 'paper') if studies else 'none found', esc(', '.join(f'{lab[k]} {where}' for k, where in STUDIED.items() if lab[k]))), '</dl>']

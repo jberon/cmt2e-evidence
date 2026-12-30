@@ -264,7 +264,7 @@ details .pairs { font-size: 16px; }
 .short h2 { margin: 0 0 4px; font-size: 16px; color: var(--soft); }
 .short p { margin: 0 0 9px; font-size: 18px; line-height: 1.5; max-width: none; }
 .short p:last-child { margin: 0; }
-.contents { max-width: 100%; margin: 20px 0 8px; padding: 12px 0 14px; border-block: 1px solid var(--line); }
+.contents { min-width: 0; max-width: 100%; margin: 20px 0 8px; padding: 12px 0 14px; border-block: 1px solid var(--line); }
 .contents details { margin: 0; }
 .contents summary { list-style: revert; }
 .contents summary::after { content: none; }
@@ -423,6 +423,15 @@ nav summary::after { content: ""; display: inline-block; width: 7px; height: 7px
 .live .whose button { padding: 4px 12px; min-height: 34px; font-size: 15px; border: 1px solid #a9c2dc; border-radius: 99px; }
 .live .whose button[aria-pressed=true] { background: var(--pick); border-color: var(--stain); }
 .live .actions { margin-top: 10px; }
+.reckon { background: var(--wash); border-radius: 10px; padding: 16px 22px 20px; }
+.reckon h2 { margin: 0 0 12px; font-size: 20px; }
+.reckon .tools { display: grid; grid-template-columns: 1fr 1fr; align-items: end; }
+.reckon .tools > label:first-child { grid-column: 1 / -1; }
+.reckon .tools input, .reckon .tools select { width: 100%; color: var(--ink); }
+.reckon .total { font-size: 27px; font-weight: 700; line-height: 1.2; margin: 18px 0 6px; }
+.reckon .total span { font-weight: 400; }
+.reckon .tools input[aria-invalid=true] { border-color: #b42318; outline-color: #b42318; }
+.reckon .wrong { margin: 18px 0 6px; color: #b42318; font-weight: 600; }
 @media (max-width: 1000px) { .over { gap: 0 28px; } .tests { --name: 150px; } }
 @media (max-width: 760px) { .over { display: block; } .tests { --name: 190px; --said: 30px; } .tests > button, .tests .axis { gap: 0 14px; } .tests .axis { padding-left: 12px; } .behind { padding: 6px 0 18px 12px; border-left: 4px solid var(--stain); } }
 @media (max-width: 520px) { .tests { --name: 132px; } }

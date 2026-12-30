@@ -1,5 +1,31 @@
 # Changes
 
+## 0.25.0 (2026-12-29)
+
+**A third answer: [how many people may have CMT2E?](https://jberon.github.io/cmt2e-evidence/#/how-many)**
+
+By this estimate about one person in a million, which would be roughly 390 people in the United States. No count of them was found for any country, and less than half as many, or nearly three times as
+many, would fit these counts too. The page works it out for 66 countries, with your own numbers if you have better ones. It says what the size of the group means for a study, and lists every count behind it.
+
+- It also says how often a single gene change can be seen in the general population and still be what causes CMT2E. Five of the changes that people here carry are seen more often than that.
+- As with the other answers, [a second script](examples/how-many.py) works out the same numbers with other tools. It also tries the ranges on made-up data. Four separate AI reviewers were asked to find
+  what was wrong with earlier versions, and what they found is corrected.
+
+**New in the tables**
+
+- **21 more groups of patients who were tested**, ten of them without anyone who has an NEFL change. The earlier searches were for people with a change, so such groups were easily missed, and
+  that made NEFL changes look more common than they are. [How they were found](METHODS.md#2-the-second-and-the-third-search). Five more papers are used for this, and twelve more are listed as papers that belong here but could not be used.
+- **`cmt_counts`**: 33 published counts of how many people in one place have CMT of any type.
+- **How often each change is seen in the general population** now comes from gnomAD itself, for all 121 changes that have a place on the genome. Until now only 16 had a number. 74 of the 121 have no
+  confirmed copy among its 807,162 people. The pages now count both parts of gnomAD, the exomes and the genomes, and not only the first.
+
+**Put right**
+
+- The clinic from the United States in [Saporta 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3058597/) now counts with its 787 people who had CMT, and not with all 1,024 who were seen there. Four of them have an NEFL
+  change, as before.
+- The list of papers that report ten people or more had one with 251 people. Those were all the people tested, and its abstract only says that NEFL changes are rare among them. It is no longer in the list.
+- On a wide screen the pages with all changes, all papers and all tested groups ran off the side. They fit again.
+
 ## 0.24.0 (2026-12-29)
 
 **A second answer: [when do people start to need help walking?](https://jberon.github.io/cmt2e-evidence/#/help-walking)**

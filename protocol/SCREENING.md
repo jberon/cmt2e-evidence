@@ -1,6 +1,6 @@
 # Searches and screening criteria
 
-The first part is what the AI screeners were given for the first search. The second part lists the queries of the second search.
+The first part is what the AI screeners were given for the first search. The second part lists the queries of the second search, and the third part those of the third.
 
 ## The first search: title and abstract
 
@@ -84,3 +84,53 @@ The script looked for a change, written in any of the usual ways, close to a nam
 human gene, or one place along, because some papers count one higher. AI then read every hit that was left. What became of each paper is in [`screening/second-search.csv`](../screening/second-search.csv).
 
 Other routes were the papers that cite, or are cited by, 114 of the papers already found, and the 114 papers that ClinVar and UniProt cite for NEFL changes.
+
+## The queries of the third search
+
+This search, on 29 December 2026, was for groups of patients in which NEFL was tested, also where nobody had a change.
+
+A script went through the 286 papers of the first search that had been excluded and have an open full text. It kept the sentences that count people beside the name of the gene, or that say
+that nothing was found in it. AI then read each paper that was left. The abstracts of 778 papers came from this query:
+
+```
+(TITLE:"charcot-marie-tooth" OR TITLE:"charcot marie tooth" OR TITLE:"inherited peripheral neuropath*" OR TITLE:"hereditary neuropath*" OR TITLE:"inherited neuropath*" OR TITLE:"hereditary motor and sensory neuropath*" OR TITLE:"hereditary peripheral neuropath*") AND (TITLE_ABS:cohort OR TITLE_ABS:frequency OR TITLE_ABS:"diagnostic yield" OR TITLE_ABS:spectrum OR TITLE_ABS:epidemiolog* OR TITLE_ABS:prevalence OR TITLE_ABS:register OR TITLE_ABS:registry OR TITLE_ABS:subtypes OR TITLE_ABS:distribution OR TITLE_ABS:"genetic diagnosis" OR TITLE_ABS:"genetic testing") AND (FIRST_PDATE:[2002-01-01 TO 2026-12-31]) AND SRC:MED
+```
+
+Three of the papers read, PMC8329958, PMC9312503 and PMC4516002, have a table of earlier studies with the number of people with an NEFL change in each. `read_from` in [`data/cohorts.csv`](../data/cohorts.csv) says
+which groups have their number from there. The tables, and the search for counts of CMT below, also led to groups that had been missed. [`screening/second-search.csv`](../screening/second-search.csv)
+says where each one came from.
+
+Not every group says how common an NEFL change is among people with CMT. [`tools/maps/nefl_share.csv`](../tools/maps/nefl_share.csv) lists the groups of people with CMT from Europe and East Asia, says
+which ones count for [the answer on how many people may have CMT2E](../summaries/HOW_MANY.md#how-it-was-worked-out), and gives the reason for every one that does not. The rule was made after the groups had
+been read.
+
+## The search for counts of CMT
+
+This search, also on 29 December 2026, was for the other half of [the answer on how many people may have CMT2E](../summaries/HOW_MANY.md): papers that count how many people in a
+place have CMT of any type. These 17 questions were put to Europe PMC, and turned up 977 papers:
+
+```
+(TITLE:"Charcot-Marie-Tooth" OR TITLE:"hereditary motor and sensory neuropathy" OR TITLE:"hereditary motor-sensory neuropathy" OR TITLE:"hereditary neuropathy" OR TITLE:"inherited neuropathy" OR TITLE:"inherited neuropathies" OR TITLE:"hereditary neuropathies") AND (TITLE:prevalence OR TITLE:epidemiology OR TITLE:epidemiological OR TITLE:epidemiologic OR TITLE:"population-based" OR TITLE:incidence OR TITLE:"frequency")
+(ABSTRACT:"Charcot-Marie-Tooth" OR ABSTRACT:"CMT") AND (TITLE:prevalence OR TITLE:epidemiology OR TITLE:epidemiological) AND (TITLE:neuromuscular OR TITLE:"nerve and muscle" OR TITLE:neurological OR TITLE:neuropathy OR TITLE:neuropathies OR TITLE:"rare diseases")
+ABSTRACT:("Charcot-Marie-Tooth" OR "hereditary motor and sensory neuropathy" OR "hereditary motor-sensory neuropathy" OR "peroneal muscular atrophy" OR "hereditary neuropathy" OR "hereditary neuropathies" OR "inherited neuropathies" OR "HMSN") AND (ABSTRACT:"per 100,000" OR ABSTRACT:"per 100 000" OR ABSTRACT:"per 100000" OR ABSTRACT:"/100,000" OR ABSTRACT:"/100000" OR ABSTRACT:"x 10(-5)" OR ABSTRACT:"per million" OR ABSTRACT:"/10(5)") AND (ABSTRACT:prevalence OR ABSTRACT:epidemiolog* OR ABSTRACT:frequency)
+TITLE:(prevalence OR epidemiology OR epidemiological OR survey) AND ABSTRACT:("Charcot-Marie-Tooth" OR "hereditary motor and sensory neuropathy" OR "hereditary motor-sensory neuropathy" OR "peroneal muscular atrophy" OR "hereditary neuropathy" OR "hereditary neuropathies" OR "inherited neuropathies" OR "HMSN") AND ABSTRACT:(neuromuscular OR neurogenetic OR neurological OR "hereditary diseases" OR "genetic diseases")
+TITLE:("rare neurological" OR "rare diseases" OR "neuromuscular") AND TITLE:(prevalence OR epidemiology) AND ("Hong Kong" OR Taiwan OR Japan OR China OR Korea) AND "Charcot-Marie-Tooth"
+"Charcot-Marie-Tooth" AND ABSTRACT:prevalence AND (TITLE:Japan OR TITLE:Japanese OR TITLE:Taiwan OR TITLE:"Hong Kong" OR TITLE:China) AND (ABSTRACT:"nationwide" OR ABSTRACT:"population-based" OR ABSTRACT:survey)
+TITLE:("Charcot-Marie-Tooth") AND ("claims" OR "insurance") AND ABSTRACT:prevalence
+"Charcot-Marie-Tooth" AND ABSTRACT:(prevalence) AND ABSTRACT:("United States" OR "Olmsted" OR "Minnesota" OR "MD STARnet" OR Brazil OR Canada OR Australia) AND TITLE:(prevalence OR epidemiology)
+TITLE:(neuromuscular OR neurogenetic OR heredoneurologic* OR "heredo-ataxias" OR "neuromuscular diseases" OR "neuromuscular disorders" OR "inherited neurological" OR "hereditary neurological") AND TITLE:(epidemiolog* OR prevalence OR survey OR frequency) AND ABSTRACT:(neuropath* OR HMSN OR "Charcot-Marie-Tooth" OR "peroneal")
+TITLE:("hereditary motor" OR "motor and sensory neuropathy" OR "peroneal muscular atrophy" OR "Charcot-Marie-Tooth") AND TITLE:(population OR region OR county OR province OR island OR epidemiolog* OR prevalence OR "genetic epidemiology")
+ABSTRACT:("Charcot-Marie-Tooth" OR HMSN) AND ABSTRACT:(prevalence) AND ABSTRACT:("inhabitants" OR "population of" OR "point prevalence" OR "minimum prevalence")
+(HMSN OR "hereditary motor and sensory" OR "hereditary motor-sensory" OR "Charcot-Marie-Tooth" OR "Charcot-Marie") AND ABSTRACT:(prevalence OR "per 100,000" OR "per 100 000" OR "10(-5)" OR frequency) AND (Bashkortostan OR Udmurt* OR Tatarstan OR Chuvash* OR Yakut* OR Karachay* OR Rostov OR Kirov OR Kostroma OR Tver OR Adygea OR Krasnodar OR Saratov OR Volgograd OR Russia* OR Mari OR Dagestan OR Ossetia)
+(HMSN OR "hereditary motor and sensory" OR "Charcot-Marie-Tooth") AND ABSTRACT:("per 100,000" OR "per 100 000" OR "/100,000" OR "/100 000" OR "per million" OR "x 10(-5)" OR "10(5)" OR "in 2500" OR "1/2500") AND TITLE:(prevalence OR epidemiolog* OR frequency OR population OR genetic OR province OR county OR survey)
+TITLE:(epidemiolog* OR prevalence) AND TITLE:(hereditary OR inherited OR genetic OR neurogenetic OR neuromuscular OR neuropath* OR polyneuropath*) AND ABSTRACT:(Charcot OR HMSN OR "motor and sensory neuropath*")
+(ABSTRACT:"Charcot-Marie-Tooth" OR TITLE:"Charcot-Marie-Tooth") AND ABSTRACT:(registry OR register OR "claims data" OR "health insurance" OR "administrative data" OR "electronic health records") AND ABSTRACT:(prevalence)
+(HMSN OR "hereditary motor and sensory" OR "Charcot-Marie-Tooth" OR "peroneal muscular atrophy" OR "hereditary neuropathies" OR "hereditary neuropathy") AND (prevalence OR epidemiolog*) AND PUB_YEAR:[1960 TO 2005] AND SRC:MED
+TITLE:(prevalence OR epidemiolog* OR burden) AND TITLE:("Charcot-Marie-Tooth" OR neuropathy OR neuropathies OR polyneuropathy) AND (ABSTRACT:"Charcot-Marie-Tooth" OR ABSTRACT:"hereditary neuropath*" OR ABSTRACT:"inherited neuropath*") AND PUB_YEAR:[2006 TO 2026]
+```
+
+A script kept the sentences that give a number of people for so many inhabitants, and AI read them, with the abstract, and the full text where it is open and more was needed. Thirty-one of the 33 counts in
+[`data/cmt_counts.csv`](../data/cmt_counts.csv) come from there. The other two, Skre 1974 and Foley 2012, have no abstract, and their numbers were taken from open papers that cite them.
+
+A count was put in the table if it covers the whole population of a place. `used` says whether the estimate counts it, and `why_not` gives the reason if not: only children or only young men were counted, only CMT type 1 was
+counted, fewer than ten people were found, or it is an earlier part of a survey that counts already.

@@ -74,7 +74,7 @@ How many of the 178 people have each of these. Anyone who writes up a new person
 Two more things help:
 
 - **Say whether the person or the family was in an earlier paper.** 12 people here may be the same as someone else here, and nothing in print can settle it.
-- **Publish under an open licence**, or post a copy that has one. 56 papers about people with NEFL changes could not be used here, because they are behind a subscription or their reuse is not clearly allowed.
+- **Publish under an open licence**, or post a copy that has one. 68 papers about people with NEFL changes could not be used here, because they are behind a subscription or their reuse is not clearly allowed.
 
 ## Reports that do not agree
 
@@ -84,7 +84,7 @@ Two more things help:
 
 ## Where groups have been tested
 
-Groups of patients in which NEFL was tested, or was found, come from 27 named countries: Australia, Bosnia and Herzegovina, Brazil, Canada, China, Czech Republic, France, Germany, India, Iran, Italy, Japan, Netherlands, New Zealand, Norway, Russia, Saudi Arabia, Slovenia, South Africa, South Korea, Spain, Taiwan, Thailand, Türkiye, United Kingdom, United States, Vietnam. A few studies cover many countries without naming them. [COHORTS.md](COHORTS.md) has the numbers.
+Groups of patients in which NEFL was tested, or was found, come from 28 named countries: Australia, Bosnia and Herzegovina, Brazil, Canada, China, Czech Republic, Denmark, France, Germany, India, Iran, Italy, Japan, Netherlands, New Zealand, Norway, Russia, Saudi Arabia, Slovenia, South Africa, South Korea, Spain, Taiwan, Thailand, Türkiye, United Kingdom, United States, Vietnam. A few studies cover many countries without naming them. [COHORTS.md](COHORTS.md) has the numbers.
 
 ## Papers that could add the most people
 
@@ -99,11 +99,15 @@ These describe the most people with NEFL changes among the papers that could not
 | [Elbracht 2014](https://pubmed.ncbi.nlm.nih.gov/24887401/) | 9 people in two families | E396K | Clinical and morphological variability of the E396K mutation in the neurofilament light chain gene in patients with Charcot-Marie- Tooth disease type 2E |
 | [Abe 2011](https://pubmed.ncbi.nlm.nih.gov/21326314/) | 8 people | — | Molecular diagnosis and clinical onset of Charcot–Marie–Tooth disease in Japan |
 | [Abe 2009](https://pubmed.ncbi.nlm.nih.gov/19158810/) | 6 people, five with one-copy changes and one with a two-copy change | P8L; E90K; N98S; E396K; E140\* | Neurofilament light chain polypeptide gene mutations in Charcot-Marie-Tooth disease: nonsense mutation probably causes a recessive phenotype |
+| [Latour 2006](https://pubmed.ncbi.nlm.nih.gov/16787513/) | 5 people | — | SIMPLE mutation analysis in dominant demyelinating Charcot-Marie-Tooth disease: three novel mutations |
+| [Sivera 2013](https://pubmed.ncbi.nlm.nih.gov/24078732/) | 4 people | F439I | Charcot-Marie-Tooth disease: Genetic and clinical spectrum in a Spanish clinical series |
 | [Hashiguchi 2014](https://pubmed.ncbi.nlm.nih.gov/25583183/) | 4 people in one family | Y389C | Neurofilament light mutation causes hereditary motor and sensory neuropathy with pyramidal signs |
 | [Noto 2015](https://pubmed.ncbi.nlm.nih.gov/25091364/) | 4 people | — | Nerve ultrasound depicts peripheral nerve enlargement in patients with genetically distinct Charcot-Marie-Tooth disease |
+| [Dohrn 2017](https://pubmed.ncbi.nlm.nih.gov/28902413/) | 4 people | — | Frequent genes in rare diseases: panel-based next generation sequencing to disclose causal mutations in hereditary neuropathies |
 | [Bouchard 2026](https://pubmed.ncbi.nlm.nih.gov/42619438/) | 4 children | — | Factors Impacting Outcomes of Peripheral Nerve Blockade in Children With Charcot-Marie-Tooth Disease Undergoing Foot Surgery |
 | [Maciel 2020](https://pubmed.ncbi.nlm.nih.gov/31715019/) | 3 people | — | Human Tridimensional Neuronal Cultures for Phenotypic Drug Screening in Inherited Peripheral Neuropathies |
 | [Uchôa Cavalcanti 2021](https://pubmed.ncbi.nlm.nih.gov/34190362/) | 3 families or unrelated people | — | Charcot-Marie-Tooth disease: Genetic profile of patients from a large Brazilian neuromuscular reference center |
+| [Xie 2021](https://pubmed.ncbi.nlm.nih.gov/34255403/) | 3 people | — | Genotype and phenotype distribution of 435 patients with Charcot-Marie-Tooth disease from central south China |
 | [Mersiyanova 2000](https://pubmed.ncbi.nlm.nih.gov/10841809/) | one large family | Q332P | A New Variant of Charcot-Marie-Tooth Disease Type 2 Is Probably the Result of a Mutation in the Neurofilament-Light Gene |
 | [De Jonghe 2001](https://pubmed.ncbi.nlm.nih.gov/11220745/) | one family | P8R | Further evidence that neurofilament light chain gene mutations can cause Charcot-Marie-Tooth disease type 2E |
 | [Georgiou 2002](https://pubmed.ncbi.nlm.nih.gov/12481988/) | one large family | P22S | A novel NF-L mutation Pro22Ser is associated with CMT2 in a large Slovenian family |

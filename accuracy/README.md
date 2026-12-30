@@ -83,7 +83,7 @@ with people were then searched again for tables that never print the gene name. 
 ## Every sentence compared with its paper
 
 Almost everything in the dataset can be written as short sentences, such as "The disease began at age 12". [The checking page](https://jberon.github.io/cmt2e-evidence/#/check)
-shows them. For this check, notes and results of groups were added, and the MRI measurements, which a script had copied, were left out. That made 4,285 sentences about 118 papers. That is more than the 90 used here, because laboratory studies were checked too.
+shows them. For this check, notes and results of groups were added, and the MRI measurements, which a script had copied, were left out. That made 4,285 sentences about 118 papers. That is more than the 94 used here, because laboratory studies were checked too.
 A script first made 175 of them wrong: it changed a number, a nerve or a side, or put in a sentence from another paper. Then Claude Fable compared every sentence with the paper. It did
 not know which ones had been changed.
 

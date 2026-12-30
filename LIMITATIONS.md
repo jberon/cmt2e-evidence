@@ -14,9 +14,9 @@ Read this before you use any number in it.
 
 3. **It is only part of what has been published, and thin on the older papers.** A 2017 review counted 320 people published up
    to July 2016, in 67 families if each person without affected relatives counts as one. This dataset has 51 people of those
-   years, from the review itself or from papers that may be reused, and 127 from later papers. 61 papers that belong here could
-   not be used: 39 are behind a subscription and 17 were left out for rights reasons (see 13).
-   [Each is listed](screening/not-included.csv). There are surely others that the searches missed.
+   years, from the review itself or from papers that may be reused, and 127 from later papers. 73 papers that belong here could
+   not be used: 44 are behind a subscription and 24 were left out for rights reasons (see 13). Seven of the 73 only tell of groups in which
+   nobody had a change. [Each is listed](screening/not-included.csv). There are surely others that the searches missed.
 
 4. **The number of people with a change does not show how common it is.** It depends on which papers may be reused. P22S has 72
    people in the 2017 review and 1 here. L268P has 17 there and 1 here.
@@ -66,7 +66,7 @@ Read this before you use any number in it.
 9. **Some detail in the papers is missing here.** What a scan, a piece of tissue or a nerve curve looks like is here only where the paper
    puts it into words, and [`data/pictures.csv`](data/pictures.csv) says where to see it. 13 papers have a supplement that their open copy
    lacks, so it was not read. The `supplement` column of [`data/sources.csv`](data/sources.csv) names them and says what is in it. The 24 papers of the
-   second search were read for what they say about NEFL, and not from start to finish. In PMC5580821, some "greater than" and "less than"
+   second search and the five of the third were read for what they say about NEFL, and not from start to finish. In PMC5580821, some "greater than" and "less than"
    signs may have been lost from the CMAP values. Check those against the paper.
 
 10. **Values are as printed**, except in the tables that are worked out from others (see 14). "Childhood" stays a word, and units stay
@@ -85,14 +85,14 @@ Read this before you use any number in it.
     - One child in PMC12735297 is included although the paper does not name the change.
 
 12. **Classes, frequencies and predictions are copies.** They were read from ClinVar, dbSNP and the European Bioinformatics Institute on
-    23 December 2026, and they change. gnomAD itself was not searched, so "no figure found" does not prove that nobody carries a change. No
-    class in any table is this dataset's own opinion. A score from a prediction program is a computer's estimate and not a finding in people. Near
+    23 December 2026, and from gnomAD on 29 December, and they change. gnomAD left out groups of patients with a disease of childhood, so a
+    change that it lists nobody with can still be carried by people with CMT2E. No class in any table is this dataset's own opinion. A score from a prediction program is a computer's estimate and not a finding in people. Near
     the start of the protein, such scores give no evidence even for changes that are known to cause disease.
 
 13. **Papers were left out for rights reasons.** A paper is used only if it has an open licence or a notice that allows text
-    mining. 17 papers were left out under this rule, although most are free to read. Together they describe more than 80 people,
+    mining. 24 papers were left out under this rule, although most are free to read. Together they describe more than 80 people,
     among them the first family reported with this disease and several of the largest families. Leaving them out says nothing about
-    their quality. Read them too. 12 of the 17 had been read for early versions of this dataset, before the rule was set. What came
+    their quality. Read them too. 12 of the 24 had been read for early versions of this dataset, before the rule was set. What came
     from their full texts was then removed, except how many people each one describes.
 
 14. **`analysis.csv` and `phenotypes.csv` involve choices.** They group the papers' wording and give signs standard names, so some
@@ -103,7 +103,9 @@ Read this before you use any number in it.
 15. **The groups of patients that were tested cannot simply be compared.** They differ in who was sent for testing and in which genes were
     ruled out first, and some include the same people. A share can be worked out only where `kind_of_count` starts with `screened`,
     both numbers are given, and both count the same thing, for example families. Where commoner causes were ruled out first, the share is
-    higher than among everyone with CMT.
+    higher than among everyone with CMT. A study that found nobody with an NEFL change often does not name the gene in its abstract, so such groups are
+    easier to miss, and that too makes the share look higher. For eleven groups the number comes from a table in another paper, and not from their own.
+    The counts of how many people have CMT differ even more, because each looked for people in its own way. For most of them only the free abstract was read.
 
 16. **The list of laboratory work is a list, not a judgement.** It has 94 entries from 51 papers, one for each change and kind of model in a paper, so
     entries are not studies. 61 of them were read from the abstract alone. Several papers can use

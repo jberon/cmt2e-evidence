@@ -14,7 +14,7 @@ No page is edited by hand. Counts of people leave out anyone already counted fro
 """
 import collections, functools, os, re, statistics
 from urllib.parse import quote
-from common import ROOT, by_people, counted, data, link, many, middle, number, plain, read, save, star, tally, url
+from common import GNOMAD, GNOMAD_READ, ROOT, by_people, counted, data, link, many, middle, number, plain, read, save, star, tally, url
 from make_analysis import results_for
 from make_figures import WALKS, cells, dated, interval, measured_rows, ruled_out, screened, young
 from make_genome_files import browser
@@ -53,13 +53,20 @@ def clinvar(v):
 
 
 def rare(v):
-    """How often gnomAD found it, as a share of chromosomes, and how many times it was seen."""
-    for kind, note in (('exomes', ''), ('genomes', 'in genomes, ')):
-        share, seen = v[f'gnomad_{kind}_af'], v[f'gnomad_{kind}_alleles']
-        if share == 'NR': continue
-        if float(share) == 0: return 'not seen'
-        return f"about 1 in {float(f'{1 / float(share):.2g}'):,.0f}" + (f" ({note}seen {many(int(seen), 'time')})" if seen != 'NR' else '')
-    return '—'
+    """How often gnomAD found it, in its exomes and genomes together: as a share of chromosomes, and how many times it was seen."""
+    if v['gnomad_exomes_alleles'] == 'NR': return '—'
+    seen, of = copies(v), read_there(v['variant_id'])
+    return f"about 1 in {float(f'{of / seen:.2g}'):,.0f} (seen {many(seen, 'time')})" if seen else 'not seen'
+
+
+def copies(v): return int(v['gnomad_exomes_alleles']) + int(v['gnomad_genomes_alleles'])
+
+
+@functools.cache
+def read_there(change=None):
+    """How many chromosomes gnomAD read at the place of a change, or at most at any place here. It does not say so for a part in which the change is not listed. That part then counts with its most."""
+    rows = read('tools', 'maps', 'gnomad.csv'); numbers = lambda part, some: [int(r[part]) for r in some if r[part] != 'NR']
+    return sum(max(numbers(part, [r for r in rows if r['variant_id'] == change]) or numbers(part, rows)) for part in ('exomes_read', 'genomes_read'))
 
 
 PROGRAMS = {'alphamissense': ('AlphaMissense', 3), 'esm1b': ('ESM1b', 1)}
@@ -163,7 +170,7 @@ def variants():
     out += table(['Change here', 'Also printed as', 'Note'], [[change(v), star(v['also_written_as']) if v['also_written_as'] != 'NR' else star(v['protein_as_printed']), star(v['normalisation_note']) if v['consistent'] == 'no' else ''] for v in odd])
     out += ['', '## How to read the columns', '',
             f'- **ClinVar** was read on {CLINVAR_READ}. The class is ClinVar\'s, not this dataset\'s. More stars mean more review: 1 star is one laboratory with stated criteria, 2 stars several that agree.',
-            '- **In gnomAD** is the share of chromosomes that carry it in people who were not chosen for having this disease, and how many times it was seen. A dash means that no figure was found, which does not prove that nobody carries it. Figures from other collections are in [`data/variants.csv`](../data/variants.csv).',
+            f'- **In gnomAD** is the share of chromosomes that carry it among {GNOMAD:,} people who were not chosen for having this disease, and how many times it was seen. gnomAD was read on {GNOMAD_READ} (version 4.1.2). "Not seen" means that it has no confirmed copy of the change. Figures from other collections are in [`data/variants.csv`](../data/variants.csv).',
             '- **In the 2017 review** has a dash where that review does not list the change.',
             '- **Laboratory studies** counts papers. [MODELS.md](MODELS.md) lists them.', '- [`data/variant_summary.csv`](../data/variant_summary.csv) has this table as a file, and [`data/variant_literature.csv`](../data/variant_literature.csv) names every paper behind it.', '', MADE]
     return out
@@ -552,7 +559,7 @@ def curation():
             '- **New in the family (de novo)** counts families in which the paper says that the change arose for the first time in the patient. The quote is in [`data/families.csv`](../data/families.csv).',
             '- **Goes with the disease (segregation)** counts families in which the paper says that affected relatives carry the change, or that it follows the disease in the family. "Against" means that it did not.',
             '- A dash means that no paper here reports it, not that it was looked for and ruled out.',
-            '- **In gnomAD** is the share of chromosomes. No figure found is not proof that nobody carries it.',
+            f'- **In gnomAD** is the share of chromosomes among its {GNOMAD:,} people, read on {GNOMAD_READ}. "Not seen" means that gnomAD has no confirmed copy of the change. A change can also be [seen too often](HOW_MANY.md#how-common-a-single-gene-change-can-be) to be a likely cause.',
             '- **AlphaMissense and ESM1b** are [prediction programs](CURATION.md#what-prediction-programs-say). A dash stands where the change is not one building block for another.',
             '- **The papers\' own class** is what each paper calls the change. "In other words" means that it uses a scale of its own, or says only that the change causes the disease.',
             '- † One or more may be the same person as someone in another paper here. Do not count them as independent before reading [`data/duplicates.csv`](../data/duplicates.csv).',
@@ -567,15 +574,16 @@ def largest_groups():
     150 people or more, and the share in each; and the largest group that still counts people with a commoner cause."""
     first = {}
     for c in screened():
-        if c['country'] != 'several countries': first.setdefault(c['country'], c)
+        if c['country'] != 'several countries' and ';' not in c['country']: first.setdefault(c['country'], c)
     large = [c for c in first.values() if int(c['n_tested']) >= 150]
     return list(first.values()), large, [100 * int(c['n_nefl']) / int(c['n_tested']) for c in large], max((c for c in screened() if ruled_out(c) == 'nothing'), key=lambda c: int(c['n_tested']))
 
 
 def cohorts():
+    import answer_how_many as size   # here, because it needs this module itself
     papers = {s['source_id']: f"{s['first_author']} {s['year']}" for s in data('sources')} | {r[k]: f"{r['first_author']} {r['year']}" for r in read('screening', 'not-included.csv') for k in ('id', 'pmid')}
     C, people, shown = data('cohorts'), people_here(), screened()
-    cite = lambda c: link(c['source_id'], papers[c['source_id']]) + ('' if c['read_from'] == 'full text' else ' (abstract)')
+    cite = lambda c: link(c['source_id'], papers[c['source_id']]) + (f", counted in {link(m[1], papers[m[1]])}" if (m := re.search(r'a table in (PMC\d+)$', c['read_from'])) else '' if c['read_from'] == 'full text' else ' (abstract)')
     tested = lambda c: f"{int(c['n_tested']):,} {c['n_tested_unit']}" if number(c['n_tested']) is not None else 'not given'
     found = lambda c: ('not given' if c['n_nefl'] == 'NR' else c['n_nefl'] + ('' if c['n_nefl_unit'] == c['n_tested_unit'] else ' ' + c['n_nefl_unit'])) + (f" (+{c['n_nefl_uncertain']} uncertain)" if c['n_nefl_uncertain'] not in ('NR', '0') else '')
     where = lambda c: c['country'] if c['country'] != 'NR' else 'not given'
@@ -591,6 +599,9 @@ def cohorts():
         part = 100 * int(c['n_nefl']) / int(c['n_tested'])
         if c['kind_of_count'].startswith('screened'): return f'{part:.1f}%' if part >= .1 or not part else f'{part:.2f}%'
         return f'at least {part:.1f}%' if part else '—'
+    def together(region):
+        some, (part, low, high, _) = size.tested(region), size.shares(region)
+        return f'{sum(g.k for g in some)} of {sum(g.n for g in some):,} ({100 * part:.1f}%, 95% range {100 * low:.1f} to {100 * high:.1f})'
     main, large, shares, open_ = largest_groups()
     more = [c for c in shown if c not in main]
     out = ['# Where people with NEFL changes have been found', '',
@@ -598,6 +609,7 @@ def cohorts():
            WARNING, '', '## How common NEFL changes are among people tested for CMT', '',
            f'In {len(shown)} groups everyone counted was tested for NEFL, or had another cause found first, so a share can be worked out. {sum(ruled_out(c) == "commoner causes" for c in shown)} of them left out people with a commoner cause, most often an extra copy of the PMP22 gene. '
            'That makes NEFL look more common than it is among everyone with CMT, so the chart keeps the two kinds apart.', '',
+           f'- **All together:** {together(size.EUROPE)} in Europe and {together(size.ASIA)} in East Asia. That is from {len(size.tested(size.EUROPE) + size.tested(size.ASIA))} groups with CMT of any kind, in which the commoner causes are still in the count and nobody should be twice. In some of them not everyone was tested for NEFL. [Which groups they are, and why not the others](HOW_MANY.md#how-many-of-those-tested-had-an-nefl-change).',
            f'- **Largest group in each country:** in the {len(large)} with 150 people or more, {min(shares):.1f}% to {max(shares):.1f}% had a change that the authors blame for the disease. {sum(ruled_out(c) == "commoner causes" for c in large)} of the {len(large)} had left out people with a commoner cause.',
            f'- **Largest group with commoner causes in the count:** {where(open_)}, {open_["n_nefl"]} of {int(open_["n_tested"]):,} ({100 * int(open_["n_nefl"]) / int(open_["n_tested"]):.1f}%).', '',
            '![Share of people tested for CMT who had an NEFL change, by group](figures/share-by-group.svg)', '', f'### The largest group in each country ({len(main)})', '']
@@ -618,7 +630,7 @@ def cohorts():
         everyone, some = whole
         out += ['', '## How common the disease is in a whole population', '',
                 f"One figure was found, from {link(everyone['source_id'], papers[everyone['source_id']])}. Of {int(everyone['people']):,} people examined in the Karachay-Cherkess Republic in Russia, 1 in {everyone['value'].split(':')[1]} had CMT2E. All of them are from one family with "
-                f"{star(everyone['variants'])}, and among the Karachays it is 1 in {some['value'].split(':')[1]}. So this says how common it is there, and not elsewhere."]
+                f"{star(everyone['variants'])}, and among the Karachays it is 1 in {some['value'].split(':')[1]}. So this says how common it is there, and not elsewhere. For other places there is only [an estimate](HOW_MANY.md)."]
     ids = {c['cohort_id'] for c in shown}
     rest = [('Groups of people with CMT where not everyone was tested for NEFL, or it is not clear', lambda c: c['condition'].startswith('CMT') and c['kind_of_count'].startswith(('partly screened', 'not given', 'screened')), 'The true share may be higher than the one here, by an unknown amount.'),
             ('Groups that only count people with a known genetic cause', lambda c: c['kind_of_count'] == 'solved only', 'These show how NEFL compares with other genes, not how common it is.'),
@@ -629,7 +641,7 @@ def cohorts():
         same, known = all(c['condition'].startswith('CMT') for c in mine), any(share(c) != '—' for c in mine)
         out += ['', '## ' + title, '', note, '']
         out += table(['Where'] + ([] if same else ['Tested for']) + ['Counted', 'With an NEFL change'] + (['Share'] if known else []) + ['Who', 'Changes named', 'Paper'],
-                     [[where(c)] + ([] if same else [c['condition']]) + [tested(c), found(c)] + ([share(c)] if known else []) + [c['who_was_tested'], changes(c), cite(c)] for c in sorted(mine, key=lambda c: (c['condition'], where(c)))], ('Counted', 'With an NEFL change', 'Share'))
+                     [[where(c)] + ([] if same else [c['condition']]) + [tested(c), found(c)] + ([share(c)] if known else []) + [c['who_was_tested'], changes(c), cite(c)] for c in sorted(mine, key=lambda c: (where(c),) if same else (c['condition'], where(c)))], ('Counted', 'With an NEFL change', 'Share'))
     out += [''] + centres()
     place, known = cells(people, 'country'), collections.Counter(p['country_known_from'] for p in people)
     out += ['', '## Where the people described one by one live or were seen', '',
@@ -652,14 +664,14 @@ def centre_rows():
         for c in s['centre'].split('; '): places[c].append((link(s['source_id'], f"{s['first_author']} {s['year']}"), reports(s)))
     for r in read('screening', 'not-included.csv'):
         for c in r['centre'].split('; '):
-            if c != 'NR': places[c].append((f"[{r['first_author']} {r['year']}]({url(r['pmid'])})", re.sub(r'^one person$', '1 person', r['nefl_people']) if r['nefl_people'] != 'NR' else 'number not in the abstract'))
+            if c != 'NR' and r['nefl_people'] != 'none': places[c].append((f"[{r['first_author']} {r['year']}]({url(r['pmid'])})", re.sub(r'^one person$', '1 person', r['nefl_people']) if r['nefl_people'] != 'NR' else 'number not in the abstract'))
     rows = ((c.rsplit(', ', 1)[1], c.rsplit(', ', 1)[0], sorted(ps, key=lambda x: -reported(x))) for c, ps in places.items())
     return sorted(rows, key=lambda r: (r[0] == 'several countries', r[0], -reported(r[2][0]), r[1]))
 
 
 def reported(paper):
-    """How many people a paper of centre_rows() reports, to sort by."""
-    return next((int(n) for n in re.findall(r'\d+', paper[1])), 1 if re.search('^one|^two', paper[1]) else 0)
+    """How many people a paper of centre_rows() reports, to sort by. Only a number at the start counts them: “rare” among 251 patients is not 251 people."""
+    return int(m[0]) if (m := re.match(r'\d+', paper[1])) else 1 if re.match('one|two', paper[1]) else 0
 
 
 def centres():
@@ -1021,7 +1033,7 @@ def literature():
     rows = lambda some: [[link(s['source_id'], f"{s['first_author']} {s['year']}"), s['country'] if s['country'] != 'NR' else '—', says(s), title(s)] for s in some]
     out += [f'## Papers that count or describe people only as a group ({len(gives)})', ''] + table(['Paper', 'Country', 'What it gives', 'Title'], rows(gives))
     out += ['', f'## Papers read in full that turned out to hold no one with NEFL disease ({len(nothing)})', '', 'They tested the gene and found nothing in it, found a change that the authors do not blame, or do not give a result for it.', ''] + table(['Paper', 'Country', 'What was found', 'Title'], rows(nothing))
-    out += ['', f'## Papers that belong here but could not be used ({len(N)})', '', 'What their abstracts say about NEFL, so that anyone with access knows where to look. A dash means that the abstract does not say. If you wrote one of them, you can [give its facts yourself](../CONTRIBUTING.md).', '']
+    out += ['', f'## Papers that belong here but could not be used ({len(N)})', '', 'What their abstracts, or a table in another paper, say about NEFL, so that anyone with access knows where to look. A dash means that neither says, and “none” that a group was tested and nobody had a change. If you wrote one of them, you can [give its facts yourself](../CONTRIBUTING.md).', '']
     for status, heading in WHY_NOT.items():
         mine = [r for r in N if r['status'] == status]
         if mine: out += [f'### {heading} ({len(mine)})', ''] + table(['Paper', 'People with an NEFL change', 'Changes named', 'Title'], [[f"[{r['first_author']} {r['year']}]({where(r)})", dash(r['nefl_people']), star(dash(r['nefl_changes'])), title(r)] for r in sorted(mine, key=lambda r: (r['year'], r['first_author']))]) + ['']
