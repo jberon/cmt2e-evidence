@@ -21,6 +21,7 @@ function make(tag, props = {}, ...children) {
 }
 const link = (to, ...words) => make('a', { href: to }, ...words);
 const at = (page, id) => `#/${page}/${encodeURIComponent(id).replace(/\*/g, '%2A')}`;
+const onSite = part => location.href.replace(/[?#].*/, '') + part;   // a link to a part of the page, to copy. What stands before the #, such as ?count=off, is one visitor's own choice
 const many = (n, one, more) => `${n.toLocaleString('en')} ${n === 1 ? one : more || one + 's'}`;
 const sum = (list, f) => list.reduce((n, x) => n + f(x), 0);
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
@@ -114,6 +115,7 @@ const TOPICS = [
   ['Laboratory studies', 'mice, patient cells and the altered protein', '#/models', ['mouse models', 'animal model', 'knock-in mouse', 'iPSC', 'stem cells', 'motor neurons', 'treatment', 'therapy', 'gene editing', 'CRISPR', 'antisense', 'gene therapy']],
   ['How common NEFL changes are', 'among people tested for CMT', '#/groups', ['prevalence', 'frequency', 'epidemiology', 'cohorts', 'yield']],
   ['How many people may have CMT2E', 'an estimate for any place', '#/how-many', ['how many people have CMT2E', 'prevalence', 'epidemiology', 'how common', 'how rare', 'rare disease', 'number of patients', 'recruitment', 'trial size', 'gnomAD', 'allele frequency']],
+  ['Make your own chart', 'any two results, signs or groups, and how sure the difference is', '#/chart', ['graph', 'plot', 'figure', 'statistics', 'statistical test', 'p value', 'confidence interval', 'correlation', 'association', 'genotype-phenotype correlation', 'genotype phenotype', 'analysis', 'compare groups', 'men and women', 'sex differences', 'subgroup']],
   ['Compare two changes', 'side by side', '#/compare', ['comparison', 'versus', 'difference between two changes']],
   ['Family trees', 'who is affected and who carries the change', '#/trees', ['pedigree', 'family tree', 'segregation', 'cosegregation', 'PP1', 'penetrance', 'inheritance', 'relatives']],
   ['ClinVar', 'changes it leaves open', '#/curators', ['uncertain significance', 'VUS', 'variant classification', 'ACMG']],
@@ -429,6 +431,7 @@ function home() {
   const example = (text, to) => link(to || `#/search?q=${encodeURIComponent(text)}`, text);
   const papersWith = Object.values(D.papers).filter(s => s.people).length, every = CHANGES.flatMap(c => c.dna), unnamed = COUNTED.filter(p => !D.changes[p.change]).length, doors = [
     ['answers', 'Answers from the data', 'Questions that matter for a study, such as which test results are worse in people who have had it longer, each with how sure the answer is'],
+    ['chart', 'Make your own chart', 'Compare people by gene change, sex, the years they have had it, a test result or a sign, and see how sure the difference is'],
     ['changes', 'Every change on record', `${every.length} changes, ${every.filter(d => d.why === 'ClinVar only').length} of them only in ClinVar: people, families, ClinVar’s class, how rare each is, and older names`],
     ['compare', 'Compare two changes', 'Two gene changes side by side: when it began, how people walk, their signs, nerve tests and laboratory studies'],
     ['people', 'People', `Filter the ${COUNTED.length} people by change, sign, age, country or what was measured, and download them`],
@@ -530,7 +533,7 @@ function changePage(name, asked) {
   if (spot.length) out.push(make('h2', {}, `Other changes at position ${c.codon}`), make('ul', { cls: 'chips' }, spot.map(x => make('li', {}, link(at('change', x.name), `${x.name}${sum(x.dna, d => d.people) ? ', ' + many(sum(x.dna, d => d.people), 'person', 'people') : ''}`)))));
   if (counted.length) {
     const plots = [against('Age when it began', 'Years', c.began[2] + c.began[3] ? ` Not in the chart: ${[c.began[2] && `${c.began[2]} with only a word`, c.began[3] && `${c.began[3]} with no age given`].filter(Boolean).join(' and ')}.` : '', 0, 70, 10, range, counted), against('Motor speed in the median nerve of the arm', 'Metres per second', YOUNG, 10, 60, 10, armSpeed, counted, undated)].filter(Boolean);
-    if (plots.length) out.push(make('h2', {}, 'Compared with everyone else'), make('div', { cls: 'pair' }, plots));
+    if (plots.length) out.push(make('h2', {}, 'Compared with everyone else'), make('div', { cls: 'pair' }, plots), chartOf(c.name) && make('p', {}, link(chartOf(c.name), 'Make your own chart'), ' to compare them by another test or sign.'));
     if (c.nerves.length) out.push(make('h2', {}, 'Nerve tests and severity'), make('p', { cls: 'soft' }, `${c.nerves[0] ? `${many(c.nerves[0], 'person', 'people')} with this change ${c.nerves[0] === 1 ? 'has' : 'have'} a nerve test here. ` : ''}Numbers are medians, with the lowest and the highest in brackets. One or two numbers stand as they are.`),
       grid([['Result', r => r[0]], [c.name, r => r[1] === '—' ? '' : r[1]], ['Everyone here', r => r[2]]], D.results.map((name, k) => [name, c.nerves[k + 1], D.everyone[k + 1]]).filter(r => r[1]), { bare: true }),
       make('p', { cls: 'soft small' }, `${D.notes.speeds} ${D.notes.scores}`));
@@ -648,7 +651,7 @@ function comparePage(_, asked) {
       make('table', { cls: 'versus' }, make('caption', { cls: 'unseen' }, `${state.a} and ${state.b}, side by side`), make('thead', {}, head()),
         versus(sides).map(([part, note, rows]) => make('tbody', {}, make('tr', { cls: 'part' }, make('th', { colspan: 3, scope: 'rowgroup' }, make('h2', {}, part), note && make('p', { cls: 'soft small' }, note))),
           rows.map(([name, ...cells]) => make('tr', {}, make('th', { scope: 'row' }, name), cells.map(c => make('td', {}, !c || (Array.isArray(c) && !c.length) ? make('span', { cls: 'soft' }, 'not given') : c))))))),
-      make('div', { cls: 'actions' }, make('button', { type: 'button', on: { click: () => save(`NEFL-${[state.a, state.b].map(n => n.replace(/\*/g, 'ter').replace(/\W+/g, '_')).join('-and-')}-people.csv`, peopleCsv(sides.flatMap(s => s.people))) } }, 'Download both groups (CSV)'), copyButton('Copy a link to this comparison', () => location.href)));
+      make('div', { cls: 'actions' }, make('button', { type: 'button', on: { click: () => save(`NEFL-${[state.a, state.b].map(n => n.replace(/\*/g, 'ter').replace(/\W+/g, '_')).join('-and-')}-people.csv`, peopleCsv(sides.flatMap(s => s.people))) } }, 'Download both groups (CSV)'), copyButton('Copy a link to this comparison', () => onSite(location.hash))));
   };
   const pick = (k, label) => { const s = make('select', { on: { change: e => { state[k] = e.target.value; show(); } } }, COMPARED.map(c => make('option', { value: c.name }, `${c.name} (${many(COUNTED.filter(p => p.change === c.name).length, 'person', 'people')})`))); s.value = state[k]; return make('label', {}, label, s); };
   setTimeout(show);
@@ -837,7 +840,7 @@ function summary(route, asked) {
     const row = make('div', { cls: 'trees' }); while (h.nextElementSibling?.matches('.tree')) row.append(h.nextElementSibling);
     beside.append(make('section', {}, h, row));
   }
-  part.querySelectorAll('table').forEach((t, i) => { const mark = document.createComment(''); t.replaceWith(mark); mark.replaceWith(dress(t, { name: `cmt2e-${route}-${i + 1}`, find: asked.get('find') || '' })); });
+  part.querySelectorAll('table:not(.shares)').forEach((t, i) => { const mark = document.createComment(''); t.replaceWith(mark); mark.replaceWith(dress(t, { name: `cmt2e-${route}-${i + 1}`, find: asked.get('find') || '' })); });
   if (route === 'changes') part.querySelector('h1').after(make('p', {}, link('#/compare', 'Compare two changes side by side')));
   if (asked.get('find')) part.querySelector('h1').after(make('p', { cls: 'note' }, `Only rows with “${asked.get('find')}” are shown. `, link('#/' + route, 'Show everything')));
   return [part];
@@ -860,6 +863,7 @@ function sideways(part) {
 
 // ------------------------------------------------------------------ the pages that answer a question
 /*ANSWERS*/
+/*CHART*/
 // ------------------------------------------------------------------ checking it against the papers
 /*CHECK*/
 // ------------------------------------------------------------------ moving between pages

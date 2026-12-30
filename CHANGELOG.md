@@ -1,5 +1,26 @@
 # Changes
 
+## 0.26.0 (2026-12-30)
+
+**New: [make your own chart](https://jberon.github.io/cmt2e-evidence/#/chart)**
+
+Pick what to show and what to compare it by: the gene change, sex, the years someone has had the disease, a test result or a sign. Everyone whose papers say both is a dot on the chart, and each dot opens
+the record. Beside the chart stands what a careful reader would ask.
+
+- **How sure is it?** Each comparison has a 95% range that suits small groups. Test results and ages are only compared between people of different families, and a large family counts no more than a small one.
+- **Does it hold up?** The page makes the same comparison again inside single papers, among people who have had the disease about as long, among people with the same gene change, as if silence about a sign
+  meant “no”, with families that probably have one ancestor counted as one, and without the one paper that matters most. It says when the difference is not seen there, when it cannot be confirmed, and
+  when it may rest on one paper.
+- **What else could be behind it?** The page says so when half of a group comes from one paper, when a group has had the disease for longer, or when two results go together because of the way they are made.
+- The picture, the numbers, the sources and a link to the chart are there to take along, free to use with credit.
+- [Eight common questions have a short answer](summaries/OWN_CHART.md). Two of them are a clear yes, and one more a yes that is not confirmed inside single papers.
+- [A second program](examples/any-chart.py) works out the numbers of any chart from its link. Both gave the same numbers for 17,164 charts. [More about how they were compared](METHODS.md#9-checks).
+
+**Changed**
+
+- The 95% ranges of [which test results are worse in people who have had it longer](https://jberon.github.io/cmt2e-evidence/#/over-time) now come from the same method as those of the charts. Some of them moved
+  by a few points. No answer on that page changes.
+
 ## 0.25.1 (2026-12-29)
 
 **Put right**

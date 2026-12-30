@@ -396,7 +396,7 @@ def phenotypes():
     out = ['# What each change looks like', '',
            f'What papers say about the {len(people)} people here, by gene change. Numbers are medians, with the lowest and highest in brackets, and `n` is how many people are behind them.', '', WARNING, '',
            '**These are not rates.** Papers pick unusual patients, relatives are related cases, and a dash means that no paper here says.', '',
-           '![Age when it began, by gene change](figures/onset.svg)', '', f'## The {len(big)} changes with at least three people', '']
+           '![Age when it began, by gene change](figures/onset.svg)', '', f'To compare the people with one change with everyone else, by any test or sign, [make your own chart]({PAGE}#/chart?show=onset&by=protein_change).', '', f'## The {len(big)} changes with at least three people', '']
     out += table(['Change', 'People', 'Families', 'Papers'] + cols, [[name(c), str(len(by[c])) + (' †' if any(p['possible_repeat'] == 'yes' for p in by[c]) else ''), len({p['family_key'] for p in by[c]}), len({p['source_id'] for p in by[c]})] + line(by[c]) for c in big], ('People', 'Families', 'Papers'))
     ill, (one, ranges, words, none) = [p for p in people if p['affected'] == 'yes'], ways(people); simple = lambda ps: collections.Counter(p['onset_is_of'] for p in ps if p['onset_is_of'] not in ('NR', 'a neuropathy')).most_common()
     out += ['', f'The other {len(by) - len(big)} altered proteins have one or two people each. [VARIANTS.md](VARIANTS.md) has them all.', '',
@@ -774,6 +774,7 @@ def outcomes():
            'For anyone planning a study: which measures have been used in people with NEFL changes, what they showed, and where nothing has been published.', '', WARNING, '',
            '![Number of people here with each kind of information](figures/what-was-measured.svg)', '',
            f'**The largest gap is change over time.** Results from more than one examination were found for {again} of {total} people. No published study was found that follows a group of people with NEFL changes and reports them separately.', '',
+           f'To set two results against each other, or one result against the gene change or the years someone has had the disease, [make your own chart]({PAGE}#/chart).', '',
            '## Severity scores', '', '![Severity against age](figures/severity-and-age.svg)', '',
            'The CMT neuropathy score (CMTNS) has two versions that are not the same scale. No median mixes them here. '
            f'With the second version, the score tends to be higher the longer someone has had the disease (rank correlation {plain(rank_correlation(lived))}, {len(lived)} people), and less so with age alone ({plain(rank_correlation(aged))}, {len(aged)} people). '

@@ -5,6 +5,7 @@ numbers the data cannot give, such as how many papers a search returned. A guide
 other number is left in it apart from dates, versions, names of changes and IDs of papers.
 """
 import collections, json, os, re, statistics, subprocess, sys
+import answer_chart as own
 import answer_how_many as size
 import answer_walking as walking
 from common import GNOMAD, GNOMAD_READ, JULIA, QUOTES, ROOT, SEARCHED_ON, by_people, counted, data, number, read, read_in, tally
@@ -120,9 +121,9 @@ def pieces():
     in_30, past_30 = (walking.seen(walking.groups()['main'], walking.CHAIR, *years) for years in ((0, 30), (30, 200))); aided = walking.seen(walking.groups()['main'], walking.AID, 0, 30); soon = walking.soon('main', 2)   # who depended on a wheelchair in the largest study, and of how many
     cmt, looked_up, day = data('cmt_counts'), read('tools', 'maps', 'gnomad.csv'), GNOMAD_READ.removesuffix(' 2026'); absent = sum({g['exomes_alleles'], g['genomes_alleles']} <= {'0', 'NR'} for g in looked_up); at_home, in_eu, in_korea = (size.about(size.expected(p)[0]) for p in ('United States', 'European Union', 'South Korea'))
     with_nefl = lambda region: f'{sum(g.k for g in size.tested(region))} of {sum(g.n for g in size.tested(region)):,}'; share_of = lambda region: f'({100 * size.shares(region)[0]:.1f}%)'
-    f, c, k, r, t = (gold(name) for name in ('family', 'cohort', 'kim', 'prose', 'parsed'))
+    f, c, k, r, t = (gold(name) for name in ('family', 'cohort', 'kim', 'prose', 'parsed')); answers = [x[4] for x in own.short_answers()]
     return {
-        'README.md': [by_people()['says'], f'The last search was on {SEARCHED_ON}.', f'[Donate to Team Julia]({JULIA})',
+        'README.md': [by_people()['says'], f'[short answers to {word(len(answers))} common questions](summaries/OWN_CHART.md)', f'The last search was on {SEARCHED_ON}.', f'[Donate to Team Julia]({JULIA})',
             by_people()['unread'],
             f'{len(rows)} records from {papers} papers. {Word(T["repeats"])} of them repeat someone from another paper, which leaves {P} people with {len(here)} different NEFL changes: {T["with signs"]} with signs of the disease, {T["without signs"]} without, and {word(T["health not known"])} whose health the paper does not know. {Word(maybe)} of the {P} may be repeats too. The count is {P - maybe} if all of them are, and [LIMITATIONS.md](LIMITATIONS.md) (5) has it by every rule.',
             f'A review of 2017 counted {in_review["N98S"]} people with N98S, some of them the same, and the disease began by age 3 in {reviewed_young}.',
@@ -163,7 +164,8 @@ def pieces():
             f'Of the {in_trees(drawn("no"))} people drawn as well, {known(drawn("no"))} have a known result.', f'Two papers supply {sum(n for _, n in now_in.most_common(2))} of the {P} people',
             f'{again} people were examined more than once with results.', f'The {found["second search"]} papers of the second search and the {word(found["third search"])} of the third', f'{why["excluded on rights grounds"]} papers were left out under this rule', f'12 of the {why["excluded on rights grounds"]} had been read for early versions',
             f'{sum(i == "not coded" for i in wordings.values())} of the {len(wordings):,} wordings have no standard name', f'It has {len(studies)} entries from {lab} papers, one for each change and kind of model in a paper, so entries are not studies. {abstracts} of them were read from the abstract alone.', f'found {asked["wrong"]} wrong, most of them about groups or in notes'],
-        'METHODS.md': [by_people()['says'], f'The last search was on {SEARCHED_ON}.', f'asks about {len(quick_check()["questions"])} facts, one at a time', f'{quick_check()["facts_that_fit_the_rule"]:,} facts fit that rule', 
+        'METHODS.md': [by_people()['says'], f'both gave the same numbers for all {own.AGREED[1]:,} charts with everyone in them, and for {own.AGREED[2]:,} with only some people or without one paper.',
+            f'{own.TRIED[0]} comparisons, drawn at random, with the results dealt out again among the families. On average they held the right answer in {own.TRIED[1]} of 100 tries, and in the worst of them in {own.TRIED[2]}.', f'The last search was on {SEARCHED_ON}.', f'asks about {len(quick_check()["questions"])} facts, one at a time', f'{quick_check()["facts_that_fit_the_rule"]:,} facts fit that rule', 
             f'It returned {len(looked)} records.', f'{forward - back} went forward and {len(looked) - forward + back} did not.', f'the full text of 371 of the {len(looked) - forward + back} papers that had been excluded',
             f'**{Word(back - late)} of them belonged after all**, which makes {forward - late} papers that went forward', f'The second search turned up {len(second)} papers.', f'{Word(late)} more papers belong here after all, which makes {forward} that went forward', f'So it gave the number for {word(sum("a table in PMC8329958" in c["read_from"] for c in cohorts))} other groups', f'{Word(len(of_23))} papers in that table were on no list here before.', f'gave the number for {word(shorter[0] + shorter[1])} more groups, {word(shorter[0])} in PMC9312503 and {word(shorter[1])} in the supplement of PMC4516002.', f'led to {word(len(others))} more papers that were on no list.', 
             f'{found["second search"]} are used, {result["cannot be used"]} belong here but could not be used, {result["frequency added"]} gave a frequency, and {result["not used"]} had nothing to add.',
@@ -207,7 +209,7 @@ def pieces():
             f'| the paper\'s name for the disease | {differed("phenotype_reported")} |', f'| signs and symptoms | {differed("features")} |',
             f'It called {asked["wrong"]} wrong, and none of those', f'| **All** | **4,110** | **{asked["wrong"]}** | **{asked["not exact"]}** | **53** |', f'**Wrong or not exact, {sum(asked.values())}:**',
             f'(9 people and {repeats - 1} confirmed repeats)', f'| script | {now_in["PMC8830812"] - sum(i.startswith("PMC8830812") for i in only_drawn)}, including those {c[0]} | {k[0]:,} of {k[1]:,} |'],
-        'CHANGELOG.md': [],
+        'CHANGELOG.md': [f'[{Word(len(answers))} common questions have a short answer](summaries/OWN_CHART.md). {Word(answers.count("Yes"))} of them are a clear yes, and {word(answers.count("Yes, but it is not confirmed inside single papers"))} more a yes that is not confirmed inside single papers.', f'Both gave the same numbers for {sum(own.AGREED[1:]):,} charts.'],
         'CITATION.cff': [
             f'{P} published people with a change in the gene NEFL (Charcot-Marie-Tooth disease type 2E, also reported as 1F and as dominant intermediate G), from {papers} papers',
             f'Also {one_tree} family trees, {len(variants)} NEFL changes, {len(cohorts)} groups of patients who were tested, and {len(studies)} laboratory entries from {lab} papers.', by_people()['short'], 'cff-version: 1.2.0'],
@@ -226,7 +228,7 @@ TOLD = {
         '7,787 open papers about inherited nerve', '4,251 of them had supplementary files. 267 named NEFL in a file, and 21 had an NEFL change beside it', 'are cited by, 114 of the papers already found', 'the 114 papers that ClinVar and UniProt cite',
         'looked inside everything of 2026. By 23 December, Europe PMC had added 1,522 papers in that year', 'Only 46 were on a list here. The script went through the other 1,476, of which 1,412 could', 'Of the 39 papers with patients in a 2021 review (PMC10174713), 36 had been seen already. Of 28 papers in a 2026 gene list (PMC13856313), 27 had been seen.', '169 supplementary files of more than 25 MB, and 157 PDF files that are only pictures. A character reader took the words out of 139 of those. Of the other 18, one is a chart and 17 are', 'Tried on the 50 papers here that describe people one by one, it finds a change in 49.',
         "PubMed Central's own records on 23 December", 'Tables 2 and 3 and supplementary Tables S2 to S4 of PMC8830812, and Table 1 of 32979786', 'a table of the 2017 review', 'the 829 NEFL records in ClinVar', 'The 89 single-letter changes for which ClinVar gives a position', 'from about position 268 on', 'the limits in Table 1 of PMC12208618', 'read the same 49 papers again, blind', 'On 23 December 2026, PubMed was searched', '621 of the links were opened in Chromium', '132 of 132 links to two papers', 'a hash (SHA-256) of their IDs',
-        'written out as 4,285 short sentences. A script made 175 of them wrong on purpose', 'It caught 167 of the 175, and'],
+        'written out as 4,285 short sentences. A script made 175 of them wrong on purpose', 'It caught 167 of the 175, and', 'The 95% ranges were tried on'],
     'data/README.md': ['A score of 0 is a result', 'the grade from 0 to 5', 'prints 0 for it, and `value` keeps that 0', 'a 2017 review counted', '"second decade" becomes 10 and 19, and never 15', 'Position 54 is a C', 'Mersiyanova 2000'],
     'phenopackets/README.md': ['Phenopacket format (version 2.0)', 'chromosome 8 of GRCh38', '(GRCh38)', 'type 2E, type 1F and'],
     'accuracy/README.md': [
@@ -237,7 +239,7 @@ TOLD = {
         '**It caught 167 of the 175 planted mistakes**, which is 95% (likely range 91% to 98%).', 'said of the other 4,110:', '| 2,995 | 0 | 3 | 22 |', '| 110 | 7 | 3 | 1 |', '| 427 | 7 | 6 | 1 |', '| 289 | 0 | 1 | 13 |', '| 45 | 2 | 1 | 3 |', '| 244 | 6 | 2 | 13 |',
         '**Could not tell, 53:**', '**Not in the sentences, 206:**', 'looked at all 247 figures of the papers and at the 112 supplementary files of the open copies.', '1,631 facts: the shape of each symbol', 'the 40 others that were added at the same time',
         '16 strength grades, for eight movements on both sides', 'It opened 11 of the papers and compared 15 people with them', 'The 15 were chosen because', '(10) has what it found', '4,110 sentences, and 15 people by another', 'it covered only 15 people'],
-    'CHANGELOG.md': [],
+    'CHANGELOG.md': ['Each comparison has a 95% range that suits small groups.', 'The 95% ranges of [which test results are worse'],
 }
 # Digits that are not counts: code, links, IDs, versions, dates, names of changes and diseases, and the numbers of headings and lists.
 NAMES = (r'10\.5281/zenodo\.\d+', r'```.*?```', r'`[^`]*`', r'\]\([^)]*\)', r'PMC\d+(-\d+)?', r'N[CMP]_\d+\.\d+', r'\b\d{8}(-\d+)?\b', r'\b\d+\.\d+\.\d+\b', r'\b\d{4}-\d\d-\d\d\b', r'\b(\d{1,2}( and \d{1,2})? )?(December|July) \d{4}\b', r'\b[cp]\.\S+',

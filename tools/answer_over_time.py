@@ -4,7 +4,7 @@ People from different families are compared with the same weight for each pair o
 could explain a link, so people with the same change are compared once more on their own.
 """
 import bisect, collections, functools, itertools, statistics
-from answering import DRAWS, ORANGE, SCANNED, drawn, holds, made, middle_95
+from answering import DRAWS, NEWCOMBE, ORANGE, SCANNED, drawn, holds, homes_of, made, middle_95, of_100, of_draws, pairs_of, ranged
 from common import data, link, many, number, plain, star
 from make_analysis import STRENGTH, WEAKER
 from make_figures import BLUE, Drawing, cells
@@ -31,52 +31,6 @@ RESPONSES = [k for k in ARMS + LEGS if 'velocity' not in k]
 Row = collections.namedtuple('Row', 'person family paper change version years value')
 
 
-# ---------------------------------------------------------------- comparing people
-def judged(a, b, worse):
-    """1 if the one who has had it longer has the worse result, 0 if the better one, a half if both are alike. None if both have had it equally long."""
-    if a.years == b.years: return None
-    gap = (a.value - b.value) * worse * (1 if a.years > b.years else -1)
-    return .5 if not gap else float(gap > 0)
-
-
-def homes_of(rows):
-    out = collections.defaultdict(list)
-    for r in rows: out[r.family].append(r)
-    return list(out.values())
-
-
-def apart(rows, worse, alike=lambda a, b: True):
-    """People from different families: for every two families, how often longer means worse over the pairs of one person from each, and which share of
-    those pairs can be judged. Every two families weigh the same. alike() can leave pairs out. Returns the number of families and the list."""
-    homes, out = homes_of(rows), []
-    for i, j in itertools.combinations(range(len(homes)), 2):
-        seen = [judged(a, b, worse) for a, b in itertools.product(homes[i], homes[j]) if alike(a, b)]; told = [x for x in seen if x is not None]
-        if told: out.append((i, j, sum(told) / len(seen), len(told) / len(seen)))
-    return len(homes), out
-
-
-def same_change(rows, worse):
-    """People with the same gene change, related or not: every two of them weigh the same. Two people of one family stand under i = j."""
-    place = {home[0].family: i for i, home in enumerate(homes_of(rows))}; out = collections.defaultdict(lambda: [0.0, 0])
-    for a, b in itertools.combinations(rows, 2):
-        if a.change == b.change != 'NR' and (x := judged(a, b, worse)) is not None: pair = out[tuple(sorted((place[a.family], place[b.family])))]; pair[0] += x; pair[1] += 1
-    return len(place), [(i, j, *pair) for (i, j), pair in out.items()]
-
-
-def of_100(pairs, weight=None):
-    """In how many of 100 pairs longer means worse, or None without a pair. weight says how many times each family was drawn."""
-    a = b = 0.0
-    for i, j, worse, told in pairs:
-        w = 1 if not weight else weight[i] * weight[j] if i != j else weight[i]
-        a += w * worse; b += w * told
-    return 100 * a / b if b else None
-
-
-def ranged(n, pairs):
-    """The estimate with its 95% range."""
-    return (of_100(pairs), *middle_95((of_100(pairs, w) for w in drawn(n)), n))
-
-
 # ---------------------------------------------------------------- the results and the years
 def result(p, column):
     """One result as a number, or None. A nerve that does not respond has a response of 0, and no speed."""
@@ -98,27 +52,30 @@ def tested(column, every_version=False):
                  if p['affected'] == 'yes' and (every_version or column != 'cmtns' or p['cmtns_version'] == 'CMTNSv2') and (value := result(p, column)) is not None and (years := years_with_it(p, column)) is not None)
 
 
+def apart(rows, worse): return pairs_of(rows, worse)
+def same_change(rows, worse): return pairs_of(rows, worse, lambda a, b: a.change == b.change != 'NR', kin=True)
+
+
 @functools.cache
 def over_time():
     """For each result: who is behind it, and how often longer means worse in people from different families, in people with the same change, in the largest paper alone and without it."""
     out = {}
     for column, (name, scale, unit, worse, group) in MEASURES.items():
-        rows = tested(column); (paper, most), = collections.Counter(r.paper for r in rows).most_common(1); n, same = same_change(rows, worse)
-        others = [r for r in tested(column, True) if r.paper != paper]   # versions are only compared with themselves, so a version without a name can stay
-        out[column] = {'name': name, 'scale': scale, 'unit': unit, 'worse': worse, 'group': group, 'rows': rows, 'families': n, 'papers': len({r.paper for r in rows}),
-                       'apart': ranged(*apart(rows, worse)), 'same': ranged(n, same), 'same pairs': sum(pair[3] for pair in same), 'paper': paper, 'most': most,
-                       'alone': ranged(*apart([r for r in rows if r.paper == paper], worse)), 'other rows': others,
-                       'others': ranged(*apart(others, worse, lambda a, b: a.version == b.version or column != 'cmtns')) if len(others) >= 10 and len({r.value for r in others}) > 1 else None}
+        rows = tested(column); (paper, most), = collections.Counter(r.paper for r in rows).most_common(1); same = same_change(rows, worse)
+        others = [r for r in tested(column, True) if r.paper != paper]; elsewhere = ranged(pairs_of(others, worse, lambda a, b: a.version == b.version or column != 'cmtns'))   # versions are only compared with themselves, so a version without a name can stay
+        out[column] = {'name': name, 'scale': scale, 'unit': unit, 'worse': worse, 'group': group, 'rows': rows, 'families': len(homes_of(rows)), 'papers': len({r.paper for r in rows}),
+                       'apart': ranged(apart(rows, worse)), 'same': ranged(same, kin=True), 'same pairs': len(same), 'paper': paper, 'most': most, 'alone': ranged(apart([r for r in rows if r.paper == paper], worse)), 'other rows': others,
+                       'others': elsewhere if len(others) >= 10 and len({r.value for r in others}) > 1 and elsewhere.low is not None else None}
     return out
 
 
 @functools.cache
 def against(one, other, way=apart):
     """Two tests in the same people: how many people, the two estimates, and their difference with its 95% range."""
-    both = {r.person for r in tested(one)} & {r.person for r in tested(other)}
-    (n, a), (m, b) = (way(sorted((r for r in tested(k) if r.person in both), key=lambda r: r.person), MEASURES[k][3]) for k in (one, other))
-    gaps = (x - y for w in drawn(n) if (x := of_100(a, w)) is not None and (y := of_100(b, w)) is not None)
-    return len(both), of_100(a), of_100(b), of_100(a) - of_100(b), *middle_95(gaps, n)
+    both = {r.person for r in tested(one)} & {r.person for r in tested(other)}; rows = [sorted((r for r in tested(k) if r.person in both), key=lambda r: r.person) for k in (one, other)]
+    a, b = (way(some, MEASURES[k][3]) for some, k in zip(rows, (one, other))); families = [home[0].family for home in homes_of(rows[0])]
+    gaps = (x - y for x, y in zip(of_draws(a, families), of_draws(b, families)) if None not in (x, y))
+    return len(both), of_100(a), of_100(b), of_100(a) - of_100(b), *middle_95(gaps, len(families))
 
 
 @functools.cache
@@ -190,7 +147,7 @@ def over_time_chart(page=False):
         d.text(0, y + 12, group, 'ink', style='font-weight:650'); y += 26
         for r in (r for r in rows.values() if r['group'] == group):
             d.text(left - 24, y + 17, r['name'], 'ink', 'end'); d.text(left - 24, y + 32, r['scale'], 'number', 'end')
-            for (value, low, high), colour, at in ((r['apart'], BLUE, 13), (r['same'], ORANGE, 29)):
+            for (value, low, high, *_), colour, at in ((r['apart'], BLUE, 13), (r['same'], ORANGE, 29)):
                 d.add('line', x1=X(low), y1=y + at, x2=X(high), y2=y + at, stroke=colour, stroke_width=3, opacity=.35, stroke_linecap='round')
                 d.dot(X(value), y + at, 6 if colour == BLUE else 5, colour if colour == BLUE else '#fff', note=f"{r['name']}, {'people from different families' if colour == BLUE else 'people with the same gene change'}: {value:.0f} of 100 pairs, 95% range {low:.0f} to {high:.0f}", **({} if colour == BLUE else {'style': f'stroke:{colour};stroke-width:2.5'}))
                 d.text(W, y + at + 4, f'{value:.0f} ({low:.0f} to {high:.0f})', 'ink' if colour == BLUE else None, 'end')
@@ -205,7 +162,7 @@ def over_time_page():
     signed = lambda v, places=1: plain(v, places).replace('-0', '0' if not round(v, places) else '-0').replace('-', '−'); span = lambda low, high: f'{signed(low, 0)} to {signed(high, 0)}'; whole = lambda some: f'{some[0]:.0f} ({some[1]:.0f} to {some[2]:.0f})'
     slope = {k: ten_years(k) for k in MEASURES}; lost = {k: gone(k) for k in RESPONSES}; fds, cmtns, hand, foot, median, ulnar = (R[k] for k in [*SCORES, *ARMS[:2]]); main = fds['paper']
     arm, leg = ([against(one, other) for one in SCORES for other in some] for some in (ARMS, LEGS)); pair, kin = against('fds', ARMS[0]), against('fds', ARMS[0], same_change)
-    used = {r.person for k in MEASURES for r in tested(k)}; near, crossed = (sum(v[4] <= 0 for v in some) for some in (arm, leg)); common = [k for k, _ in collections.Counter(r.change for r in fds['rows']).most_common(2)]; twins = sum(pair[3] for pair in same_change([r for r in fds['rows'] if r.change in common], 1)[1]); unnamed = sum(r.version != 'CMTNSv2' for r in cmtns['other rows'])
+    used = {r.person for k in MEASURES for r in tested(k)}; near, crossed = (sum(v[4] <= 0 for v in some) for some in (arm, leg)); common = [k for k, _ in collections.Counter(r.change for r in fds['rows']).most_common(2)]; twins = len(same_change([r for r in fds['rows'] if r.change in common], 1)); unnamed = sum(r.version != 'CMTNSv2' for r in cmtns['other rows'])
     silent = [p for p in sick if p['median_cmap_mv'] == 'absent' and number(p['median_motor_velocity_m_s']) is None]; vague = {p['record_id'] for p in sick for k in MEASURES if p[k] == 'in words or a range'}
     twice = tested_again(); again = list(dict.fromkeys(t[0] for t in twice)); home = [t for t in twice if t[0].rsplit('-', 1)[0] == twice[0][0].rsplit('-', 1)[0]]; kids = list(dict.fromkeys(t[0] for t in home))
     shrunk = [100 * last / first for _, test, (_, first), (_, last) in home if 'median nerve, mV' in test]; tibial = [last for _, test, _, (_, last) in home if 'tibial' in test]; speeds = [(first, last) for _, test, first, last in home if 'speed' in test]; baby = min(first for first, _ in speeds)
@@ -256,7 +213,7 @@ def over_time_page():
             'The first number is the difference between two people who are ten years apart in the disease, with its 95% range. The second is how far people usually are from what their years would suggest (the standard deviation). The last three columns count the people whose nerve no longer responds. For the two nerves of the leg that is more than half of all, so a difference in size says nothing there.', '']
     out += table(['Test', 'Ten more years', 'Usual distance', *(f'No response, {words}' for *_, words in BANDS)],
                  [[f"{r['name']}, {r['unit']}", *(('—', '—') if k in LEGS else (f'{signed(slope[k][0])} ({signed(slope[k][1])} to {signed(slope[k][2])})', signed(slope[k][3]))), *([f'{none} of {all_}' for none, all_ in lost[k]] if k in lost else ['—'] * len(BANDS))] for k, r in R.items()])
-    out += ['', 'Strength is counted in steps: normal, grade 4, below grade 4, and weakness that reaches the upper arm or thigh.', '', '## The same people, tested again', '',
+    out += ['', 'Strength is counted in steps: normal, grade 4, below grade 4, and weakness that reaches the upper arm or thigh. With so few steps the usual difference can be 0, although the one who has had it longer is more often on the weaker step.', '', '## The same people, tested again', '',
             f'Only {word(len(again))} people here have results from more than one examination, and no published study was found that follows a group with NEFL changes and reports them separately. This is the largest gap in what is known. The table gives the first and the last result. Every result in between is in [What has been measured](OUTCOMES.md#people-examined-more-than-once).', '']
     says = lambda when, value: ('no response' if value is None or value == 0 else plain(value, 2 if value < 10 else 0)) + (f', age {plain(when, 1)}' if not isinstance(when, str) else f', {when} visit' if when == 'first' else f', {when}')
     out += table(['Person', 'Change', 'Test', 'First', 'Last'], [[f'[{i}]({PAGE}#/person/{i})', star(people[i]['protein_change']), name, says(*first), says(*last)] for i, name, first, last in twice])
@@ -266,7 +223,8 @@ def over_time_page():
             f'Results that a paper gives in words or as a range are left out ({many(len(vague), "person", "people")}).',
             '- **People from different families.** For every pair, the one who has had the disease longer has the worse result, the better one, or the same, which counts as half. This is the concordance index, or (Somers’ D + 1) / 2. Every two families weigh the same, however many people they hold, so a large family cannot decide the answer.',
             '- **People with the same gene change**, related or not, are counted the same way, but every pair of people weighs the same.',
-            f'- **The 95% range** comes from {DRAWS:,} samples of families, drawn with replacement. With so few families it would be too narrow, so it is widened ([Hesterberg 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4784504/)). In made-up results for the same families, with and without a link to the years, it held the right answer in 94 to 98 of 100 tries.',
+            f'- **The 95% range** of these numbers is worked out with a formula that suits small groups, method 5 of {NEWCOMBE}, with families in the place of people. Where the families differ from each other more than the formula expects, the range is widened to what they show. In made-up results for the same families, with and without a link to the years, it held the right answer in 96 to 99 of 100 tries.',
+            f'- **The 95% range of a difference between two tests, and of ten more years,** comes from {DRAWS:,} samples of families, drawn with replacement. With so few families it would be too narrow, so it is widened ([Hesterberg 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4784504/)).',
             '- **Ten more years.** The middle one of the slopes between two people of different families (Theil and Sen).',
             '- **Two of the nine parts of the CMTNSv2** are nerve test results themselves.', '',
             'The code is in [`tools/answer_over_time.py`](../tools/answer_over_time.py). [`examples/over-time.py`](../examples/over-time.py) works out the first table from the public files with other tools, and tries the ranges on made-up data.', '', MADE]

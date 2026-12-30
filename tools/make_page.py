@@ -6,6 +6,7 @@ The pages in summaries/ are shown as they are, so the web page and GitHub never 
 import base64, collections, functools, hashlib, html, json, os, re
 from common import DOI, GNOMAD, JULIA, QUOTES, ROOT, SEARCHED_ON, by_people, coding, counted, data, number, place, read, tally, url
 from make_questions import asked
+from answer_chart import for_page as own_chart
 from answer_how_many import for_page as how_many
 from answer_over_time import over_time
 from answer_walking import for_page as help_walking
@@ -18,7 +19,7 @@ REPO = 'https://github.com/jberon/cmt2e-evidence'
 ROUTES = {'VARIANTS.md': ('changes', 'Every change'), 'PHENOTYPES.md': ('phenotypes', 'What each change looks like'), 'OUTCOMES.md': ('measures', 'What has been measured'), 'COHORTS.md': ('groups', 'Where people were tested'),
           'TREES.md': ('trees', 'Family trees'), 'MODELS.md': ('models', 'Laboratory studies'), 'CURATION.md': ('curators', 'Changes ClinVar leaves open'), 'LITERATURE.md': ('papers', 'The papers'), 'GAPS.md': ('gaps', 'What is still missing'),
           'ANSWERS.md': ('answers', 'Answers from the data'), 'OVER_TIME.md': ('over-time', 'Which test results are worse in people who have had it longer?'), 'HELP_WALKING.md': ('help-walking', 'When do people start to need help walking?'),
-          'HOW_MANY.md': ('how-many', 'How many people may have CMT2E?')}
+          'HOW_MANY.md': ('how-many', 'How many people may have CMT2E?'), 'OWN_CHART.md': ('chart', 'Make your own chart')}
 THREE = dict(zip('ARNDCQEGHILKMFPSTWYV', 'Ala Arg Asn Asp Cys Gln Glu Gly His Ile Leu Lys Met Phe Pro Ser Thr Trp Tyr Val'.split()))
 
 
@@ -248,9 +249,9 @@ def papers():
 
 def answered():
     """What the charts of the pages that answer a question need: for each test the two estimates with their ranges, and the people behind them."""
-    whole = lambda values: [round(v) for v in values]
+    whole = lambda of: [round(v) for v in of[:3]]
     return {'time': [{'key': k, 'name': r['name'], 'scale': r['scale'], 'unit': r['unit'], 'worse': r['worse'], 'group': r['group'], 'families': r['families'], 'apart': whole(r['apart']), 'same': whole(r['same']), 'pairs': r['same pairs'],
-                      'points': [[x.person, round(x.years, 2), x.value] for x in r['rows']]} for k, r in over_time().items()], 'walking': help_walking(), 'many': how_many()}
+                      'points': [[x.person, round(x.years, 2), x.value] for x in r['rows']]} for k, r in over_time().items()], 'walking': help_walking(), 'many': how_many(), 'chart': own_chart()}
 
 
 def everything():
@@ -299,7 +300,7 @@ def build():
     style = part('style.css').replace('__LATIN__', font('atkinson-latin.woff2')).replace('__LATIN_EXT__', font('atkinson-latin-ext.woff2')) + STYLE.replace('system-ui,', 'inherit,system-ui,')
     script = lambda what: json.dumps(what, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     page = part('page.html')
-    for mark, text in (('/*STYLE*/', style), ('<!--WARNING-->', WARNING), ('<!--VIEWS-->', views), ('<!--FIGURES-->', figures), ('/*DATASET*/', script(described())), ('/*DATA*/', script(everything())), ('/*COUNT*/', part('count.js')), ('/*APP*/', part('app.js').replace('/*CHECK*/', part('check.js')).replace('/*ANSWERS*/', part('answers.js')))):
+    for mark, text in (('/*STYLE*/', style), ('<!--WARNING-->', WARNING), ('<!--VIEWS-->', views), ('<!--FIGURES-->', figures), ('/*DATASET*/', script(described())), ('/*DATA*/', script(everything())), ('/*COUNT*/', part('count.js')), ('/*APP*/', part('app.js').replace('/*CHECK*/', part('check.js')).replace('/*ANSWERS*/', part('answers.js')).replace('/*CHART*/', part('chart.js')))):
         assert page.count(mark) == 1, mark
         page = page.replace(mark, text)
     return page

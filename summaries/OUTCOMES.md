@@ -8,6 +8,8 @@ AI read the papers, and a person has checked 60 facts so far. Open the paper bef
 
 **The largest gap is change over time.** Results from more than one examination were found for 8 of 178 people. No published study was found that follows a group of people with NEFL changes and reports them separately.
 
+To set two results against each other, or one result against the gene change or the years someone has had the disease, [make your own chart](https://jberon.github.io/cmt2e-evidence/#/chart).
+
 ## Severity scores
 
 ![Severity against age](figures/severity-and-age.svg)

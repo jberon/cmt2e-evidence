@@ -243,6 +243,11 @@ outside PubMed Central, and their links lead to the file or the publisher's page
 PubMed Central lays them out, and every one led to the right words. On PubMed Central's own pages, 132 of 132 links to two papers did so too. If a browser shows no highlight, it still opens the
 right table or section.
 
+Anyone can [make a chart](https://jberon.github.io/cmt2e-evidence/#/chart) of two results on the web page, and the page works out its numbers. So nobody has looked at each of these charts, but
+[`tools/compare_charts.py`](tools/compare_charts.py) has compared them: [a second program](examples/any-chart.py), written with other tools, works out the numbers of a chart from its link.
+In version 0.26.0 both gave the same numbers for all 4,083 charts with everyone in them, and for 13,081 with only some people or without one paper. The 95% ranges were tried on 300 comparisons, drawn at
+random, with the results dealt out again among the families. On average they held the right answer in 97 of 100 tries, and in the worst of them in 90.
+
 The cards of [the checking page](https://jberon.github.io/cmt2e-evidence/#/check) are in the order of a hash (SHA-256) of their IDs. Of every eleven
 cards, seven are people, two are patient groups, one is a laboratory study and one is a family tree. A person with
 more than ten facts shows ten: the gene change, the next fact, what the paper does not say, and a choice of the rest that also comes from a hash. MRI values are not on the cards.

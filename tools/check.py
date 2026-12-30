@@ -297,6 +297,7 @@ for folder, module in (('summaries', 'make_summaries'), ('summaries/figures', 'm
     check(f'{folder}/ is what {module}.py' + (', make_trees.py and make_answers.py build' if folder.endswith('figures') else ' and make_answers.py build') + ' from data/', [n for n, body in built.items() if kept(n) != body] + sorted(stray))
 
 kept = lambda name: open(os.path.join(ROOT, name), encoding='utf-8').read()
+import answer_chart as own
 import make_change_pages, make_datapackage, make_genome_files, make_page, make_phenopackets, make_questions, make_reading_list
 tables = make_datapackage.describe()
 check('datapackage.json and SCHEMA.md are what make_datapackage.py builds', [n for n, now in (('datapackage.json', json.dumps(make_datapackage.package(tables), indent=1, ensure_ascii=False) + '\n'), ('SCHEMA.md', '\n'.join(make_datapackage.schema(tables)) + '\n')) if kept(n) != now])
@@ -307,6 +308,12 @@ check('docs/index.html is what make_page.py builds', [] if kept('docs/index.html
 # app.js and check.js take rows apart by position, and the last part, k, says where the quote stands. A new column that one of them misses would move k.
 held, taken = make_page.everything(), [(name, m[2], m[1].count(',') + 1) for name in ('app.js', 'check.js') for m in re.finditer(r"\[([\w, ]*, k)\]\)? (?:=>|of) .*?'(\w+)'(?:, k\b|\)\[k\])", kept(f'tools/page/{name}'), re.S)]
 check(f'the web page takes every row apart into as many columns as it has ({len(taken)} places)', [t for t in taken if {len(r) for rows in held[t[1]].values() for r in rows} != {t[2]}] if len(taken) == 12 else ['12 places expected'])
+# Make your own chart: each value is the one in analysis.csv, or is left out for a reason: it is not a number, a nerve that does not respond has no speed, small children, and scores of an unknown version.
+offered, ill = own.for_page(), own.known(); names = {*own.ONLY, *own.OF_THE_GENE} | {k for one, some, _ in own.MADE_TOGETHER for k in (one, *some)}
+left_out = lambda p, key: p[key] in own.SILENT | {'in words or a range'} or (key == 'cmtns' and p['cmtns_version'] != 'CMTNSv2') or ('velocity' in key and (p[key] == 'absent' or own.small(p)))
+as_shown, in_table = lambda v, x: v['states'][x][v['key'] == 'paper'] if 'states' in v else x, lambda v, printed: printed if 'states' in v else number(printed.replace('absent', '0'))
+check('"Make your own chart" has every value of data/analysis.csv, and everything that its lists name', sorted(names - {v['key'] for v in offered['variables']}) + [
+    (v['key'], p['record_id']) for v in offered['variables'] if v['key'] in ill[0] for p, x in zip(ill, v['values']) if (not left_out(p, v['key']) if x is None else as_shown(v, x) != in_table(v, p[v['key']]))])
 changes = make_change_pages.build(); there = {os.path.basename(p) for p in glob.glob(os.path.join(ROOT, 'docs', 'change', '*'))}
 check('every link to a part of the web page finds it', [(view, spot) for view, spot in re.findall(r'#/(\w*)\?at=([\w-]+)', page + ''.join(changes.values())) if f'id="{spot}"' not in part(view) and f"id: '{spot}'" not in page])
 check('docs/change/ and docs/sitemap.xml are what make_change_pages.py builds', sorted(there ^ (set(changes) | set(make_change_pages.FONTS))) + [n for n, body in changes.items() if n in there and kept('docs/change/' + n) != body] + (['docs/sitemap.xml'] if kept('docs/sitemap.xml') != make_change_pages.sitemap(changes) else []))

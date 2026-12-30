@@ -23,7 +23,7 @@ left out. [Where the papers came from](#where-the-papers-came-from)
 
 New to this? **[Watch the one-minute video](https://jberon.github.io/cmt2e-evidence/video/cmt2e-evidence.mp4)**. Its numbers are those of version 0.22.0.
 
-> **Status: version 0.25.1, a pre-release.** AI read the papers. A person has compared 60 facts with the words of the papers so far, and all of them matched.
+> **Status: version 0.26.0, a pre-release.** AI read the papers. A person has compared 60 facts with the words of the papers so far, and all of them matched.
 > **Whole records have not been checked by a person yet**, and no clinician or geneticist has reviewed the data.
 > Scripts check that every quote stands in its paper, which does not show that a value was read correctly. Open the paper before you rely on one. Corrections are very welcome: [how to report one](CONTRIBUTING.md).
 >
@@ -68,11 +68,11 @@ Around those people:
 
 ## What it shows so far
 
-- **One gene, very different diseases.** Of the 19 people with the change N98S, 10 have an age or a range that puts the beginning by age two, and
-  one more began in infancy. For the other 8 the papers do not say. A review of 2017 counted 12 people with N98S, some of them the same, and
-  the disease began by age 3 in 11. With T88P, the largest group here, the first signs came at about 50, in the 21 of 23 people whose age
-  is given. But 22 of the 23 come from one paper on hereditary spastic paraplegia, and only 2 of the 21 ages are
-  given for a nerve disease alone. The papers do not say when the nerves of the others were first affected.
+- **One gene, but it begins at very different ages.** Of the 19 people with the change N98S, 10 have an age or a range that puts the beginning by age
+  two, and one more began in infancy. For the other 8 the papers do not say. A review of 2017 counted 12 people with N98S, some of them the same, and
+  the disease began by age 3 in 11. With T88P, the largest group here, the first signs came at about 50, in the 21 of 23 people whose age is given. But
+  22 of the 23 come from one paper on hereditary spastic paraplegia, and only 2 of the 21 ages are given for a nerve disease alone. The papers do not
+  say when the nerves of the others were first affected.
 - **People who have had it longer are weaker and more disabled, but the speed of their nerves shows no clear link with the years.** Take two people from different families.
   In 76 of 100 such pairs, the one who has had the disease for longer has the worse disability score, and in 49 the slower median
   nerve. So strength and disability are better leads for a study than nerve speed. Most of these numbers come from one paper.
@@ -117,6 +117,7 @@ Around those people:
 | look for a change under an old name | [every change on record](summaries/VARIANTS.md) |
 | want a reading list | [the papers](summaries/LITERATURE.md), used and not used, or [all 206 as one file](docs/reading-list.ris) for Zotero or EndNote |
 | have a question that needs all the people together | [answers from the data](summaries/ANSWERS.md), each with how sure it is |
+| want to compare two groups of people, or two results, yourself | [make your own chart](https://jberon.github.io/cmt2e-evidence/#/chart). It says how sure a difference is and what else could be behind it, and gives you the picture for your slides. There are [short answers to eight common questions](summaries/OWN_CHART.md) |
 | want to run your own analysis | [`data/analysis.csv`](data/analysis.csv), one row per person, after [how to read the data](data/README.md). There are [short scripts in R and Python](examples/README.md) to start from |
 | use a genome browser, or work with VCF files | [every change on both versions of the genome map](docs/genome/README.md), with links that open them |
 | use genetics software | [a Phenopacket file for each person](phenopackets/README.md), the format that programs for rare diseases read, and [the family trees as a PED file](docs/genome/README.md) |

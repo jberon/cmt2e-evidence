@@ -105,7 +105,7 @@ def packets():
         status, progress = ('CANDIDATE', OPEN.get(me, 'COMPLETED')) if maybe else ('CAUSATIVE', 'SOLVED')
         if ill != 'yes': status, progress = 'UNKNOWN_STATUS', 'UNKNOWN_PROGRESS'
         began, other = onset(a, p['onset_text']), a['onset_is_of'] if a['onset_is_of'] not in ('NR', 'a neuropathy') and 'nerve' not in a['onset_is_of'] else ''
-        if other and re.search('neuropathy|Charcot', disease['label']): began = None  # the paper says when another illness began, not the one named here
+        if other and re.search('neuropathy|Charcot', disease['label']): began = None  # the paper says when the other signs began, not the disease named here
         change = lambda variant, how, kind: {'subjectOrBiosampleId': me, 'interpretationStatus': how, **({'gene': GENE} if variant == 'NR' else {'variantInterpretation': {
             'acmgPathogenicityClassification': kind, 'therapeuticActionability': 'UNKNOWN_ACTIONABILITY', 'variationDescriptor': descriptor(V[variant], p['zygosity'])}})}
         found = [change(p['variant_id'], status, CLASSES.get(p['classification_normalised'], 'NOT_PROVIDED'))]

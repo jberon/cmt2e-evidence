@@ -435,3 +435,52 @@ nav summary::after { content: ""; display: inline-block; width: 7px; height: 7px
 @media (max-width: 1000px) { .over { gap: 0 28px; } .tests { --name: 150px; } }
 @media (max-width: 760px) { .over { display: block; } .tests { --name: 190px; --said: 30px; } .tests > button, .tests .axis { gap: 0 14px; } .tests .axis { padding-left: 12px; } .behind { padding: 6px 0 18px 12px; border-left: 4px solid var(--stain); } }
 @media (max-width: 520px) { .tests { --name: 132px; } }
+
+/* Make your own chart */
+.mine .chips { margin: 6px 0 20px; }
+.mine .filters { margin: 4px 0 20px; }
+.mine .filters label { flex: 1 1 240px; }
+.mine .filters select { width: 100%; max-width: none; color: var(--ink); }
+.mine .both { display: grid; grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: auto 1fr; gap: 0 52px; align-items: start; }
+.mine .said-of { grid-area: 1 / 2 / 3 / 3; }
+.mine .scroll { margin-top: 12px; }
+.mine .whose { margin-top: 6px; }
+.key i, .tests .track i { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.mine .key .dot { width: 11px; height: 11px; }
+.mine .key .bar { width: 3px; height: 15px; border: 0; border-radius: 2px; margin-bottom: -3px; }
+.mine [data-pick] { cursor: pointer; }
+.mine [data-pick]:hover { text-decoration: underline; }
+.mine svg circle.kin { stroke: var(--ink); stroke-width: 2.5; }
+.said-of h2 { font-size: 18px; margin-top: 24px; }
+.said-of h2:first-child, .said-of > .small:first-child { margin-top: 0; }
+.said-of .answer { font-size: 18.5px; line-height: 1.45; }
+.said-of ul { padding-left: 18px; font-size: 15.5px; }
+.said-of .tests + ul { margin-top: 10px; }
+.said-of .wrong { color: #b42318; font-weight: 600; }
+button.inline { min-height: 0; padding: 0; border: 0; background: none; color: var(--stain); font-size: inherit; text-align: left; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+button.inline:hover { color: var(--deep); text-decoration-thickness: 2px; }
+/* the name of a check has a line of its own, so that its range has room */
+.checks { --said: 74px; margin-top: 12px; }
+.checks .check, .checks .axis { display: grid; grid-template-columns: minmax(0, 1fr) var(--said); gap: 1px 14px; align-items: center; padding: 6px 0; }
+.checks .test { grid-column: 1 / -1; font-size: 15px; }
+.checks .test small { display: inline-block; }
+.checks .track { margin: 0 16px; }
+.checks .track::before { top: -5px; bottom: -5px; }
+.checks .axis { padding: 0; margin-bottom: 4px; }
+.checks .axis > span:first-child { display: none; }
+.checks .axis > span:nth-child(2) { margin: 0 16px; }
+.checks .axis i { font-size: 13px; }
+.checks .scored { text-align: right; }
+.checks .scored small { font-size: 13px; white-space: nowrap; }
+@media (max-width: 350px) { .axis .end { display: none; } .checks .axis .end { display: inline; } }
+@media (max-width: 1048px) { .mine .both { display: block; } .said-of { margin: 26px 0; max-width: 620px; } }
+@media (max-width: 760px) {
+  .mine .filters { grid-template-columns: 1fr; }
+  .mine .chips { flex-wrap: nowrap; overflow-x: auto; margin: 6px -16px 14px; padding: 2px 16px 8px; }   /* one row that slides */
+  .mine .chips a { white-space: nowrap; }
+}
+.shares { font-size: 15px; margin: 4px 0 10px; }
+.shares th, .shares td { padding: 6px 10px 6px 0; }
+.shares small { display: block; color: var(--soft); font-size: 13.5px; }
+.mine details { margin-top: 14px; }
+.mine pre { margin: 10px 0 12px; padding: 12px 14px; border-radius: 6px; background: #f2f6fa; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }

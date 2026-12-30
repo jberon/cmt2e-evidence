@@ -228,7 +228,7 @@ def packets():
         illness, disease = KNOWN[packet['id']]['onset_is_of'], packet.get('diseases', [{}])[0]
         if illness in ('NR', 'a neuropathy', 'a disease of muscle and nerve'): continue
         if illness not in packet['interpretations'][0]['summary'] or 'onset' in disease and 'spastic' not in disease['term']['label']: bad.append((packet['id'], illness, disease))
-    yield 'no phenopacket gives a nerve disease the age at which another illness began', bad
+    yield 'no phenopacket gives a nerve disease the age at which only its other signs began', bad
 
 
 def checks():

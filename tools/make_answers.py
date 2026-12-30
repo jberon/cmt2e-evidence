@@ -4,10 +4,12 @@ ANSWERS.md        the questions, each with its answer in a few sentences
 OVER_TIME.md      which test results are worse in people who have had the disease for longer (answer_over_time.py)
 HELP_WALKING.md   when people start to need help walking (answer_walking.py)
 HOW_MANY.md       how many people may have CMT2E (answer_how_many.py)
+OWN_CHART.md      make your own chart, with short answers to common questions (answer_chart.py)
 
 What the methods have in common stands in answering.py.
 """
 import functools, os
+from answer_chart import own_chart_page, own_chart_picture
 from answer_how_many import how_many_chart, how_many_page
 from answer_over_time import over_time_chart, over_time_page
 from answer_walking import walking_chart, walking_page
@@ -15,8 +17,8 @@ from answering import made
 from common import ROOT, save
 from make_summaries import WARNING
 
-QUESTIONS = {'OVER_TIME.md': functools.cache(over_time_page), 'HELP_WALKING.md': functools.cache(walking_page), 'HOW_MANY.md': functools.cache(how_many_page)}
-FIGURES = {'over-time': over_time_chart, 'help-walking': walking_chart, 'how-many': how_many_chart}
+QUESTIONS = {'OVER_TIME.md': functools.cache(over_time_page), 'HELP_WALKING.md': functools.cache(walking_page), 'HOW_MANY.md': functools.cache(how_many_page), 'OWN_CHART.md': functools.cache(own_chart_page)}
+FIGURES = {'over-time': over_time_chart, 'help-walking': walking_chart, 'how-many': how_many_chart, 'chart': own_chart_picture}
 
 
 def answers_page():

@@ -2,6 +2,14 @@
 const TINTS = ['var(--stain)', '#c2410c'], STEPS = ['normal', 'grade 4', 'below 4', 'upper arm or thigh too'];
 const round = (x, places = 0) => Number(x.toFixed(places)).toLocaleString('en', { maximumFractionDigits: places });
 
+/* Draws a part of the page again without taking the place away from someone who uses the keyboard: the button that does the same gets the focus back, or else another one. */
+function redrawn(root, draw, other) {
+  const named = b => b.dataset.key || b.getAttribute('aria-label') || b.textContent, was = document.activeElement, words = root.contains(was) ? named(was) : null; draw();
+  if (words !== null && !was.isConnected) ([...root.querySelectorAll('button')].find(b => named(b) === words) || other())?.focus({ preventScroll: true });
+}
+/* The scale above the lines: what its two ends and its middle mean, and the number there. */
+const scaleOf = marks => make('div', { cls: 'axis', 'aria-hidden': 'true' }, make('span'), make('span', {}, marks.map(([words, number], k) => make('i', { style: `left:${50 * k}%` }, make('span', { cls: k === 1 ? null : 'end' }, words), make('br'), number))), make('span'));
+
 /* Which results are worse in people who have had it for longer: one row for each test, and beside them the people behind the chosen one. */
 function overTime(asked) {
   const tests = D.answers.time, groups = uniq(tests.map(t => t.group)), panel = make('div', { cls: 'behind', 'aria-live': 'polite' }), rows = make('div', { cls: 'tests' });
@@ -10,11 +18,10 @@ function overTime(asked) {
   const line = ([value, low, high], k) => [make('i', { cls: 'reach', style: `left:${low}%;width:${high - low}%;background:${TINTS[k]}` }), make('i', { cls: 'at' + (k ? ' hollow' : ''), style: `left:${value}%;--tint:${TINTS[k]}` })];
   const row = t => { const b = make('button', { type: 'button', 'data-test': t.key, 'aria-label': `${t.name}, ${t.scale}. People from different families: ${t.apart[0]} of 100 pairs, 95% range ${t.apart[1]} to ${t.apart[2]}. People with the same gene change: ${t.same[0]}, ${t.same[1]} to ${t.same[2]}.`, on: { click: () => { chosen = t; show(true); } } },
     make('span', { cls: 'test' }, t.name, make('small', {}, t.scale)), make('span', { cls: 'track' }, make('span', {}, line(t.apart, 0)), make('span', {}, line(t.same, 1))), make('span', { cls: 'scored' }, make('b', {}, t.apart[0]), make('span', {}, t.same[0]))); return b; };
-  const axis = () => make('div', { cls: 'axis', 'aria-hidden': 'true' }, make('span'), make('span', {}, [['0', 'never'], ['50', 'no difference'], ['100', 'always']].map(([v, words]) => make('i', { style: `left:${v}%` }, words, make('br'), v))), make('span', {}));
-  rows.append(axis(), ...groups.flatMap(g => [make('h3', {}, g), ...tests.filter(t => t.group === g).map(row)]));
+  rows.append(scaleOf([['never', 0], ['no difference', 50], ['always', 100]]), ...groups.flatMap(g => [make('h3', {}, g), ...tests.filter(t => t.group === g).map(row)]));
   const show = moved => {
     for (const b of rows.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.test === chosen.key);
-    panel.replaceChildren(...theirs(chosen, change, c => { change = c; show(true); }, () => location.href.split('#')[0] + here())); if (narrow()) rows.querySelector(`[data-test="${chosen.key}"]`).after(panel); else if (panel.parentNode !== both) both.append(panel);
+    panel.replaceChildren(...theirs(chosen, change, c => { change = c; redrawn(panel, () => show(true), () => panel.querySelector('[aria-pressed=true]')); }, () => onSite(here()))); if (narrow()) rows.querySelector(`[data-test="${chosen.key}"]`).after(panel); else if (panel.parentNode !== both) both.append(panel);
     if (moved) history.replaceState(history.state, '', here());
   };
   const both = make('div', { cls: 'over' }, rows, panel); show();
@@ -40,7 +47,8 @@ function theirs(t, change, pick, address) {
   return [make('div', { cls: 'scroll' }, svg), make('p', { cls: 'small' }, make('strong', {}, `${many(t.points.length, 'person', 'people')} from ${t.families} families. `), picked ? `${of.length} of them, from ${many(uniq(of.map(s => s.home)).length, 'family', 'families')}, carry ${picked}. ` : '', 'Each dot is one person. Choose a dot to open the record.'),
     make('div', { cls: 'whose', role: 'group', 'aria-label': 'Pick out one gene change' }, button(null, 'All changes'), ...shared.map(([c, some]) => button(c, `${c} (${some.length})`))),
     make('p', { cls: 'small' }, `In people from different families, the one who has had it longer has the worse result in ${a[0]} of 100 pairs (95% range ${a[1]} to ${a[2]}). Among people with the same gene change, related or not: ${k[0]} (${k[1]} to ${k[2]}), from ${t.pairs} pairs.`),
-    make('div', { cls: 'actions' }, make('button', { type: 'button', on: { click: () => save(`cmt2e-over-time-${t.key}.csv`, [['record_id', 'change', 'family_key', 'paper', 'years_since_it_began', t.key], ...spots.map(s => [s.id, s.change, s.home, paper(PERSON(s.id).paper).name, round(s.years, 2), step ? STEPS[s.value] : s.value])]) } }, 'Download these numbers (CSV)'), copyButton('Copy a link to this view', address))];
+    make('div', { cls: 'actions' }, make('button', { type: 'button', on: { click: () => save(`cmt2e-over-time-${t.key}.csv`, [['record_id', 'change', 'family_key', 'paper', 'years_since_it_began', t.key], ...spots.map(s => [s.id, s.change, s.home, paper(PERSON(s.id).paper).name, round(s.years, 2), step ? STEPS[s.value] : s.value])]) } }, 'Download these numbers (CSV)'), copyButton('Copy a link to this view', address)),
+    make('p', { cls: 'small' }, link(`#/chart?show=${t.key}&by=years${picked ? `&pick=${encodeURIComponent(picked)}` : ''}`, 'Make your own chart'), ' of this test, by gene change, sex or anything else that is known.')];
 }
 
 /* When people start to need help walking: the share who do, by years since it began, and below it every person whose years are known. */
@@ -57,7 +65,7 @@ function helpWalking(asked) {
       make('div', { cls: 'scroll' }, walks(some(), g)),
       make('p', { cls: 'small' }, make('strong', {}, `By the curve, half of these people use an aid ${after('aid')}, and depend on a wheelchair ${after('wheelchair')}. `),
         who === 'main' ? `The study says for each of its ${g.aid.people} patients how they walk, but not who wears braces.` : `Braces do not count as an aid here. The first number comes from ${g.aid.people} people and the second from ${g.wheelchair.people}, because some papers say that a person walks, but not whether with an aid. A line runs back to when the aid or the wheelchair began, where the paper says so.`, ' Choose a dot to open the record.'),
-      make('div', { cls: 'actions' }, make('button', { type: 'button', on: { click: () => save('cmt2e-help-walking.csv', [['record_id', 'change', 'family_key', 'paper', 'years_since_it_began', 'how_they_walk', 'aid_or_wheelchair_since', 'in_the_curves'], ...some().map(([id, state, now, , words, other]) => [id, PERSON(id).change, PERSON(id).analysis.family_key, paper(PERSON(id).paper).name, now, state, words, other ? 'no, shows itself mainly in another way' : state === 'walks, aid not stated' ? 'for the wheelchair only' : 'yes'])]) } }, 'Download these numbers (CSV)'), copyButton('Copy a link to this view', () => location.href.split('#')[0] + here())));
+      make('div', { cls: 'actions' }, make('button', { type: 'button', on: { click: () => save('cmt2e-help-walking.csv', [['record_id', 'change', 'family_key', 'paper', 'years_since_it_began', 'how_they_walk', 'aid_or_wheelchair_since', 'in_the_curves'], ...some().map(([id, state, now, , words, other]) => [id, PERSON(id).change, PERSON(id).analysis.family_key, paper(PERSON(id).paper).name, now, state, words, other ? 'no, shows itself mainly in another way' : state === 'walks, aid not stated' ? 'for the wheelchair only' : 'yes'])]) } }, 'Download these numbers (CSV)'), copyButton('Copy a link to this view', () => onSite(here()))));
     if (moved) { history.replaceState(history.state, '', here()); holder.querySelector('[aria-pressed=true]').focus(); }
   };
   show();
@@ -140,7 +148,7 @@ function howMany(asked) {
   return make('figure', { cls: 'live' }, make('figcaption', {}, 'People with CMT2E in every million inhabitants', make('span', {}, 'Worked out from how many people have CMT and how many of those tested have an NEFL change, and compared with how many have been found.')),
     make('div', { cls: 'over' }, make('div', {}, inMillion(M), M.beside.map(words => make('p', { cls: 'small soft' }, words)), make('p', { cls: 'small' }, link(`${D.repo}/raw/main/summaries/figures/how-many.svg`, 'Download this chart (SVG)'), make('span', { cls: 'soft' }, ' Free to use with credit.'))),
       make('section', { cls: 'reckon', 'aria-label': 'Work it out for one place' }, make('h2', {}, 'Work it out for one place'), make('div', { cls: 'tools' }, whereLabel, cmtLabel, shareLabel, changeLabel, reachLabel), said, from,
-        make('div', { cls: 'actions' }, copyButton('Copy a link to this estimate', () => location.href.split('#')[0] + here()), make('button', { type: 'button', on: { click: () => { Object.assign(now, { place: FIRST_PLACE, cmt: null, share: null, change: '', reach: REACHED }); fill(); show(true); } } }, 'Start again'), make('button', { type: 'button', on: { click: () => save('cmt2e-how-many.csv', every()) } }, 'Every place (CSV)')))));
+        make('div', { cls: 'actions' }, copyButton('Copy a link to this estimate', () => onSite(here())), make('button', { type: 'button', on: { click: () => { Object.assign(now, { place: FIRST_PLACE, cmt: null, share: null, change: '', reach: REACHED }); fill(); show(true); } } }, 'Start again'), make('button', { type: 'button', on: { click: () => save('cmt2e-how-many.csv', every()) } }, 'Every place (CSV)')))));
 }
 
 function inMillion(M) {
@@ -166,4 +174,4 @@ function inMillion(M) {
   return alive(svg);
 }
 
-const LIVE = { 'over-time': overTime, 'help-walking': helpWalking, 'how-many': howMany };
+const LIVE = { 'over-time': overTime, 'help-walking': helpWalking, 'how-many': howMany, chart: asked => ownChart(asked) };

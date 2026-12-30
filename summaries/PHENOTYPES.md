@@ -8,6 +8,8 @@ AI read the papers, and a person has checked 60 facts so far. Open the paper bef
 
 ![Age when it began, by gene change](figures/onset.svg)
 
+To compare the people with one change with everyone else, by any test or sign, [make your own chart](https://jberon.github.io/cmt2e-evidence/#/chart?show=onset&by=protein_change).
+
 ## The 17 changes with at least three people
 
 | Change | People | Families | Papers | Age when it began, years | Age when examined | Type the papers give | CMTNS |
