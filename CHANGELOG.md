@@ -1,5 +1,18 @@
 # Changes
 
+## 0.30.0 (2026-12-31)
+
+**A menu with five sections, and a start page with less on it**
+
+- The menu had 14 entries in a row and under “More”. It now has five sections, each with its pages and a line on what is there: Answers, Gene changes, People, Papers and About. A section opens with a click, a tap or
+  the keyboard. On a narrow screen the sections stand under a button.
+- “Make a chart” is now a button at the top, on a phone too. Before, it was not in the menu.
+- The start page has a place for making charts, with questions to start from and a small chart of one of them: whether the disease begins earlier with N98S.
+- The start page has less on it. How people are counted, and all files to download, are on the page [About](https://jberon.github.io/cmt2e-evidence/#/about).
+- A link to a part of a page, such as the downloads on the page About, now takes the keyboard there too, and going back leads to the same place more exactly.
+- Printed from a phone, the list of gene changes keeps its dots. Before, those of people with a known age were missing on paper.
+- No data changed.
+
 ## 0.29.1 (2026-12-31)
 
 **The start page and the list of gene changes open on phones again**

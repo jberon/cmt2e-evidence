@@ -133,11 +133,11 @@ function work(state) {
 }
 
 // ---- the drawing
-/* The rows from top to bottom. Gene changes and papers stand in the order of their middle value, and those with one or two people share the last row. */
-function rowsOf({ V, R, people, picked }) {
+/* The rows from top to bottom. Gene changes and papers stand in the order of their middle value, and those with one or two people share the last row. On the front page all but the picked one do. */
+function rowsOf({ V, R, people, picked, least = 3 }) {
   if (!R) return [{ name: '', some: people }];
   const all = R.states.map(([, name], k) => ({ k, name, some: people.filter(p => p.row === k) })).filter(row => row.some.length); if (!['protein_change', 'paper'].includes(R.key)) return all;
-  const worth = row => ordered(V) ? halfway(row.some.map(p => p.value)) : -row.some.length, rest = all.filter(row => row.some.length < 3 && row.k !== picked), own = rest.length > 1 ? all.filter(row => !rest.includes(row)) : all;
+  const worth = row => ordered(V) ? halfway(row.some.map(p => p.value)) : -row.some.length, rest = all.filter(row => row.some.length < least && row.k !== picked), own = rest.length > 1 ? all.filter(row => !rest.includes(row)) : all;
   own.sort((a, b) => worth(a) - worth(b) || b.some.length - a.some.length || (a.name < b.name ? -1 : 1)); return rest.length > 1 ? [...own, { name: `${rest.length} other ${R.key === 'paper' ? 'papers' : 'changes'}`, some: rest.flatMap(row => row.some) }] : own;
 }
 
@@ -214,7 +214,8 @@ const drawing = (w, W) => w.cloud ? inCloud(w, W) : inRows(w, W);
 
 // ---- the words
 const ofMany = words => words.replace(/^who is /, 'who are ').replace(/^who walks /, 'who walk ');   // the words of a group, for more than one person
-const titleOf = ({ state }) => { const S = LISTED.get(state.show), B = state.by === 'none' ? null : measure(state.by, S), [key, value] = state.only.split(':'); return S.name + (B ? `, by ${lower(B.name)}` : '') + (key ? `. Only people ${ofMany(LISTED.get(key).states.find(s => s[0] === value)[2])}` : ''); };
+const onlyOf = ({ state }) => { const [key, value] = state.only.split(':'); return key && ofMany(LISTED.get(key).states.find(s => s[0] === value)[2]); };
+const titleOf = w => { const S = LISTED.get(w.state.show), B = w.state.by === 'none' ? null : measure(w.state.by, S), only = onlyOf(w); return S.name + (B ? `, by ${lower(B.name)}` : '') + (only && `. Only people ${only}`); };
 const counted = w => `${many(w.people.length, 'person', 'people')} from ${many(w.families, 'family', 'families')}, in ${many(w.papers.length, 'paper')}`, describe = w => `${titleOf(w)}. ${counted(w)}.`;
 const strong = words => make('strong', {}, words), across = (of, turn) => turn ? [100 - of[0], 100 - of[2], 100 - of[1]] : of, wordOf = w => w.kind === 'order' ? 'link' : 'difference';
 const points = v => { const n = whole(v); return n ? `${Math.abs(n)} ${n < 0 ? 'fewer' : 'more'}` : '0'; }, spanOf = of => `95% range ${points(of[1])} to ${points(of[2])}`;
@@ -228,9 +229,13 @@ function keyOf(w) {
   return [...(inside ? [['dot', HUES[1], ofMany(w.groups.states[w.picked][2])]] : []), ...(outside ? [['dot', HUES[0], ofMany(restOf(w))]] : []), ...(rings.length ? [['ring', HUES[0], rings.join(', or ')]] : []), ...(bar ? [['bar', INK, 'the middle value']] : [])];
 }
 
+/* The middle value of some people, and of the picked group beside the others. */
+const middleOf = ({ V }, some) => { const m = halfway(some.map(p => p.value)); return inWords(V, m, m === 0 && some.some(p => p.none)); };
+const middles = w => { const [mine, rest] = [true, false].map(own => w.people.filter(p => (p.row === w.picked) === own)); return `The middle value is ${middleOf(w, mine)} for those ${ofMany(ownOf(w))}, and ${middleOf(w, rest)} for ${isTwo(w) ? 'those ' : 'the '}${othersOf(w)}. `; };
+
 /* The answer in a few sentences, as the parts of a paragraph. */
 function finding(w) {
-  const { V, R, main, people, picked } = w, own = ownOf(w), others = othersOf(w), middle = some => { const m = halfway(some.map(p => p.value)); return inWords(V, m, m === 0 && some.some(p => p.none)); };
+  const { V, R, main, people, picked } = w, own = ownOf(w), others = othersOf(w), middle = some => middleOf(w, some);
   if (!people.length) return [R ? 'No paper here gives both for the same person. Choose something else.' : 'Nobody here has this. Choose something else.'];
   if (!w.kind) {
     if (R && uniq(people.map(p => p.row)).length === 1) return ['Everyone in this chart is in the same group, so there is nothing to compare.'];
@@ -247,7 +252,7 @@ function finding(w) {
   const pair = w.kind === 'order' ? `Take two people from different families, one of whom ${R.more}. ` : `Take one person ${own} and one ${isTwo(w) ? restOf(w) : 'of the others'}, from different families. `, who = w.kind === 'order' ? 'that person' : `the one ${own}`;
   if (whole(main.same) < 5) sentence.push('In ', strong(`${e} of 100`), ` such pairs, ${who} ${says} `, range);
   else { const ahead = whole(across(main.of, turn)[0] - main.same / 2), same = whole(main.same); sentence.push('In ', strong(`${ahead} of 100`), ` such pairs, ${who} ${says}. In ${100 - ahead - same} it is the other way round, and in ${same} both are alike. With those counted as half, that is `, strong(`${e} of 100`), ` ${range}`); }
-  return [strong(verdict(w)), ' ', pair, ...sentence, w.kind === 'group' && V.kind === 'number' && `The middle value is ${middle(mine)} for those ${ofMany(own)}, and ${middle(rest)} for ${isTwo(w) ? 'those ' : 'the '}${others}. ${apart < 0 ? 'The two can point different ways, because in the pairs every family weighs the same. ' : ''}`, w.cloud && picked >= 0 && people.some(p => p.of === picked) && `This is about everyone in the chart, not only those ${ofMany(w.groups.states[picked][2])}.`].filter(Boolean);
+  return [strong(verdict(w)), ' ', pair, ...sentence, w.kind === 'group' && V.kind === 'number' && middles(w) + (apart < 0 ? 'The two can point different ways, because in the pairs every family weighs the same. ' : ''), w.cloud && picked >= 0 && people.some(p => p.of === picked) && `This is about everyone in the chart, not only those ${ofMany(w.groups.states[picked][2])}.`].filter(Boolean);
 }
 
 /* Why there is no comparison. */
@@ -430,6 +435,20 @@ function ownChart(asked) {
       make('p', {}, 'This program reads the public file and works out the numbers of this chart with other tools: ', link(`${D.repo}/blob/main/examples/any-chart.py`, 'any-chart.py'), '. It needs Python 3 with pandas and numpy.'), command, copyButton('Copy the command', () => command.textContent))));
   const start = ([words, to]) => make('li', {}, make('a', { href: '#/chart?' + to, on: { click: e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); set(readChart(new URLSearchParams(to)).state); } } }, words));
   return make('figure', { cls: 'live mine' }, make('ul', { cls: 'chips', 'aria-label': 'Questions to start from' }, CHART.starts.map(start)), make('div', { cls: 'tools filters' }, showLabel, byLabel, onlyLabel), both);
+}
+
+/* On the front page: the first question of the list with its real chart, and the way to make one's own. */
+function chartToTry() {
+  const [[question, choices], ...others] = CHART.starts, to = '#/chart?' + choices, w = { ...work(readChart(new URLSearchParams(choices)).state), least: Infinity }, box = make('a', { href: to, 'aria-label': `${question} Open this chart` });
+  const room = () => { const all = Math.min(1240, document.documentElement.clientWidth) - 48; return narrow() ? all + 16 : matchMedia('(min-width: 62.5em)').matches ? Math.round((all - 64) * .58) : all - 48; }, drawn = () => { wide = room(); const svg = drawing(w, wide); svg.style.maxWidth = `${wide * 1.3}px`; for (const dot of svg.querySelectorAll('[data-go]')) dot.removeAttribute('data-go'); box.replaceChildren(svg); }; let wide;
+  const again = () => { if (!box.isConnected) removeEventListener('resize', again); else if (Math.abs(room() - wide) > 6) drawn(); }; addEventListener('resize', again); drawn();
+  if (!document.fonts.check('13px Atkinson')) document.fonts.load('13px Atkinson').then(() => { if (box.isConnected) drawn(); });
+  return make('section', { cls: 'try' }, make('div', {}, make('h2', {}, 'Make your own chart'),
+      make('p', {}, 'Choose what to show and what to compare it by. You get the chart, how sure the difference is, and the papers behind it. Save it for your slides, or send the link.'),
+      make('p', {}, make('a', { cls: 'button main', href: '#/chart' }, 'Make a chart')), make('p', { cls: 'small soft' }, 'Or start from a question:'),
+      make('ul', { cls: 'chips' }, [others[2], others[6], others[5]].map(([words, to]) => make('li', {}, link('#/chart?' + to, words))))),
+    make('figure', { cls: 'live mine' }, make('figcaption', {}, link(to, question), make('span', {}, `${w.people.length} of the ${w.among} people ${onlyOf(w)}, the ones whose papers give an age that can be compared. Each dot is one person${w.people.some(p => p.ring) ? ', and a ring an age given only as a range' : ''}.`)), box,
+      make('p', {}, strong(verdict(w)), ' ', middles(w), link(to, 'See each change, and how sure this is'), '.')));
 }
 
 /* How many are of each kind in the picked group and among the others. */

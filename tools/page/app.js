@@ -808,13 +808,15 @@ function ageMeant(text) {
   const all = Object.values(AGES), whole = parts.every(({ lo, hi, open }) => all.some(([from]) => from === lo) && all.some(([, to]) => to === (open ? hi : hi + 1))), sure = !extra.length && (began || decade) && (whole || parts.every(({ lo, hi }) => lo === hi));
   return Object.keys(AGES).filter(k => parts.some(({ lo, hi, open }) => AGES[k][1] > lo && (open ? AGES[k][0] < hi : AGES[k][0] <= hi))).map(k => ({ ...INDEX.find(e => e.go === inList('onset', k)), exact: sure }));
 }
-/* The main chart for narrow screens: the same dots, one line for each change. */
-function dotList() {
-  const spoken = c => { const ps = COUNTED.filter(p => p.change === c.name), n = g => ps.filter(p => (p.analysis.onset_group || '') === g).length; return `${many(ps.length, 'person', 'people')}: ` + [...rank, ''].filter(n).map(g => `${n(g)} ${ONSET[g] ? 'began ' + ONSET[g][1] : 'with no age given'}`).join(', '); };
-  const dot = g => make('i', { style: ONSET[g] ? `background:${ONSET[g][0]}` : 'border-color:#8896a4' }), rank = Object.keys(ONSET);
-  return make('figure', {}, make('figcaption', {}, 'Every published person here, by gene change and the age when it began', make('span', {}, 'In order along the protein. Each dot is one person.')),
+/* The main chart for narrow screens: the same dots, one line for each change. With least, only the changes that so many people have, and how many more there are. */
+function dotList(least = 0) {
+  const rank = Object.keys(ONSET), dot = g => make('i', { style: ONSET[g] ? `background:${ONSET[g][0]}` : 'border-color:#8896a4' }), place = g => (rank.indexOf(g) + 9) % 9;
+  const spoken = ages => `${many(ages.length, 'person', 'people')}: ` + [...rank, ''].map(g => [g, ages.filter(a => a === g).length]).filter(([, n]) => n).map(([g, n]) => `${n} ${ONSET[g] ? 'began ' + ONSET[g][1] : 'with no age given'}`).join(', ');
+  const every = SEEN.map(c => [c, COUNTED.filter(p => p.change === c.name).map(p => p.analysis.onset_group || '').sort((a, b) => place(a) - place(b))]), rows = every.filter(([, ages]) => ages.length >= least), rest = every.length - rows.length;
+  return make('figure', {}, make('figcaption', {}, rest ? `The ${rows.length} gene changes that at least ${least} people have, and the age when it began` : 'Every published person here, by gene change and the age when it began', make('span', {}, 'In order along the protein. Each dot is one person.')),
     make('p', { cls: 'key' }, [...rank, ''].map(g => make('span', {}, dot(g), ONSET[g] ? 'Began ' + ONSET[g][1] : 'Age not given'))),
-    make('ul', { cls: 'dots' }, SEEN.map(c => make('li', {}, link(at('change', c.name), c.name), make('span', {}, make('span', { cls: 'unseen' }, spoken(c)), COUNTED.filter(p => p.change === c.name).map(p => p.analysis.onset_group || '').sort((a, b) => (rank.indexOf(a) + 9) % 9 - (rank.indexOf(b) + 9) % 9 || 0).map(dot))))));
+    make('ul', { cls: 'dots' }, rows.map(([c, ages]) => make('li', {}, link(at('change', c.name), c.name), make('span', {}, make('span', { cls: 'unseen' }, spoken(ages)), ages.map(dot))))),
+    rest > 0 && make('p', {}, link('#/changes', `See all ${every.length}`), `, with the ${rest} that fewer people have.`));
 }
 
 // ------------------------------------------------------------------ tables
@@ -971,22 +973,7 @@ function film() {
 function home() {
   const form = finder(make('form', { cls: 'find big-find', role: 'search' }), true);
   const example = (text, to) => link(to || `#/search?q=${encodeURIComponent(text)}`, text);
-  const papersWith = Object.values(D.papers).filter(s => s.people).length, every = CHANGES.flatMap(c => c.dna), unnamed = COUNTED.filter(p => !D.changes[p.change]).length, doors = [
-    ['answers', 'Answers from the data', 'Questions that matter for a study, such as which test results are worse in people who have had it longer, each with how sure the answer is'],
-    ['chart', 'Make your own chart', 'Compare people by gene change, sex, the years they have had it, a test result or a sign, and see how sure the difference is'],
-    ['changes', 'Every change on record', `${every.length} changes, ${every.filter(d => d.why === 'ClinVar only').length} of them only in ClinVar: people, families, ClinVar’s class, how rare each is, and older names`],
-    ['compare', 'Compare gene changes', 'Two to four of them side by side: when it began, how people walk, their signs, nerve tests and laboratory studies'],
-    ['people', 'People', `Filter the ${COUNTED.length} people by change, sign, age, country or what was measured, and download them`],
-    ['phenotypes', 'What each change looks like', 'Age when it began, nerve tests, severity and other signs, change by change'],
-    ['measures', 'What has been measured', 'How people walk, scores, strength, MRI, blood and biopsies, what they showed, and where to see pictures'],
-    ['groups', 'Where people were tested', 'How often an NEFL change turns up in people tested for CMT, country by country'],
-    ['trees', 'Family trees', `The ${Object.keys(D.trees).length} trees that the papers print, drawn in one style: who is affected, who was tested and who carries the change`],
-    ['models', 'Laboratory studies', `${many(uniq(D.models.map(m => m.pmid)).length, 'paper')} with mice, patient cells or the altered protein`],
-    ['curators', 'For classifying variants', 'How every change runs in families, what prediction programs say, and what is published on the changes that ClinVar leaves open'],
-    ['gaps', 'What is still missing', 'Changes nobody has studied, measures nobody has taken, and a form for writing up a new patient'],
-    ['papers', 'The papers', 'Every paper used, and the ones that could not be'],
-    ['contribute', 'Contribute', 'Report a mistake, suggest a paper, ask for a feature, or check some of it yourself'],
-  ];
+  const papersWith = Object.values(D.papers).filter(s => s.people).length;
   const number = (to, n, words) => make('li', {}, make('a', { href: to }, make('strong', {}, String(n)), ' ', words));
   return [make('div', { cls: 'hero' }, make('div', { cls: 'wide' },
       make('div', { cls: 'said-first' }, make('h1', {}, 'What papers say about people with CMT2E, in one free place'),
@@ -995,17 +982,16 @@ function home() {
       film())),
     make('aside', { cls: 'caution', 'aria-label': 'Caution' }, document.querySelector('.caution p').cloneNode(true)),
     make('div', { cls: 'wide' },
-      make('ul', { cls: 'numbers' }, number('#/people', COUNTED.length, 'people'), number('#/papers', papersWith, 'papers that describe them'), number('#/changes', every.length, 'gene changes'), number('#/trees', Object.keys(D.trees).length, 'family trees'), number('#/models', D.tally['laboratory papers'], 'laboratory papers')),
-      make('div', { cls: 'know' },
-        make('p', {}, make('strong', {}, 'Every paper used here allows it'), 'None came from behind a paywall. ', link('#/about?at=permission', 'How we made sure')),
-        make('p', {}, make('strong', {}, 'Other names'), 'CMT2E is Charcot-Marie-Tooth disease type 2E, from changes in the NEFL gene. Papers also call it type 1F or dominant intermediate G.'),
-        make('p', {}, make('strong', {}, 'Living with CMT2E?'), 'If you or someone close to you has it, ', link('#/about?at=close-to-you', 'read this first'), '.')),
-      make('div', { cls: 'actions' }, make('a', { cls: 'button main', href: EXCEL }, 'Download everything (Excel)'), make('a', { cls: 'button', href: '#/about?at=cite' }, 'How to cite it')),
-    figure('people-by-change'),
-    make('p', {}, `These are ${COUNTED.length} people from ${papersWith} papers, with ${every.filter(d => d.people).length} different changes of the DNA that alter the protein in ${SEEN.length} ways. ${unnamed ? `The chart leaves out ${unnamed === 1 ? 'one of them' : unnamed + ' of them'}, whose paper does not name the change. ` : ''}Only papers that allow it could be used, so the number of dots does not show how common a change is. ${D.spastic}`),
-    make('p', {}, `They come from ${D.tally.records} records, of which ${D.tally.repeats} repeat someone from another paper. ${D.tally['with signs']} of the ${COUNTED.length} people have signs of the disease, ${D.tally['without signs']} carry a change without signs, and for ${D.tally['health not known']} the paper does not know. ${D.tally['may be repeats']} of them may be repeats too. `, link('#/about?at=counting', 'How people are counted'), '.'),
-    make('h2', {}, 'What is here'), make('ul', { cls: 'doors' }, doors.map(([to, name, words]) => make('li', {}, link('#/' + to, name), make('span', {}, words)))),
-    make('h2', {}, 'Take it with you'), downloads())];
+      make('ul', { cls: 'numbers' }, number('#/people', COUNTED.length, 'people'), number('#/papers', papersWith, 'papers that describe them'), number('#/changes', CHANGES.flatMap(c => c.dna).length, 'gene changes'), number('#/trees', Object.keys(D.trees).length, 'family trees'), number('#/models', D.tally['laboratory papers'], 'laboratory papers')),
+      make('div', { cls: 'first-row' }, make('div', { cls: 'actions' }, make('a', { cls: 'button main', href: EXCEL }, 'Download everything (Excel)'), make('a', { cls: 'button', href: '#/about?at=download' }, 'Other files, and how to cite it')),
+        make('p', {}, make('strong', {}, 'Living with CMT2E?'), ' If you or someone close to you has it, ', link('#/about?at=close-to-you', 'read this first'), '.')),
+    chartToTry(),
+    narrow() ? dotList(5) : figure('people-by-change'),
+    make('p', {}, `Only papers that allow it could be used, so the number of dots does not show how common a change is. ${D.spastic} `, link('#/about?at=counting', 'How people are counted'), '.'),
+    make('h2', {}, 'What is here'), make('div', { cls: 'map' }, MENU.map(([name, pages]) => make('div', {}, make('h3', {}, name), make('ul', {}, pages.map(([to, title]) => make('li', {}, link('#/' + to, title))))))),
+    make('div', { cls: 'know' },
+      make('p', {}, make('strong', {}, 'Other names'), 'CMT2E is Charcot-Marie-Tooth disease type 2E, from changes in the NEFL gene. Papers also call it type 1F or dominant intermediate G.'),
+      make('p', {}, make('strong', {}, 'Every paper used here allows it'), 'None came from behind a paywall. ', link('#/about?at=permission', 'How we made sure'))))];
 }
 
 const EXCEL = `${D.repo}/raw/main/cmt2e-evidence.xlsx`;
@@ -1474,9 +1460,10 @@ function aboutPage() {
     make('h2', {}, 'What to be careful about'), make('ul', {}, make('li', {}, make('strong', {}, `${D.human.who} checked ${D.human.facts} facts so far, and ${D.human.whole ? many(D.human.whole, 'whole record') : 'no whole records yet'}.`), D.human.lay && ` ${D.human.lay}`, ' Scripts check that every quote stands in its paper, but that does not show that a value was read correctly. Open the paper before you rely on one.'), make('li', {}, `It is only part of what has been published. A 2017 review counted ${D.review.people} people up to July 2016. Only ${D.review.here} of the people here come from papers of those years or from that review, because most of the older papers are not open for reuse. `, link('#/papers', 'They are listed'), '.'), make('li', {}, 'Papers pick unusual patients, and relatives are related cases. The numbers here are not rates.'), make('li', {}, 'A dash means that the paper does not say. It never means no.'), make('li', {}, 'This is not medical advice, and it does not say whether a change causes disease.'), make('li', {}, 'More in ', link(`${D.repo}/blob/main/LIMITATIONS.md`, 'LIMITATIONS.md'), '.')),
     make('h2', { id: 'counting' }, 'How people are counted'), make('p', {}, 'The number depends on the rule:'), grid([['Counted', r => cap(r[0])], ['Number', r => r[1], { n: true }]], D.counting, { bare: true }),
     make('p', {}, `So ${D.counting.at(-1)[1]} to ${COUNTED.length} shows what the rule does to the count. It is not a margin of error, and the true number can lie outside it, because a repeat that the papers give no sign of would not have been noticed. The Remark column in a list of people says whom someone may repeat.`),
+    make('p', {}, `${D.tally['with signs']} of the ${COUNTED.length} people have signs of the disease, ${D.tally['without signs']} carry a change without signs, and for ${D.tally['health not known']} the paper does not know.`),
     make('p', {}, `The list of laboratory work has ${D.tally['laboratory entries']} entries from ${D.tally['laboratory papers']} papers: one for each change and each kind of model that a paper studied.`),
     make('h2', { id: 'close-to-you' }, 'If you or someone close to you has CMT2E'), make('p', {}, 'The people here are the ones whom doctors chose to write about, and those are often the unusual or the more severe ones. They do not show how the disease will go for you or your family. Questions about your own results belong with your doctor or a genetic counsellor.'),
-    make('h2', {}, 'Download it'), downloads(' '), make('p', {}, 'Every column is explained in ', link(`${D.repo}/blob/main/SCHEMA.md`, 'SCHEMA.md'), '. The changes before each version are in ', link(`${D.repo}/blob/main/CHANGELOG.md`, 'CHANGELOG.md'), '.'),
+    make('h2', { id: 'download' }, 'Download it'), downloads(' '), make('p', {}, 'Every column is explained in ', link(`${D.repo}/blob/main/SCHEMA.md`, 'SCHEMA.md'), '. The changes before each version are in ', link(`${D.repo}/blob/main/CHANGELOG.md`, 'CHANGELOG.md'), '.'),
     make('h2', { id: 'cite' }, 'How to cite it'), make('blockquote', {}, CITE()), copyButton('Copy the citation', CITE), make('p', {}, 'This DOI always leads to the newest release, so please keep the version number in the citation. ', link(`https://doi.org/${D.doi}`, 'Zenodo'), ' also gives each release a DOI of its own, listed there under Versions, which always leads to the same files. This page can be newer than the last release. What the files were at any version is in ', link(`${D.repo}/commits/main/CITATION.cff`, 'the history on GitHub'), '.'), make('p', {}, 'Please cite the papers too. They did the work with patients.'),
     make('h2', {}, 'Help to make it better'), make('p', {}, 'You can report a mistake, suggest a paper, ask for a feature, or check some of it against the papers. ', link('#/contribute', 'All the ways to contribute'), '.'),
     make('h2', { id: 'visits' }, 'How visits are counted'), make('p', {}, 'This page counts visits, to learn what is useful here. It keeps the parts of the page that are opened, the time, the site you came from and the labels that its link may carry, your time zone, the kind of device, and how long the page was open. It also keeps that a search was made, that text was copied, and clicks on the video, downloads, email and links. There are no cookies. The counter does not store your name, your internet address, the words you search for or what you copy. Which gene change was opened is kept only as a total for each day, apart from the visits.'),
@@ -1569,8 +1556,32 @@ function sideways(part) {
 // ------------------------------------------------------------------ checking it against the papers
 /*CHECK*/
 // ------------------------------------------------------------------ moving between pages
-const NAV = [['answers', 'Answers'], ['changes', 'Changes'], ['people', 'People'], ['measures', 'Measures'], ['trees', 'Family trees'], ['models', 'Laboratory'], ['papers', 'Papers'], ['about', 'About']];
-const MORE = [['compare', 'Compare changes'], ['phenotypes', 'What they look like'], ['groups', 'Where tested'], ['curators', 'For classifying variants'], ['gaps', 'What is missing'], ['contribute', 'Contribute']]; // under “More” on a wide screen, and in the row on a narrow one
+/* The menu: five parts, each with its pages and what is on them. The chart maker has a button of its own beside it. */
+const MENU = [
+  ['Answers', [
+    ['answers', 'All answers', 'Each question with its answer in short'],
+    ['over-time', 'Which results are worse after more years', 'Scores, strength and nerve tests'],
+    ['help-walking', 'When people start to need help walking', 'A cane, a walker or a wheelchair'],
+    ['how-many', 'How many people may have CMT2E', 'In the world, and in single countries']]],
+  ['Gene changes', [
+    ['changes', 'Every change on record', `${CHANGES.flatMap(c => c.dna).length} changes, with their people and papers`],
+    ['phenotypes', 'What each change looks like', 'Age when it began, nerve tests and other signs'],
+    ['compare', 'Compare changes', 'Two to four of them side by side'],
+    ['curators', 'For classifying variants', 'Families, predictions and ClinVar']]],
+  ['People', [
+    ['people', 'All people here', `${COUNTED.length}, to filter by change, sign or country`],
+    ['measures', 'What has been measured', 'Scores, walking, strength, blood and biopsies'],
+    ['trees', 'Family trees', `${Object.keys(D.trees).length} trees from the papers, drawn in one style`],
+    ['groups', 'Where people were tested', 'How often an NEFL change is found, by country']]],
+  ['Papers', [
+    ['papers', 'All papers', 'Those used here, and those that could not be'],
+    ['models', 'Laboratory studies', 'Mice, patient cells and the altered protein'],
+    ['gaps', 'What is still missing', 'Open questions, and a form for new patients']]],
+  ['About', [
+    ['about', 'About this page', 'Why and how it was made'],
+    ['about?at=download', 'Download and cite', 'Excel, CSV, Zotero, EndNote and Phenopackets'],
+    ['check', 'Check some yourself', 'One fact at a time, beside the paper’s words'],
+    ['contribute', 'Contribute', 'Report a mistake or suggest a paper']]]];
 const VIEWS = { '': home, change: changePage, compare: comparePage, person: personPage, people: peoplePage, search: searchPage, about: aboutPage, contribute: contributePage, check: checkPage };
 /* Each page opened gets a number, kept in the browser's history, so that going back returns to the same place on it. */
 const places = new Map(); let current = null, back = false, count = Date.now();
@@ -1592,27 +1603,49 @@ function render() {
   document.body.classList.toggle('home', name === '');
   const title = main.firstElementChild.dataset?.title || heading.textContent;
   document.title = name === '' ? 'CMT2E evidence: published people with NEFL changes' : `${title} | CMT2E evidence`;
-  for (const a of document.querySelectorAll('#nav a')) a.getAttribute('href') === '#/' + ({ change: 'changes', person: 'people' }[name] || (LIVE[name] ? 'answers' : name)) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
-  more.classList.toggle('here', !!more.querySelector('[aria-current]'));
-  document.querySelector('#nav > li:not(.more) > a[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'instant' });
-  tip.hidden = true; whereFrom();
-  const asked = new URLSearchParams(query), next = asked.has('quick') && places.size > 0 && narrow(); // on a phone the next question starts below the menu
-  const part = !back && (next ? main : document.getElementById(asked.get('at') || ' ')), spot = back ? places.get(current) || 0 : 0; back = false;
+  for (const a of document.querySelectorAll('#nav a, .make')) a.getAttribute('href') === '#/' + ({ change: 'changes', person: 'people' }[name] || name) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+  for (const part of menuParts) part.classList.toggle('here', !!part.querySelector('[aria-current]'));
+  tip.hidden = true; unfolded(false); whereFrom();
+  const part = !back && partNamed(), next = !back && new URLSearchParams(query).has('quick') && places.size > 0 && narrow(), spot = back ? places.get(current) || 0 : 0; back = false; // on a phone the next question starts below the menu
   history.replaceState(current, '');
-  setTimeout(() => part ? part.scrollIntoView({ behavior: 'instant' }) : scrollTo({ top: spot, behavior: 'instant' }));
+  const here = current, land = () => here === current && showFrom(part || next && main, spot); setTimeout(land); if (spot) setTimeout(land, 60); // on the way back the browser moves the page too, and the two can add up
+  return part || heading;
 }
+/* The part of a page that its address names, a view that starts at a part or at a height, and the keyboard's place on the page. */
+const partNamed = () => document.getElementById(new URLSearchParams(location.hash.split('?')[1]).get('at') || ' ');
+const showFrom = (part, height = 0) => part ? part.scrollIntoView({ behavior: 'instant' }) : scrollTo({ top: height, behavior: 'instant' });
+const goOnFrom = part => { part.tabIndex = -1; part.focus({ preventScroll: true }); };
 
-const entry = cls => ([to, words]) => make('li', { cls }, link('#/' + to, words)), more = make('details', {}, make('summary', {}, 'More'), make('ul', {}, MORE.map(entry(''))));
-document.getElementById('nav').append(...NAV.map(entry('')), ...MORE.map(entry('extra')), make('li', { cls: 'more' }, more));
-document.addEventListener('click', e => { if (!more.contains(e.target) || e.target.closest('a')) more.open = false; });
-more.addEventListener('keydown', e => { if (e.key === 'Escape') { more.open = false; more.firstChild.focus(); } });
+/* A part of the menu opens on a click, a tap or the Enter key, one at a time. A choice, another click, a click beside it, Escape and a change of page close it. On a narrow screen the parts
+   stand under one button, and the part with the page that is shown is open already. */
+const navBar = document.querySelector('.top nav'), menuButton = document.getElementById('menu'), wideTop = matchMedia('(min-width: 68.75em)');
+const menuParts = MENU.map(([name, pages]) => make('details', {}, make('summary', {}, name), make('ul', {}, pages.map(([to, title, words]) => make('li', {}, make('a', { href: '#/' + to }, title, make('span', {}, words)))))));
+const unfolded = open => { menuButton.setAttribute('aria-expanded', String(open)); for (const part of menuParts) part.open = open && part.classList.contains('here'); };
+document.getElementById('nav').append(...menuParts.map(part => make('li', {}, part)));
+for (const part of menuParts) {
+  part.addEventListener('toggle', () => {
+    if (!part.open) return; for (const other of menuParts) if (other !== part) other.open = false;
+    if (part.getBoundingClientRect().top < 0) part.scrollIntoView({ behavior: 'instant' }); // the part above it has just closed
+  });
+  part.addEventListener('focusout', e => { if (wideTop.matches && e.relatedTarget && !part.contains(e.relatedTarget)) part.open = false; });
+}
+menuButton.addEventListener('click', () => unfolded(menuButton.getAttribute('aria-expanded') !== 'true')); wideTop.addEventListener('change', () => unfolded(false));
+document.addEventListener('click', e => { if (!navBar.contains(e.target) || e.target.closest('#nav a')) unfolded(false); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return; const part = menuParts.find(part => part.open); if (part) { part.open = false; part.firstChild.focus(); } else if (menuButton.getAttribute('aria-expanded') === 'true') { unfolded(false); menuButton.focus(); }
+});
 finder(document.getElementById('top-find'), false);
 document.getElementById('foot').append(make('p', {}, `Version ${D.version}. Free to use under CC BY 4.0, `, link('#/about?at=cite', 'with credit'), '. ', link(D.repo, 'Files and method on GitHub'), '. ', link('change/', 'A plain page for each change'), ', to print or send. Not medical advice.'),
   make('p', {}, link('#/contribute', 'Contribute'), ': report a mistake, suggest a paper or ask for a feature. ', link('#/about?at=why', 'Why I built this')));
 document.getElementById('skip').addEventListener('click', () => { main.scrollIntoView(); main.querySelector('h1').focus({ preventScroll: true }); });
 
 addEventListener('popstate', e => { back = e.state !== null; });   // a page just opened by a link has no number yet
-addEventListener('hashchange', () => { render(); main.querySelector('h1').focus({ preventScroll: true }); });
+addEventListener('hashchange', () => { const part = render(); if (part) goOnFrom(part); });
+/* A link to the page that is shown already leads back to its top, or to the part that it names. */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#/"]'); if (!a || a.getAttribute('href') !== location.hash || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const part = partNamed(); showFrom(part); goOnFrom(part || main.querySelector('h1'));
+});
 document.addEventListener('click', e => {
   const mark = e.target.closest('[data-go]'); if (!mark || e.target.closest('a') || getSelection().toString()) return;
   location.hash = target(mark.dataset.go);
