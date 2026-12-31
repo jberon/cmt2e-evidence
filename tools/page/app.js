@@ -810,11 +810,11 @@ function ageMeant(text) {
 }
 /* The main chart for narrow screens: the same dots, one line for each change. */
 function dotList() {
-  const inWords = c => { const ps = COUNTED.filter(p => p.change === c.name), n = g => ps.filter(p => (p.analysis.onset_group || '') === g).length; return `${many(ps.length, 'person', 'people')}: ` + [...rank, ''].filter(n).map(g => `${n(g)} ${ONSET[g] ? 'began ' + ONSET[g][1] : 'with no age given'}`).join(', '); };
+  const spoken = c => { const ps = COUNTED.filter(p => p.change === c.name), n = g => ps.filter(p => (p.analysis.onset_group || '') === g).length; return `${many(ps.length, 'person', 'people')}: ` + [...rank, ''].filter(n).map(g => `${n(g)} ${ONSET[g] ? 'began ' + ONSET[g][1] : 'with no age given'}`).join(', '); };
   const dot = g => make('i', { style: ONSET[g] ? `background:${ONSET[g][0]}` : 'border-color:#8896a4' }), rank = Object.keys(ONSET);
   return make('figure', {}, make('figcaption', {}, 'Every published person here, by gene change and the age when it began', make('span', {}, 'In order along the protein. Each dot is one person.')),
     make('p', { cls: 'key' }, [...rank, ''].map(g => make('span', {}, dot(g), ONSET[g] ? 'Began ' + ONSET[g][1] : 'Age not given'))),
-    make('ul', { cls: 'dots' }, SEEN.map(c => make('li', {}, link(at('change', c.name), c.name), make('span', {}, make('span', { cls: 'unseen' }, standsIn(c)), COUNTED.filter(p => p.change === c.name).map(p => p.analysis.onset_group || '').sort((a, b) => (rank.indexOf(a) + 9) % 9 - (rank.indexOf(b) + 9) % 9 || 0).map(dot))))));
+    make('ul', { cls: 'dots' }, SEEN.map(c => make('li', {}, link(at('change', c.name), c.name), make('span', {}, make('span', { cls: 'unseen' }, spoken(c)), COUNTED.filter(p => p.change === c.name).map(p => p.analysis.onset_group || '').sort((a, b) => (rank.indexOf(a) + 9) % 9 - (rank.indexOf(b) + 9) % 9 || 0).map(dot))))));
 }
 
 // ------------------------------------------------------------------ tables

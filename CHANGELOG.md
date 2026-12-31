@@ -1,5 +1,14 @@
 # Changes
 
+## 0.29.1 (2026-12-31)
+
+**The start page and the list of gene changes open on phones again**
+
+- In version 0.29.0 these two pages stayed empty on a narrow screen, such as a phone. The data, the files and all other pages were as they should be.
+- `node tools/page/open_pages.js` now opens every kind of page at the width of a phone, a tablet and a laptop before a version goes out. It fails when a page is empty, has an error or is wider than the screen.
+- The quick check keeps its order when a paper is added, so whoever has answered 60 questions finds the others where they were. In 10 questions the place of the words is now given as the abstract, where
+  they stand.
+
 ## 0.29.0 (2026-12-31)
 
 **What got in the way of someone new to this page**
