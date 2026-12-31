@@ -21,6 +21,8 @@ REFLEX = 'absent, reduced, normal, brisk, not examined'
 QUESTIONS = [
     ('Who',),
     ('Label', 'P1 or II-3, for example. Never a name', '', 'individuals.individual_label'),
+    ('Related to the first person how?', 'Such as: father’s sister of P1. For the first person: first', '', 'individuals.relationship'),
+    ('Are the parents of this person related to each other?', 'Also when they are not', 'yes, no, not known', 'individuals.consanguinity'),
     ('Sex', '', 'female, male', 'individuals.sex'),
     ('Ancestry', 'As the person describes it', '', 'individuals.ancestry'),
     ('Country', 'Where the person was seen', '', 'individuals.country'),
@@ -32,9 +34,12 @@ QUESTIONS = [
     ('Other changes that may matter', 'Gene and change, also a second one in NEFL, or: none found', '', 'individuals.other_genetic_findings'),
     ('How it was found', 'Which other genes were read tells others what was ruled out', 'one gene, gene panel, exome, genome', ''),
     ('The family',),
-    ('New in this person (de novo)?', '', 'yes: both parents were tested, assumed: the parents were not tested, no: the mother carries it, no: the father carries it, a parent carries it in some cells only (mosaic), not known', 'families.de_novo'),
-    ('Relatives with the disease who carry it', 'How many were tested and carry it', '', 'families.affected_carriers'),
-    ('Relatives with the disease who do not carry it', 'How many. One is enough to cast doubt on a change', '', 'families.segregation'),
+    ('New in this person (de novo)?', 'How sure this is depends on which parents were tested', 'yes: both parents were tested, perhaps: only one parent was tested, assumed: no parent was tested, no: the mother carries it, no: the father carries it, no: another relative carries it, a parent carries it in some cells only (mosaic), not known', 'families.de_novo'),
+    ('If it is new: did tests confirm the parents?', 'Whether tests show that they are the father and the mother. The rules for classifying a change ask for this, and few papers say it', 'yes, no, not known', 'families.parents_confirmed'),
+    ('Relatives, once for each family, in the column of the first person',),
+    ('Relatives with the disease who carry it', 'How many were tested and carry it. Do not count the first person', '', 'families.affected_relatives_with_it'),
+    ('Relatives with the disease who do not carry it', 'How many were tested. One is enough to cast doubt on a change', '', 'families.affected_relatives_without_it'),
+    ('Relatives with the disease who were not tested', 'How many', '', 'family_trees.tested'),
     ('Relatives without the disease who carry it', 'How many, and the age of each', '', 'families.unaffected_carriers'),
     ('Relatives without the disease who do not carry it', 'How many', '', 'families.unaffected_relatives_without_variant'),
     ('How it went',),
@@ -51,13 +56,14 @@ QUESTIONS = [
     ('How the person walks', 'At that age', 'without an aid, with braces, with an aid, wheelchair or bed', 'analysis.walking'),
     ('Knee reflexes', '', REFLEX, 'analysis.knee_reflexes'),
     ('Ankle reflexes', '', REFLEX, 'analysis.ankle_reflexes'),
-    ('Type of nerve disease', 'The speed that it rests on goes in the sheet Nerve tests', 'demyelinating, intermediate, axonal', 'individuals.neuropathy_type_reported'),
-    ('Hearing', 'Also when it is normal. Say how it was tested', '', 'individuals.hearing_loss'),
+    ('Type of nerve disease', 'The speed that it rests on goes in the sheet Nerve tests', 'demyelinating, intermediate, axonal, mixed, not known', 'individuals.neuropathy_type_reported'),
+    ('Hearing', 'Also when it is normal. Say how it was tested', '', 'analysis.hearing_loss'),
     ('Brain and spinal cord', 'Muscle tone, coordination, learning and brain MRI. Also when all is normal, or: not examined', '', 'individuals.cns_involvement'),
     ('Name of the disease', 'What you call it, such as CMT2E or dominant intermediate CMT', '', 'individuals.phenotype_reported'),
 ]
 COUNTED = {'variants.protein_normalised': 'individuals.variant_id'}   # known whenever the change in the DNA is
-UNCOUNTED = 'individuals.individual_label', 'individuals.duplicate_of', 'walking.fact'   # a share of the people says nothing here
+AGE = 'Age when these signs were looked for'
+UNCOUNTED = 'individuals.individual_label', 'individuals.duplicate_of', 'individuals.relationship', 'walking.fact'   # a share of the people says nothing here
 # Signs that papers speak of for at least five people here. Left out: the ones that the first sheet asks for in another way (reflexes, walking,
 # hearing), and the ones that only say less than another sign on the list, such as muscle weakness.
 SIGNS = {
@@ -78,7 +84,7 @@ OTHER = [('CMT neuropathy score, second version (CMTNSv2)', 'the parts too, if y
 def known(where):
     """For how many of the people here a column holds something, as a share."""
     where = COUNTED.get(where, where)
-    if not where or where in UNCOUNTED or where.startswith('families.'): return None
+    if not where or where in UNCOUNTED or where.startswith(('families.', 'family_trees.')): return None
     table, column = where.split('.'); ids = {p['record_id'] for p in people_here()}
     return f"{100 * sum(r[column] != 'NR' for r in data(table) if r['record_id'] in ids) / len(ids):.0f}%"
 
@@ -118,12 +124,12 @@ def build():
             ('Leave out names, dates of birth, addresses and hospital numbers. Which of these facts may be published is for the person to decide, and for the rules where you work.', False), ('', False),
             ('How to fill it in', True), ('Fill in what you have. Every fact helps, and nobody needs all of them.', False),
             ('If you looked for something and did not find it, say so. If you did not look, write "not examined". Most papers leave this out, and it cannot be worked out later.', False),
-            ('Give the age with every result. If the person was examined again, add new rows with the new age. Only a few people have been described more than once, and a trial has to know how the disease changes with time.', False), ('', False),
+            ('Give the age with every result. If the person was examined again, use a free column in the sheets Person and Signs for the later visit, and write over its heading, such as: Person 1 at 30. In the other sheets add new rows with the new age. Only a few people have been described more than once, and a trial has to know how the disease changes with time.', False), ('', False),
             ('The sheets', True), ('Person: the gene change, the family, how the disease went and what was found. One column for each person.', False),
             ('Signs: what papers here report most often, with the names and numbers of the Human Phenotype Ontology.', False), ('Nerve tests: one row for each result. The first rows name the tests that papers print most often.', False),
             ('Other results: scores, strength, blood tests, MRI and biopsies, one row each.', False), ('', False),
             ('How others will find it', True), ('Put this file in the supplement of your paper, and name NEFL and CMT2E in the title or the abstract. Choose an open licence such as CC BY if you can.', False), ('', False),
-            ('If your paper is out already', True), ('Papers that could not be used here, for example because they are behind a subscription, are listed at https://jberon.github.io/cmt2e-evidence/#/papers. If yours is one of them, you can give its facts yourself: fill in only what it has already published, and attach this file to an issue at https://github.com/jberon/cmt2e-evidence/issues', False), ('', False),
+            ('If your paper is out already', True), ('Papers that could not be used here, for example because they are behind a subscription, are listed at https://jberon.github.io/cmt2e-evidence/#/papers. If yours is one of them, you can give its facts yourself: fill in only what it has already published, and send this file by email or through GitHub. Both ways are at https://jberon.github.io/cmt2e-evidence/#/contribute', False), ('', False),
             ('This form is part of CMT2E evidence, https://jberon.github.io/cmt2e-evidence/ (CC BY 4.0). You may use and change it freely. Leaving this line in is credit enough.', False)]:
         start.append([text or None]); start.cell(start.max_row, 1).alignment, start.cell(start.max_row, 1).font = WRAP, TITLE if start.max_row == 1 else BOLD if bold else PLAIN
     how = lambda text, words: '. '.join(x for x in (text, f"One of: {words.replace(', ', '; ')}" if words else '') if x)
@@ -140,12 +146,13 @@ def build():
         if r['record_id'] in ids: said[r['hpo_id']].add(r['record_id']); names[r['hpo_id']] = r['hpo_label']
     rows = []
     for part, numbers in SIGNS.items(): rows += [(part,)] + [(names[i], i, *[None] * len(PEOPLE), len(said[i])) for i in ('HP:' + n for n in numbers.split())]
-    ws = sheet(book, 'Signs', ['Sign', 'HPO', *PEOPLE, f'Papers speak of it for, of the {len(people)} here'], [44, 14, *[15] * len(PEOPLE), 20], rows + [('Any other sign (its number is at hpo.jax.org)',)] + [()] * 14)
+    rows.insert(0, (AGE, 'in years')); ws = sheet(book, 'Signs', ['Sign', 'HPO', *PEOPLE, f'Papers speak of it for, of the {len(people)} here'], [44, 14, *[15] * len(PEOPLE), 20], rows + [('Any other sign (its number is at hpo.jax.org)',)] + [()] * 14)
     for i, row in enumerate([*rows, ('',)], 2):
         for c in ws[i]:
             if len(row) == 1: c.fill, c.font = PART, BOLD
             elif c.column in (2, len(PEOPLE) + 3): c.font = GREY
-        if len(row) > 1: choose(ws, 'present, absent, not examined', f'C{i}:{get_column_letter(len(PEOPLE) + 2)}{i}')
+            elif row[0] == AGE and c.column == 1: c.font = BOLD
+        if len(row) > 2: choose(ws, 'present, absent, not examined', f'C{i}:{get_column_letter(len(PEOPLE) + 2)}{i}')
     choose(ws, 'present, absent, not examined', f'C{len(rows) + 3}:{get_column_letter(len(PEOPLE) + 2)}{ws.max_row}')
     ws = sheet(book, 'Nerve tests', ['Person', 'Age when tested, in years', 'Nerve', 'Side', 'What was measured', 'Value', 'Unit', 'No response at all', 'Note'], [12, 14, 14, 10, 34, 10, 9, 14, 44], [('Person 1', None, nerve, None, what, None, unit) for nerve, what, unit in USUAL] + [()] * 48)
     last = ws.max_row

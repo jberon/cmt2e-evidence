@@ -2,7 +2,7 @@
 
 Compare the people in these papers by gene change, by sex, by the years they have had the disease, or by a test result or a sign. The chart shows everyone whose papers say both. With it you see how sure the difference is, whether it holds inside single papers, and what else could be behind it. The picture, the numbers and a link are free to use, with credit, in slides or in a paper.
 
-AI read the papers, and a person has checked 60 facts so far. Open the paper before you rely on a value.
+AI read the papers, and the maker of this dataset has checked 60 facts so far. Open the paper before you rely on a value.
 
 **[Open it on the web page](https://jberon.github.io/cmt2e-evidence/#/chart)** <!-- not on the web page -->
 

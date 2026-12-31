@@ -2,9 +2,9 @@
  "profile": "tabular-data-package",
  "name": "cmt2e-evidence",
  "title": "CMT2E evidence: published people with NEFL changes",
- "description": "178 published people with a change in the gene NEFL (Charcot-Marie-Tooth disease type 2E, also reported as type 1F and as dominant intermediate G), from 50 papers, with the families, nerve results, strength, scores, scans and signs that the papers give for them, and what is published on each change. Read by AI at least twice, with the words behind each person. A person has compared 60 facts with the papers, and all of them matched. Whole records have not been checked by a person yet. Not a registry and not medical advice.",
- "version": "0.28.0",
- "created": "2026-12-30T00:00:00Z",
+ "description": "178 published people with a change in the gene NEFL (Charcot-Marie-Tooth disease type 2E, also reported as type 1F and as dominant intermediate G), from 50 papers, with the families, nerve results, strength, scores, scans and signs that the papers give for them, and what is published on each change. Read by AI at least twice, with the words behind each person. The maker of this dataset, who is not a clinician, has compared 60 facts with the papers, and all of them matched. Whole records have not been checked by a person yet. Not a registry and not medical advice.",
+ "version": "0.29.0",
+ "created": "2026-12-31T00:00:00Z",
  "homepage": "https://jberon.github.io/cmt2e-evidence/",
  "repository": "https://github.com/jberon/cmt2e-evidence",
  "licenses": [
@@ -41,8 +41,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 110964,
-   "hash": "sha256:ef2ce80402f6c3b77866162c7b4a59dd2e17b596540a77c3bf985fab7337ae58",
+   "bytes": 110968,
+   "hash": "sha256:490ab50923624243ed469d1d0e1b8055e44f5270aca2ecb3ee62107df3405844",
    "rowCount": 183,
    "schema": {
     "fields": [
@@ -59,7 +59,7 @@
      {
       "name": "paper",
       "type": "string",
-      "description": "First author and year"
+      "description": "First author and year. Papers that would share these have a letter as well. A letter is kept once it is given, so a paper that is added later gets the next free one"
      },
      {
       "name": "family_key",
@@ -234,7 +234,7 @@
      {
       "name": "nerve_study_used",
       "type": "integer",
-      "description": "Which of them the next seven columns come from: the one with the most of the six results, and the earliest of those"
+      "description": "Which of them the next seven columns come from: the one with the most of the six results, and the earliest of those. Where a result says \"in words or a range\", the paper gives no single number, and electrophysiology.csv has what it says"
      },
      {
       "name": "age_at_nerve_study_years",
@@ -409,7 +409,7 @@
      {
       "name": "sensory_ataxia",
       "type": "string",
-      "description": "yes where the paper calls the ataxia sensory or peripheral, no where ataxia is no, or NR where it does not say which kind it is"
+      "description": "yes where the paper calls the ataxia sensory or peripheral, no where ataxia is no or the paper rules out just this kind, or NR where it does not say which kind it is"
      },
      {
       "name": "cerebellar_signs",
@@ -722,8 +722,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 32398,
-   "hash": "sha256:60b140505ecebb558c3a64cf2875b4df68e87ce466a4c0276696da661a57e471",
+   "bytes": 33713,
+   "hash": "sha256:30b5a1b752d4c42787d41c2e78e58904b584f52dab015cf484ddcdcca25869a4",
    "rowCount": 113,
    "schema": {
     "fields": [
@@ -1064,9 +1064,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 206401,
-   "hash": "sha256:099f43fac67d0d1783eddc84426c27ea1d3a7ac18366245d07a745bd954c0064",
-   "rowCount": 1858,
+   "bytes": 206790,
+   "hash": "sha256:3810b5d1d2a784764e65cc62274af1321dae5de22c0bb55b00df02ada9bbbcbb",
+   "rowCount": 1860,
    "schema": {
     "fields": [
      {
@@ -1837,8 +1837,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 66947,
-   "hash": "sha256:89175837c2bc4b81553fe905f806b6d868a88790cbc3d9d1e81c0902b855ea48",
+   "bytes": 67481,
+   "hash": "sha256:4fce498e2f7cfa655b74c938bf6eb8bba3cdf9f096d451eac4089ef978b3c53c",
    "rowCount": 117,
    "schema": {
     "fields": [
@@ -2495,8 +2495,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 58506,
-   "hash": "sha256:1d68e2e9a55d901b8e97f2f09d517b686511488e915a25f42e12b5f8d983bcb1",
+   "bytes": 59452,
+   "hash": "sha256:13226dbc0d000ab60f0016a5d411d6ff7087ef69e557c8bd40c6775a01c99016",
    "rowCount": 94,
    "schema": {
     "fields": [
@@ -2880,8 +2880,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 84261,
-   "hash": "sha256:168408df1f9ac7c8d6ae94a8eacc64c2a49b4b29e04b317d7de12e1aed90fd48",
+   "bytes": 84254,
+   "hash": "sha256:19d2eee40c732eba7ccc619060deda573605d92af201b969372791dcaae46242",
    "rowCount": 95,
    "schema": {
     "fields": [
@@ -3089,8 +3089,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 201513,
-   "hash": "sha256:6c6e236bdcffcb4ed5fc7887a661916ccf5854c5b6ff9f5e2bf186110d2befad",
+   "bytes": 201625,
+   "hash": "sha256:1f8ad9b79d5d3a6aa4a402cce646ccf600126150afc27c512f2de5ba41773cf8",
    "rowCount": 777,
    "schema": {
     "fields": [
@@ -3569,8 +3569,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 84211,
-   "hash": "sha256:d05b5d239c06a0017b40574e953cd8c22da2e9ccaf2ae7051aef38d5d2e02bfc",
+   "bytes": 84237,
+   "hash": "sha256:f911c01a8bc1d276b00fc02837c777cb5478cfb813cb593872cbf01e56a113bb",
    "rowCount": 240,
    "schema": {
     "fields": [

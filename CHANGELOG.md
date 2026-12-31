@@ -1,5 +1,99 @@
 # Changes
 
+## 0.29.0 (2026-12-31)
+
+**What got in the way of someone new to this page**
+
+An AI that had never seen this page got real tasks, such as a question about one child with N98S, or a mistake in what is said here about a paper of its own. It wrote down what misled it, stopped it or was
+missing. When that was repaired, others got other tasks, and tested each sentence of this list. What they found is repaired here too. A few wishes are left for later, such as setting two gene
+changes against each other in a chart of your own.
+
+**A mistake can be reported without an account**
+
+- “Report a mistake” now offers an email that is begun already, with the person or the gene change named in it, and GitHub as the other way. Before, it led only to GitHub, where one has to sign in. The plain
+  pages of the gene changes have it too.
+- When you answer on a check card, the page says that your answers are in your browser only until you send them, and shows how to send them. Before, a card ended with “This card is done”, and a correction could
+  stay in the browser.
+- Where only the authors of a paper can settle something, the page now asks them not to send details of a patient that are not in print.
+
+**“No” is as clear as “yes”**
+
+- People who hear normally now have “no hearing loss” on their page. Some had only “no” there, and others nothing.
+- On the page [People](https://jberon.github.io/cmt2e-evidence/#/people) you can pick those who are said not to have a sign. Words such as “normal hearing” or “no tremor” lead there too. Before, the
+  search found nothing for them. The box for words on that page finds words anywhere in a record and cannot tell yes from no. It says so now, and leads to the people who have the sign and to those who are
+  said not to.
+- The knee and ankle reflexes have filters of their own: absent, reduced, normal or brisk.
+- A sign in standard terms now takes in the narrower terms below it, as in the Human Phenotype Ontology. The guides to the files say that this matters: “Hearing impairment” alone finds 26 of the 37 people with
+  hearing loss.
+- Where a paper puts a sign down to another gene, the counts, the comparison and the charts say so. This is so for the hearing loss of one person with F104V.
+
+**The search understands everyday words**
+
+- “Wasting”, “hard of hearing” and “floppy” now find the sign that a paper calls atrophy, hearing loss or hypotonia. “Foot drop”, “late walking” and “breathing difficulty” find the standard term for just that.
+- It tells “has it” from “does not have it”. “No reflexes” finds those whose reflexes are absent, “no hearing problems” those who hear normally, and “can walk” those who walk, with or without help. A word that
+  only brings a sign to mind, such as “heart” or “headache”, shows what belongs to it and leaves the choice to you.
+- A sign beside a gene change, as in “N98S hearing loss”, leads to the people with that change who have it. The same goes for anything else that people can be filtered by, as in “N98S demyelinating” or
+  “N98S Korea”. Two things at once, as in “women with hearing loss” or “N98S with hearing loss and tremor”, open one list of the people who have both, and each by itself. Where nobody has it, the page says so.
+- It reads a question word by word and says which words it could not use, as with “late onset” in “N98S late onset hearing loss”. Two gene changes with a sign, as in “N98S or P8R with hearing loss”, are
+  answered each by itself. “Hearing in women with N98S” shows both sides, those with a hearing loss and those said not to have one, and “women without N98S” says how many of the women have N98S.
+- Short names of diseases, such as CMT1F or HSP, lead to people too, and so do ages, as in “began at age 5”, “onset < 10” or “after the second decade”.
+- It takes whole questions, such as “is it inherited”, “what are the symptoms” or “does N98S cause hearing loss”. “Tremor or not” shows both sides, and for “hearing loss without N98S” it says how many
+  of those people have N98S. Where a “not” leaves open what is meant, as in “tremor not severe”, it shows those who have the sign and those said not to, and leaves the choice to you. Where it finds nothing for
+  a text as a whole, it says which part of it is here.
+- A place in the protein or the DNA is enough, as in “codon 98”, “Asn98” or “c.293”. “L254fs” finds the frameshift there.
+- Yes and no can stand behind a sign, as in “tremor: no, scoliosis: yes”, “tremor absent, scoliosis present” or “tremor-, scoliosis+”. “No hearing, balance or speech problems” is none of the three, and “weak hands and feet” finds the
+  people who have both.
+- It knows more topics, such as carrier and prognosis. On life expectancy it says that no paper used here has studied it.
+
+**More on the page of each gene change**
+
+- **People whom a paper reports only as a group** now stand there with what was found. For P22H the page said only that nobody was described. A paper has a family of 13.
+- **Relatives of one family** stand beside each other, one line for each: when it began, how they walk, how fast the nerves are, and who has no signs.
+- **Changes that cause the disease when both copies of the gene have them**, such as E210*, say so at the top. Where a paper tells of relatives with one changed copy, that stands there too. On the page People you
+  can pick these people, and also those who carry a change without signs.
+- **New cases that may be the same person are marked**, also in [the table for classifying](summaries/CURATION.md#new-in-the-child-de-novo). For L94F the page counts four new cases, and there may be only two.
+  The filter for new changes no longer has two children in it who have the change from their mother.
+- How people walk, with their age where the paper gives it. Severity scores that were missing, such as the CMT examination score. How many of the nerve tests come with numbers. For changes in many papers, which
+  of them tell the most.
+- For T88P it says that 10 of the 13 families of one paper are related, and gives the sentence that says so.
+- The table of signs says how many people have a sign by that very name, and how many are said not to. Each number leads to the people.
+- Eighteen entries on laboratory work had a sentence that did not say what came out. Now they do. Where nothing was tested to change the course of the disease, the table says “nothing”, not a dash.
+
+**New**
+
+- [Up to four gene changes side by side](https://jberon.github.io/cmt2e-evidence/#/compare?a=P8R&b=P8Q&c=P8L&d=P8S). The page of a change leads to a comparison with others at the same place in the protein, where
+  people with them are described. The comparison now counts everyone who walks, also where a paper does not say whether with help, and it says what began: a neuropathy or something else.
+- **What a person has checked** now stands beside the record, with the day and who it was: 48 facts on the pages of 34 people, and 12 on the check cards of patient groups.
+  [About](https://jberon.github.io/cmt2e-evidence/#/about?at=how-well) says how often the reading was wrong, as far as the checks could find out, and that no clinician or geneticist has reviewed the data yet.
+- **Pages that print well.** Tables fit the paper. On paper a page ends with the papers that it names and their numbers in PubMed, and the plain page of a change with a full reference for each. The list for checking N98S has the address of
+  the paper beside each person instead. A list that you filtered says by what.
+- **Tables that a phone can show.** Those with sentences in them are lists there now. Tables of numbers can still be wider than the screen, and say so. No word in a table is cut in two.
+- **Bigger letters.** Whoever has set a bigger size of letters in the browser now gets it here too.
+- A filter for a second sign on the page People, such as [hearing loss and tremor](https://jberon.github.io/cmt2e-evidence/#/people?sign=hearing_loss&also=tremor).
+- The page People can be filtered by the kind of gene change, such as [nonsense](https://jberon.github.io/cmt2e-evidence/#/people?kind=nonsense), and by the part of the protein, such as
+  [the rod](https://jberon.github.io/cmt2e-evidence/#/people?region=rod). The search knows both.
+- What each column of the download means, beside the button on the page People.
+- “Uncertain in ClinVar” is now “For classifying variants”, because half of that page is about every change.
+
+**Put right**
+
+- **A search for a gene change that is not here no longer opens the page of another one.** Up to 0.28.0 this could happen without a word: c.261C>T led to R421*, which is c.1261C>T. Of the 4,896 possible
+  changes of one DNA letter, 112 did this. The search now says that nobody with the change is described here, and names the nearest changes with people. All 4,896 were tried again, and every possible change of
+  one amino acid. The same could happen with a place alone, such as c.61, and with a number without a word. Now every place finds the changes that lie there, or says that there are none.
+- Papers with the same first author and year now have a letter, as in Lerat 2019b, also in the column `paper` of `analysis.csv`. A preprint says that it is one.
+- That the muscles of one person have a normal tone was missing among the standard terms. It is there now.
+- The number of papers that could not be used, and of people whose hearing is known, is the same on every page now.
+- Where a nerve of the arm gave no response, the lists say so. Before, they had a dash there, as if nothing was known. The same goes for a speed that a paper gives without naming the nerve.
+- “Balance difficulties”, which Mul 2020 gives for 23 of its 25 people, has its exact standard term now, postural instability. It was under unsteady gait, which 30 people seemed to have. Papers say that of 7.
+- Where it was not a neuropathy alone that began, the age has the illness beside it, as in most people with T88P.
+- Six results of the 2017 review were given for “everyone published”. Three are about the 173 people who had been examined, and three about the 115 whose arm nerves had been tested. The review counts 320 people.
+- The text on citing says that the DOI leads to the newest release, and where to find that of an older one.
+- [The form for a new patient](https://jberon.github.io/cmt2e-evidence/new-patient.xlsx) asks whether tests confirmed the parents, and at what age the signs were looked for. It has words for a family in which only one parent was tested and for a
+  mixed type of nerve disease, room for relatives who were not tested, and advice for a second visit. It says whom to count among the relatives.
+- [The scripts to start from](examples/README.md) say how to run them on a copy that you downloaded. That needs no internet, and the numbers stay the same when the dataset grows. The first one compares only ages at which a neuropathy
+  began, and says whose ages it leaves out.
+- Building the dataset needs Python 3.12 or newer, and the guide says so now.
+
 ## 0.28.0 (2026-12-30)
 
 **The gaps in the main table have now been compared with the papers**

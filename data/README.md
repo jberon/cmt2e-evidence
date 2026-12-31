@@ -35,7 +35,7 @@ a PubMed Central ID. One with only digits is a PubMed ID.
 
 The same people are also in [`phenopackets/`](../phenopackets/README.md), one file for each, for software that reads that format.
 
-## Six things to know first
+## Seven things to know first
 
 1. **`NR` means that the paper does not say.** It never means normal, absent or zero. Hearing is `NR` for most people, so the
    share of people with hearing loss cannot be worked out from this dataset, and neither can most other rates.
@@ -44,7 +44,8 @@ The same people are also in [`phenopackets/`](../phenopackets/README.md), one fi
    papers do not settle it: `possible_repeat` marks them, and `possible_repeat_of` says of whom. To see how much a result depends on them, count without them as well.
    Each row has only what its own paper says. So the high arches that only 32657593-1 mentions are not in the row that counts for this person.
 3. **Relatives are not separate evidence.** They share genes, and often one paper. The 178 people belong to 113 families. Use
-   `family_key` to count each family once.
+   `family_key` to count each family once, for example with the middle value of its members. [Step 3 of the first scripts](../examples/README.md)
+   does that. Which member stands for a family can change a result, so say how you chose.
 4. **Not everyone is ill.** `affected` is `no` for 5 people who carry a change without signs, and `NR` for one whose paper does not
    say. Decide whether to keep them. Ten of the people who are ill are known only from a filled symbol in a family tree, without an age, a
    sign or a test. `only_in_family_tree` in `analysis.csv` marks them.
@@ -53,6 +54,9 @@ The same people are also in [`phenopackets/`](../phenopackets/README.md), one fi
 6. **The examination and the nerve test have their own ages.** They can be years apart. In `analysis.csv`, use
    `age_at_nerve_study_years` beside the nerve results and `age_at_exam_years` beside the rest. For each person, `analysis.csv` holds one age at examination and one age at the nerve test. The
    other visits of those who were examined more than once are in `electrophysiology.csv` and `scores.csv`.
+7. **A sign can stand under a narrower name.** In `phenotypes.csv`, "Hearing impairment" alone finds 26 of the 37 people with hearing loss.
+   The others have a more exact name, such as "Sensorineural hearing impairment". So look for the narrower names too. For the signs that
+   papers mention most, `analysis.csv` has one column each, such as `hearing_loss`, which has done this already.
 
 ## A first look
 
@@ -91,7 +95,8 @@ began then. For most people with T88P that was spastic paraplegia, and the paper
 **Nerve results.** In `electrophysiology.csv`, `value` is what the paper prints, a number or a word such as `absent`.
 `value_number` has the numbers alone, and `no_response` is `yes` where a nerve gave no response. Some papers print "NR" for that. It is
 stored as `NR (no response)`, so that it cannot be mistaken for "the paper does not say". One paper (PMC4439312) prints 0 for it, and
-`value` keeps that 0. In `analysis.csv`, all nerve results in a row come from one visit, and `absent` means no response. Where a paper says only what the tests
+`value` keeps that 0. In `analysis.csv`, all nerve results in a row come from one visit, and `absent` means no response. `in words or a range` means that the paper gives no single number. That is so
+for 12 results of 6 people, and `electrophysiology.csv` has what their papers say. Where a paper says only what the tests
 mean, such as an axonal neuropathy, there is no result, and `neuropathy_type_reported` has what it says.
 
 **Severity.** The CMT neuropathy score has two versions that are not the same scale. `cmtns_version` in `analysis.csv` is `CMTNSv2` where the paper
@@ -142,7 +147,7 @@ there, and it says `whole row` for them. Their class, inheritance, country, dise
 
 To join the trees with `individuals.csv`, use `record_id` and nothing else. 147 of the 201 rows have none, because no other table has those people. To count people,
 add up `people`: the 201 rows stand for 206. Someone whose health the paper does not know is `unknown` here and `NR` in `individuals.csv`. `tested` is `no` for
-36 people in one paper (PMC4367087), whose legend says whom it tested. Other papers draw their trees the same way and do not say it, and then `tested` is `NR`. Where a paper
+42 people, 41 of them in one paper (PMC4367087), whose legend says whom it tested. Other papers draw their trees the same way and do not say it, and then `tested` is `NR`. Where a paper
 calls a change new (de novo) and prints no result for the parents, they are taken as tested and without it, and `result_known_from` says `de novo statement`.
 
 **Families.** To weigh how a change runs in families, use `affected_relatives_with_it` or `meioses` in `families.csv`, not the number of people: they leave out the first person. Families with

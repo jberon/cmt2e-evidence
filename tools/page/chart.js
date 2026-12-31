@@ -326,6 +326,9 @@ function watch(w, set) {
   if (other.length > 2 && ![state.by, state.show].includes('illness') && !state.only.startsWith('illness')) {
     const which = [...group(other, of => of)].sort((a, b) => b[1].length - a[1].length), one = which.length === 1; notes.push({ say: [`In ${other.length} of these people the change shows itself mainly ${one ? `as ${which[0][0]}` : `in another way: ${listing(which.map(([of, some]) => `as ${of} in ${some.length}`))}`}. ${dated ? 'The age is when that began. ' : timed ? 'Their years are counted from when that began. ' : ''}`, button('Show only people described mainly with a nerve disease', { only: 'illness:nerve' })], goes: true });
   }
+  /* a sign that the paper of someone here blames on another gene, and tests without the age, which a chart of speeds leans on */
+  const blamed = people.filter(p => [state.show, state.by].includes(PERSON(p.id).elsewhere?.[0])); if (blamed.length) notes.push({ say: [`In ${blamed.length} of these people the paper puts the ${lower(LISTED.get(PERSON(blamed[0].id).elsewhere[0]).name)} down to a change in another gene (${uniq(blamed.map(p => PERSON(p.id).elsewhere[1])).join(', ')}).`], goes: true });
+  const ageless = people.filter(p => (p.ring && V.ring === CHART.ageless) || (p.ringed && R.ring === CHART.ageless)).length; const rings = people.filter(p => p.ring || p.ringed).length; if (ageless) notes.push({ say: [`For ${ageless} of the ${people.length} people the paper gives no age at the nerve test. They are ${rings === ageless ? 'the rings' : `${ageless} of the ${rings} rings`}. It matters because nerves are still speeding up in small children.`], goes: true });
   if ([V, R].some(v => v?.kind === 'yes')) notes.push({ say: [D.notes.silence], goes: true });
   const at = new Set(people.map(p => p.i)), twice = people.filter(p => CHART.repeats[p.i]?.some(i => at.has(i))).length; if (known && twice) notes.push({ say: [`Up to ${many(twice, 'person', 'people')} may be in this chart twice, because two papers may describe the same person.`] });
   if (known) notes.push({ say: ['What goes together need not be cause and effect, and papers often describe the more severe or unusual cases.'] });
@@ -381,7 +384,7 @@ function numbersOf({ V, R, people, picked }) {
 }
 
 function ownChart(asked) {
-  const { state, strange } = readChart(asked), chart = make('div', { cls: 'scroll' }), title = make('figcaption'), key = make('p', { cls: 'key' }), picks = make('div'), said = make('div', { cls: 'said-of' }), command = make('pre'); let w, wide;
+  const { state, strange } = readChart(asked), chart = make('div', { cls: 'scroll' }), title = make('figcaption'), key = make('p', { cls: 'key' }), picks = make('div', { cls: 'off-paper' }), said = make('div', { cls: 'said-of' }), command = make('pre'); let w, wide;
   const PARTS = ['Who they are', 'Time', 'When it began', 'Severity', 'Nerve tests', 'Signs'], room = () => { const all = Math.min(1240, document.documentElement.clientWidth) - (narrow() ? 32 : 48); return all > 1000 ? all - 412 : all; };
   const both = make('div', { cls: 'both' }), set = change => { Object.assign(state, change); settled(state); redrawn(both, () => show(true), () => said.querySelector('button') || picks.querySelector('button')); };
   const menu = (words, name, change) => { const box = make('select', { 'data-choice': name, on: { change: () => set(change(box.value)) } }); return [box, make('label', {}, words, box)]; };
@@ -401,8 +404,8 @@ function ownChart(asked) {
   const show = moved => {
     w = work(state); wide = room(); lists(); if (w.kind && !w.main.few) LOOKED.set(addressOf(state), w.each ? w.each.length : 1);
     const { groups, people } = w, own = groups ? groups.states.map(([k, name], n) => [k, name, people.filter(p => p.of === n).length]).filter(([k, , n]) => n > (groups.states.length > 5 ? 2 : 0) || k === state.pick).sort((a, b) => groups.states.length > 5 ? b[2] - a[2] : 0) : [], rest = w.among - people.length - w.far, answer = finding(w), notes = people.length ? watch(w, set) : [];
-    const about = [`${counted(w)}. `, w.cloud && w.picked >= 0 && !people.some(p => p.of === w.picked) && `Nobody ${groups.states[w.picked][2]} is among them. `, rest > 0 && `For the other ${rest} of the ${w.among} people ${state.only || state.without.length ? 'chosen' : 'with signs of the disease'}, the papers do not say, or not in a way that can be compared. `, w.far > 0 && `${many(w.far, 'person is', 'people are')} left out, because the two results are from days more than ${CHART.days} years apart. `, 'Each dot is one person. Choose a dot to open the record.'];
-    title.replaceChildren(titleOf(w), make('span', {}, people.length ? about.filter(Boolean).join('') : answer[0]));
+    const about = [`${counted(w)}. `, w.cloud && w.picked >= 0 && !people.some(p => p.of === w.picked) && `Nobody ${groups.states[w.picked][2]} is among them. `, rest > 0 && `For the other ${rest} of the ${w.among} people ${state.only || state.without.length ? 'chosen' : 'with signs of the disease'}, the papers do not say, or not in a way that can be compared. `, w.far > 0 && `${many(w.far, 'person is', 'people are')} left out, because the two results are from days more than ${CHART.days} years apart. `, 'Each dot is one person. '];
+    title.replaceChildren(titleOf(w), make('span', {}, ...(people.length ? [about.filter(Boolean).join(''), make('span', { cls: 'off-paper' }, 'Choose a dot to open the record. The same people stand in the list below.')] : [answer[0]])));
     key.replaceChildren(...keyOf(w).map(([shape, colour, words]) => make('span', {}, make('i', { cls: shape, style: shape === 'dot' ? `background:${colour}` : shape === 'ring' ? `border:2px solid ${colour}` : `background:${colour}` }), words)));
     chart.replaceChildren(...(people.length ? [drawing(w, wide)] : []));
     picks.replaceChildren(...(own.length > 1 || state.pick ? [make('p', { cls: 'small' }, w.cloud ? 'Pick out one gene change' : 'Compare one group with everyone else'), make('div', { cls: 'whose', role: 'group', 'aria-label': 'Pick out one group' }, groups.states.length > 2 && make('button', { type: 'button', 'aria-pressed': String(!state.pick), on: { click: () => set({ pick: null }) } }, 'None'), own.map(([k, name, n]) => make('button', { type: 'button', 'data-key': `pick ${k}`, 'aria-pressed': String(k === state.pick), on: { click: () => set({ pick: k }) } }, `${name} (${n})`)))] : []));
@@ -412,7 +415,7 @@ function ownChart(asked) {
       ...holdsUp(w),
       ...(notes.length ? [make('h2', {}, 'What to watch for'), make('ul', {}, notes.map(note => make('li', {}, note.say)))] : []));
     command.textContent = `python3 any-chart.py "${onSite(addressOf(state))}"`;
-    everyone.renew(); behind.renew();
+    everyone.renew(); behind.renew(); both.dataset.papers = w.papers.map(([id]) => id).join(' ');
     if (moved) { history.replaceState(history.state, '', addressOf(state)); say(`${titleOf(w)}. ${counted(w)}. ${w.kind === 'shares' && !w.main.few ? kindsInWords(w) : people.length ? said.querySelector('.answer').textContent : answer[0]}`); }
   };
   chart.addEventListener('click', e => { const mark = e.target.closest('[data-pick]'); if (mark) set({ pick: w.groups.states[mark.dataset.pick][0] }); });

@@ -3,7 +3,7 @@
 Most of it was done on 22 and 23 December 2026 with AI models from Anthropic. Corrections followed on 25 and 26 December, after an AI of
 another company had audited it ([section 10](#10-an-audit-from-outside)), and more groups of patients on 29 December ([section 2](#2-the-second-and-the-third-search)). Claude Sonnet 5.6 made the first two readings.
 Claude Opus, mostly version 5.6, wrote the rules and the scripts and settled the differences. Claude Fable 5.2 made the third
-reading, the second reading of the pictures, and the check of every sentence. A person has compared 60 facts with the words of the papers so far, and all of them matched.
+reading, the second reading of the pictures, and the check of every sentence. The maker of this dataset, who is not a clinician, has compared 60 facts with the words of the papers so far, and all of them matched.
 
 ## 1. The first search
 
@@ -247,7 +247,7 @@ twice? They also look up all 124 scores in the tables of the papers, and see tha
 time, such as a lost zero or a person who may be in twice and is no longer marked. Each of the 26 was caught.
 
 [`tools/make_places.py`](tools/make_places.py) works out where in its paper each quote stands. It makes a link to those words, tries the link on the paper as a browser would, and
-adds the words before or after them where the same words also stand elsewhere. 671 of the 777 different quotes have such a link. The others are in supplementary files or in papers
+adds the words before or after them where the same words also stand elsewhere. 670 of the 777 different quotes have such a link. The others are in supplementary files or in papers
 outside PubMed Central, and their links lead to the file or the publisher's page. 621 of the links were opened in Chromium, on pages rebuilt from PubMed Central's files in the way
 PubMed Central lays them out, and every one led to the right words. On PubMed Central's own pages, 132 of 132 links to two papers did so too. If a browser shows no highlight, it still opens the
 right table or section.

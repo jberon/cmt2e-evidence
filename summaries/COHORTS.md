@@ -2,7 +2,7 @@
 
 100 groups of patients from 97 papers: who was tested, how, and how many had an NEFL change. It can help to judge how many people a study could reach, and where.
 
-AI read the papers, and a person has checked 60 facts so far. Open the paper before you rely on a value.
+AI read the papers, and the maker of this dataset has checked 60 facts so far. Open the paper before you rely on a value.
 
 ## How common NEFL changes are among people tested for CMT
 
@@ -43,14 +43,14 @@ Some hold patients who are also in a group above, so do not add these numbers up
 | Where | Tested | With an NEFL change | Share, with 95% range | Ruled out first | Who was tested | Changes named | Shares patients with | Paper |
 |---|---:|---:|---|---|---|---|---|---|
 | Japan | 1,005 index patients | 9 | 0.9% (0.5 to 1.7) | PMP22 duplication or deletion, in the demyelinating forms | unrelated people with suspected CMT, PMP22 duplication or deletion ruled out in the demyelinating forms | — | [Ando 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9312503/) | [Yoshimura 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6518473/) |
-| South Korea | 799 families | 17 | 2.1% (1.3 to 3.4) | PMP22 duplication | unrelated families with CMT, PMP22 duplication ruled out first | P8L; P22R; P22T; E396K; L312P; I384F; L333P; P440L; Y443N; K467N | [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/), [Kim 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10174204/), [Hwang 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8584387/), [Choi 2004](https://pubmed.ncbi.nlm.nih.gov/15241803/), [Nam 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4870185/) | [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/) |
+| South Korea | 799 families | 17 | 2.1% (1.3 to 3.4) | PMP22 duplication | unrelated families with CMT, PMP22 duplication ruled out first | P8L; P22R; P22T; E396K; L312P; I384F; L333P; P440L; Y443N; K467N | [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/), [Kim 2023a](https://pmc.ncbi.nlm.nih.gov/articles/PMC10174204/), [Hwang 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8584387/), [Choi 2004](https://pubmed.ncbi.nlm.nih.gov/15241803/), [Nam 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4870185/) | [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/) |
 | Japan | 223 people | 6 | 2.7% (1.2 to 5.7) | changes in 8 genes in the demyelinating forms (PMP22, MPZ, GJB1, LITAF, EGR2, GDAP1, MTMR2, PRX) and in 6 in the axonal ones (MFN2, MPZ, GJB1, HSPB1, HSPB8, GARS1) | patients with CMT without a change in the commoner genes | P8L; E90K; N98S; E396K; E140\* (homozygous) | [Abe 2011](https://pubmed.ncbi.nlm.nih.gov/21326314/) | [Abe 2009](https://pubmed.ncbi.nlm.nih.gov/19158810/) (abstract) |
 | United Kingdom; United States | 220 people | 1 | 0.5% (0.1 to 2.5) | PMP22 duplication or deletion, in the demyelinating forms | patients for whom a CMT gene panel was requested | — | [Record 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11370804/), [Fridman 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4516002/) | [Cortese 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7011687/), counted in [Ferese 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8329958/) |
 | China | 113 index patients | 0 | 0.0% (0.0 to 3.3) | nothing: 36 people with the PMP22 duplication are in the count | index patients of families with CMT from several provinces | — | [Xie 2021](https://pubmed.ncbi.nlm.nih.gov/34255403/), [Luo 2003](https://pubmed.ncbi.nlm.nih.gov/12673592/) | [Zhang 2005](https://pubmed.ncbi.nlm.nih.gov/16253183/) (abstract) |
 | Spain | 99 people | 0 | 0.0% (0.0 to 3.7) | nothing: 37 people with the PMP22 duplication are in the count | people with an inherited neuropathy seen before the age of 20 | — | [Sivera 2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC3806911/) | [Argente-Escrig 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8419398/) |
 | Norway | 81 families | 0 | 0.0% (0.0 to 4.5) | nothing: 11 families with the PMP22 duplication are in the count | one affected person or more from every family with CMT that was found in the general population of eastern Akershus and gave DNA | — | — | [Høyer 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC4082881/) |
 | several countries | 77 index patients | 1 | 1.3% (0.2 to 7.0) | nothing | unrelated patients with onset in the first year of life | N98S | — | [Baets 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3170533/) |
-| South Korea | 72 families | 1 | 1.4% (0.2 to 7.5) | everything that exome sequencing had found | families with CMT in whom exome sequencing had found nothing | N98S | [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/) | [Kim 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10174204/) |
+| South Korea | 72 families | 1 | 1.4% (0.2 to 7.5) | everything that exome sequencing had found | families with CMT in whom exome sequencing had found nothing | N98S | [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/) | [Kim 2023a](https://pmc.ncbi.nlm.nih.gov/articles/PMC10174204/) |
 | Italy | 67 index patients | 0 | 0.0% (0.0 to 5.4) | nothing: 26 people with a PMP22 duplication or deletion are in the count | unrelated patients with a clinical diagnosis of CMT | — | — | [Ferese 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8329958/) |
 | South Korea | 63 families | 0 | 0.0% (0.0 to 5.7) | PMP22 duplication | families with CMT or a related neuropathy and no diagnosis, PMP22 duplication ruled out first | — | [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/) | [Nam 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4870185/) |
 | South Korea | 57 families | 1 | 1.8% (0.3 to 9.3) | nothing: families with the PMP22 duplication are in the count | families with CMT | L333P | [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/) | [Choi 2004](https://pubmed.ncbi.nlm.nih.gov/15241803/) (abstract) |
@@ -89,7 +89,7 @@ The true share may be higher than the one here, by an unknown amount.
 |---|---:|---:|---:|---|---|---|
 | Brazil | 286 index patients | 3 | at least 1.0% | 94 families and 192 unrelated people with CMT | — | [Uchôa Cavalcanti 2021](https://pubmed.ncbi.nlm.nih.gov/34190362/) (abstract) |
 | Brazil; India; South Africa | 181 people | 2 | at least 1.1% | people with a presumed inherited neuropathy in an international study | E266\*; P22_R23delinsL | [Wilson 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10690022/) |
-| China | 181 index patients | 1 | at least 0.6% | paediatric CMT index patients (onset 0-20 years) | — | [Ma 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10381926/) |
+| China | 181 index patients | 1 | at least 0.6% | paediatric CMT index patients (onset 0-20 years) | — | [Ma 2023b](https://pmc.ncbi.nlm.nih.gov/articles/PMC10381926/) |
 | China | 82 index patients | 1 | at least 1.2% | unrelated Han Chinese patients with CMT | L94F | [Sun 2017](https://pubmed.ncbi.nlm.nih.gov/27862672/) (abstract) |
 | China | 246 families | 1 | at least 0.4% | index patients of unrelated families whose nerves conduct slowly (CMT1) | — | [Liu 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7347970/) |
 | Denmark | 1,442 people | 1 | at least 0.1% | everyone who was sent for a CMT test in Denmark, whether or not they turned out to have it | — | [Vaeth 2019](https://pubmed.ncbi.nlm.nih.gov/29653220/), counted in [Ferese 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8329958/) |
@@ -164,13 +164,13 @@ NEFL changes turn up in people sent for testing for hearing loss, spastic parapl
 | 11 countries | dystonia | 1,825 families | 1 | 0.05% | dystonia index patients without known or secondary cause | N98S | [Zech 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12316014/) |
 | Slovenia; Bosnia and Herzegovina | hearing loss | 49 index patients | 1 | 2.0% | probands with syndromic or non-GJB2 non-syndromic hearing loss | N98S | [Likar 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5749682/) |
 | Netherlands | hereditary spastic paraplegia | not given | 13 (+1 uncertain) | — | families sent for testing for hereditary spastic paraplegia | T88P; D99A (uncertain) | [Mul 2020](https://pubmed.ncbi.nlm.nih.gov/32979786/) |
-| France | inherited neuropathy with hearing loss | 27 people | 2 | 7.4% | people with a neuropathy and hearing loss, from 3,412 people tested | N98S; E90G | [Lerat 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6732311/) |
+| France | inherited neuropathy with hearing loss | 27 people | 2 | 7.4% | people with a neuropathy and hearing loss, from 3,412 people tested | N98S; E90G | [Lerat 2019b](https://pmc.ncbi.nlm.nih.gov/articles/PMC6732311/) |
 | Australia; New Zealand | nerve and muscle disorders | 2,249 index patients | 1 | 0.04% | probands with neuromuscular and neurology disorders referred for panel | E396K | [Beecroft 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7086001/) |
 | Iran | nerve and muscle disorders | 1,382 people | 2 (+1 uncertain) | 0.1% | people with a suspected nerve or muscle disorder tested by exome | L268P (with G532D); W279\* (homozygous); S438C (uncertain) | [Molaei 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12663307/) |
 | Netherlands | primary lateral sclerosis | 139 people | 1 | 0.7% | patients with definite primary lateral sclerosis | T88P | [de Boer 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10345048/) |
 | United Kingdom | suspected inherited disorders of the brain and spinal cord | 202 people | 0 | 0.0% | people with suspected spastic paraplegia, ataxia or complex disorders whose exomes were searched | Q537R and L336V (judged harmless) | [Horga 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5580821/) |
 | China (Hong Kong) | suspected mitochondrial disease | 66 people | 1 | 1.5% | patients with suspected paediatric-onset mitochondrial disease | N98S | [Tsang 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7488033/) |
-| Germany | toe walking | not given | not given | — | children who walk on their toes, tested with a 49-gene panel | — | [Pomarino 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13815374/) |
+| Germany | toe walking | not given | not given | — | children who walk on their toes, tested with a 49-gene panel | — | [Pomarino 2026b](https://pmc.ncbi.nlm.nih.gov/articles/PMC13815374/) |
 
 ## Hospitals and institutes that have published people with NEFL changes
 
@@ -210,9 +210,9 @@ NEFL changes turn up in people sent for testing for hearing loss, spastic parapl
 | China | Third Xiangya Hospital, Changsha | [Xie 2021](https://pubmed.ncbi.nlm.nih.gov/34255403/): 3 people |
 | China | Chinese PLA General Hospital, Beijing | [Wang 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11043192/): 2 people; [Sun 2017](https://pubmed.ncbi.nlm.nih.gov/27862672/): number not in the abstract |
 | China | Children's Hospital of Zhejiang University, Hangzhou | [Xu 2019](https://pubmed.ncbi.nlm.nih.gov/31315766/): one child |
-| China | China-Japan Friendship Hospital, Beijing | [Ma 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10381926/): 1 person |
+| China | China-Japan Friendship Hospital, Beijing | [Ma 2023b](https://pmc.ncbi.nlm.nih.gov/articles/PMC10381926/): 1 person |
 | China | Peking University First Hospital, Beijing | [Du 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9268867/): 1 person; [Fu 2018](https://pubmed.ncbi.nlm.nih.gov/29191368/): 1 person |
-| China | Peking University Third Hospital, Beijing | [Liu 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7347970/): 1 person; [Ma 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10381926/): 1 person |
+| China | Peking University Third Hospital, Beijing | [Liu 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7347970/): 1 person; [Ma 2023b](https://pmc.ncbi.nlm.nih.gov/articles/PMC10381926/): 1 person |
 | China | Second Affiliated Hospital of Zhejiang University, Hangzhou | [Chen 2019](https://pubmed.ncbi.nlm.nih.gov/31372974/): number not in the abstract |
 | China | Shanghai Seventh People's Hospital, Shanghai | [Yu 2014](https://pubmed.ncbi.nlm.nih.gov/25120817/): number not in the abstract |
 | China (Hong Kong) | Queen Mary Hospital and Duchess of Kent Children's Hospital | [Tsang 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7488033/): 1 person |
@@ -222,9 +222,9 @@ NEFL changes turn up in people sent for testing for hearing loss, spastic parapl
 | Finland | University of Helsinki, Helsinki | [Sainio 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5991776/): 4 people |
 | France | Timone Hospital, Marseille | [Bacquet 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6224714/): 7 people |
 | France | Hôpital Debrousse, Lyon | [Latour 2006](https://pubmed.ncbi.nlm.nih.gov/16787513/): 5 people |
-| France | Limoges University Hospital (CHU), Limoges | [Lerat 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6732311/): 3 people; [Lerat 2019](https://pubmed.ncbi.nlm.nih.gov/30734407/): 1 person |
+| France | Limoges University Hospital (CHU), Limoges | [Lerat 2019b](https://pmc.ncbi.nlm.nih.gov/articles/PMC6732311/): 3 people; [Lerat 2019a](https://pubmed.ncbi.nlm.nih.gov/30734407/): 1 person |
 | France | Centre de référence maladies neuromusculaires rares Rhône-Alpes, Bron | [Latour 2009](https://pubmed.ncbi.nlm.nih.gov/19942244/): “rare” among 251 index patients with CMT2 |
-| Germany | Pomarino Praxis für Ganganomalien, Hamburg | [Pomarino 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13815374/): 14 people with a change of any class; [Pomarino 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13834707/): 14 people with a change of any class |
+| Germany | Pomarino Praxis für Ganganomalien, Hamburg | [Pomarino 2026b](https://pmc.ncbi.nlm.nih.gov/articles/PMC13815374/): 14 people with a change of any class; [Pomarino 2026c](https://pmc.ncbi.nlm.nih.gov/articles/PMC13834707/): 14 people with a change of any class |
 | Germany | University Hospital RWTH Aachen, Aachen | [Elbracht 2014](https://pubmed.ncbi.nlm.nih.gov/24887401/): 9 people in two families; [Winter 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8804010/): 3 people; [Werheid 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4782242/): 1 person; [Züchner 2004](https://pubmed.ncbi.nlm.nih.gov/14733962/): number not in the abstract |
 | Germany | CeGaT and Praxis für Humangenetik, Tübingen | [Dohrn 2017](https://pubmed.ncbi.nlm.nih.gov/28902413/): 4 people |
 | Germany | BG University Hospital Bergmannsheil, Bochum | [Oeztuerk 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13100818/): 3 people |
@@ -262,7 +262,7 @@ NEFL changes turn up in people sent for testing for hearing loss, spastic parapl
 | Slovenia | Institute of Clinical Neurophysiology, University of Ljubljana, Ljubljana | [Butinar 2008](https://pubmed.ncbi.nlm.nih.gov/18023247/): 17 people in two families |
 | Slovenia | University Medical Centre Ljubljana, Ljubljana | [Likar 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5749682/): 1 person |
 | South Korea | Kongju National University, Gongju | [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/): 37 people |
-| South Korea | Samsung Medical Center, Seoul | [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/): 37 people; [Hwang 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8584387/): 11 people; [Kim 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10174204/): 1 person |
+| South Korea | Samsung Medical Center, Seoul | [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/): 37 people; [Hwang 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8584387/): 11 people; [Kim 2023a](https://pmc.ncbi.nlm.nih.gov/articles/PMC10174204/): 1 person |
 | South Korea | Ewha Womans University, Seoul | [Hwang 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8584387/): 11 people; [Choi 2004](https://pubmed.ncbi.nlm.nih.gov/15241803/): one family; [Shin 2008](https://pubmed.ncbi.nlm.nih.gov/18758688/): one family; [Choi 2012](https://pubmed.ncbi.nlm.nih.gov/22730194/): number not in the abstract; [Lee 2017](https://pubmed.ncbi.nlm.nih.gov/27863451/): number not in the abstract |
 | South Korea | 3billion (a commercial laboratory), Seoul | [Han 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC11754811/): 3 people |
 | South Korea | Asan Medical Center, Seoul | [Seo 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8962085/): 1 person |

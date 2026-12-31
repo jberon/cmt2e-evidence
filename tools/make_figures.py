@@ -7,7 +7,7 @@ page=True draws for the web page, where the page itself shows the title. narrow=
 """
 import collections, math, os, statistics, textwrap
 from html import escape
-from common import ROOT, data, number, plain, read
+from common import ROOT, data, number, plain, read, short
 
 INK, SOFT, GRID, AXIS, BLUE, GREY = '#16222e', '#5b6875', '#e6e9ec', '#bcc4cb', '#2370cd', '#8896a4'
 # One hue from dark to light, checked for colour-blind readers and against white. The lightest is too pale to stand on white by itself, so it gets an edge.
@@ -248,7 +248,7 @@ def interval(k, n):
 
 def screened():
     """Groups of patients with CMT where everyone counted was tested for NEFL or had another cause found first, so the share means something. Largest first."""
-    paper = {s['source_id']: f"{s['first_author']} {s['year']}" for s in data('sources')} | {r['id']: f"{r['first_author']} {r['year']}" for r in read('screening', 'not-included.csv')}
+    paper = {s['source_id']: short(s) for s in data('sources')} | {r['id']: short(r) for r in read('screening', 'not-included.csv')}
     rows = [c | {'paper': paper[c['source_id']]} for c in data('cohorts') if c['kind_of_count'].startswith('screened') and c['condition'].startswith('CMT') and number(c['n_nefl']) is not None and number(c['n_tested']) is not None and c['n_nefl_unit'] == c['n_tested_unit']]
     return sorted(rows, key=lambda c: -int(c['n_tested']))
 
@@ -308,7 +308,7 @@ def measured_rows():
         if len({s['scan_number'] for s in scans}) > 1: again.add(i)
     known = lambda c: sum(p[c] not in ('NR', 'no') for p in people)
     return [('Age when it began, at least roughly', sum(p['onset_group'] != 'NR' for p in people)), ('Age when examined', known('age_at_exam_years')), ('Any nerve test result', had('electrophysiology')),
-            ('How the person walks', known('walking')), ('Muscle strength in grades (MRC scale)', had('strength')), ('CMT neuropathy score (CMTNS)', known('cmtns')), ('Hearing, normal or not', sum(p['hearing_loss'] != 'NR' for p in people)), ('Functional disability scale (FDS)', known('fds')),
+            ('How the person walks', known('walking')), ('Muscle strength in grades (MRC scale)', had('strength')), ('CMT neuropathy score (CMTNS)', known('cmtns')), ('CMT examination score (CMTES)', had('scores', lambda r: r['scale'].startswith('CMTES'))), ('Hearing, normal or not', sum(p['hearing_loss'] != 'NR' for p in people)), ('Functional disability scale (FDS)', known('fds')),
             ('Blood creatine kinase', had('blood_tests', lambda r: r['test'] == 'creatine kinase')), ('MRI of leg muscles or nerves, measured', had('imaging')), ('Nerve or muscle biopsy', had('biopsies')),
             ('Examined more than once, with results', len(again & ids)), ('Blood neurofilament light', had('blood_tests', lambda r: r['test'] == 'neurofilament light')), ('CMT score for children (CMTPedS)', had('scores', lambda r: r['scale'] == 'CMTPedS'))], len(people)
 

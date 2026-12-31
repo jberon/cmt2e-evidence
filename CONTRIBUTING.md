@@ -2,11 +2,12 @@
 
 All of these are also on [one page of the web page](https://jberon.github.io/cmt2e-evidence/#/contribute).
 
-**Found a mistake?** [Fill in this short form](https://github.com/jberon/cmt2e-evidence/issues/new?template=mistake.yml): which person or change, what it says here, and what the paper says. You need a GitHub account for that, which is
-free. On the [web page](https://jberon.github.io/cmt2e-evidence/), the link under each person opens the form with the first part filled in. One wrong cell is worth reporting.
+**Found a mistake?** [Tell us by email or on GitHub](https://jberon.github.io/cmt2e-evidence/#/contribute?about=a-mistake): which person or change, what it says here, and what the paper says. An email needs no account, and it is not public. The
+[form on GitHub](https://github.com/jberon/cmt2e-evidence/issues/new?template=mistake.yml) is public and needs a free account. On the [web page](https://jberon.github.io/cmt2e-evidence/), each person and each gene change has a link for this too, which fills in what it is about.
+One wrong value is worth reporting.
 
-**Want to check some of it?** [The checking page](https://jberon.github.io/cmt2e-evidence/#/check) has a quick check that needs no medical knowledge, and whole cards for people who know the field. At the end, one button copies your answers and another opens
-an issue to paste them into. If you know CMT and have one sitting to spare, [the list of every case with N98S](https://jberon.github.io/cmt2e-evidence/#/check?list=N98S) helps most. You can send its answers by email. Answers of "right" matter as much as mistakes, because together they show how far the dataset can be trusted.
+**Want to check some of it?** [The checking page](https://jberon.github.io/cmt2e-evidence/#/check) has a quick check that needs no medical knowledge, and whole cards for people who know the field. At the end, you can send your
+answers by email or through GitHub. If you know CMT and have one sitting to spare, [the list of every case with N98S](https://jberon.github.io/cmt2e-evidence/#/check?list=N98S) helps most. Answers of "right" matter as much as mistakes, because together they show how far the dataset can be trusted.
 
 **Know a paper that is missing?** Look for it on the [list of papers](summaries/LITERATURE.md) first, which also has the ones that could not be used. If it is not there, [suggest it](https://github.com/jberon/cmt2e-evidence/issues/new?template=missing-paper.yml)
 with its PubMed ID or DOI.

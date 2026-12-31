@@ -23,7 +23,7 @@ left out. [Where the papers came from](#where-the-papers-came-from)
 
 New to this? **[Watch the one-minute video](https://jberon.github.io/cmt2e-evidence/video/cmt2e-evidence.mp4)**. Its numbers are those of version 0.22.0.
 
-> **Status: version 0.28.0, a pre-release.** AI read the papers. A person has compared 60 facts with the words of the papers so far, and all of them matched.
+> **Status: version 0.29.0, a pre-release.** AI read the papers. The maker of this dataset, who is not a clinician, has compared 60 facts with the words of the papers so far, and all of them matched.
 > **Whole records have not been checked by a person yet**, and no clinician or geneticist has reviewed the data.
 > Scripts check that every quote stands in its paper, which does not show that a value was read correctly. Open the paper before you rely on one. Corrections are very welcome: [how to report one](CONTRIBUTING.md).
 >
@@ -107,12 +107,12 @@ Around those people:
 | If you | Open |
 |---|---|
 | have one gene change in mind | [the web page](https://jberon.github.io/cmt2e-evidence/): everyone reported with it, and the words behind each result. There is also [a plain page for each change](https://jberon.github.io/cmt2e-evidence/change/), to print or send |
-| want to set two gene changes against each other | [the page that shows them side by side](https://jberon.github.io/cmt2e-evidence/#/compare) |
+| want to compare gene changes with each other | [the page that shows two to four of them side by side](https://jberon.github.io/cmt2e-evidence/#/compare) |
 | plan a study or a trial | [which test results are worse in people who have had it longer](https://jberon.github.io/cmt2e-evidence/#/over-time), [when people start to need help walking](https://jberon.github.io/cmt2e-evidence/#/help-walking), [how many people may have CMT2E, for 66 countries](https://jberon.github.io/cmt2e-evidence/#/how-many), [what has been measured, and where to see scans and tissue](summaries/OUTCOMES.md), [what each change looks like](summaries/PHENOTYPES.md), and [where people were found and which hospitals have published them](summaries/COHORTS.md) |
 | develop or test a treatment | [models and laboratory studies](summaries/MODELS.md) |
 | are choosing what to study next | [what is still missing](summaries/GAPS.md) |
 | are writing up a new patient | [a form in Excel](https://jberon.github.io/cmt2e-evidence/new-patient.xlsx) that asks for the same facts as this dataset, and [what papers leave out about a person](summaries/GAPS.md#what-papers-leave-out-about-a-person) |
-| classify gene changes | [the evidence for every change that ClinVar leaves open](summaries/CURATION.md), and [how often a change can be seen in the general population and still fit](summaries/HOW_MANY.md#how-common-a-single-gene-change-can-be) |
+| classify gene changes | [the published evidence](summaries/CURATION.md): what there is on each change that ClinVar leaves open, how every change runs in families, and what prediction programs say. There is also [how often a change can be seen in the general population and still fit](summaries/HOW_MANY.md#how-common-a-single-gene-change-can-be) |
 | ask how a change runs in families | [the numbers for each family](summaries/CURATION.md#how-each-change-runs-in-families), and [the family trees](summaries/TREES.md) |
 | look for a change under an old name | [every change on record](summaries/VARIANTS.md) |
 | want a reading list | [the papers](summaries/LITERATURE.md), used and not used, or [all 206 as one file](docs/reading-list.ris) for Zotero or EndNote |
@@ -131,10 +131,10 @@ Around those people:
 |---|---|
 | Who read the papers? | AI models. Every paper with people in it was read twice, separately. Then 93 of the 178 people were read a third time by a stronger model that was not shown the results, and 75 were compared with a separate reading or with a copy of the printed tables made by script. The other 10 are only in family trees, which two models read separately |
 | Did the readings agree? | They found the same people and the same changes, and no number differed where both had one. They missed some results and gave some the wrong label. Those that were found are fixed, and [listed](accuracy/README.md) |
-| Was the dataset then compared with the papers? | Yes, by AI, before the family trees, charts and pictures were added. A stronger model compared 4,110 sentences made from it with the papers. It called 22 wrong, none of them about a person's gene change, age, signs or test results, and they are corrected. To test it, 175 mistakes had been hidden in the list. It caught 167. [The details](accuracy/README.md) |
+| Was the dataset then compared with the papers? | Yes, by AI. Before the family trees, charts and pictures were added, a stronger model compared 4,110 sentences made from it with the papers. It called 22 wrong, and they are corrected. None of those gave a person a wrong gene change, sex, age, sign or test result, but seven said that a paper does not give something about a person although it does. To test it, 175 mistakes had been hidden in the list. It caught 167. Later the main table was compared as well. That filled 232 gaps and took back 24 values that said more than their paper. Of the last 1,575 values none was wrong. [The details](accuracy/README.md) |
 | Is that the same as being right? | No. All the readers are models from one company, so they can share a mistake |
 | Has anyone else looked at it? | An AI of another company, ChatGPT, audited version 0.21.0 on 25 December 2026. It compared 15 people with their papers and found no wrong value, but several numbers that were easy to misread. Each point was tested against the papers, and [this is what was done](METHODS.md#10-an-audit-from-outside) |
-| Has a person checked it? | A first, small part. A person has compared 60 facts with the words of the papers so far, and all of them matched. No whole row has been checked, and no clinician or geneticist has reviewed any of it |
+| Has a person checked it? | A first, small part. The maker of this dataset, who is not a clinician, has compared 60 facts with the words of the papers so far, and all of them matched. No whole row has been checked, and no clinician or geneticist has reviewed any of it |
 | Can I check it myself? | Yes. [The quick check](https://jberon.github.io/cmt2e-evidence/#/check) needs no medical knowledge: it shows one fact at a time beside the words of the paper, and you say whether the two match. People who know the field can go through [every case with N98S](https://jberon.github.io/cmt2e-evidence/#/check?list=N98S) in one sitting, or check whole cards. There is also [a check by script](#check-it-yourself) |
 | Is it complete? | No. A 2017 review counted 320 people published up to July 2016. This dataset has only 51 of the people published in those years, from the review itself or from papers that may be reused, and 127 from later papers. [The 73 papers that belong here but could not be used](screening/not-included.csv) are listed with the reason |
 | How current is it? | [A script](tools/new_papers.py) looks for new papers about once a month. The last search was on 23 December 2026. [CHANGELOG.md](CHANGELOG.md) says what each version added |
@@ -169,7 +169,7 @@ genetic counsellor. Please do not post anything about your own health here: ever
 | [`summaries/`](summaries/) | the pages listed above, the charts and the family trees. All are made from the tables |
 | [`phenopackets/`](phenopackets/) | one file per person, for genetics software |
 | [`docs/`](docs/) | the web page, the plain page for each change, the reading list, the files for genome browsers and pedigree programs, and the form for a new patient |
-| [`examples/`](examples/) | two short scripts to start from, in R and in Python, and two that work out an answer for a second time |
+| [`examples/`](examples/) | two short scripts to start from, in R and in Python, and four that work out an answer for a second time |
 | [`screening/`](screening/) | every paper that was looked at, and what was decided |
 | [`accuracy/`](accuracy/) | the checks, and what they found |
 | [`protocol/`](protocol/) | the instructions that the AI readers were given |
@@ -195,7 +195,7 @@ The first command downloads the papers from the open data of PubMed Central into
 second compares 2,278 of the 2,345 quotes with them, letter by letter, and runs every other check. The other 67 quotes come from four papers that
 are not in PubMed Central. They are skipped, and the script says where to find those papers.
 
-`sh tools/build.sh` rebuilds every file that is worked out from the others and then runs the same checks. You need Python 3, the package
+`sh tools/build.sh` rebuilds every file that is worked out from the others and then runs the same checks. You need Python 3.12 or newer, the package
 `openpyxl` for Excel files, and `pdftotext` for four supplements that are PDF files.
 
 The papers' texts are not shared here, because each has its own licence.

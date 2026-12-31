@@ -16,9 +16,8 @@ the table, and a note that a spreadsheet may have changed (4/5 becomes a date), 
 Run build.sh after it: that names the sentences in the guides that have to change with the new answers.
 """
 import csv, datetime, email, email.policy, glob, html, io, json, os, re, sys
-from common import ROOT, data, read, write
+from common import MAKER, ROOT, data, read, write
 
-MAKER = 'the maker of this dataset, who is not a clinician'
 COLUMNS = ['card', 'order', 'kind', 'fact', 'answer', 'note']   # and version, since 0.27.0
 ORDERS = [['quick'], ['list'], ['random'], ['picked']]   # how a card came
 TYPED = {'checked by': 'The person who checked is described there as:', 'left out': 'Left out, in the words of the person who checked:'}

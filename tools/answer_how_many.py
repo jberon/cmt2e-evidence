@@ -7,7 +7,7 @@ count stands in tools/maps/nefl_share.csv, with the reason for every one that do
 import collections, functools, math, random, re, statistics
 from answer_walking import needed, soon
 from answering import ORANGE, SEED, holds, made, student
-from common import GNOMAD, GNOMAD_READ, data, link, number, plain, read, star
+from common import GNOMAD, GNOMAD_READ, data, link, number, plain, read, short, star
 from make_figures import BLUE, Drawing, cells, interval, ruled_out
 from make_summaries import PAGE, WARNING, copies, listed, people_here, read_there, table, word
 
@@ -338,7 +338,7 @@ def tenfold(x): m, e = f'{x:.1e}'.split('e'); return f"{m} × 10{str(int(e)).tra
 SHOWN = ('United States', 'European Union', 'United Kingdom', 'Germany', 'France', 'Italy', 'Spain', 'Netherlands', 'Canada', 'Australia', 'Brazil', 'Japan', 'South Korea', 'Taiwan', 'China', WORLD)
 HUGHES = '[Hughes 1996](https://pubmed.ncbi.nlm.nih.gov/8845721/)'
 ORPHANET = '[Orphanet](https://www.orpha.net/en/disease/detail/99939)'
-OVERVIEW = '[Ma 2023](https://pubmed.ncbi.nlm.nih.gov/36631678/)'
+OVERVIEW = f"[{short({'first_author': 'Ma', 'year': '2023', 'pmid': POOLED[0]})}](https://pubmed.ncbi.nlm.nih.gov/{POOLED[0]}/)"
 WHIFFIN = '[Whiffin 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5563454/)'
 FDA = '[Rare Disease Evidence Principles](https://www.fda.gov/industry/fda-rare-disease-innovation-hub/cdercber-rare-disease-evidence-principles-rdep)'
 EMA = '[5 in 10,000 people](https://www.ema.europa.eu/en/human-regulatory-overview/orphan-designation-overview)'
@@ -348,7 +348,7 @@ KOREAN = .00087   # Kim 2022, Table 1: the part of the gene copies in the Korean
 
 
 @functools.cache
-def papers(): return {r[k]: f"{r['first_author']} {r['year']}" for r in read('screening', 'not-included.csv') for k in ('id', 'pmid')} | {s['source_id']: f"{s['first_author']} {s['year']}" for s in data('sources')}
+def papers(): return {r[k]: short(r) for r in read('screening', 'not-included.csv') for k in ('id', 'pmid')} | {s['source_id']: short(s) for s in data('sources')}
 
 
 def earlier(source): return next(r for r in read('screening', 'not-included.csv') if source in (r['id'], r['pmid']))
@@ -446,7 +446,7 @@ def how_many_page():
     out += ['', f"If you have one of these changes, this does not mean that your diagnosis is wrong. Your genetics clinic can tell you what it means for you.", '',
             f"This is evidence and not a verdict. A change that is seen more often can still cause the disease if it makes few of its carriers ill, and the third column says how few. With the highest count of CMT from Europe the limit would be {word(looser.most)} copies, and all {word(len(too))} would still be above it. If ten people in a million had CMT2E it would be {word(too_often(10).most)}, and only M193I and Y443N would. [In their families](TREES.md), a mother without signs carries R23G, and a parent who is ill does not carry M193I. For P440L and Y443N one paper points both ways ({paper('PMC8830812')}): it says that each was new in the patient, which speaks for them, but it also found Y443N in a Korean database, in about one person in {round(1 / (2 * KOREAN), -1):.0f}. The limit does not hold for the recessive form, in which healthy people carry one changed copy. [What else is known about the changes that ClinVar leaves open](CURATION.md).", '',
             '## The counts behind it', '', '### How many people have CMT of any kind', '', f"{sum(r['used'] == 'yes' for r in data('cmt_counts'))} counts, the lowest first in each region. For {sum(r['read_from'] == 'abstract' and r['used'] == 'yes' for r in data('cmt_counts'))} of them only the free abstract was read. The words of each paper are in [`data/cmt_counts.csv`](../data/cmt_counts.csv).", '']
-    line = lambda r: [(w := r['place'] if r['country'] in r['place'] else f"{r['place']}, {r['country']}")[0].upper() + w[1:], plain(float(r['per_100000']), 1) + (f" ({plain(float(r['low']), 1)} to {plain(float(r['high']), 1)})" if r['low'] != 'NR' else ''), r['how_found'] if r['how_found'] != 'NR' else 'not said', link(r['pmcid'] if r['pmcid'] != 'NR' else r['pmid'], f"{r['first_author']} {r['year']}")]
+    line = lambda r: [(w := r['place'] if r['country'] in r['place'] else f"{r['place']}, {r['country']}")[0].upper() + w[1:], plain(float(r['per_100000']), 1) + (f" ({plain(float(r['low']), 1)} to {plain(float(r['high']), 1)})" if r['low'] != 'NR' else ''), r['how_found'] if r['how_found'] != 'NR' else 'not said', link(r['pmcid'] if r['pmcid'] != 'NR' else r['pmid'], short(r))]
     out += table(['Where', 'People with CMT per 100,000, with 95% range', 'How they were found', 'Paper'], [line(r) for w in (EUROPE, ASIA, 'elsewhere') for r in cmt(w)])
     out += ['', 'Not used:', ''] + table(['Where', 'Per 100,000', 'Why not', 'Paper'], [[*line(r)[:2], r['why_not'].replace(' in PMC8435741', f" of {link('PMC8435741', 'Zinchenko 2021')}"), line(r)[3]] for r in data('cmt_counts') if r['used'] == 'no'])
     out += ['', f"There may be one more. A study of all inherited diseases of muscles and nerves in Northern Ireland ({HUGHES}) found 543 people. Its abstract does not say how many of them had CMT, and the paper itself could not be read."]

@@ -5,7 +5,7 @@ Run after make_figures.py. A tree is drawn from its rows in the table, with the 
 the paper. Everyone stands in the row and in the order that the paper gives them. Only the distances are worked out here.
 """
 import functools, os
-from common import ROOT, data, many
+from common import ROOT, data, many, short
 from make_figures import BLUE, INK, SOFT, Drawing, apart, cells
 
 STEP, ROW, HALF = 46, 92, 11  # from one person to the next, from one row to the next, and half the size of a symbol
@@ -81,8 +81,8 @@ def person(p):
 @functools.cache
 def names():
     """For each tree: the paper with the figure, and the gene change."""
-    paper = {s['source_id']: f"{s['first_author']} {s['year']}" for s in data('sources')}
-    short = {v['variant_id']: v['protein_short'] for v in data('variants')}; change = {f['family_key']: short.get(f['variant_id']) for f in data('families')}
+    paper = {s['source_id']: short(s) for s in data('sources')}
+    protein = {v['variant_id']: v['protein_short'] for v in data('variants')}; change = {f['family_key']: protein.get(f['variant_id']) for f in data('families')}
     return {key: (f"{paper[P[0]['source_id']]}, {P[0]['figure']}", change[key]) for key, P in trees().items()}
 
 

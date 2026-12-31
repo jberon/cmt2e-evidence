@@ -26,21 +26,24 @@ person has checked a whole record yet**.
    changed copy.
 2. **A sign that is not in a file is a sign that the paper does not mention.** The person may still have it. Only `excluded: true`
    means that it was looked for and not found.
-3. **Relatives are not separate evidence.** The 178 people belong to 113 families, and the files do not show who is related.
+3. **A sign can stand under a narrower name.** "Hearing impairment" alone finds 22 of the 37 people with hearing loss. The other 15
+   have "Sensorineural hearing impairment" or a name that is narrower still. Programs that know how these names are nested, such as
+   GPSEA, count all of them. If you count by name yourself, look for each of them, or take `hearing_loss` in `data/analysis.csv`.
+4. **Relatives are not separate evidence.** The 178 people belong to 113 families, and the files do not show who is related.
    `family_key` in `data/individuals.csv` does, and the family trees that papers print are in [a PED file](../docs/genome/README.md).
-4. **Some people may be here twice.** The `summary` in the file says so for 12 of them. The 5 people who are in two papers for
+5. **Some people may be here twice.** The `summary` in the file says so for 12 of them. The 5 people who are in two papers for
    certain have one file.
-5. **Not everyone is ill.** For 5 people who carry a change without signs, the disease is there with `excluded: true`. For one
+6. **Not everyone is ill.** For 5 people who carry a change without signs, the disease is there with `excluded: true`. For one
    person the paper does not say, and the file has no disease.
-6. **What the authors think of the change is theirs.** `CAUSATIVE` (158 people) means that the paper takes the change as the cause.
+7. **What the authors think of the change is theirs.** `CAUSATIVE` (158 people) means that the paper takes the change as the cause.
    `CANDIDATE` (14 people) means that the paper calls it uncertain or leaves the question open. It is not ClinVar's class, and not ours.
-7. **One disease can have several names here.** CMT type 2E, type 1F and dominant intermediate G are all CMT from an NEFL change, and
+8. **One disease can have several names here.** CMT type 2E, type 1F and dominant intermediate G are all CMT from an NEFL change, and
    some papers say only "CMT". Each file has the standard name closest to the paper's words, and
    [`disease_map.csv`](../tools/maps/disease_map.csv) shows every choice.
-8. **When it began is about the disease in the file.** In 22 people that is spastic paraplegia, and the paper does not say when a
+9. **When it began is about the disease in the file.** In 22 people that is spastic paraplegia, and the paper does not say when a
    nerve disease began. In one more, what began was a suspected mitochondrial disease, so the file gives no age for the nerve disease.
    The `summary` says so in all 23.
-9. **There is more about most people in `data/`.** Nerve tests, severity scores, how people walk, strength, scans, biopsies and blood
+10. **There is more about most people in `data/`.** Nerve tests, severity scores, how people walk, strength, scans, biopsies and blood
    tests are not in these files. 42 people have no signs here, because their paper gives none that has a standard name.
 
 ## Loading them in GPSEA

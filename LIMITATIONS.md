@@ -3,8 +3,8 @@
 Read this before you use any number in it.
 
 1. **Whole records have not been checked by a person yet.** AI read the papers, AI settled the differences, and the checks that followed were made by AI
-   or by script. `verified` is `no` on all 183 rows, and `facts_checked` in `analysis.csv` counts the single facts that a person has compared. A person has compared 60 facts with the words of the papers so far, and all of them matched.
-   Those were plain facts, such as an age or a number, and the person is the maker of this dataset and not a clinician.
+   or by script. `verified` is `no` on all 183 rows, and `facts_checked` in `analysis.csv` counts the single facts that a person has compared. The maker of this dataset, who is not a clinician, has compared 60 facts with the words of the papers so far, and all of them matched.
+   Those were plain facts, such as an age or a number.
 
 2. **Readings that agree can still be wrong.** They all come from models of one company, so a mistake that one tends to make,
    another may make too. The later checks found mistakes that two readings had shared: nerve results left out, "no response" stored
@@ -51,7 +51,7 @@ Read this before you use any number in it.
    | age when it began, as a number | 58% |
    | walking | 49% |
    | brain or spinal cord | 37% |
-   | hearing | 25% |
+   | hearing | 26% |
    | ancestry | 16% |
 
    So do not calculate a rate from these columns. "Hearing loss in x% of carriers" cannot be worked out from this dataset. 30 people are

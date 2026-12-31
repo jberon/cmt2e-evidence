@@ -30,7 +30,7 @@ SIGN = 'yes, no, conflicting, or NR where the paper does not say'
 # name: (what one row is, how it was filled, {column: meaning})
 TABLES = {
 'data/analysis.csv': ('one person, with values grouped so that papers can be compared. Start here for statistics', WORKED_OUT, {
-    'paper': 'First author and year',
+    'paper': 'First author and year. Papers that would share these have a letter as well. A letter is kept once it is given, so a paper that is added later gets the next free one',
     'family_key': 'The family. Links to families.csv. People of one family share genes, so count families where that matters',
     'count_this_person': 'no for a row that repeats a person who already has a row. Keep only yes to count people once',
     'possible_repeat': 'yes where the person may also appear in another row, and the papers do not settle it. Leave these rows out to see how much a result depends on them',
@@ -53,7 +53,7 @@ TABLES = {
     'disease': 'The standard name closest to what the paper calls the disease, from tools/maps/disease_map.csv. NR for a person without signs', 'disease_id': 'Its number in OMIM, for the three names that OMIM has for disease from NEFL changes, or in the Mondo disease list',
     'neuropathy_group': 'axonal, demyelinating, intermediate or mixed, as the paper calls it. For someone known only from a family tree, what the paper calls it in the family',
     'nerve_studies': 'How many times the paper gives nerve results for the person',
-    'nerve_study_used': 'Which of them the next seven columns come from: the one with the most of the six results, and the earliest of those',
+    'nerve_study_used': 'Which of them the next seven columns come from: the one with the most of the six results, and the earliest of those. Where a result says "in words or a range", the paper gives no single number, and electrophysiology.csv has what it says',
     'age_at_nerve_study_years': 'Age at that nerve study',
     'median_motor_velocity_m_s': f'Median nerve, motor velocity in m/s, {STUDY}',
     'median_cmap_mv': f'Median nerve, size of the motor response (CMAP) in mV, {STUDY}',
@@ -71,7 +71,7 @@ TABLES = {
     'muscle_mri': 'yes where imaging.csv has results for the person', 'biopsy': 'yes where biopsies.csv has a result for the person',
     'hearing_loss': f'Hearing loss: {SIGN}', 'pes_cavus': f'High-arched feet: {SIGN}', 'scoliosis': f'Curved spine: {SIGN}', 'tremor': f'Tremor: {SIGN}',
     'ataxia': f'Ataxia of any kind. Most papers do not say which: {SIGN}. no means that the paper rules out ataxia as a whole, or ataxia of both the gait and the limbs', 'romberg_sign': f'Loses balance with the eyes closed (Romberg test), which points to lost position sense: {SIGN}', 'pyramidal_signs': f'Upper motor neuron signs, such as spasticity or a Babinski sign: {SIGN}. no means that the paper rules out these signs as a whole, or a Babinski sign together with spasticity or with brisk reflexes',
-    'sensory_ataxia': 'yes where the paper calls the ataxia sensory or peripheral, no where ataxia is no, or NR where it does not say which kind it is', 'cerebellar_signs': f'Signs of cerebellar disease on examination, in those words: {SIGN}',
+    'sensory_ataxia': 'yes where the paper calls the ataxia sensory or peripheral, no where ataxia is no or the paper rules out just this kind, or NR where it does not say which kind it is', 'cerebellar_signs': f'Signs of cerebellar disease on examination, in those words: {SIGN}',
     'brain_mri': 'What the paper says of a scan of the brain, an MRI where it names the kind: normal, cerebellar atrophy, small vessel disease, mild white matter lesions, not done, or NR',
     'cerebellar_atrophy': 'Cerebellar atrophy on that scan: yes, no where the scan is reported without it, or NR where none is reported', 'cognitive_or_learning_problem': f'Cognitive or learning problem: {SIGN}. no can rest on what the paper says of intelligence alone, or of learning alone',
     'motor_delay': f'Late motor milestones, such as walking: {SIGN}', 'loss_of_ambulation': f'Can no longer walk, or never could: {SIGN}. walking has more',

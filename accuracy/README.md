@@ -6,19 +6,19 @@ Two readings that agree are not proof that they are right. So all but ten of the
 - **75 people, from 5 papers**, were compared with a separate reference made from the paper.
 - **10 people** are only in family trees. Two different models read those trees separately, and nothing differed.
 
-**Those checks were not made by people.** A person has compared 60 facts with the words of the papers so far, and all of them matched.
+**Those checks were not made by people.** The maker of this dataset, who is not a clinician, has compared 60 facts with the words of the papers so far, and all of them matched.
 [What that shows, and what it does not](#checked-by-a-person).
 
 In short: no printed number had been copied wrongly for any person, but three scores that a paper marks as not done had been stored as if they
 were scores. Apart from that, the checks found missing results, wrong labels, and mistakes in the table of tested groups, which was the weakest part.
 
-**After that, the whole dataset was taken apart into sentences**, and the stronger model compared 4,110 of them with the papers. It called 22 wrong, and none of
-those is about a person's gene change, sex, age, signs or test results. To measure how many mistakes this check finds, 175 had been hidden in the list. It caught 167.
+**After that, the whole dataset was taken apart into sentences**, and the stronger model compared 4,110 of them with the papers. It called 22 wrong. None of
+those gave a person a wrong gene change, sex, age, sign or test result, but seven said that a paper does not give something about a person although it does. To measure how many mistakes this check finds, 175 had been hidden in the list. It caught 167.
 
 **The pictures came next.** All figures of the papers were looked at, and what they show about people with NEFL changes was read twice, by two different models.
 [What this found](#the-pictures) is below.
 
-**The main table came last.** For versions 0.27.0 and 0.28.0, its gaps were compared with the papers, which filled 232 of them, and so were its values. Of the last 1,575 values none was wrong, and the readers
+**The main table came last.** For versions 0.27.0 and 0.28.0, its gaps were compared with the papers, which filled 232 of them, and so were its values. 24 values said more than their paper, and they were taken back. Of the last 1,575 values none was wrong, and the readers
 caught 84 of 85 mistakes that had been hidden among them. [How that was done](#everyone-else-value-by-value)
 
 ## How the first two readings compared
@@ -28,13 +28,12 @@ different numbers for the same thing.
 
 | Column | Rows that differed | How |
 |---|---:|---|
-| sex | 1 | one reading had left it blank |
+| one or two copies changed | 1 | one reading had left it blank |
 | age when it began, as a number | 2 | the same |
-| one or two copies changed | 4 | the same |
 | age when examined | 6 | the same |
 | severity scores | 37 | the same scores in another order |
 | the NEFL change | 79 | the same change written in another way, except in 3 that only a supplement names |
-| inheritance | 55 | one reading had left it blank in 34, and the wording differed in 21 |
+| inheritance | 51 | one reading had left it blank in 30, and the wording differed in 21 |
 | the paper's name for the disease | 78 | other words, or one reading had more of them |
 | signs and symptoms | 126 | the same |
 
@@ -86,7 +85,7 @@ with people were then searched again for tables that never print the gene name. 
 ## Every sentence compared with its paper
 
 Almost everything in the dataset can be written as short sentences, such as "The disease began at age 12". [The checking page](https://jberon.github.io/cmt2e-evidence/#/check)
-shows them. For this check, notes and results of groups were added, and the MRI measurements, which a script had copied, were left out. That made 4,285 sentences about 118 papers. That is more than the 94 used here, because laboratory studies were checked too.
+shows them. For this check, notes and results of groups were added, and the MRI measurements, which a script had copied, were left out. That made 4,285 sentences about 118 papers. That is more than the 95 used here, because laboratory studies were checked too.
 A script first made 175 of them wrong: it changed a number, a nerve or a side, or put in a sentence from another paper. Then Claude Fable compared every sentence with the paper. It did
 not know which ones had been changed.
 
@@ -229,8 +228,8 @@ So the values in the main table hold up. This does not rule out a mistake that a
 
 ## Checked by a person
 
-A person has compared 60 facts with the words of the papers so far, and all of them matched. That was
-on 23 December 2026, and it was the maker of this dataset, who is not a clinician. [`human-check.csv`](human-check.csv) has every answer, as
+The maker of this dataset, who is not a clinician, has compared 60 facts with the words of the papers so far, and all of them matched. That was
+on 23 December 2026. [`human-check.csv`](human-check.csv) has every answer, as
 [`tools/add_answers.py`](../tools/add_answers.py) took it from the file that the page saves. For the two answers that were not a match at first, `second_look` says what was found.
 
 - **What was compared:** the first 60 questions of the quick check on [the checking page](https://jberon.github.io/cmt2e-evidence/#/check), from 29 papers. They are ages, sex, walking, results of nerve

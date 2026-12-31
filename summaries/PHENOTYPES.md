@@ -2,7 +2,7 @@
 
 What papers say about the 178 people here, by gene change. Numbers are medians, with the lowest and highest in brackets, and `n` is how many people are behind them.
 
-AI read the papers, and a person has checked 60 facts so far. Open the paper before you rely on a value.
+AI read the papers, and the maker of this dataset has checked 60 facts so far. Open the paper before you rely on a value.
 
 **These are not rates.** Papers pick unusual patients, relatives are related cases, and a dash means that no paper here says.
 
@@ -168,28 +168,28 @@ One changed copy that cuts the protein short, by family. In two of them the carr
 
 ## Signs
 
-How many of the 178 people have each sign, how many are said not to, and for how many the paper is silent. **Silence is not a no.** Papers mostly name a sign when it is there, so these numbers do not show how common a sign is. 25 of these 178 people come from a paper on spastic paraplegia, 6 from papers on hearing loss, 1 from a paper on primary lateral sclerosis and 1 from a paper on delayed development or intellectual disability, where such signs are bound to turn up.
+How many of the 178 people have each sign, how many are said not to, and for how many the paper is silent. **Silence is not a no.** Papers mostly name a sign when it is there, so these numbers do not show how common a sign is. 25 of these 178 people come from a paper on spastic paraplegia, 6 from papers on hearing loss, 1 from a paper on primary lateral sclerosis and 1 from a paper on delayed development or intellectual disability, where such signs are bound to turn up. For one of the people with hearing loss, the paper puts it down to another gene, GJB2.
 
 | Sign | Has it | Said not to | Paper silent | Mostly in people with |
 |---|---:|---:|---:|---|
-| Loss of feeling | 93 | 12 | 73 | T88P 21, I384F 12, E396K 11, N98S 7 |
-| Weak feet or ankles | 88 | 22 | 68 | I384F 12, E396K 11, N98S 9, T88P 9 |
-| Reduced sense of vibration | 85 | 4 | 89 | T88P 21, I384F 12, E396K 11, N98S 6 |
-| High arches | 78 | 22 | 78 | I384F 12, E396K 11, T88P 10, N98S 8 |
-| Weak hands | 68 | 13 | 97 | I384F 12, E396K 10, N98S 8, L94F 5 |
-| Ataxia of any kind | 44 | 21 | 113 | E396K 10, T88P 9, I384F 7, N98S 4 |
-| Hearing loss | 37 | 9 | 132 | N98S 12, E396K 7, L94F 4, P22R 3 |
-| Late motor milestones | 26 | 39 | 113 | N98S 9, R421\* 4, E210\* 4, E396K 3 |
-| Tremor | 25 | 5 | 148 | N98S 4, P22R 4, Y18\* 3, E396K 3 |
-| Pyramidal signs | 25 | 19 | 134 | T88P 21, D99A 3, Y265C 1 |
-| Scoliosis | 16 | 6 | 156 | R421\* 4, E396K 3, I384F 2, N98S 2 |
-| Can no longer walk, or never could | 14 | 73 | 91 | R421\* 4, P22R 3, E396K 2, N98S 2 |
-| Facial weakness | 10 | 13 | 155 | Y18\* 4, R421\* 4, E266\* 1, Y265C 1 |
-| Cognitive or learning problem | 9 | 41 | 128 | R367\* 2, E266\* 1, P22R 1, E396K 1 |
-| Positive Romberg test | 7 | 0 | 171 | N98S 3, L97I 1, Y265C 1, P8R 1 |
-| Cerebellar atrophy on MRI | 5 | 21 | 152 | N98S 2, T88P 2, L312P 1 |
-| Sensory ataxia | 4 | 24 | 150 | L97I 1, Y265C 1, P8S 1, T88P 1 |
-| Cerebellar signs | 4 | 23 | 151 | N98S 3, P440L 1 |
+| Loss of feeling | [93](https://jberon.github.io/cmt2e-evidence/#/people?sign=sensory_loss) | [12](https://jberon.github.io/cmt2e-evidence/#/people?not=sensory_loss) | 73 | T88P 21, I384F 12, E396K 11, N98S 7 |
+| Weak feet or ankles | [88](https://jberon.github.io/cmt2e-evidence/#/people?sign=foot_weakness) | [22](https://jberon.github.io/cmt2e-evidence/#/people?not=foot_weakness) | 68 | I384F 12, E396K 11, N98S 9, T88P 9 |
+| Reduced sense of vibration | [85](https://jberon.github.io/cmt2e-evidence/#/people?sign=vibration_sense_reduced) | [4](https://jberon.github.io/cmt2e-evidence/#/people?not=vibration_sense_reduced) | 89 | T88P 21, I384F 12, E396K 11, N98S 6 |
+| High arches | [78](https://jberon.github.io/cmt2e-evidence/#/people?sign=pes_cavus) | [22](https://jberon.github.io/cmt2e-evidence/#/people?not=pes_cavus) | 78 | I384F 12, E396K 11, T88P 10, N98S 8 |
+| Weak hands | [68](https://jberon.github.io/cmt2e-evidence/#/people?sign=hand_weakness) | [13](https://jberon.github.io/cmt2e-evidence/#/people?not=hand_weakness) | 97 | I384F 12, E396K 10, N98S 8, L94F 5 |
+| Ataxia of any kind | [44](https://jberon.github.io/cmt2e-evidence/#/people?sign=ataxia) | [21](https://jberon.github.io/cmt2e-evidence/#/people?not=ataxia) | 113 | E396K 10, T88P 9, I384F 7, N98S 4 |
+| Hearing loss | [37](https://jberon.github.io/cmt2e-evidence/#/people?sign=hearing_loss) | [9](https://jberon.github.io/cmt2e-evidence/#/people?not=hearing_loss) | 132 | N98S 12, E396K 7, L94F 4, P22R 3 |
+| Late motor milestones | [26](https://jberon.github.io/cmt2e-evidence/#/people?sign=motor_delay) | [39](https://jberon.github.io/cmt2e-evidence/#/people?not=motor_delay) | 113 | N98S 9, R421\* 4, E210\* 4, E396K 3 |
+| Tremor | [25](https://jberon.github.io/cmt2e-evidence/#/people?sign=tremor) | [5](https://jberon.github.io/cmt2e-evidence/#/people?not=tremor) | 148 | N98S 4, P22R 4, Y18\* 3, E396K 3 |
+| Pyramidal signs | [25](https://jberon.github.io/cmt2e-evidence/#/people?sign=pyramidal_signs) | [19](https://jberon.github.io/cmt2e-evidence/#/people?not=pyramidal_signs) | 134 | T88P 21, D99A 3, Y265C 1 |
+| Scoliosis | [16](https://jberon.github.io/cmt2e-evidence/#/people?sign=scoliosis) | [6](https://jberon.github.io/cmt2e-evidence/#/people?not=scoliosis) | 156 | R421\* 4, E396K 3, I384F 2, N98S 2 |
+| Can no longer walk, or never could | [14](https://jberon.github.io/cmt2e-evidence/#/people?sign=loss_of_ambulation) | [73](https://jberon.github.io/cmt2e-evidence/#/people?not=loss_of_ambulation) | 91 | R421\* 4, P22R 3, E396K 2, N98S 2 |
+| Facial weakness | [10](https://jberon.github.io/cmt2e-evidence/#/people?sign=facial_weakness) | [13](https://jberon.github.io/cmt2e-evidence/#/people?not=facial_weakness) | 155 | Y18\* 4, R421\* 4, E266\* 1, Y265C 1 |
+| Cognitive or learning problem | [9](https://jberon.github.io/cmt2e-evidence/#/people?sign=cognitive_or_learning_problem) | [41](https://jberon.github.io/cmt2e-evidence/#/people?not=cognitive_or_learning_problem) | 128 | R367\* 2, E266\* 1, P22R 1, E396K 1 |
+| Positive Romberg test | [7](https://jberon.github.io/cmt2e-evidence/#/people?sign=romberg_sign) | 0 | 171 | N98S 3, L97I 1, Y265C 1, P8R 1 |
+| Cerebellar atrophy on MRI | [5](https://jberon.github.io/cmt2e-evidence/#/people?sign=cerebellar_atrophy) | [21](https://jberon.github.io/cmt2e-evidence/#/people?not=cerebellar_atrophy) | 152 | N98S 2, T88P 2, L312P 1 |
+| Sensory ataxia | [4](https://jberon.github.io/cmt2e-evidence/#/people?sign=sensory_ataxia) | [24](https://jberon.github.io/cmt2e-evidence/#/people?not=sensory_ataxia) | 150 | L97I 1, Y265C 1, P8S 1, T88P 1 |
+| Cerebellar signs | [4](https://jberon.github.io/cmt2e-evidence/#/people?sign=cerebellar_signs) | [23](https://jberon.github.io/cmt2e-evidence/#/people?not=cerebellar_signs) | 151 | N98S 3, P440L 1 |
 
 **Ataxia means different things in different papers.** Unsteadiness can come from lost feeling in the feet or from the cerebellum. Of the 44 people with ataxia, 4 are said to have the sensory kind and 3 to have cerebellar signs. For 37 the paper does not say which it is, or says it without saying of whom.
 
@@ -213,7 +213,7 @@ Brisk reflexes point to the pathways in the brain and spinal cord, and lost ones
 - **What began** is the illness as the paper names it. For spastic paraplegia and primary lateral sclerosis the papers do not say when a nerve disease began. [`tools/maps/disease_map.csv`](../tools/maps/disease_map.csv) has the words behind each.
 - **Nerve results** for a person all come from one examination, the one with the most results. Speeds of children known to be under 5 are left out, because nerves are still speeding up at that age. Where the paper gives no age at the test, the speed is counted, and the table says for how many that is so.
 - **No response** means that every side tested gave none.
-- **CMTNS** is the CMT neuropathy score. It runs from 0 to 36, where higher is worse. It has two versions that are not the same scale. The middle value is of the second. Scores whose version the paper does not name stand apart.
+- **CMTNS** is the CMT neuropathy score. On every scale, higher is worse. It runs from 0 to 36. It has two versions that are not the same scale: the middle value is of the second, and scores whose version the paper does not name stand apart. CMTES is its second version without the nerve tests, from 0 to 28. FDS runs from 0 to 8, and CMTPedS, for children, from 0 to 44.
 - [`data/analysis.csv`](../data/analysis.csv) has the values for each person.
 
 Written by `tools/make_summaries.py` from the files in `data/`. Do not edit by hand. <!-- not on the web page -->

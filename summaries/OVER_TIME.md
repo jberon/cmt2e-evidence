@@ -2,7 +2,7 @@
 
 The disability score is higher, and hands and feet are weaker, in people who have had the disease for longer. The speed of their nerves shows no clear link with the years. Each person counts once, so this compares people. It does not show how fast one person changes.
 
-AI read the papers, and a person has checked 60 facts so far. Open the paper before you rely on a value.
+AI read the papers, and the maker of this dataset has checked 60 facts so far. Open the paper before you rely on a value.
 
 ![Does the person who has had it longer have the worse result?](figures/over-time.svg)
 

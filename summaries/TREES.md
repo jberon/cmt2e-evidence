@@ -4,7 +4,7 @@
 
 There are more. [Lee 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC8340036/) has family trees in a supplementary file that the open copy lacks, and the papers that could not be used here print others.
 
-AI read the papers, and a person has checked 60 facts so far. Open the paper before you rely on a value.
+AI read the papers, and the maker of this dataset has checked 60 facts so far. Open the paper before you rely on a value.
 
 ## Who carries the change
 
@@ -41,7 +41,7 @@ Papers seldom test the relatives who are well, and they print the trees of famil
 | [P8R](https://jberon.github.io/cmt2e-evidence/#/change/P8R) | [Horga 2017, Figure 1D](https://pmc.ncbi.nlm.nih.gov/articles/PMC5580821/#F1) | 5 | 1 | 1 | 0 | — |
 | [P22T](https://jberon.github.io/cmt2e-evidence/#/change/P22T) | [Nguyen-Le 2022, Figure 2, family C18](https://pmc.ncbi.nlm.nih.gov/articles/PMC9480926/#brb32744-fig-0002) | 4 | 1 | 1 | 0 | yes (relatives tested) |
 | [T88P](https://jberon.github.io/cmt2e-evidence/#/change/T88P) | [Mul 2020, Figure 1](https://doi.org/10.1016/j.parkreldis.2020.09.016) | 21 | 7 | 6 | 0 | — |
-| [E90G](https://jberon.github.io/cmt2e-evidence/#/change/E90G) | [Lerat 2019, Figure 2, family XIX](https://pmc.ncbi.nlm.nih.gov/articles/PMC6732311/#mgg3839-fig-0002) | 5 | 3 | 2 | 0 | — |
+| [E90G](https://jberon.github.io/cmt2e-evidence/#/change/E90G) | [Lerat 2019b, Figure 2, family XIX](https://pmc.ncbi.nlm.nih.gov/articles/PMC6732311/#mgg3839-fig-0002) | 5 | 3 | 2 | 0 | — |
 | [N98S](https://jberon.github.io/cmt2e-evidence/#/change/N98S) | [Horga 2017, Figure 1A](https://pmc.ncbi.nlm.nih.gov/articles/PMC5580821/#F1) | 5 | 1 | 1 | 0 | yes (relatives tested) |
 | [N98S](https://jberon.github.io/cmt2e-evidence/#/change/N98S) | [Horga 2017, Figure 1B](https://pmc.ncbi.nlm.nih.gov/articles/PMC5580821/#F1) | 5 | 1 | 1 | 0 | yes (relatives tested) |
 | [N98S](https://jberon.github.io/cmt2e-evidence/#/change/N98S) | [Horga 2017, Figure 1C](https://pmc.ncbi.nlm.nih.gov/articles/PMC5580821/#F1) | 4 | 1 | 1 | 0 | yes (relatives tested) |
@@ -106,9 +106,9 @@ For programs that read pedigrees, all trees are in one [PED file](https://jberon
 
 ### E90G
 
-[Lerat 2019, Figure 2, family XIX](https://pmc.ncbi.nlm.nih.gov/articles/PMC6732311/#mgg3839-fig-0002): 5 people in 3 generations, 3 of them affected. <!-- not on the web page -->
+[Lerat 2019b, Figure 2, family XIX](https://pmc.ncbi.nlm.nih.gov/articles/PMC6732311/#mgg3839-fig-0002): 5 people in 3 generations, 3 of them affected. <!-- not on the web page -->
 
-![Family tree with E90G from Lerat 2019, Figure 2, family XIX](figures/tree-PMC6732311-F1.svg)
+![Family tree with E90G from Lerat 2019b, Figure 2, family XIX](figures/tree-PMC6732311-F1.svg)
 
 - Numbers 1, 3, 5: Both halves filled: neuropathy and hearing loss. <!-- not on the web page -->
 

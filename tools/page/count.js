@@ -30,7 +30,7 @@
     else {
       const [path, query = ''] = location.hash.replace(/^#/, '').split('?'), [, page = '', id = ''] = path.split('/'), words = new URLSearchParams(query);
       name = /^[a-z-]*$/.test(page) ? page : 'missing';
-      try { about = page === 'change' ? [decodeURIComponent(id)] : page === 'compare' ? [words.get('a'), words.get('b')] : []; } catch { /* a stray % in the address */ }
+      try { about = page === 'change' ? [decodeURIComponent(id)] : page === 'compare' ? ['a', 'b', 'c', 'd'].map(k => words.get(k)) : []; } catch { /* a stray % in the address */ }
       about.key = page === 'person' ? id : '';
     }
     about.key = [name, ...about, about.key].join('|');

@@ -16,7 +16,7 @@
 <body>
 <a class="skip button" href="#main">Skip to the content</a>
 <header class="top"><div class="wide"><a class="mark" href="../">CMT2E evidence</a><a href="./">Every change</a></div></header>
-<aside class="caution" aria-label="Caution"><p class="wide">AI read the papers, and a person has checked 60 facts so far. Open the paper before you rely on a value. <a href="../#/about">How it was made</a></p></aside>
+<aside class="caution" aria-label="Caution"><p class="wide">AI read the papers, and the maker of this dataset has checked 60 facts so far. Open the paper before you rely on a value. <a href="../#/about">How it was made</a></p></aside>
 <main id="main" class="wide">
 <div class="name"><div><h1>NEFL E186*</h1><p>p.Glu186*, c.556G&gt;T</p>
 <p class="soft small">Nonsense, in the rod of the protein, position 186 of 543.</p></div></div>
@@ -39,9 +39,14 @@ Questions about your own results belong with your doctor or a genetic counsellor
 <h2>Names and genome positions</h2>
 <dl class="said"><dt>DNA, NM_006158.5</dt><dd>c.556G&gt;T</dd><dt>Protein, NP_006149.2</dt><dd>p.Glu186*</dd><dt>Genome, GRCh38</dt><dd>NC_000008.11:g.24955960C&gt;A</dd><dt>Genome, GRCh37</dt><dd>NC_000008.10:g.24813474C&gt;A</dd><dt>SPDI</dt><dd>NC_000008.11:24955959:C:A</dd><dt>ClinVar</dt><dd>VCV003720807</dd></dl>
 <p>See it in the UCSC Genome Browser: <a href="https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&amp;position=chr8%3A24955940-24955980&amp;highlight=hg38.chr8%3A24955960-24955960%23ffe9a8&amp;hgct_customText=https%3A%2F%2Fjberon.github.io%2Fcmt2e-evidence%2Fgenome%2Fnefl-changes.hg38.bed">GRCh38</a> or <a href="https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg19&amp;position=chr8%3A24813454-24813494&amp;highlight=hg19.chr8%3A24813474-24813474%23ffe9a8&amp;hgct_customText=https%3A%2F%2Fjberon.github.io%2Fcmt2e-evidence%2Fgenome%2Fnefl-changes.hg19.bed">GRCh37</a>.</p>
+<h2 id="papers">The papers</h2>
+<ul class="references small"><li><strong>DiVincenzo 2014</strong>. DiVincenzo C, Elzinga CD, Medeiros AC, et al. The allelic spectrum of Charcot-Marie-Tooth disease in over 17,000 individuals with neuropathy. Mol Genet Genomic Med 2014;2(6):522-529. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4303222/">PubMed 25614874</a></li>
+<li><strong>Horga 2017</strong>. Horga A, Laurà M, Jaunmuktane Z, et al. Genetic and clinical characteristics of NEFL-related Charcot-Marie-Tooth disease. J Neurol Neurosurg Psychiatry 2017;88(7):575-585. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5580821/">PubMed 28501821</a></li>
+</ul>
 </main>
-<footer class="wide"><p>Version 0.28.0. Free to use under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, with credit. <a href="https://github.com/jberon/cmt2e-evidence">Files and method on GitHub</a>. Found a mistake? <a href="https://github.com/jberon/cmt2e-evidence/issues">Tell us there</a>. Not medical advice.</p></footer>
+<footer class="wide"><p>Version 0.29.0. Free to use under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, with credit. <a href="https://github.com/jberon/cmt2e-evidence">Files and method on GitHub</a>. Found a mistake? <a href="../#/contribute?about=E186%2A">Tell us</a>, by email or on GitHub. Not medical advice.</p><p class="on-paper">This page is https://jberon.github.io/cmt2e-evidence/change/E186ter.html</p></footer>
 <script>
+if (matchMedia('(max-width: 47.5em)').matches) for (const box of document.querySelectorAll('.scroll')) if (box.scrollWidth > box.clientWidth + 8) { const p = document.createElement('p'); p.className = 'hint'; p.textContent = 'Swipe sideways to see the rest'; box.before(p); }
 /* Counts visits, on the published page only. It sets no cookie and sends no name, no search words and no answers from the checking page.
    Which gene change was opened goes in a note of its own, and is kept only as a total for the day. The counter is on the maker's own website.
    ?count=off leaves this browser out, ?count=on puts it back. That choice stays in the browser. */
@@ -74,7 +79,7 @@ Questions about your own results belong with your doctor or a genetic counsellor
     else {
       const [path, query = ''] = location.hash.replace(/^#/, '').split('?'), [, page = '', id = ''] = path.split('/'), words = new URLSearchParams(query);
       name = /^[a-z-]*$/.test(page) ? page : 'missing';
-      try { about = page === 'change' ? [decodeURIComponent(id)] : page === 'compare' ? [words.get('a'), words.get('b')] : []; } catch { /* a stray % in the address */ }
+      try { about = page === 'change' ? [decodeURIComponent(id)] : page === 'compare' ? ['a', 'b', 'c', 'd'].map(k => words.get(k)) : []; } catch { /* a stray % in the address */ }
       about.key = page === 'person' ? id : '';
     }
     about.key = [name, ...about, about.key].join('|');

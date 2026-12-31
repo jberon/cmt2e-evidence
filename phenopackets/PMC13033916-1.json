@@ -359,6 +359,25 @@
     },
     {
       "type": {
+        "id": "HP:0001263",
+        "label": "Global developmental delay"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:41906391",
+            "description": "normal neurodevelopmental milestones"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0007328",
         "label": "Impaired pain sensation"
       },
@@ -471,8 +490,8 @@
     }
   ],
   "metaData": {
-    "created": "2026-12-30T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.28.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC13033916-1 (read by AI; no person has checked the whole record)",
+    "created": "2026-12-31T00:00:00Z",
+    "createdBy": "CMT2E evidence 0.29.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC13033916-1 (read by AI; no person has checked the whole record)",
     "resources": [
       {
         "id": "hp",

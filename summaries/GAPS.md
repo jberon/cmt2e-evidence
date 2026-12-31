@@ -2,7 +2,7 @@
 
 For anyone deciding what to study next. Everything here is counted from the papers in this dataset, so a gap means that no paper we may use reports it. It does not mean that nobody has done it.
 
-AI read the papers, and a person has checked 60 facts so far. Open the paper before you rely on a value.
+AI read the papers, and the maker of this dataset has checked 60 facts so far. Open the paper before you rely on a value.
 
 ## Changes found in people, with no laboratory study
 
@@ -40,18 +40,20 @@ Of the 178 people here, this many have each result. [OUTCOMES.md](OUTCOMES.md) h
 
 - CMT score for children (CMTPedS): 2
 - Blood neurofilament light: 3
+- CMT examination score (CMTES): 6
 - Examined more than once, with results: 8
 - MRI of leg muscles or nerves, measured: 9
 - Nerve or muscle biopsy: 9
 - Blood creatine kinase: 12
 - Functional disability scale (FDS): 38
 - A walking test in metres or seconds, grip in kilograms, quality of life, and data from wearable sensors: none found. For three people the paper says roughly how far they can walk
+- How long people with an NEFL change live: no paper used here has studied it. They give the age at death of only one person with such a change: 35, with R421\*. The family trees show 8 more ill relatives as deceased, without an age
 
 No published study was found that follows a group of people with NEFL changes over time and reports them separately.
 
 ## What papers leave out about a person
 
-How many of the 178 people have each of these. Anyone who writes up a new person can add most by giving the ones at the bottom. The last column says what would let others compare the person with those here.
+How many of the 178 people have each of these. Anyone who writes up a new person can add most by giving the ones at the bottom. Beside each stands what would let others compare the person with those here.
 
 [A form in Excel](https://jberon.github.io/cmt2e-evidence/new-patient.xlsx) asks for all of this, in the same words as the tables here, with the signs and the nerve tests that papers report most. It stays on your computer, and it can go into the supplement of your paper.
 
@@ -65,15 +67,15 @@ How many of the 178 people have each of these. Anyone who writes up a new person
 | Age when it began, as a number | 103 | 58% | A number instead of a word such as "childhood", and what came first |
 | How the person walks | 87 | 49% | Alone, with which aid, or not at all, and since what age |
 | Brain and spinal cord, normal or not | 65 | 37% | Also when all is normal: reflexes, muscle tone, MRI |
-| Hearing, normal or not | 44 | 25% | Also when it is normal, and how it was tested |
+| Hearing, normal or not | 46 | 26% | Also when it is normal, and how it was tested |
 | Ancestry | 28 | 16% | As the person describes it |
 | Country, for this person | 14 | 8% | Where the person was seen |
 | Results from more than one examination | 8 | 4% | The same tests again, with the age each time |
 
 Two more things help:
 
-- **Say whether the person or the family was in an earlier paper.** 12 people here may be the same as someone else here, and nothing in print can settle it.
-- **Publish under an open licence**, or post a copy that has one. 68 papers about people with NEFL changes could not be used here, because they are behind a subscription or their reuse is not clearly allowed.
+- **Say whether the person or the family was in an earlier paper.** 12 people here may be the same as someone else here, and the papers do not say so.
+- **Publish under an open licence**, or post a copy that has one. Of the 73 papers that belong here but could not be used, 68 are behind a subscription or do not clearly allow their reuse.
 
 ## Reports that do not agree
 
@@ -91,7 +93,6 @@ These describe the most people with NEFL changes among the papers that could not
 
 | Paper | People with an NEFL change | Changes named | Title |
 |---|---|---|---|
-| [Latour 2009](https://pubmed.ncbi.nlm.nih.gov/19942244/) | “rare” among 251 index patients with CMT2 | — | Molecular diagnosis of axonal forms of Charcot-Marie-Tooth disease |
 | [Chao 2023](https://pubmed.ncbi.nlm.nih.gov/36031490/) | 21 people in nine families | P8S; N98Y; E396K | Clinical and genetic characterization of NEFL-related neuropathy in Taiwan |
 | [Butinar 2008](https://pubmed.ncbi.nlm.nih.gov/18023247/) | 17 people in two families | E396K; P22S | Auditory nerve is affected in one of two different point mutations of the neurofilament light gene |
 | [Miltenberger-Miltenyi 2007](https://pubmed.ncbi.nlm.nih.gov/17620486/) | 11 people | L94P; P8R | Clinical and Electrophysiological Features in Charcot-Marie-Tooth Disease With Mutations in the NEFL Gene |

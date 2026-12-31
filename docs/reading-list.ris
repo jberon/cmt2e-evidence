@@ -570,6 +570,7 @@ T2  - Human molecular genetics
 J2  - Hum Mol Genet
 VL  - 35
 IS  - 7
+SP  - ddag028
 DO  - 10.1093/hmg/ddag028
 AN  - 42017539
 UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC13100818/
@@ -665,6 +666,7 @@ T2  - Diagnostics (Basel, Switzerland)
 J2  - Diagnostics (Basel)
 VL  - 9
 IS  - 2
+SP  - 44
 DO  - 10.3390/diagnostics9020044
 AN  - 31018485
 UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC6627755/
@@ -1237,6 +1239,7 @@ T2  - Journal of Clinical Medicine
 J2  - J Clin Med
 VL  - 10
 IS  - 21
+SP  - 4945
 DO  - 10.3390/jcm10214945
 AN  - 34768465
 UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC8584387/
@@ -1601,6 +1604,7 @@ T2  - BMC Neurology
 J2  - BMC Neurol
 VL  - 26
 IS  - 1
+SP  - 358
 DO  - 10.1186/s12883-026-04888-4
 AN  - 42010503
 UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC13227709/
@@ -2020,6 +2024,7 @@ T2  - International journal of molecular sciences
 J2  - Int J Mol Sci
 VL  - 21
 IS  - 1
+SP  - 325
 DO  - 10.3390/ijms21010325
 AN  - 31947737
 UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC6981994/
@@ -2077,6 +2082,7 @@ T2  - Biomedicines
 J2  - Biomedicines
 VL  - 10
 IS  - 7
+SP  - 1546
 DO  - 10.3390/biomedicines10071546
 AN  - 35884855
 UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC9312503/
@@ -2161,6 +2167,7 @@ T2  - Life (Basel, Switzerland)
 J2  - Life (Basel)
 VL  - 12
 IS  - 3
+SP  - 402
 DO  - 10.3390/life12030402
 AN  - 35330153
 UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC8948690/
@@ -3009,6 +3016,7 @@ T2  - Human genetics
 J2  - Hum Genet
 VL  - 145
 IS  - 1
+SP  - 76
 DO  - 10.1007/s00439-026-02856-z
 AN  - 42720813
 UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC13562348/
@@ -3392,6 +3400,7 @@ T2  - Cells
 J2  - Cells
 VL  - 9
 IS  - 5
+SP  - 1238
 DO  - 10.3390/cells9051238
 AN  - 32429483
 UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7291018/
@@ -4055,6 +4064,7 @@ TI  - Self-assembly properties of NFL protein mutants associated with Charcot-Ma
 PY  - 2026
 T2  - The Biochemical journal
 J2  - Biochem J
+SP  - BCJ20260757
 DO  - 10.1042/bcj20260757
 AN  - 43219847
 UR  - https://pubmed.ncbi.nlm.nih.gov/43219847/

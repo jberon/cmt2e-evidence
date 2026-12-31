@@ -2,7 +2,7 @@
 
 It differs a lot between people. In the largest study, most people walked for decades before they depended on a wheelchair: none of the 23 seen in their first 30 years with the disease did, and 7 of the 14 seen later did. A cane, crutches or a walker can come much sooner: 6 of those 23 already used one. Nobody in that study has N98S, which begins in the first years of life. In other papers, one person with the rarer recessive form, in which both copies of the gene are changed, stopped walking at 25. Three relatives, weak from birth and first taken to have a muscle disease, needed a wheelchair as children or teenagers.
 
-AI read the papers, and a person has checked 60 facts so far. Open the paper before you rely on a value. People in papers are often the more severe cases, so for most people it may come later than these numbers say. The numbers cannot tell how it will go for one person.
+AI read the papers, and the maker of this dataset has checked 60 facts so far. Open the paper before you rely on a value. People in papers are often the more severe cases, so for most people it may come later than these numbers say. The numbers cannot tell how it will go for one person.
 
 ![When do people start to need help walking?](figures/help-walking.svg)
 
@@ -25,7 +25,7 @@ AI read the papers, and a person has checked 60 facts so far. Open the paper bef
 - **Relatives are alike.** In 6 of the 8 families with more than one person in that study, everyone used an aid or nobody did. Whether the gene change is the reason cannot be told. With E396K, one person used an aid 14 years after it began, and someone from another family walked without one after 41.
 - **The papers say how each person walked on one day.** If someone walks without an aid on that day, the need starts later. If they use one, it started earlier. The curve is worked out from that, as if the day had nothing to do with walking. If people come to a clinic because walking gets harder, aids look more common than they are.
 - **When it began is often a memory,** and the years are counted from there.
-- **Many people are missing.** 66 papers that belong here could not be used. Of the 72 people with P22S that a review of 2017 counted, one is here.
+- **Many people are missing.** 73 papers that belong here could not be used, seven of them on groups in which nobody had a change. Of the 72 people with P22S that a review of 2017 counted, one is here.
 - **The question was chosen after the data had been read.** Take the answer as a lead that a study could test, not as proof.
 
 ## The numbers

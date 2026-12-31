@@ -3,8 +3,8 @@
 Run after make_summaries.py. The parts are in tools/page/: page.html (the frame), style.css, app.js, check.js, list.js, answers.js, chart.js, count.js and the typeface.
 The pages in summaries/ are shown as they are, so the web page and GitHub never say different things.
 """
-import base64, collections, functools, hashlib, html, json, os, re
-from common import DOI, GNOMAD, JULIA, QUOTES, ROOT, SEARCHED_ON, by_people, coding, counted, data, number, place, read, tally, url
+import base64, collections, datetime, functools, hashlib, html, json, os, re
+from common import DOI, GNOMAD, JULIA, QUOTES, ROOT, SEARCHED_ON, arm_speed, by_people, coding, counted, data, number, place, read, short, tally, url, well_read
 from make_questions import asked
 from answer_chart import for_page as own_chart
 from answer_how_many import for_page as how_many
@@ -13,12 +13,13 @@ from answer_walking import for_page as help_walking
 from make_answers import PAGES as ANSWERS
 from make_list import for_page as checking_lists
 from make_figures import FIGURES, NARROW, STYLE, cells, mostly_spastic
-from make_summaries import CLINVAR_READ, KINDS_OF_PICTURE, PAGE, PAGES, PROGRAMS, PUBMED, REPO_ONLY, RESULTS, SCORES, SIGNS, SILENCE, SPEEDS, WALK_HEADS, WARNING, about_people, behind, came_from, clinvar, counting, found_by_sign, judged, listed, nerve_profile, people_here, predicted, rare, remark, review, reviewed_onset, severity, shown_in, walk_words, ways, when
+from make_summaries import CLINVAR_READ, KINDS_OF_PICTURE, PAGE, PAGES, PROGRAMS, PUBMED, REPO_ONLY, RESULTS, SCORES, SIGNS, SILENCE, SPEEDS, WALK_HEADS, WARNING, about_people, behind, both_copies, came_from, clinvar, counting, found_by_sign, judged, listed, nerve_profile, new_again, one_origin, only_together, other_cause, people_here, predicted, rare, read_first, remark, review, reviewed_onset, shown_in, walk_words, ways, when
 from make_trees import FIGURES as TREES, names as tree_names, parents, person, trees
+from tables import COMMON, TABLES
 
 REPO = 'https://github.com/jberon/cmt2e-evidence'
 ROUTES = {'VARIANTS.md': ('changes', 'Every change'), 'PHENOTYPES.md': ('phenotypes', 'What each change looks like'), 'OUTCOMES.md': ('measures', 'What has been measured'), 'COHORTS.md': ('groups', 'Where people were tested'),
-          'TREES.md': ('trees', 'Family trees'), 'MODELS.md': ('models', 'Laboratory studies'), 'CURATION.md': ('curators', 'Changes ClinVar leaves open'), 'LITERATURE.md': ('papers', 'The papers'), 'GAPS.md': ('gaps', 'What is still missing'),
+          'TREES.md': ('trees', 'Family trees'), 'MODELS.md': ('models', 'Laboratory studies'), 'CURATION.md': ('curators', 'For classifying variants'), 'LITERATURE.md': ('papers', 'The papers'), 'GAPS.md': ('gaps', 'What is still missing'),
           'ANSWERS.md': ('answers', 'Answers from the data'), 'OVER_TIME.md': ('over-time', 'Which test results are worse in people who have had it longer?'), 'HELP_WALKING.md': ('help-walking', 'When do people start to need help walking?'),
           'HOW_MANY.md': ('how-many', 'How many people may have CMT2E?'), 'OWN_CHART.md': ('chart', 'Make your own chart')}
 THREE = dict(zip('ARNDCQEGHILKMFPSTWYV', 'Ala Arg Asn Asp Cys Gln Glu Gly His Ile Leu Lys Met Phe Pro Ser Thr Trp Tyr Val'.split()))
@@ -101,9 +102,9 @@ def called(p): return p['protein_change'] if p['protein_change'] != 'NR' else p[
 
 
 def profile(ps):
-    """The nerve tests and the severity score of some people, in the words of the summary pages. Empty when none of them was tested."""
-    tested = nerve_profile(ps)[0]
-    return [tested, *(show(ps) for _, show in RESULTS)] if tested or severity(ps) != '—' else []
+    """The nerve tests and the severity scores of some people, in the words of the summary pages. Empty when no paper gives any for them."""
+    results = [show(ps) for _, show in RESULTS]
+    return [nerve_profile(ps)[0], *results] if any(r not in ('—', '') for r in results) else []   # a row that repeats another is empty
 
 
 def changes():
@@ -112,7 +113,7 @@ def changes():
     for v in data('variants'):
         s, key = S[v['variant_id']], v['protein_short'] if v['protein_short'] != 'NR' else v['cdna_normalised']
         c = out.setdefault(key, {'name': key, 'protein': v['protein_normalised'], 'kind': v['consequence'], 'region': v['domain'], 'codon': int(v['codon']), 'predicted': [f'{name} {predicted(v, p)}' for p, (name, _) in PROGRAMS.items() if v[p] != 'NR'], 'early': int(v['codon']) < start, 'find': [], 'dna': [], 'nerves': profile(by[key]) if key in by else [],
-                                'began': ways(by.get(key, [])), 'when': when(by.get(key, [])), 'behind': behind(by.get(key, [])), 'reviewed': reviewed_onset(key, by.get(key, [])), 'sought': found_by_sign(by.get(key, [])), 'from': [[i, n, whom.replace('NR', '')] for i, _, n, whom in came_from(by.get(key, []))]})
+                                'copies': both_copies(by.get(key, []), key), 'began': ways(by.get(key, [])), 'when': when(by.get(key, [])), 'behind': behind(by.get(key, [])), 'reviewed': reviewed_onset(key, by.get(key, [])), 'sought': found_by_sign(by.get(key, [])), 'from': [[i, n, whom.replace('NR', '')] for i, _, n, whom in came_from(by.get(key, []))], 'first': [[i, n] for i, _, n in read_first(by.get(key, []))], 'grouped': only_together(key)})
         c['find'] += [n for n in names(v) if n not in c['find']]
         words = re.match(r'\[(.*?)\]', clinvar(v)); n = lambda column: int(s[column]); g = G.get(v['variant_id'], {'listed': 'no', 'notes': 'NR'})
         frequencies = [[name, v[f'{column}_af'], v[f'{column}_alleles']] for column, name in (('gnomad_exomes', 'gnomAD exomes'), ('gnomad_genomes', 'gnomAD genomes')) if v[f'{column}_af'] not in ('NR', '')]
@@ -133,6 +134,8 @@ def people():
         p = more[a['record_id']]; twin = p['duplicate_of']
         out.append({'id': a['record_id'], 'paper': a['source_id'], 'change': called(a), 'counted': int(counted(p)),
                     'remark': '; '.join(remark(a)), 'repeat': 'sure' if not counted(p) else 'maybe' if twin.startswith('possible') else '', 'has': [t for t in has if a['record_id'] in has[t]],
+                    **({'elsewhere': [next(k for k, name in SIGNS if name.lower() == blamed[0]), blamed[1]]} if (blamed := other_cause(a)) else {}),   # a sign that the paper puts down to another gene
+                    **({'arm': arm} if number(a['median_motor_velocity_m_s']) is None and (arm := arm_speed(a)) else {}),   # where the median nerve gave no number
                     'analysis': kept(a, *LEFT_OUT),
                     'printed': kept(p, 'record_id', 'source_id', 'adjudication', 'verified', 'core_fields_agreement', 'family_key', 'variant_id')})
     return out
@@ -252,10 +255,24 @@ def signs():
 
 
 def papers():
-    out = {s['source_id']: {'name': f"{s['first_author']} {s['year']}", 'title': s['title'], 'journal': s['journal'], 'year': s['year'], 'pmid': s['pmid'], 'doi': s['doi'], 'url': url(s['source_id']), 'people': int(s['individuals_extracted']), 'licence': s['license']} for s in data('sources')}
+    out = {s['source_id']: {'name': short(s), 'title': s['title'], 'journal': s['journal'], 'year': s['year'], 'pmid': s['pmid'], 'doi': s['doi'], 'url': url(s['source_id']), 'people': int(s['individuals_extracted']), 'licence': s['license']} for s in data('sources')}
     for r in read('screening', 'not-included.csv'):
-        out.setdefault(r['id'], {'name': f"{r['first_author']} {r['year']}", 'title': r['title'], 'journal': r['journal'], 'year': r['year'], 'pmid': r['pmid'], 'doi': r['doi'], 'url': url(r['pmid']) or (f"https://doi.org/{r['doi']}" if r['doi'] != 'NR' else ''), 'people': 0, 'closed': r['status']})
+        out.setdefault(r['id'], {'name': short(r), 'title': r['title'], 'journal': r['journal'], 'year': r['year'], 'pmid': r['pmid'], 'doi': r['doi'], 'url': url(r['pmid']) or (f"https://doi.org/{r['doi']}" if r['doi'] != 'NR' else ''), 'people': 0, 'closed': r['status']})
     return {k: kept(v) for k, v in out.items()}
+
+
+def checked_by_people():
+    """What people compared with the papers, by record: the fact, what they said of it, the day, who they are, and what a second look at it found."""
+    day = lambda d: datetime.date.fromisoformat(d).strftime('%d %B %Y').lstrip('0')
+    return {about: [[r['fact'], r['answer'], day(r['date']), r['checked_by'], r['second_look']] for r in rows] for about, rows in cells(read('accuracy', 'human-check.csv'), 'about').items()}
+
+
+def meanings():
+    """What each column of the people that can be downloaded means, in the words of tables.py."""
+    of = TABLES['data/analysis.csv'][2]; there = [c for c in data('analysis')[0] if c not in LEFT_OUT]
+    first = {'record_id': COMMON['record_id'].replace('. Links to individuals.csv', ''), 'paper': of['paper'], 'source_id': COMMON['source_id'].replace('. Links to sources.csv', ''), 'counted': of['count_this_person'], 'possible_repeat': of['possible_repeat']}
+    last = {'individual_label': TABLES['data/individuals.csv'][2]['individual_label'], 'features': 'Other findings, separated by semicolons, in the paper’s words', 'quote': COMMON['quote']}
+    return [list(x) for x in (first | {c: of.get(c) or COMMON[c] for c in there} | last).items()]
 
 
 def answered():
@@ -266,20 +283,21 @@ def answered():
 
 
 def everything():
-    literature = [kept(r, 'variant_id', 'pmid', 'doi') | {'url': url(r['source_id']) or url(r['pmid'])} for r in data('variant_literature') if r['kind'] != 'people here']
+    literature = [kept(r, 'variant_id', 'pmid', 'doi', 'first_author', 'year') | {'name': short(r), 'url': url(r['source_id']) or url(r['pmid'])} for r in data('variant_literature') if r['kind'] != 'people here']
     dna = {v['variant_id']: v['protein_short'] if v['protein_short'] != 'NR' else v['cdna_normalised'] for v in data('variants')}
+    again = {key for fs in cells(data('families'), 'variant_id').values() for key in new_again(fs)}; terms = read('tools', 'maps', 'hpo_broader.csv'); called_ = {t['hpo_id']: t['hpo_label'] for t in terms}
     return {
-        'version': json.load(open(os.path.join(ROOT, 'datapackage.json'), encoding='utf-8'))['version'], 'repo': REPO, 'doi': DOI, 'julia': JULIA, 'human': by_people(), 'site': PAGE, 'clinvarRead': CLINVAR_READ, 'gnomad': GNOMAD, 'searched': SEARCHED_ON, 'pubmed': PUBMED, 'review': dict(zip(('people', 'families', 'here'), review())),
+        'version': json.load(open(os.path.join(ROOT, 'datapackage.json'), encoding='utf-8'))['version'], 'repo': REPO, 'doi': DOI, 'julia': JULIA, 'human': by_people(), 'checked': checked_by_people(), 'read': well_read(), 'meanings': meanings(), 'site': PAGE, 'clinvarRead': CLINVAR_READ, 'gnomad': GNOMAD, 'searched': SEARCHED_ON, 'pubmed': PUBMED, 'review': dict(zip(('people', 'families', 'here'), review())),
         'changes': changes(), 'people': people(), 'papers': papers(),
         'nerves': by_person('electrophysiology', ('study_number', 'age_at_study_years', 'nerve', 'side', 'measure', 'stimulation_site', 'segment', 'value', 'unit')),
-        'scores': by_person('scores', ('scale', 'value', 'visit', 'where_printed', 'version_evidence')), 'walking': walking(), 'strength': by_person('strength', ('limb', 'part', 'side', 'grade', 'scale', 'notes')),
+        'scores': by_person('scores', ('scale', 'value', 'visit', 'where_printed', 'version_evidence')), 'walking': walking(), 'strength': by_person('strength', ('limb', 'part', 'side', 'grade', 'scale', 'weakness', 'notes')),
         'imaging': by_person('imaging', ('scan_number', 'age_at_scan_years', 'body_part', 'level', 'structure', 'side', 'measure', 'value', 'unit')),
         'biopsies': by_person('biopsies', ('site', 'tissue', 'age_at_biopsy_years', 'findings', 'quote')), 'blood': by_person('blood_tests', ('test', 'value', 'unit', 'reference_as_printed', 'raised')), 'signs': signs(),
-        'families': {f['family_key']: kept(f, 'family_key') | {'change': dna.get(f['variant_id'], 'NR'), 'runs': runs(f)} | {c.replace('_quote', '_place'): place(f, c) for c in QUOTES['families'] if place(f, c)} for f in data('families')},
+        'families': {f['family_key']: kept(f, 'family_key') | {'change': dna.get(f['variant_id'], 'NR'), 'runs': runs(f)} | ({'again': 1} if f['family_key'] in again else {}) | {c.replace('_quote', '_place'): place(f, c) for c in QUOTES['families'] if place(f, c)} for f in data('families')},
         'literature': literature, 'groups': [kept(c, 'overlaps_with', 'read_from', 'centre', 'period', 'method', 'notes') | {k: place(c, q) for k, q in (('tested_place', 'quote_tested'), ('nefl_place', 'quote_nefl')) if place(c, q)} for c in data('cohorts')], 'cards': cards(), 'quick': [{k: v for k, v in q.items() if k != 'value'} for q in asked()['questions']],
-        'models': [kept(m, 'pmcid', 'doi', 'journal') | {'change': dna.get(m['variant_id'], 'NR'), 'url': url(m['pmcid']) or url(m['pmid']), 'place': place(m)} for m in data('models_and_therapies')],
+        'models': [kept(m, 'pmcid', 'doi', 'journal', 'first_author', 'year') | {'name': short(m), 'change': dna.get(m['variant_id'], 'NR'), 'url': url(m['pmcid']) or url(m['pmid']), 'place': place(m)} for m in data('models_and_therapies')],
         'trees': pedigrees(), 'pictures': pictures(), 'compared': comparisons(), 'where': where(), 'results': [name for name, _ in RESULTS], 'notes': {'speeds': SPEEDS, 'scores': SCORES, 'silence': SILENCE}, 'tally': tally(), 'counting': counting(), 'spastic': mostly_spastic(), 'everyone': profile(people_here()), 'columns': [c for c in data('analysis')[0] if c not in LEFT_OUT],
-        'mainSigns': SIGNS, 'tested': collections.Counter(x for c in data('cohorts') for x in c['country'].split('; ') if x != 'NR' and not re.match(r'\d|several', x)),
+        'origin': one_origin(), 'mainSigns': SIGNS, 'words': {r['sign']: [r[k].split('; ') if r[k] else [] for k in ('words', 'less', 'more', 'without', 'also')] for r in read('tools', 'maps', 'sign_words.csv')}, 'broader': {t['hpo_label']: [[i, called_[i]] for i in t['broader'].split('; ')] for t in terms if t['broader'] != 'NR'}, 'tested': collections.Counter(x for c in data('cohorts') for x in c['country'].split('; ') if x != 'NR' and not re.match(r'\d|several', x)),
         'cds': coding(), 'answers': answered(), 'lists': checking_lists(),
     }
 

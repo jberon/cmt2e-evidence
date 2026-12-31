@@ -2,7 +2,7 @@
 
 About one person in a million, as far as can be told. CMT is a group of inherited nerve diseases, and CMT2E is the kind that comes from a change in the NEFL gene. No count of people with CMT2E was found for any country, and [Orphanet](https://www.orpha.net/en/disease/detail/99939), the European database of rare diseases, lists the number as unknown. But two other things have been counted: how many people have CMT of any kind, and how many of those tested have an NEFL change. Multiplied, they give roughly 390 people in the United States and 510 in the European Union. Less than half as many, or nearly three times as many, would fit these counts too.
 
-AI read the papers, and a person has checked 60 facts so far. Open the paper before you rely on a value.
+AI read the papers, and the maker of this dataset has checked 60 facts so far. Open the paper before you rely on a value.
 
 ![How many people may have CMT2E?](figures/how-many.svg)
 
@@ -90,7 +90,7 @@ With one choice made differently at a time.
 | Europe | The average of the counts of CMT instead of the middle one (20.0 per 100,000) | 1.39 |
 | Europe | One count of CMT for each country (13 countries, the middle one is 13.2) | 0.92 |
 | Europe | Only counts of CMT published since 2010 (13) | 1.11 |
-| Europe | A published overview of 21 studies of CMT and related neuropathies (17.69 per 100,000, [Ma 2023](https://pubmed.ncbi.nlm.nih.gov/36631678/)) | 1.23 |
+| Europe | A published overview of 21 studies of CMT and related neuropathies (17.69 per 100,000, [Ma 2023a](https://pubmed.ncbi.nlm.nih.gov/36631678/)) | 1.23 |
 | Europe | The lowest count of CMT (2.7 per 100,000) | 0.19 |
 | Europe | The highest count of CMT (82.4 per 100,000) | 5.71 |
 | East Asia | As above | 1.21 |
@@ -174,7 +174,7 @@ Not used:
 | Eastern part of the Kirov region, Russia | 15.9 | an earlier part of the survey of [Zinchenko 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8435741/), by the same institute | [Rudenskaia 1993](https://pubmed.ncbi.nlm.nih.gov/8307375/) |
 | Part of Sweden | 19 | children only | [Hagberg 1983](https://pubmed.ncbi.nlm.nih.gov/6576612/) |
 | Two provinces of north-east Italy | 9.4 | CMT type 1 only | [Mostacciuolo 1991](https://pubmed.ncbi.nlm.nih.gov/1877629/) |
-| South Korea | 8.3 (7.4 to 9.3) | young men only | [Kim 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10622729/) |
+| South Korea | 8.3 (7.4 to 9.3) | young men only | [Kim 2023b](https://pmc.ncbi.nlm.nih.gov/articles/PMC10622729/) |
 | A town of 20,000 people, Nigeria | 10 | fewer than ten people found | [Osuntokun 1987](https://pubmed.ncbi.nlm.nih.gov/3033973/) |
 | Qena governorate, Egypt | 80 | fewer than ten people found | [Khedr 2016](https://pubmed.ncbi.nlm.nih.gov/27745526/) |
 | South-west France | 6.2 | children only, and CMT type 1 only | [Biotteau 2025](https://pubmed.ncbi.nlm.nih.gov/41110203/) |
@@ -205,11 +205,11 @@ The groups that count. [All groups, with who was tested and how](COHORTS.md).
 | Why not | Groups | Papers |
 |---|---:|---|
 | May hold some of the same people as a group that counts, or a larger one | 11 | [Murphy 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3736805/), [Leone 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10909428/), [Manganelli 2014](https://pubmed.ncbi.nlm.nih.gov/25429913/), [Gentile 2020](https://pubmed.ncbi.nlm.nih.gov/31902012/), [Gemelli 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8948690/), [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/), [Choi 2004](https://pubmed.ncbi.nlm.nih.gov/15241803/), [Hsu 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6562034/), [Yoshimura 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6518473/), [Zhang 2005](https://pubmed.ncbi.nlm.nih.gov/16253183/), [Luo 2003](https://pubmed.ncbi.nlm.nih.gov/12673592/) |
-| The commonest cause of CMT had been ruled out first | 10 | [Fabrizi 2007](https://pubmed.ncbi.nlm.nih.gov/17052987/), [Bacquet 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6224714/), [Laššuthová 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4994270/), [Antoniadi 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4578331/), [Cortese 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7011687/), [Nam 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4870185/), [Kim 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10174204/), [Ando 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9312503/), [Abe 2009](https://pubmed.ncbi.nlm.nih.gov/19158810/), [Yoshihara 2002](https://pubmed.ncbi.nlm.nih.gov/12477167/) |
+| The commonest cause of CMT had been ruled out first | 10 | [Fabrizi 2007](https://pubmed.ncbi.nlm.nih.gov/17052987/), [Bacquet 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6224714/), [Laššuthová 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4994270/), [Antoniadi 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4578331/), [Cortese 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7011687/), [Nam 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4870185/), [Kim 2023a](https://pmc.ncbi.nlm.nih.gov/articles/PMC10174204/), [Ando 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9312503/), [Abe 2009](https://pubmed.ncbi.nlm.nih.gov/19158810/), [Yoshihara 2002](https://pubmed.ncbi.nlm.nih.gov/12477167/) |
 | Chosen because their cause is known, or to try out a test | 7 | [Lupo 2016](https://pubmed.ncbi.nlm.nih.gov/26752306/), [Werheid 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4782242/), [Winter 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8804010/), [Prada 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8918134/), [Hoebeke 2018](https://pubmed.ncbi.nlm.nih.gov/30340945/), [Horga 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5580821/), [Hwang 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8584387/) |
 | Only some kinds of CMT | 6 | [Latour 2006](https://pubmed.ncbi.nlm.nih.gov/16787513/), [Bienfait 2007](https://pubmed.ncbi.nlm.nih.gov/17502546/), [Lin 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3242783/), [Li 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5053678/), [Liu 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7347970/), [Du 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9268867/) |
 | Counts people who may not have CMT | 4 | [Vaeth 2019](https://pubmed.ncbi.nlm.nih.gov/29653220/), [Østern 2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC3849068/), [Høyer 2015](https://pubmed.ncbi.nlm.nih.gov/26534810/), [Dohrn 2017](https://pubmed.ncbi.nlm.nih.gov/28902413/) |
-| Only people who are young, or were young when it began | 4 | [Cornett 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC8294172/), [Argente-Escrig 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8419398/), [Vill 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13438984/), [Ma 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10381926/) |
+| Only people who are young, or were young when it began | 4 | [Cornett 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC8294172/), [Argente-Escrig 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8419398/), [Vill 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13438984/), [Ma 2023b](https://pmc.ncbi.nlm.nih.gov/articles/PMC10381926/) |
 | Most of those without another known cause were not tested for NEFL | 1 | [Murphy 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3736805/) |
 | People from several countries | 1 | [Fridman 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4516002/) |
 | The number who were tested is not known | 1 | [Zinchenko 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC6981994/) |

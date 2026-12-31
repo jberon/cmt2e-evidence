@@ -10,7 +10,7 @@ This page is written by `tools/make_datapackage.py` from `tools/tables.py`. `dat
 | [`data/individuals.csv`](#dataindividualscsv) | one person as one paper reports them | 183 | read from the papers |
 | [`data/families.csv`](#datafamiliescsv) | one family. A person whose relatives are not described is a family of one | 113 | read from the papers |
 | [`data/family_trees.csv`](#datafamily_treescsv) | one symbol in a family tree that a paper prints. It stands for one person, or for several where people says so | 201 | read from the papers |
-| [`data/phenotypes.csv`](#dataphenotypescsv) | one sign or symptom of one person, as a term of the Human Phenotype Ontology (HPO) | 1,858 | worked out by script |
+| [`data/phenotypes.csv`](#dataphenotypescsv) | one sign or symptom of one person, as a term of the Human Phenotype Ontology (HPO) | 1,860 | worked out by script |
 | [`data/strength.csv`](#datastrengthcsv) | the strength of one muscle group of one person, on one side where the paper gives sides | 225 | read from the papers |
 | [`data/walking.csv`](#datawalkingcsv) | one fact about how one person walks | 135 | read from the papers |
 | [`data/electrophysiology.csv`](#dataelectrophysiologycsv) | one nerve finding of one person | 1,158 | read from the papers |
@@ -47,7 +47,7 @@ One row is one person, with values grouped so that papers can be compared. Start
 |---|---|---|
 | `record_id` | words | The person: the paper's ID plus a number. Links to individuals.csv |
 | `source_id` | words | The paper: its PubMed Central ID, or its PubMed ID where it has none. Links to sources.csv |
-| `paper` | words | First author and year |
+| `paper` | words | First author and year. Papers that would share these have a letter as well. A letter is kept once it is given, so a paper that is added later gets the next free one |
 | `family_key` | words | The family. Links to families.csv. People of one family share genes, so count families where that matters |
 | `count_this_person` | words | no for a row that repeats a person who already has a row. Keep only yes to count people once |
 | `possible_repeat` | words | yes where the person may also appear in another row, and the papers do not settle it. Leave these rows out to see how much a result depends on them |
@@ -82,7 +82,7 @@ One row is one person, with values grouped so that papers can be compared. Start
 | `disease_id` | words | Its number in OMIM, for the three names that OMIM has for disease from NEFL changes, or in the Mondo disease list |
 | `neuropathy_group` | words | axonal, demyelinating, intermediate or mixed, as the paper calls it. For someone known only from a family tree, what the paper calls it in the family |
 | `nerve_studies` | whole numbers | How many times the paper gives nerve results for the person |
-| `nerve_study_used` | whole numbers | Which of them the next seven columns come from: the one with the most of the six results, and the earliest of those |
+| `nerve_study_used` | whole numbers | Which of them the next seven columns come from: the one with the most of the six results, and the earliest of those. Where a result says "in words or a range", the paper gives no single number, and electrophysiology.csv has what it says |
 | `age_at_nerve_study_years` | whole numbers | Age at that nerve study |
 | `median_motor_velocity_m_s` | words | Median nerve, motor velocity in m/s, at the nerve study used. The mean where the paper prints several numbers, for example left and right. absent means that no response could be recorded, also where the paper says so only of all nerves, all sensory nerves or the legs |
 | `median_cmap_mv` | words | Median nerve, size of the motor response (CMAP) in mV, at the nerve study used. The mean where the paper prints several numbers, for example left and right. absent means that no response could be recorded, also where the paper says so only of all nerves, all sensory nerves or the legs |
@@ -117,7 +117,7 @@ One row is one person, with values grouped so that papers can be compared. Start
 | `sensory_loss` | words | Loss of feeling of any kind when examined (touch, pain, temperature, vibration or the position of the joints): yes, no, conflicting, or NR where the paper does not say. Numbness and tingling are what someone feels, so they do not count |
 | `knee_reflexes` | words | Tendon reflex at the knee: absent, reduced, normal, brisk or NR. The weaker side decides. What a paper says of all reflexes, or of those in the legs, counts where it does not name the knee |
 | `ankle_reflexes` | words | Tendon reflex at the ankle, in the same words |
-| `sensory_ataxia` | words | yes where the paper calls the ataxia sensory or peripheral, no where ataxia is no, or NR where it does not say which kind it is |
+| `sensory_ataxia` | words | yes where the paper calls the ataxia sensory or peripheral, no where ataxia is no or the paper rules out just this kind, or NR where it does not say which kind it is |
 | `cerebellar_signs` | words | Signs of cerebellar disease on examination, in those words: yes, no, conflicting, or NR where the paper does not say |
 | `brain_mri` | words | What the paper says of a scan of the brain, an MRI where it names the kind: normal, cerebellar atrophy, small vessel disease, mild white matter lesions, not done, or NR |
 | `cerebellar_atrophy` | words | Cerebellar atrophy on that scan: yes, no where the scan is reported without it, or NR where none is reported |
@@ -235,7 +235,7 @@ One row is one symbol in a family tree that a paper prints. It stands for one pe
 
 ## `data/phenotypes.csv`
 
-One row is one sign or symptom of one person, as a term of the Human Phenotype Ontology (HPO). Worked out by script. 1,858 rows.
+One row is one sign or symptom of one person, as a term of the Human Phenotype Ontology (HPO). Worked out by script. 1,860 rows.
 
 | Column | Holds | Meaning |
 |---|---|---|

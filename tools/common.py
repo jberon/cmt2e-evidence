@@ -29,6 +29,9 @@ GNOMAD, GNOMAD_READ = 807162, '29 December 2026'   # the people in version 4.1.2
 SEARCHED_ON = datetime.date.fromisoformat(SEARCHED).strftime('%d %B %Y').lstrip('0')
 
 
+MAKER = 'the maker of this dataset, who is not a clinician'   # how human-check.csv calls the maker
+
+
 def checked():
     """What people said of each fact that they compared with its paper, by record and fact. A fact that two people checked counts once: as wrong if one
     of them says so, and otherwise as right if one of them does."""
@@ -45,14 +48,33 @@ word = lambda n: WORD[n] if n < len(WORD) else f'{n:,}'
 def by_people():
     """The single facts that people have compared with the papers, how many matched, how many records they have checked as a whole, and the sentences
     that say so. These are checks by people. The checks by script, that every quote stands in its paper for example, are something else."""
-    n = collections.Counter(checked().values()); facts = sum(n.values()); crowd = len({r['checked_by'] for r in read('accuracy', 'human-check.csv')})
-    who = 'A person has' if crowd == 1 else f'{word(crowd).capitalize()} people have'
+    n = collections.Counter(checked().values()); facts = sum(n.values()); checkers = {r['checked_by'] for r in read('accuracy', 'human-check.csv')}; crowd = len(checkers)
+    who = 'The maker of this dataset has' if checkers == {MAKER} else 'A person has' if crowd == 1 else f'{word(crowd).capitalize()} people have'
+    named = who.replace('dataset has', 'dataset, who is not a clinician, has'); lay = '' if any(not c.endswith('not a clinician') for c in checkers) else 'No clinician or geneticist has reviewed the data yet.'
     parts = [f"{n['right']} matched", {0: 'none was wrong', 1: '1 was marked as not matching'}.get(n['wrong'], f"{n['wrong']} were marked as not matching")] + ([f"{n['unsure']} could not be judged"] if n['unsure'] else [])
     whole = sum(p['verified'] == 'yes' for p in data('individuals')); records = many(whole, 'whole record') if whole else ''
     unread = f'A person has checked {records} so far' if whole else 'Whole records have not been checked by a person yet'
     how = ', and all of them matched' if n['right'] == facts else f": {', '.join(parts[:-1])}{',' if len(parts) > 2 else ''} and {parts[-1]}"
-    return {'crowd': crowd, 'facts': facts, 'right': n['right'], 'wrong': n['wrong'], 'unsure': n['unsure'], 'whole': whole, 'who': who, 'warns': f"AI read the papers, and {who.lower()} checked {facts} facts{records and ' and ' + records} so far.", 'says': f'{who} compared {facts} facts with the words of the papers so far{how}.',
-            'short': f"{who} compared {facts} facts with the papers, and {'all of them' if n['right'] == facts else n['right']} matched. {unread}.", 'unread': unread}
+    return {'crowd': crowd, 'facts': facts, 'right': n['right'], 'wrong': n['wrong'], 'unsure': n['unsure'], 'whole': whole, 'who': who, 'warns': f"AI read the papers, and {who[0].lower() + who[1:]} checked {facts} facts{records and ' and ' + records} so far.", 'says': f'{named} compared {facts} facts with the words of the papers so far{how}.',
+            'lay': lay, 'short': f"{named} compared {facts} facts with the papers, and {'all of them' if n['right'] == facts else n['right']} matched. {unread}.", 'unread': unread}
+
+
+# The two checks for which mistakes had been hidden among the facts: how many facts there were besides those, how many mistakes, and how many of them the checkers found.
+# accuracy/README.md tells how each was done, and guides.py holds it to these numbers.
+SENTENCES, VALUES = (4110, 175, 167), (1575, 85, 84)
+UNDONE, FURTHER = 3, 24   # scores that a paper marks as not done and that had been stored as scores; values about people that went further than their paper, 2 with N98S and 22 of everyone else
+
+
+@functools.cache
+def well_read():
+    """What the first two readings had left out of the plain facts of a person, and what the later checks found. The web page says that no two readings gave different numbers, so this stops when two do."""
+    log, figures = read('accuracy', 'adjudication-log.csv'), lambda words: sorted(re.findall(r'\d+(?:\.\d+)?', words))
+    if two := [d['record_id'] for d in log if d['field'] in ('age_at_onset_years', 'age_at_exam_years', 'scale_value') and 'NR' not in (d['pass_a'], d['pass_b']) and figures(d['pass_a']) != figures(d['pass_b'])]: raise SystemExit(f'well_read(): two readings gave different numbers for {", ".join(two)}, and the page says that none did')
+    # One of the readings had put the two ages at onset that differ in the column for words, and the one sex is only in a supplementary file that was read later. So only the ages at the examination had been missed.
+    missed = {field: len({d['record_id'] for d in log if d['field'] == field and 'NR' in (d['pass_a'], d['pass_b'])}) for field in ('sex', 'age_at_onset_years', 'age_at_exam_years')}
+    if (missed['sex'], missed['age_at_onset_years']) != (1, 2): raise SystemExit('well_read(): another sex or age at onset was left out by one reading, so the sentence about the first two readings needs a new look')
+    wrong = [r for r in read('accuracy', 'statement-check.csv') if r['judged'] == 'wrong']
+    return {'examined': missed['age_at_exam_years'], 'sentences': SENTENCES, 'wrong': len(wrong), 'silent': sum(r['sentence'].startswith('The paper does not give') for r in wrong), 'values': VALUES, 'undone': word(UNDONE), 'further': FURTHER}
 
 
 @functools.cache
@@ -85,6 +107,19 @@ def save(path, lines):
 def number(x):
     """The value as a number, or None if the paper printed anything else."""
     return float(x) if re.fullmatch(r'-?\d+(\.\d+)?', (x or '').strip()) else None
+
+
+def arm_speed(p):
+    """Motor speed in the arm as the lists of people show it, for a row of analysis.csv: the median nerve, or the ulnar nerve where the median gave no number, or an arm nerve that the paper does not name. That a nerve gives no response is
+    the worst result there is, so it is said, and so is a range."""
+    printed = lambda nerve: next((re.sub(r'\s*–\s*', ' to ', e['value']) for e in data('electrophysiology') if (e['record_id'], e['nerve'], e['measure']) == (p['record_id'], nerve, 'motor nerve conduction velocity')), '')
+    def of(nerve):
+        v = p[f'{nerve}_motor_velocity_m_s']
+        return printed(nerve) if v == 'in words or a range' else {'NR': '', 'absent': 'no response'}.get(v, v)
+    median, ulnar, unnamed = of('median'), of('ulnar'), printed('upper limb (unspecified)')
+    if not median and not ulnar: return unnamed and f'{unnamed} (nerve not named)'
+    if not ulnar or ulnar == median or median not in ('', 'no response'): return median
+    return f'{median} (median), {ulnar} (ulnar)' if median else f'{ulnar} (ulnar)'
 
 
 # How far a score of a prediction program counts as evidence for (PP3) or against (BP4) a change that causes disease, as calibrated by Bergquist and
@@ -152,6 +187,23 @@ def middle(values, places=1):
 def url(source_id):
     return (f'https://pmc.ncbi.nlm.nih.gov/articles/{source_id}/' if source_id.startswith('PMC')
             else f'https://pubmed.ncbi.nlm.nih.gov/{source_id}/' if source_id.isdigit() else '')
+
+
+@functools.cache
+def letters():
+    """Papers with the same first author and year are told apart by a letter. The letters are kept in a table, so that a paper does not lose the one that others may have cited. A preprint has no PubMed number, and short() says that it is one."""
+    given, alike = read('tools', 'maps', 'paper_letters.csv'), collections.defaultdict(set)
+    for r in data('sources') + data('models_and_therapies') + data('variant_literature') + data('cmt_counts') + read('screening', 'not-included.csv') + given:
+        if r['pmid'].isdigit(): alike[r['first_author'], r['year']].add(r['pmid'])
+    letter = {r['pmid']: r['letter'] for r in given}
+    for (author, year), some in alike.items():
+        if len(some) > 1 and (None in (known := [letter.get(p) for p in some]) or len(set(known)) < len(some)): raise SystemExit(f'letters(): {author} {year} is the name of {len(some)} papers ({", ".join(sorted(some))}). Give each its own letter in tools/maps/paper_letters.csv, and a new paper the next free one')
+    return letter
+
+
+def short(paper):
+    """The short name of a paper, such as Kim 2022, from a row with its first author, its year and its PubMed number."""
+    return f"{paper['first_author']} {paper['year']}{letters().get(paper['pmid'], '')}{' (preprint)' if paper.get('journal') == 'preprint' else ''}"
 
 
 def link(source_id, text=None):

@@ -7,7 +7,7 @@ All nerve results in a row come from one study of that person, so the age beside
 was studied more than once, it is the study with the most of the six results, and the earliest of those.
 """
 import collections, re, statistics, sys
-from common import checked, counted, data, diseases, may_repeat, not_tested, number, plain, read, write
+from common import checked, counted, data, diseases, may_repeat, not_tested, number, plain, read, short, write
 
 # A sign counts as present if any of its terms is present, and as absent if a term is absent and none is present. RULED_OUT_BY has the two exceptions.
 SIGNS = {
@@ -176,7 +176,7 @@ def build():
         others = [f"{s['scale']} {s['value']}" + (f" ({s['visit']} visit)" if s['visit'] == 'first' else f" ({s['visit']})" if s['visit'] != 'NR' else '')
                   for s in scores[i] if s['scale'] not in ('CMTNS', 'CMTNSv2', 'FDS') and ' part: ' not in s['scale']]
         row = {
-            'record_id': i, 'source_id': p['source_id'], 'paper': f"{source['first_author']} {source['year']}",
+            'record_id': i, 'source_id': p['source_id'], 'paper': short(source),
             'family_key': p['family_key'],
             'count_this_person': 'yes' if counted(p) else 'no',
             'possible_repeat': 'yes' if p['duplicate_of'].startswith('possible') else 'no', 'possible_repeat_of': '; '.join(twins.get(i, [])) or 'NR',

@@ -15,8 +15,8 @@
   "phenotypicFeatures": [
     {
       "type": {
-        "id": "HP:0002317",
-        "label": "Unsteady gait"
+        "id": "HP:0002172",
+        "label": "Postural instability"
       },
       "evidence": [
         {
@@ -385,8 +385,8 @@
     }
   ],
   "metaData": {
-    "created": "2026-12-30T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.28.0, https://jberon.github.io/cmt2e-evidence/#/person/32979786-8 (read by AI; no person has checked the whole record)",
+    "created": "2026-12-31T00:00:00Z",
+    "createdBy": "CMT2E evidence 0.29.0, https://jberon.github.io/cmt2e-evidence/#/person/32979786-8 (read by AI; no person has checked the whole record)",
     "resources": [
       {
         "id": "hp",

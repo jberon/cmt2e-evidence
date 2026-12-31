@@ -3,7 +3,7 @@ Every check prints PASS or FAIL with what is at fault. A release needs every one
 
 The papers' own texts are not in this repository. fetch_papers.py downloads those that PubMed Central has, and says where the other four are.
 A quote whose paper is not in papers/ is reported as SKIPPED, never as a pass."""
-import collections, csv, glob, html, importlib, json, os, re, sys, unicodedata, zipfile
+import collections, csv, glob, html, importlib, json, os, re, sys, unicodedata, urllib.parse, zipfile
 from common import ABSENT, CODE, EXONS, PAIR, ROOT, coding, counted, data, evidence, number, quoted, read, url
 
 PAPERS = os.path.join(ROOT, 'papers')
@@ -327,9 +327,9 @@ check('every link to a part of the web page finds it', [(view, spot) for view, s
 check('docs/change/ and docs/sitemap.xml are what make_change_pages.py builds', sorted(there ^ (set(changes) | set(make_change_pages.FONTS))) + [n for n, body in changes.items() if n in there and kept('docs/change/' + n) != body] + (['docs/sitemap.xml'] if kept('docs/sitemap.xml') != make_change_pages.sitemap(changes) else []))
 files = make_genome_files.build(); there_ = {os.path.basename(p) for p in glob.glob(os.path.join(ROOT, make_genome_files.FOLDER, '*'))}
 check('docs/genome/ is what make_genome_files.py builds', sorted(there_ ^ set(files)) + [n for n, body in files.items() if n in there_ and kept(f'{make_genome_files.FOLDER}/{n}') != body])
-known = {('change', n) for n in make_page.changes()} | {('person', p['record_id']) for p in people}
+known = {('change', n) for n in make_page.changes()} | {('person', p['record_id']) for p in people} | {(f'contribute?about={n}',) for n in (*make_page.changes(), *re.findall(r"const ANY = '([\w-]+)'", page))}   # the last ones report a mistake
 check('every link in docs/change/ leads to a page that exists', [(n, to) for n, body in changes.items() if n.endswith('.html') for to in map(html.unescape, re.findall(r'href="([^"]*)"', body))
-      if not (to.startswith(('https://', 'data:', '#main')) or to in ('../', './', '../#/about', '../#/trees?at=how-to-read-the-drawings') or to in there or tuple(to.replace('%2A', '*').replace('%3E', '>').removeprefix('../#/').split('/', 1)) in known)])
+      if not (to.startswith(('https://', 'data:', '#main')) or to in ('../', './', '../#/about', '../#/trees?at=how-to-read-the-drawings') or to in there or tuple(urllib.parse.unquote(to).removeprefix('../#/').split('/', 1)) in known)])
 with open(os.path.join(ROOT, 'docs', 'reading-list.ris'), encoding='utf-8', newline='') as f: check('docs/reading-list.ris is what make_reading_list.py builds', [] if f.read() == make_reading_list.build() else ['run tools/make_reading_list.py'])
 listed, bare = {b['id']: b['authors'] for b in read('tools', 'maps', 'bibliography.csv')}, lambda name: re.sub(r'\W', '', unicodedata.normalize('NFKD', name)).lower()
 check('the first author of every paper is the first one in the reading list', [(r['first_author'], names) for table in (data('sources'), data('models_and_therapies'), read('screening', 'not-included.csv')) for r in table
@@ -338,6 +338,12 @@ signs, broader = collections.defaultdict(lambda: collections.defaultdict(set)), 
 for r in data('phenotypes'): signs[r['record_id']][r['status']].add(r['hpo_id'])
 check('hpo_broader.csv has every sign, and disease_map.csv every name that a paper gives the disease', sorted({i for s in signs.values() for some in s.values() for i in some} - set(broader)) + sorted(
     {(p['source_id'], p['phenotype_reported']) for p in people} - {(p['source_id'], p['phenotype_reported']) for p in people for m in read('tools', 'maps', 'disease_map.csv') if m['phenotype_reported'] == p['phenotype_reported'] and m['source_id'] in ('any', p['source_id'])}))
+# The search takes other words for a sign from sign_words.csv. A word that stood for two signs would lead to only one of them.
+known_signs, flat, stands_for = {r['hpo_label'] for r in read('tools', 'maps', 'hpo_broader.csv')} | set(data('analysis')[0]), lambda w: re.sub('[^a-z0-9]+', ' ', w.lower()).strip(), collections.defaultdict(set)
+words_for = read('tools', 'maps', 'sign_words.csv')
+for r in words_for:
+    for w in '; '.join(r[k] for k in ('words', 'less', 'more', 'without')).split('; '): stands_for[flat(w)].add(r['sign'])   # `also` only brings a sign up, so there a word may stand for several
+check('sign_words.csv names each sign once, by a name that the data use, and no word stands for two of them', [r['sign'] for r in words_for if r['sign'] not in known_signs] + [s for s, n in collections.Counter(r['sign'] for r in words_for).items() if n > 1] + [(w, sorted(s)) for w, s in stands_for.items() if w and len(s) > 1])
 # In PMC5580821-4 the sense of position is normal and the sense of vibration is not. HPO counts both as proprioception.
 check('nobody lacks a sign and has a more exact form of it', [(who, i) for who, s in signs.items() if who != 'PMC5580821-4' for i in s['absent'] & {b for j in s['present'] for b in broader[j]}])
 # A grade below full strength is weakness, so the person has the term for it. The three plus signs of one scale mean that weakness reaches the upper arm or thigh.

@@ -9,7 +9,7 @@ from urllib.parse import parse_qsl
 from answer_over_time import MEASURES, result, years_with_it
 from answer_walking import walkers, years
 from answering import LEAST, NEWCOMBE, ORANGE, Z, holds, homes_of, made, pairs_of, ranged
-from common import data, link, number
+from common import data, link, number, short
 from make_analysis import WEAKER
 from make_figures import BLUE, Drawing
 from make_summaries import PAGE, REPO_ONLY, SIGNS, WARNING, people_here, table, word
@@ -110,7 +110,7 @@ def listed(key, states, values):
 
 def variables(P):
     """Everything that can be shown or compared, in the order of the lists, with one value for each person: a number, the place of a step or kind in its list, or None when it is not told."""
-    name = {s['source_id']: f"{s['first_author']} {s['year']}" for s in data('sources')}
+    name = {s['source_id']: short(s) for s in data('sources')}
     for key, (part, title, clock, more, less) in NUMBERS.items():
         version = [p['cmtns_version'] == 'CMTNSv2' for p in P]; scale, unit, worse = MEASURES[key][1:4] if key in MEASURES else ('', 'years', 0)
         values = [onset(p)[0] if key == 'onset' else None if 'velocity' in key and small(p) else result(p, key) for p in P]
@@ -145,7 +145,7 @@ def for_page():
         if f['shared_ancestor'] == 'likely': shared[f['source_id']].append(f['family_key'])
     return {'ids': [p['record_id'] for p in P], 'variables': [{k: v for k, v in one.items() if v not in (None, [], '')} for one in variables(P)], 'clocks': {k: {'name': n, 'more': more, 'less': less, 'values': {clock: tidy((since if k == 'years' else age)[clock]) for clock in age}} for k, (n, more, less) in CLOCKS.items()},
             'only': ONLY, 'gene': OF_THE_GENE, 'together': MADE_TOGETHER, 'starts': [start[:2] for start in STARTS], 'within': WITHIN, 'days': SAME_TIME, 'near': NEAR, 'least': LEAST, 'chance': 100 - TRIED[1],
-            'shared': shared, 'repeats': {i: some for i, some in repeats.items() if some}, 'drawn': [i for i, p in enumerate(P) if p['only_in_family_tree'] == 'yes']}   # families of one paper that probably have one ancestor, people who may be in here twice, and those who are only drawn in a family tree
+            'ageless': RINGS['median_motor_velocity_m_s'], 'shared': shared, 'repeats': {i: some for i, some in repeats.items() if some}, 'drawn': [i for i, p in enumerate(P) if p['only_in_family_tree'] == 'yes']}   # families of one paper that probably have one ancestor, people who may be in here twice, and those who are only drawn in a family tree
 
 
 # ---------------------------------------------------------------- the numbers of one chart, as chart.js works them out
@@ -297,7 +297,7 @@ def what_decides(names):
 
 
 def own_chart_page():
-    page = for_page(); (vague, kin), = [(k, len(v)) for k, v in page['shared'].items()]; names = {s['source_id']: f"{s['first_author']} {s['year']}" for s in data('sources')}; paper = names[vague]
+    page = for_page(); (vague, kin), = [(k, len(v)) for k, v in page['shared'].items()]; names = {s['source_id']: short(s) for s in data('sources')}; paper = names[vague]
     return ['# Make your own chart', '',
             'Compare the people in these papers by gene change, by sex, by the years they have had the disease, or by a test result or a sign. The chart shows everyone whose papers say both. With it you see how sure the difference is, whether it holds inside single papers, and what else could be behind it. The picture, the numbers and a link are free to use, with credit, in slides or in a paper.', '', WARNING, '',
             f'**[Open it on the web page]({PAGE}#/chart)**{REPO_ONLY}', '', '![Short answers to common questions, each with its 95% range](figures/chart.svg)', '',

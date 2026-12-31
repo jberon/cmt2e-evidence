@@ -1,18 +1,20 @@
 # Scripts to start from
 
-Two short scripts that do the same thing, one in R and one in Python. Each reads the tables from the web, so you can run it without downloading anything else.
+Two short scripts that do the same thing, one in R and one in Python. Each reads the newest tables from the web, so you can run it without downloading anything else.
+
+If you have downloaded the dataset, name its folder, as in `python3 first-look.py ../data`. Then the script needs no internet, and your numbers stay the same when the dataset grows. Do that for anything you publish. The scripts further down take a folder too: `../data`, or `..` for `how-many.py`, which also reads tables from other folders.
 
 | | Needs | Run it |
 |---|---|---|
 | [`first-look.R`](first-look.R) | R, and nothing more | `Rscript first-look.R` |
-| [`first-look.py`](first-look.py) | Python 3 with pandas and matplotlib | `python3 first-look.py` |
+| [`first-look.py`](first-look.py) | Python 3 with pandas, and matplotlib for the chart | `python3 first-look.py` |
 
 They show how to:
 
 1. keep one row for each person
-2. compare the age when it began between gene changes
+2. compare the age when the neuropathy began between gene changes, and leave out the people in whom it was not a neuropathy alone that began
 3. count each family once
-4. find everyone with a sign, by its standard name
+4. find everyone with a sign, by its standard name and the narrower ones
 5. put a result beside the words of the paper
 6. draw a chart
 

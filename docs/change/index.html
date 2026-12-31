@@ -16,7 +16,7 @@
 <body>
 <a class="skip button" href="#main">Skip to the content</a>
 <header class="top"><div class="wide"><a class="mark" href="../">CMT2E evidence</a><a href="./">Every change</a></div></header>
-<aside class="caution" aria-label="Caution"><p class="wide">AI read the papers, and a person has checked 60 facts so far. Open the paper before you rely on a value. <a href="../#/about">How it was made</a></p></aside>
+<aside class="caution" aria-label="Caution"><p class="wide">AI read the papers, and the maker of this dataset has checked 60 facts so far. Open the paper before you rely on a value. <a href="../#/about">How it was made</a></p></aside>
 <main id="main" class="wide">
 <h1>Every NEFL change on record</h1>
 <p class="lead">A plain page for each of the 122 changes that papers or ClinVar name, in order along the protein. Four pages hold two or more changes of the DNA that alter the protein in the same way.</p>
@@ -139,8 +139,9 @@
 <tr><th scope="row"><a href="Q537R.html">Q537R</a></th><td>c.1610A&gt;G</td><td>missense</td><td class="n">—</td><td class="n">—</td><td>Conflicting, 1 star</td></tr>
 </tbody></table></div>
 </main>
-<footer class="wide"><p>Version 0.28.0. Free to use under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, with credit. <a href="https://github.com/jberon/cmt2e-evidence">Files and method on GitHub</a>. Found a mistake? <a href="https://github.com/jberon/cmt2e-evidence/issues">Tell us there</a>. Not medical advice.</p></footer>
+<footer class="wide"><p>Version 0.29.0. Free to use under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, with credit. <a href="https://github.com/jberon/cmt2e-evidence">Files and method on GitHub</a>. Found a mistake? <a href="../#/contribute?about=a-mistake">Tell us</a>, by email or on GitHub. Not medical advice.</p><p class="on-paper">This page is https://jberon.github.io/cmt2e-evidence/change/</p></footer>
 <script>
+if (matchMedia('(max-width: 47.5em)').matches) for (const box of document.querySelectorAll('.scroll')) if (box.scrollWidth > box.clientWidth + 8) { const p = document.createElement('p'); p.className = 'hint'; p.textContent = 'Swipe sideways to see the rest'; box.before(p); }
 /* Counts visits, on the published page only. It sets no cookie and sends no name, no search words and no answers from the checking page.
    Which gene change was opened goes in a note of its own, and is kept only as a total for the day. The counter is on the maker's own website.
    ?count=off leaves this browser out, ?count=on puts it back. That choice stays in the browser. */
@@ -173,7 +174,7 @@
     else {
       const [path, query = ''] = location.hash.replace(/^#/, '').split('?'), [, page = '', id = ''] = path.split('/'), words = new URLSearchParams(query);
       name = /^[a-z-]*$/.test(page) ? page : 'missing';
-      try { about = page === 'change' ? [decodeURIComponent(id)] : page === 'compare' ? [words.get('a'), words.get('b')] : []; } catch { /* a stray % in the address */ }
+      try { about = page === 'change' ? [decodeURIComponent(id)] : page === 'compare' ? ['a', 'b', 'c', 'd'].map(k => words.get(k)) : []; } catch { /* a stray % in the address */ }
       about.key = page === 'person' ? id : '';
     }
     about.key = [name, ...about, about.key].join('|');

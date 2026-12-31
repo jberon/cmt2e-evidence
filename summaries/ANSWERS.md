@@ -2,7 +2,7 @@
 
 Questions that matter for research on CMT2E, answered from the people in these papers. Each answer says how sure it is and what could be done with it.
 
-AI read the papers, and a person has checked 60 facts so far. Open the paper before you rely on a value.
+AI read the papers, and the maker of this dataset has checked 60 facts so far. Open the paper before you rely on a value.
 
 ## [Which test results are worse in people who have had it longer?](OVER_TIME.md)
 
