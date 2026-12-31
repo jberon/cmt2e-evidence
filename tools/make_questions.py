@@ -2,7 +2,8 @@
 accuracy/quick-check.json. A fact is asked about when the paper gives it in a sentence, or in a table where the row or the column of the person
 can be shown with its headings, and when its number or word stands there. A rule makes that choice and a hash the order, so nobody chose.
 
-It needs the papers, so it is not part of build.sh. Run it again after make_places.py when a fact that is asked about has changed.
+It needs the papers, so it is not part of build.sh. Run it again after make_places.py when a paper is added, or when a fact that is asked about has
+changed. The questions that were there before keep their places.
 """
 import collections, functools, hashlib, json, os, re
 import xml.etree.ElementTree as ET
@@ -156,7 +157,19 @@ def in_order(every):
     return out
 
 
+same = lambda q: (q['about'], q['says'])
+
+
+def in_place(before, every):
+    """The questions of before, each in its place for as long as its fact is there, because people have answered them by their number. Where one has
+    dropped out, the next fact in the order above takes its place."""
+    now, spare = {same(q): q for q in every}, [q for q in in_order(every) if same(q) not in {same(b) for b in before}]
+    return [now[same(q)] if same(q) in now else spare.pop(0) for q in before] + spare[:max(0, ASKED - len(before))]
+
+
 if __name__ == '__main__':
-    every = questions(); out = in_order(every)[:ASKED]
+    before, every = asked()['questions'], questions(); out = in_place(before, every)
     with open(FILE, 'w', encoding='utf-8') as f: f.write(f'{{"facts_that_fit_the_rule": {len(every)}, "questions": [\n' + ',\n'.join(json.dumps(q, ensure_ascii=False) for q in out) + '\n]}\n')
     print(f'accuracy/quick-check.json: {len(out)} questions, from {len({q["about"].rsplit("-", 1)[0] for q in out})} papers. The rule finds {len(every)} facts:', dict(collections.Counter(q['kind'] for q in every)))
+    for n, (q, new) in enumerate(zip(before, out), 1):
+        if same(q) != same(new): print(f'question {n} is new, because this no longer fits the rule: {q["about"]}, {q["says"]}')

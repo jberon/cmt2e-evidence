@@ -262,8 +262,8 @@ cards, seven are people, two are patient groups, one is a laboratory study and o
 more than ten facts shows ten: the gene change, the next fact, what the paper does not say, and a choice of the rest that also comes from a hash. MRI values are not on the cards.
 
 The quick check on the same page asks about 200 facts, one at a time. [`tools/make_questions.py`](tools/make_questions.py) takes a fact when the paper gives it in a sentence, or in a table where the row or
-column of the person can be shown with its headings, and when the number or word itself stands there. 885 facts fit that rule. They are ages, sex, walking, scores, nerve tests and
-the size of patient groups. The kinds take turns, every paper comes once before one comes again, and a hash decides the rest. So the quick check shows how often plain facts
+column of the person can be shown with its headings, and when the number or word itself stands there. 909 facts fit that rule. They are ages, sex, walking, scores, nerve tests and
+the size of patient groups. The kinds take turns, every paper comes once before one comes again, and a hash decides the rest. A question keeps its place for as long as its fact is in the data, so a new paper does not move what people have answered. So the quick check shows how often plain facts
 were copied wrongly. It says nothing about signs and symptoms, or about what was left out.
 
 [The list of every case with N98S](https://jberon.github.io/cmt2e-evidence/#/check?list=N98S) is for someone who knows CMT. It has what `analysis.csv` holds on the 20 reports of people with this change, in 240 lines. For each line, Claude Opus
