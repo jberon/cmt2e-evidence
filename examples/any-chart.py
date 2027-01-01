@@ -22,9 +22,11 @@ families = pd.read_csv(f'{folder}/families.csv', dtype=str); families = families
 WEAKER = ['none', 'grade 4', 'below grade 4', 'reaches the upper arm or thigh']; REFLEX = ['absent', 'reduced', 'normal', 'brisk']
 STEPS = {'distal_arm_weakness': WEAKER, 'distal_leg_weakness': WEAKER, 'walking': ['without an aid', 'with braces', 'with an aid', 'wheelchair or bed'], 'knee_reflexes': REFLEX, 'ankle_reflexes': REFLEX, 'onset_group': ['under 2', '2 to 9', '10 to 19', '20 or over']}
 KINDS = {'neuropathy_group': ['demyelinating', 'intermediate', 'axonal', 'mixed'], 'protein_region': ['head', 'rod', 'tail'], 'consequence': ['missense', 'nonsense', 'in-frame deletion', 'frameshift'], 'zygosity': ['homozygous', 'heterozygous'],
-         'inheritance_group': ['dominant', 'de novo', 'recessive'], 'sex': ['female', 'male'], 'illness': ['nerve', 'spastic', 'other'], 'protein_change': None, 'paper': None}
+         'inheritance_group': ['dominant', 'de novo', 'recessive'], 'new_or_inherited': ['de novo', 'inherited'], 'sex': ['female', 'male'], 'illness': ['nerve', 'spastic', 'other'], 'clinvar_class': ['pathogenic', 'conflicting', 'uncertain', 'none'], 'protein_change': None, 'paper': None, 'country': None}
+CLASS = {'Pathogenic': 'pathogenic', 'Likely pathogenic': 'pathogenic', 'Pathogenic/Likely pathogenic': 'pathogenic', 'Conflicting classifications of pathogenicity': 'conflicting', 'Uncertain significance': 'uncertain', 'not in ClinVar': 'none', 'listed, no class given': 'none'}
 NERVE = ['median_motor_velocity_m_s', 'ulnar_motor_velocity_m_s', 'median_cmap_mv', 'ulnar_cmap_mv', 'peroneal_cmap_mv', 'sural_snap_uv', 'neuropathy_group']
-OF_THE_GENE = ['protein_region', 'consequence']   # everyone with the same gene change is alike in these
+OF_THE_GENE = ['protein_region', 'consequence', 'clinvar_class']   # everyone with the same gene change is alike in these
+BEGAN = ['onset', 'onset_group', 'age_at_exam', 'years_at_exam']   # ages and years have no day of their own
 FEWEST = 4    # so many families have to stand on each side of a comparison, and twice as many in all
 YEARS = 5     # the two results of one person may be no more than so many years apart, and two people have had it "about as long" when they differ by no more than this
 NEAR = 5      # a difference is not seen when a check comes within so many of 50 (or twice as many of 0), and rules out the first number
@@ -35,7 +37,7 @@ began = (number('onset_min_years') + number('onset_max_years')) / 2
 # ---------------------------------------------------------------- what the chart shows
 def day(name):
     """The age on the day of a result, and the years that someone had had the disease by then. The examination, the nerve tests and walking each have a day of their own."""
-    if name in ('onset', 'onset_group') or name in KINDS and name not in NERVE: return None, None
+    if name in BEGAN or name in KINDS and name not in NERVE: return None, None
     age = number('walking_age_years').where(people.walking.notna()) if name == 'walking' else number('age_at_nerve_study_years' if name in NERVE else 'age_at_exam_years')
     start = began.fillna(pd.Series(1.0, people.index).where(people.onset_group == 'under 2')) if name == 'walking' else began   # for walking, "infancy" without an age is taken as the first two years
     return age, (age - start).where(age >= start)
@@ -45,8 +47,12 @@ def column(name, shown):
     """What sort of thing this is (number, steps, yes or kinds), and the value of each person."""
     if name in ('age', 'years'): return 'number', day(shown)[name == 'years']
     if name == 'onset': return 'number', began
+    if name in ('age_at_exam', 'years_at_exam'): return 'number', day('fds')[name == 'years_at_exam']
     if name == 'illness': return 'kinds', people.disease.map(lambda d: {'hereditary spastic paraplegia': 'spastic', 'neuromuscular disease': 'other', 'infantile spasms': 'other'}.get(d, 'nerve'), na_action='ignore')
     if name == 'paper': return 'kinds', people.source_id
+    if name == 'clinvar_class': return 'kinds', people.clinvar_class.map(CLASS)
+    if name == 'new_or_inherited': return 'kinds', people.inheritance_group.map({'de novo': 'de novo', 'dominant': 'inherited', 'recessive': 'inherited', 'inherited, mode not stated': 'inherited'})
+    if name == 'country': return 'kinds', people.country.where(~people.country.str.contains('; |countries', na=False))   # one country, not one of several
     if name == 'cmtns_any': return 'number', number('cmtns')
     if name == 'cmtns': return 'number', number('cmtns').where(people.cmtns_version == 'CMTNSv2')   # the first version is another scale
     if name == 'fds': return 'number', number('fds')
@@ -59,23 +65,28 @@ def column(name, shown):
 
 def chosen(link):
     """What the link of a chart asks for: the people, the value and the row of each, and what is compared."""
-    asked = {k: v[0] for k, v in parse_qs(link.split('?', 1)[1]).items()}; show, by, pick = asked['show'], asked.get('by', 'none'), asked.get('pick')
-    if show in ('protein_change', 'paper'): raise ValueError   # there are too many of these for a chart. People can be compared by them
+    asked = {k: v[0] for k, v in parse_qs(link.split('?', 1)[1]).items()}; show, by, pick, against = asked['show'], asked.get('by', 'none'), asked.get('pick'), asked.get('against')
+    if show in ('protein_change', 'paper', 'country') or by == 'country': raise ValueError   # there are too many of these for a chart. People can be compared by the first two, and chosen by all three
     (kind, value), (sort, row), scale, rows = column(show, show), column(by, show) if by != 'none' else (None, people.record_id), show, by
     if kind in ('yes', 'kinds') and sort in ('number', 'steps'): kind, value, sort, row, scale, rows = sort, row, kind, value, by, show   # a sign or a kind makes the rows, and the number the scale
     states = STEPS.get(rows) or KINDS.get(rows) or (['yes', 'no'] if sort == 'yes' else []); pick = pick or (states[0] if len(states) == 2 else None)
     how = 'order' if sort == 'number' or (sort == 'steps' and not pick) else None if not sort or not pick else {'yes': 'share', 'kinds': 'shares'}.get(kind, 'group')
-    age, years = (None, None) if scale in ('age', 'years') else day(scale); other = None if rows in ('age', 'years', 'none') else day(rows)[0]
+    years = None if scale in ('age', 'years') else day(scale)[1]; age, other = (day('fds')[0] if name in ('age_at_exam', 'years_at_exam') else None if name in ('age', 'years', 'none') else day(name)[0] for name in (scale, rows))   # the age at the examination is from its day
     among = people.record_id.notna() if age is None or other is None else ~((age - other).abs() > YEARS)
-    if 'only' in asked: what, which = asked['only'].split(':'); among &= column(what, show)[1].eq(STEPS[what].index(which) if what in STEPS else which)
+    def of(choice): what, which = choice.split(':'); return what, column(what, show)[1].eq(STEPS[what].index(which) if what in STEPS else which)   # such as "sex:female": what it is about, and who is in it
+    wanted = {}
+    for what, who in map(of, filter(None, asked.get('only', '').split(','))): wanted[what] = wanted.get(what, False) | who   # of several groups of one kind someone has to be in one, and of every kind in some
+    for who in wanted.values(): among &= who
+    for _, who in map(of, filter(None, asked.get('except', '').split(','))): among &= ~who
+    if against: among &= row.isin([states.index(pick), states.index(against)] if sort == 'steps' else [pick, against])   # two groups side by side. Nobody else is then in the chart
     if 'without' in asked: among &= ~people.source_id.isin(asked['without'].split(','))
-    all_ = pd.DataFrame({'value': value, 'row': row, 'family': people.family_key, 'paper': people.source_id, 'change': people.protein_change, 'years': np.nan if years is None else years})[among]
+    all_ = pd.DataFrame({'value': value, 'row': row, 'family': people.family_key, 'paper': people.source_id, 'change': people.protein_change, 'years': np.nan if years is None else years, 'apart': column('illness', show)[1].isin(['spastic', 'other'])})[among]
     if how in ('group', 'share', 'shares'): group = states.index(pick) if sort == 'steps' else pick; all_['inside'] = all_.row == group
     quiet = None   # everyone once more, where silence about a sign means no
     if how == 'share': quiet = all_[all_.row.notna()].fillna({'value': 'no'})
     if how in ('group', 'shares') and sort == 'yes': quiet = all_[all_.value.notna()].fillna({'row': 'no'}); quiet['inside'] = quiet.row == pick
     if quiet is not None: quiet = quiet[people.only_in_family_tree[quiet.index] != 'yes']   # of these the papers say nothing at all
-    return {'how': how, 'kind': kind, 'rows': rows, 'shown': scale, 'timed': years is not None and rows not in ('age', 'years', 'onset', 'onset_group'), 'kinds': KINDS.get(show), 'people': all_[all_.value.notna() & all_.row.notna()], 'quiet': quiet}
+    return {'how': how, 'kind': kind, 'rows': rows, 'shown': scale, 'timed': years is not None and rows not in ('age', 'years', *BEGAN), 'mixed': 'illness' not in (show, by), 'kinds': KINDS.get(show), 'people': all_[all_.value.notna() & all_.row.notna()], 'quiet': quiet}
 
 
 # ---------------------------------------------------------------- the numbers
@@ -143,7 +154,8 @@ def without_one(names, main, still, again):
 
 
 def compared(c):
-    """The comparison, and the same once more with only those pairs that are alike in something else, with silence as a no, with the families of one ancestor as one, without one paper, and without one gene change."""
+    """The comparison, and the same once more with only those pairs that are alike in something else, without the people in whom the change shows itself mainly in another way than as a nerve
+    disease, with silence as a no, with the families of one ancestor as one, without one paper, and without one gene change."""
     how, rows, some = c['how'], c['rows'], c['people']; most = lambda by: sorted(some[by].dropna().unique(), key=lambda v: (-(some[by] == v).sum(), v)); of_gene = {'protein_change', *OF_THE_GENE}
     same = lambda v: v[:, None] == v[None, :]; change = same(some.change.fillna('').to_numpy(object)) & some.change.notna().to_numpy()[:, None]; years = some.years.to_numpy(float); like = {}
     if some.paper.nunique() > 1 and rows != 'paper': like['paper'] = same(some.paper.to_numpy(object))
@@ -151,6 +163,7 @@ def compared(c):
     if how != 'order' and not of_gene & {rows, c['shown']}: like['change'] = change
     def checked(still, again, only):   # again() makes the comparison with some of the people, and only() with some of the pairs
         out = {'main': again(some)} | {name: only(which) for name, which in like.items()}; main = out['main']
+        if c['mixed'] and some.apart.any() and 'of' in main: out['nerve'] = again(some[~some.apart])
         if c['quiet'] is not None and 'of' in main: out['silence'] = again(c['quiet'])
         of = some.family.map(ANCESTOR); many = of.map(some.family.groupby(of).nunique()) >= 3
         if many.any() and 'of' in main: out['ancestor'] = again(some.assign(family=some.family.mask(many, of)))
@@ -198,7 +211,7 @@ def held(link, times=300, seed=2026, kind=None):
 
 if __name__ == '__main__':
     NAMES = {'main': 'everyone in the chart', 'paper': 'only pairs from the same paper', 'years': 'only pairs who have had it about as long', 'change': 'only pairs with the same gene change', 'kin': 'people with the same gene change, related or not',
-             'silence': 'where the paper says nothing, taken as no', 'ancestor': 'families with one likely ancestor, as one', 'one': 'the paper that matters most', 'gene': 'the gene change that matters most'}
+             'nerve': 'only people described mainly with a nerve disease', 'silence': 'where the paper says nothing, taken as no', 'ancestor': 'families with one likely ancestor, as one', 'one': 'the paper that matters most', 'gene': 'the gene change that matters most'}
     try: found = work(link)
     except (KeyError, IndexError, ValueError): sys.exit('This link does not name a chart. Copy it with the button "Copy a link to this chart" on the page.')
     print(f"{link.split('?', 1)[1]}\n{found['people']} people from {found['families']} families, in {found['papers']} paper{'s' * (found['papers'] != 1)}")

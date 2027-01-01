@@ -236,7 +236,7 @@ const TOPICS = [
   ['How long people live with it', 'no paper used here has studied it', '#/gaps?at=rarely-measured-in-people', ['life expectancy', 'lifespan', 'life span', 'length of life', 'survival', 'mortality', 'death', 'die', 'died', 'dying', 'fatal', 'live', 'live long']],
   ['Which results get worse with the years', 'nerve tests and scores beside the years since it began', '#/over-time', ['progression', 'progress', 'progressive', 'prognosis', 'natural history', 'over time', 'worsening', 'worse', 'disease duration', 'duration']],
   ['How many people may have CMT2E', 'an estimate for any place', '#/how-many', ['how many people have CMT2E', 'prevalence', 'epidemiology', 'how common', 'how rare', 'rare', 'rare disease', 'number of patients', 'recruitment', 'trial size', 'gnomAD', 'allele frequency']],
-  ['Make your own chart', 'any two results, signs or groups, and how sure the difference is', '#/chart', ['graph', 'plot', 'figure', 'statistics', 'statistical test', 'p value', 'confidence interval', 'correlation', 'association', 'genotype-phenotype correlation', 'genotype phenotype', 'analysis', 'compare groups', 'men and women', 'sex differences', 'subgroup']],
+  ['Ask a question, get a chart', 'any two results, signs or groups, and how sure the difference is', '#/chart', ['make your own chart', 'build a chart', 'chart', 'ask a question', 'question', 'graph', 'plot', 'figure', 'statistics', 'statistical test', 'p value', 'confidence interval', 'correlation', 'association', 'genotype-phenotype correlation', 'genotype phenotype', 'analysis', 'compare groups', 'men and women', 'sex differences', 'subgroup']],
   ['NEFL', 'every change on record in this gene', '#/changes', ['neurofilament light gene', 'neurofilament light chain gene', 'NFL', 'NF-L', 'gene', 'changes', 'gene changes', 'mutations', 'variants', 'NEFL mutations', 'NEFL variants', 'list of mutations', 'mutation spectrum', 'what causes CMT2E', 'cause of CMT2E']],
   ['Compare gene changes', 'two to four side by side', '#/compare', ['compare two changes', 'comparison', 'versus', 'difference between two changes']],
   ['Family trees', 'who is affected and who carries the change', '#/trees', ['pedigree', 'family tree', 'segregation', 'cosegregation', 'PP1', 'penetrance', 'inheritance', 'inherited', 'pass on', 'will my children get it', 'skip a generation', 'relatives']],
@@ -1233,7 +1233,7 @@ function comparePage(_, asked) {
     /* At what age which illness began: for most people with T88P it was not a nerve disease. */
     const others_ = sides.map(s => [s, s.people.filter(p => range(p)), s.people.filter(p => range(p) && otherIllness(p))]).filter(x => x[2].length).map(([s, all, some]) => ` With ${s.c.name}, what began was ${inARow([...group(some, otherIllness)].map(([illness, ps]) => `${illness} in ${ps.length}`))}, of ${all.length}.`).join('');
     const plots = [facing('Age when it began', 'Years', others_, 0, 70, 10, range, sides), facing('Motor speed in the median nerve of the arm', 'Metres per second', YOUNG, 10, 60, 10, armSpeed, sides, undated)].filter(Boolean);
-    const few = sides.filter(s => s.people.length < 5), related = sides.filter(s => Object.values(D.families).some(f => f.change === s.c.name && f.shared_ancestor === 'likely'));
+    const chart = chartFor(names), few = sides.filter(s => s.people.length < 5), related = sides.filter(s => Object.values(D.families).some(f => f.change === s.c.name && f.shared_ancestor === 'likely'));
     const head = make('tr', {}, make('td', {}), sides.map((s, i) => make('th', { scope: 'col', style: `border-color:${SIDES[i]}` }, link(at('change', s.c.name), s.c.name))));
     body.replaceChildren(
       make('p', { cls: 'note' }, 'A difference here is a lead, not a proof. Papers choose whom they describe and what they measure.', few.length ? ` Few people are here with ${inARow(few.map(s => `${s.c.name} (${s.people.length})`))}.` : '', related.length ? ` Most families with ${inARow(related.map(s => s.c.name))} are probably related to each other.` : ''),
@@ -1242,7 +1242,8 @@ function comparePage(_, asked) {
         versus(sides).map(([part, note, rows]) => make('tbody', {}, make('tr', { cls: 'part' }, make('th', { colspan: 1 + sides.length, scope: 'rowgroup' }, make('h2', {}, part), note && make('p', { cls: 'soft small' }, note))),
           rows.map(([name, ...cells]) => make('tr', {}, make('th', { scope: 'row' }, name), cells.map((c, i) => make('td', { style: `--side:${SIDES[i]}`, 'data-h': names[i] }, !c || (Array.isArray(c) && !c.length) ? make('span', { cls: 'soft' }, 'not given') : c))))))),
       make('div', { cls: 'actions' }, make('button', { type: 'button', on: { click: () => save(`NEFL-${names.map(n => n.replace(/\*/g, 'ter').replace(/\W+/g, '_')).join('-and-')}-people.csv`, peopleCsv(sides.flatMap(s => s.people))) } }, names.length > 2 ? 'Download these groups (CSV)' : 'Download both groups (CSV)'), copyButton('Copy a link to this comparison', () => onSite(comparing(names)))),
-      make('p', {}, 'This page only puts them side by side. How sure a difference is, or whether years with the disease explain it, is a question for ', link(chartOf(names[0]) || '#/chart', 'your own chart'), '.'));
+      make('p', {}, ...(chart.sure ? ['This page only puts them side by side. ', link(chart.to, 'A chart of the two'), ' says how sure a difference is, and what else could be behind it.']
+        : [names.length > 2 ? 'This page only puts them side by side.' : 'This page only puts them side by side, and too few families are here to say how sure a difference is.', ...(chart.to ? [' In ', link(chart.to, names.length > 2 ? 'a chart of them' : 'a chart of the two'), ' you can look at other results.'] : []), names.length > 2 && ' To see how sure a difference is, compare two at a time.'].filter(Boolean))));
   };
   const pick = (k, label) => { const s = make('select', { on: { change: e => { state[k] = e.target.value; show(); } } }, k > 1 && make('option', { value: '' }, 'none'), COMPARED.map(c => make('option', { value: c.name }, `${c.name} (${COUNTED.filter(p => p.change === c.name).length})`))); s.value = state[k] || ''; return make('label', {}, label, s); };
   show(true);
@@ -1423,7 +1424,7 @@ function searchPage(_, ask) {
   const unused = w => { const other = less(from, x => x === plain(w)); return !!other && other !== from && [found(other).all, all].map(list => list.map(e => e.go).sort().join()).every((x, i, both) => x === both[0]); };   // “severe” in “severe CMT”
   const whole = groups.length === 1 && !said && !told.length && !more.length && !sides.length && all.length > 0 && !short && all.every(e => /^(Change|Kind of gene change|Sign)$/.test(e.kind)), odd = told.length || said || groups.length > 1 || whole && read.odd.length ? read.odd : whole ? [leftOver(from)].filter(Boolean) : read.odd.filter(w => (groups.length || unused(w)) && MEASURE.has(plain(w)) && !all.some(e => plain(e.label).split(' ').includes(plain(w)))), alone = whole && !all.some(e => e.kind === 'Sign'), quoted = odd.map(x => `“${x}”`).join(' and ');
   const kept = told.length ? told : said && said.sign && !said.bare ? [said] : [], these = out.length && !out.includes('NEFL') && !groups.length && kept.length && !(either2 && kept.length > 1) ? having(kept) : [], gone = these.filter(p => out.includes(p.change) || out.includes(geneOf(p).kind)).length, theirs = kept.some(f => f.two) ? 'whose papers say either way' : kept.length > 1 ? 'listed with all of this' : kept.length && kept[0].any ? `on ${kept[0].any.length > 1 ? 'these lists' : 'this list'}` : kept.length && kept[0].sign && !kept[0].has ? 'said not to have this' : 'listed with this';
-  return [make('h1', {}, text.trim() ? `Results for “${text}”` : 'Look something up'), finder(make('form', { cls: 'find big-find', role: 'search' }), true, text), ...(all.length ? [] : none), all.length ? null : text.trim() ? notFound(text) : make('p', { cls: 'soft' }, 'You can search by change (N98S, c.293A>G, rs58982919), country, sign, author or PubMed number.'),
+  return [make('h1', {}, text.trim() ? `Results for “${text}”` : 'Look something up'), finder(make('form', { cls: 'find big-find', role: 'search' }), true, text), asChart(text), ...(all.length ? [] : none), all.length ? null : text.trim() ? notFound(text) : make('p', { cls: 'soft' }, 'You can search by change (N98S, c.293A>G, rs58982919), country, sign, author or PubMed number.'),
     all.length > 0 && short && make('p', { cls: 'soft' }, `These are the results for “${core(short)}”.`), all.length > 0 && out.includes('NEFL') && make('p', {}, EVERYONE), ...(all.length && !all.some(e => e.exact) ? (spot && !all.some(e => e.begins) ? [cleaned(text)] : notHere(cleaned(text))).map(nobodyWith).filter(Boolean) : []), all.length > 0 && none, all.length > 0 && odd.length > 0 && make('p', {}, `${quoted.length > 90 ? `Some of the words were left out of this search, such as “${odd[0].slice(0, 60)}”.` : `${quoted} ${odd.length > 1 ? 'were' : 'was'} left out of this search.`}${alone ? ` This is ${called(groups[0][1])} as a whole.` : ''}`),
     all.length > 0 && told.some(f => f.sign || f.jerks) && told.some(f => f.any && f.any.some(x => x.key === 'onset')) && make('p', {}, 'The age when it began is that of the disease, not of a single sign.'),
     these.length > 0 && make('p', {}, `${either ? '' : 'A list here cannot leave anyone out. '}Of the ${these.length} people ${theirs}, ${gone ? `${gone} ${gone === 1 ? 'has' : 'have'}` : 'none has'} ${out.map(called).join(' or ')}.${gone && gone < these.length ? ` The other ${these.length - gone} ${these.length - gone === 1 ? 'is' : 'are'} not listed with ${out.length > 1 ? 'either' : 'it'}.` : ''}`),
@@ -1594,7 +1595,7 @@ function render() {
   if (name === 'change' && !rest.join('')) { location.replace('#/changes'); return; }
   let id = rest.join('/'); try { id = decodeURIComponent(id); } catch { /* a stray % in the address: use it as it is */ }
   if (current !== null) places.set(current, scrollY);
-  current = history.state ?? ++count;
+  current = history.state ?? ++count; PLACE = null;
   const known = VIEWS[name] || (document.getElementById('view-' + name) ? (_, asked) => summary(name, asked) : () => [make('h1', {}, 'That page does not exist'), make('p', {}, link('#/', 'Go to the front page'), '.')]);
   main.replaceChildren(...known(id, new URLSearchParams(query)).flat(9).filter(Boolean));
   if (!['', 'about', 'compare', 'check', 'person', 'search', 'people'].includes(name)) contents(path);
@@ -1615,6 +1616,14 @@ function render() {
 const partNamed = () => document.getElementById(new URLSearchParams(location.hash.split('?')[1]).get('at') || ' ');
 const showFrom = (part, height = 0) => part ? part.scrollIntoView({ behavior: 'instant' }) : scrollTo({ top: height, behavior: 'instant' });
 const goOnFrom = part => { part.tabIndex = -1; part.focus({ preventScroll: true }); };
+/* Where someone is on a page: the last heading above, and how far on towards the next one. With that the place is found again when the page is built anew for another width. */
+let PLACE = null;
+const headsNow = () => [...main.querySelectorAll('h1, h2, h3, figcaption')].filter(h => h.getClientRects().length && !h.closest('details:not([open]) > :not(summary)')).map(h => ({ words: h.textContent, top: h.getBoundingClientRect().top + scrollY })).sort((a, b) => a.top - b.top);
+const stretch = (all, from) => (all.find(h => h.top > from.top + 1)?.top ?? document.documentElement.scrollHeight) - from.top;
+const placeNow = () => { const all = headsNow(), line = scrollY + 80, above = all.filter(h => h.top <= line); return above.length ? { above: above.map(h => h.words), part: (line - above.at(-1).top) / stretch(all, above.at(-1)) } : null; };
+const goToPlace = ({ above, part }) => {
+  const all = headsNow(); for (let i = above.length - 1; i >= 0; i--) { const same = all.filter(h => h.words === above[i]), at = same[above.slice(0, i).filter(words => words === above[i]).length] || same.at(-1); if (at) { showFrom(null, at.top + (i === above.length - 1 ? part * stretch(all, at) : 0) - 80); return; } }
+};
 
 /* A part of the menu opens on a click, a tap or the Enter key, one at a time. A choice, another click, a click beside it, Escape and a change of page close it. On a narrow screen the parts
    stand under one button, and the part with the page that is shown is open already. */
@@ -1658,6 +1667,11 @@ document.addEventListener('pointerover', e => {
   tip.style.left = `${Math.max(8, Math.min(innerWidth - w - 8, box.left + box.width / 2 - w / 2))}px`;
   tip.style.top = `${box.top - h - 8 > 4 ? box.top - h - 8 : box.bottom + 8}px`;
 });
-addEventListener('scroll', () => { tip.hidden = true; }, { passive: true });
-matchMedia(NARROW).addEventListener('change', () => matchMedia('print').matches || document.querySelector('.checklist') || render()); // a phone turned sideways gets the wide charts. Paper is narrow too, and there everything stays as it was on the screen
+let stopped; addEventListener('scroll', () => { tip.hidden = true; clearTimeout(stopped); stopped = setTimeout(() => { PLACE = placeNow(); }, 150); }, { passive: true });
+matchMedia(NARROW).addEventListener('change', () => {   // a phone turned sideways gets the wide charts, at the same part of the page. Paper is narrow too, and there everything stays as it was on the screen
+  if (matchMedia('print').matches || document.querySelector('.checklist')) return; clearTimeout(stopped);
+  const place = PLACE, asked = () => main.querySelector('.asking textarea'), typed = asked()?.value, parts = () => { const n = new Map(); return [...main.querySelectorAll('details:not(.contents details)')].map(d => { const words = d.querySelector('summary')?.firstChild?.textContent; n.set(words, (n.get(words) || 0) + 1); return [`${words} ${n.get(words)}`, d]; }); }, open = parts().filter(([, d]) => d.open).map(([name]) => name);
+  render(); for (const [name, d] of parts()) if (open.includes(name)) d.open = true; const box = asked(); if (box && typed !== undefined) { box.value = typed; box.dispatchEvent(new Event('input')); }   // with the words that somebody typed, and the lists that were open
+  if (place) for (const wait of [0, 60]) setTimeout(() => goToPlace(place), wait);
+});
 render();

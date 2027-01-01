@@ -6,8 +6,8 @@ const asked = process.argv.slice(2), every = asked.includes('every'), file = ask
 /* Runs in the page: the addresses to open. */
 function addresses(every) {
   const some = list => list.filter((_, i) => every || i % 9 === 0);
-  return ['/', ...[...document.querySelectorAll('header a, #foot a')].map(a => a.getAttribute('href')).filter(to => to.startsWith('#/')).map(to => to.slice(1)), '/over-time', '/help-walking', '/how-many', '/chart', '/chart?show=onset&by=protein_change&pick=N98S',
-    '/check', '/check?quick=1', '/check?list=N98S', '/search/N98S', '/search/no%20tremor', '/search/zzz', '/people?q=hearing', '/compare?c=N98S&c=E396K', '/no-such-page', ...some(SEEN).map(c => '/change/' + encodeURIComponent(c.name)), ...some(COUNTED).map(p => '/person/' + p.id)];
+  return ['/', ...[...document.querySelectorAll('header a, #foot a')].map(a => a.getAttribute('href')).filter(to => to.startsWith('#/')).map(to => to.slice(1)), '/over-time', '/help-walking', '/how-many', '/chart', '/chart?show=onset&by=protein_change&pick=N98S', '/chart?show=onset&by=protein_change&pick=N98S&against=E396K', '/chart?show=hearing_loss&by=sex&only=zygosity:heterozygous,onset_group:under%202&except=country:South%20Korea', '/chart?show=neuropathy_group&by=clinvar_class',
+    '/check', '/check?quick=1', '/check?list=N98S', '/search/N98S', '/search/no%20tremor', '/search/zzz', '/people?q=hearing', '/compare?a=N98S&b=E396K', '/compare?a=N98S&b=P8R&c=E396K&d=T88P', '/search/Is%20hearing%20loss%20more%20common%20with%20N98S%3F', '/no-such-page', ...some(SEEN).map(c => '/change/' + encodeURIComponent(c.name)), ...some(COUNTED).map(p => '/person/' + p.id)];
 }
 /* Runs in the page: one address, and what is wrong with the page that comes. */
 async function opened(address) {

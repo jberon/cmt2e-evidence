@@ -1,6 +1,6 @@
 """Write docs/index.html, the whole dataset as one web page. It loads nothing from anywhere else, so it also works offline. On the web it counts visits (count.js).
 
-Run after make_summaries.py. The parts are in tools/page/: page.html (the frame), style.css, app.js, check.js, list.js, answers.js, chart.js, count.js and the typeface.
+Run after make_summaries.py. The parts are in tools/page/: page.html (the frame), style.css, app.js, check.js, list.js, answers.js, chart.js, ask.js, count.js and the typeface.
 The pages in summaries/ are shown as they are, so the web page and GitHub never say different things.
 """
 import base64, collections, datetime, functools, hashlib, html, json, os, re
@@ -21,7 +21,7 @@ REPO = 'https://github.com/jberon/cmt2e-evidence'
 ROUTES = {'VARIANTS.md': ('changes', 'Every change'), 'PHENOTYPES.md': ('phenotypes', 'What each change looks like'), 'OUTCOMES.md': ('measures', 'What has been measured'), 'COHORTS.md': ('groups', 'Where people were tested'),
           'TREES.md': ('trees', 'Family trees'), 'MODELS.md': ('models', 'Laboratory studies'), 'CURATION.md': ('curators', 'For classifying variants'), 'LITERATURE.md': ('papers', 'The papers'), 'GAPS.md': ('gaps', 'What is still missing'),
           'ANSWERS.md': ('answers', 'Answers from the data'), 'OVER_TIME.md': ('over-time', 'Which test results are worse in people who have had it longer?'), 'HELP_WALKING.md': ('help-walking', 'When do people start to need help walking?'),
-          'HOW_MANY.md': ('how-many', 'How many people may have CMT2E?'), 'OWN_CHART.md': ('chart', 'Make your own chart')}
+          'HOW_MANY.md': ('how-many', 'How many people may have CMT2E?'), 'OWN_CHART.md': ('chart', 'Ask a question, get a chart')}
 THREE = dict(zip('ARNDCQEGHILKMFPSTWYV', 'Ala Arg Asn Asp Cys Gln Glu Gly His Ile Leu Lys Met Phe Pro Ser Thr Trp Tyr Val'.split()))
 
 
@@ -328,8 +328,11 @@ def build():
     figures = ''.join(f'<template id="figure-{name}">{draw(page=True)}</template>\n' for name, draw in (FIGURES | TREES).items()) + ''.join(f'<template id="figure-{name}-narrow">{draw(page=True, narrow=True)}</template>\n' for name, draw in NARROW.items())
     style = part('style.css').replace('__LATIN__', font('atkinson-latin.woff2')).replace('__LATIN_EXT__', font('atkinson-latin-ext.woff2')) + STYLE.replace('system-ui,', 'inherit,system-ui,')
     script = lambda what: json.dumps(what, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+    app = part('app.js').replace('/*CHECK*/', part('check.js') + part('list.js')).replace('/*ANSWERS*/', part('answers.js')).replace('/*CHART*/', part('chart.js') + part('ask.js'))
+    named = re.findall(r'^(?:async )?function (\w+)', app, re.M)
+    if twice := {name for name in named if named.count(name) > 1}: raise SystemExit(f'make_page.py: the scripts of the page share their names, and the second function called {" and ".join(sorted(twice))} would silently take the place of the first. Rename one.')
     page = part('page.html')
-    for mark, text in (('/*STYLE*/', style), ('<!--WARNING-->', WARNING), ('<!--VIEWS-->', views), ('<!--FIGURES-->', figures), ('/*DATASET*/', script(described())), ('/*DATA*/', script(everything())), ('/*COUNT*/', part('count.js')), ('/*APP*/', part('app.js').replace('/*CHECK*/', part('check.js') + part('list.js')).replace('/*ANSWERS*/', part('answers.js')).replace('/*CHART*/', part('chart.js')))):
+    for mark, text in (('/*STYLE*/', style), ('<!--WARNING-->', WARNING), ('<!--VIEWS-->', views), ('<!--FIGURES-->', figures), ('/*DATASET*/', script(described())), ('/*DATA*/', script(everything())), ('/*COUNT*/', part('count.js')), ('/*APP*/', app)):
         assert page.count(mark) == 1, mark
         page = page.replace(mark, text)
     return page

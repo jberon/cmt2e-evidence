@@ -1,5 +1,5 @@
 /* Make your own chart. What can be chosen, and the value of each person, come from tools/answer_chart.py, by way of D.answers.chart. The address keeps every
-   choice, so a chart can be sent as a link: #/chart?show=onset&by=protein_change&pick=N98S&only=zygosity:homozygous&without=PMC8830812
+   choice, so a chart can be sent as a link: #/chart?show=onset&by=protein_change&pick=N98S&against=E396K&only=illness:nerve,sex:female&except=country:France&without=PMC8830812
    Each person counts once. examples/any-chart.py works out the same numbers from the link, with other tools. */
 const CHART = D.answers.chart, LISTED = new Map(CHART.variables.map(v => [v.key, v])), HUES = ['#1d5fb4', '#c2410c'], INK = '#16222e';
 const ordered = v => v.kind === 'number' || v.kind === 'steps', lower = s => /^.[A-Z]/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1);
@@ -15,32 +15,43 @@ function measure(key, shown) {
 function sides(state) {
   const S = LISTED.get(state.show), B = state.by === 'none' ? null : measure(state.by, S); return B && !ordered(S) && ordered(B) ? { V: B, R: S } : { V: S, R: B };
 }
+/* What can be shown, what people can be compared by, and what can choose them. There are too many gene changes, papers and countries to show them. */
+const canShow = v => !['protein_change', 'paper', 'country'].includes(v.key), canCompare = v => v.key !== 'country', canChoose = v => CHART.only.includes(v.key) || v.kind === 'yes';
+/* One choice of people, such as "sex:female": what it is about, the place of its group there, and the words for it. All choices together are sorted by what they are about: someone has to be in one of the groups of each. */
+const choiceOf = text => { const at = text.indexOf(':'), v = LISTED.get(text.slice(0, at)), k = v && canChoose(v) ? v.states.findIndex(s => s[0] === text.slice(at + 1)) : -1; return k < 0 ? null : { text, v, k, words: v.states[k][2] }; }, choicesOf = only => [...group(only.map(choiceOf), c => c.v)];
+/* Two groups side by side. Nobody else is then in the chart. */
+const onlyTwo = (R, pick, against) => { const at = [pick, against].map(x => R.states.findIndex(s => s[0] === x)); return { ...R, two: true, states: at.map(k => R.states[k]), values: R.values.map(x => at.includes(x) ? at.indexOf(x) : null) }; };
 /* The groups of which one can be picked. In a cloud of dots they are the gene changes. */
 const groupsOf = R => !R ? null : R.kind === 'number' ? LISTED.get('protein_change') : R;
-/* Whether the two results of a person are from days too many years apart to be set against each other. The examination, the nerve tests and walking each have a day of their own. */
-const farOf = (V, R) => { const [a, b] = [V, R].map(v => v?.clock && CHART.clocks.age.values[v.clock]); return i => !!a && !!b && a[i] !== null && b[i] !== null && Math.abs(a[i] - b[i]) > CHART.days; };
+/* Whether the two results of a person are from days too many years apart to be set against each other. The examination, the nerve tests and walking each have a day of their own, and the age at the examination is from its day. */
+const farOf = (V, R) => { const [a, b] = [V, R].map(v => CHART.clocks.age.values[v?.clock || v?.day]); return i => !!a && !!b && a[i] !== null && b[i] !== null && Math.abs(a[i] - b[i]) > CHART.days; };
 
-/* The choices in an address, and the names in it that are not in the lists. */
+/* The choices in an address, and the names in it that are not in the lists, or that fit nowhere. */
 function readChart(asked) {
-  const strange = [], known = (key, fits, other) => { const v = asked.get(key); if (v === null || v === '') return other; if (fits(v)) return v; strange.push(v); return other; };
-  if (![...asked.keys()].some(k => ['show', 'by', 'pick', 'only', 'without'].includes(k))) asked = new URLSearchParams(CHART.starts[0][1]);
-  const state = { show: known('show', v => LISTED.has(v) && !['protein_change', 'paper'].includes(v), 'onset') };
-  state.by = known('by', v => v === 'none' || (v !== state.show && measure(v, LISTED.get(state.show))), state.show === 'onset' ? 'protein_change' : 'none');
-  state.only = known('only', v => { const [key, value] = v.split(':'); return CHART.only.includes(key) && LISTED.get(key).states.some(s => s[0] === value); }, '');
-  state.without = uniq((asked.get('without') || '').split(',').filter(Boolean)).filter(id => LISTED.get('paper').states.some(s => s[0] === id) || (strange.push(id), false));
-  const groups = groupsOf(sides(state).R); state.pick = known('pick', v => groups?.states.some(s => s[0] === v), null); return { state: settled(state), strange };
+  const strange = [], known = (key, fits, other) => { const [v, ...more] = uniq(asked.getAll(key).filter(Boolean)); strange.push(...more); if (v === undefined || fits(v)) return v ?? other; strange.push(v); return other; }, several = (key, fits) => uniq(asked.getAll(key).join().split(',').filter(Boolean)).filter(v => fits(v) || (strange.push(v), false));
+  if (![...asked.keys()].some(k => ['show', 'by', 'pick', 'against', 'only', 'except', 'without'].includes(k))) asked = new URLSearchParams(CHART.starts[0][1]);
+  const state = { show: known('show', v => LISTED.has(v) && canShow(LISTED.get(v)), 'onset') };
+  state.by = known('by', v => v === 'none' || (v !== state.show && v !== 'country' && measure(v, LISTED.get(state.show))), state.show === 'onset' ? 'protein_change' : 'none');
+  state.only = several('only', choiceOf); state.except = several('except', choiceOf); state.without = several('without', id => LISTED.get('paper').states.some(s => s[0] === id));
+  const groups = groupsOf(sides(state).R), here = v => groups?.states.some(s => s[0] === v); state.pick = known('pick', here, null); const against = state.against = known('against', here, null); settled(state);
+  if (against && !state.against && (against === state.pick || groups.states.length > 2)) strange.push(against); return { state, strange };
 }
 
-/* Choices that go together: the years need a result with a day, and where there are only two groups, one of them is always picked. */
+/* Choices that go together: the years need a result with a day, where there are only two groups, one of them is always picked, and a second group needs a first one. */
 function settled(state) {
+  const papers = state.except.filter(c => c.startsWith('paper:')); if (papers.length) { state.without = uniq([...state.without, ...papers.map(c => c.slice(6))]); state.except = state.except.filter(c => !papers.includes(c)); }   // leaving out the people of a paper is leaving out the paper
   if (state.by === state.show || (state.by !== 'none' && !measure(state.by, LISTED.get(state.show)))) state.by = 'none';
   const { R } = sides(state), groups = groupsOf(R); if (!groups?.states.some(s => s[0] === state.pick)) state.pick = null;
   if (!state.pick && groups?.states.length === 2) state.pick = groups.states[0][0];
+  if (!state.pick || R.kind === 'number' || groups.states.length < 3 || state.against === state.pick || !groups.states.some(s => s[0] === state.against)) state.against = null;
   return state;
 }
-/* The address of a chart with one gene change picked out: of the age when it began or, where nobody with that change has one, of the speed of a nerve in the arm. */
-const chartOf = change => { const v = LISTED.get('protein_change'), k = v.states.findIndex(s => s[0] === change), show = k >= 0 && CHART.variables.find(s => ['onset', 'median_motor_velocity_m_s'].includes(s.key) && s.values.some((x, i) => x !== null && v.values[i] === k)); return show ? `#/chart?show=${show.key}&by=protein_change&pick=${encodeURIComponent(change)}` : null; };
-const addressOf = ({ show, by, pick, only, without }) => '#/chart?' + Object.entries({ show, by, pick, only, without: without.join() }).filter(([, v]) => v).map(([k, v]) => `${k}=${encodeURIComponent(v).replace(/%3A/g, ':').replace(/%2C/g, ',')}`).join('&');
+/* The address of a chart with one gene change picked out, or with two to four beside each other: of the age when it began or, where somebody has none, of the speed of a nerve in the arm. */
+const chartOf = (...changes) => {
+  const v = LISTED.get('protein_change'), at = changes.map(c => v.states.findIndex(s => s[0] === c)), show = !at.includes(-1) && CHART.variables.find(s => ['onset', 'median_motor_velocity_m_s'].includes(s.key) && at.every(k => s.values.some((x, i) => x !== null && v.values[i] === k)));
+  return show ? addressOf({ show: show.key, by: 'protein_change', pick: changes.length < 3 ? changes[0] : null, against: changes.length === 2 ? changes[1] : null, only: changes.length > 2 ? changes.map(c => `protein_change:${c}`) : [], except: [], without: [] }) : null;
+};
+const addressOf = ({ show, by, pick, against, only, except, without }) => '#/chart?' + Object.entries({ show, by, pick, against, only: only.join(), except: except.join(), without: without.join() }).filter(([, v]) => v).map(([k, v]) => `${k}=${encodeURIComponent(v).replace(/%3A/g, ':').replace(/%2C/g, ',')}`).join('&');
 
 // ---- the numbers
 /* Every two people are compared: a has more of what they are compared by (x) than b. Has a more of the result (y) as well? 1 when it is so, 0 when less, a half when both are alike.
@@ -107,36 +118,50 @@ function withoutOne(names, main, still, again) {
 
 const halfway = list => { const s = [...list].sort((a, b) => a - b), n = s.length; return n ? (s[(n - 1) >> 1] + s[n >> 1]) / 2 : null; };
 
-/* Everything that a chart rests on: the people, the rows, and the comparison with its checks. */
-function work(state) {
-  const { V, R } = sides(state), groups = groupsOf(R), cloud = R?.kind === 'number', [key, value] = state.only.split(':'), only = key && LISTED.get(key), since = V.clock ? CHART.clocks.years.values[V.clock] : null, far = farOf(V, R);
-  const among = CHART.ids.map((_, i) => i).filter(i => (!only || only.states[only.values[i]]?.[0] === value) && !state.without.includes(PERSON(CHART.ids[i]).paper)), both = among.filter(i => V.values[i] !== null && (!R || R.values[i] !== null)), who = i => { const p = PERSON(CHART.ids[i]); return { i, id: p.id, family: p.analysis.family_key, change: p.change, paper: p.paper, years: since && since[i] }; };
+/* Who is in a chart, and in which rows. */
+function gathered(state) {
+  const { V, R: every } = sides(state), R = state.against ? onlyTwo(every, state.pick, state.against) : every, groups = groupsOf(R), cloud = R?.kind === 'number', chosen = choicesOf(state.only), dropped = state.except.map(choiceOf), since = V.clock ? CHART.clocks.years.values[V.clock] : null, far = farOf(V, R);
+  const among = CHART.ids.map((_, i) => i).filter(i => chosen.every(([v, some]) => some.some(c => c.k === v.values[i])) && !dropped.some(c => c.v.values[i] === c.k) && !(R?.two && R.values[i] === null) && !state.without.includes(PERSON(CHART.ids[i]).paper)), both = among.filter(i => V.values[i] !== null && (!R || R.values[i] !== null)), who = i => { const p = PERSON(CHART.ids[i]); return { i, id: p.id, family: p.analysis.family_key, change: p.change, paper: p.paper, years: since && since[i] }; };
   const people = both.filter(i => !far(i)).map(i => ({ ...who(i), value: V.values[i], row: R ? R.values[i] : 0, of: groups ? groups.values[i] : null, ring: !!V.rings?.includes(i), ringed: !!(cloud && R.rings?.includes(i)), none: !!V.absent?.includes(i), left: !!(cloud && R.absent?.includes(i)) }));
   const picked = groups && state.pick ? groups.states.findIndex(s => s[0] === state.pick) : -1, most = by => [...group(people.filter(p => p[by]), p => p[by])].sort((a, b) => b[1].length - a[1].length || (a[0] < b[0] ? -1 : 1));
-  const out = { state, V, R, groups, cloud, chosen: among, among: among.length, far: both.length - people.length, people, picked, families: uniq(people.map(p => p.family)).length, papers: most('paper'), still: 50 }; if (!R) return out;
+  const out = { state, V, R, groups, cloud, chosen: among, among: among.length, far: both.length - people.length, people, picked, families: uniq(people.map(p => p.family)).length, papers: most('paper'), still: 50, most, who, isFar: far }; return out;
+}
+
+const DATED = ['onset', 'onset_group', 'age_at_exam', 'years_at_exam'];   // what is itself an age or a number of years
+/* Everything that a chart rests on: who is in it, and the comparison with its checks. */
+function work(state) {
+  const out = gathered(state), { V, R, cloud, picked, people, most, who, isFar, chosen: among } = out; if (!R) return out;
   const order = ordered(V) && ordered(R) && (cloud || picked < 0); if (!order && picked < 0) return out;
   const kind = order ? 'order' : V.kind === 'yes' ? 'share' : V.kind === 'kinds' ? 'shares' : 'group', x = row => order ? row : +(row === picked), xy = people.map(p => ({ ...p, x: x(p.row), y: p.value })), papers = most('paper').map(([id]) => id);
   const same = (a, b) => a.paper === b.paper, about = (a, b) => a.years !== null && b.years !== null && Math.abs(a.years - b.years) <= CHART.within, alike = (a, b) => !!a.change && a.change === b.change, ofGene = !order && CHART.gene.includes(R.key) && R.key !== 'protein_change';
   /* where the paper says nothing of a sign, once more as if that meant no. Of people who are only drawn in a family tree the papers say nothing at all, so they are left out */
-  const silent = kind === 'share' ? V : !order && R.kind === 'yes' ? R : null, quiet = () => among.filter(i => !far(i) && !CHART.drawn.includes(i) && (silent === V ? R : V).values[i] !== null).map(i => ({ ...who(i), x: x(silent === R ? R.values[i] ?? 1 : R.values[i]), y: silent === V ? V.values[i] ?? 1 : V.values[i] }));
+  const silent = kind === 'share' ? V : !order && R.kind === 'yes' ? R : null, quiet = () => among.filter(i => !isFar(i) && !CHART.drawn.includes(i) && (silent === V ? R : V).values[i] !== null).map(i => ({ ...who(i), x: x(silent === R ? R.values[i] ?? 1 : R.values[i]), y: silent === V ? V.values[i] ?? 1 : V.values[i] }));
+  const other = i => LISTED.get('illness').values[i] > 0, mixed = ![V, R].some(v => v.key === 'illness') && people.some(p => other(p.i));   // people in whom the change shows itself mainly in another way
   const homes = new Set(people.map(p => p.family)), kindred = new Map(Object.entries(CHART.shared).flatMap(([id, some]) => { const here = some.filter(f => homes.has(f)); return here.length > 2 ? here.map(f => [f, id]) : []; }));   // three or more families of one paper that probably have one ancestor
   /* The comparison and its checks: only pairs who are alike in something, silence taken as a no, families with one likely ancestor counted as one, without one paper and, where the people with the same change are all on one side, without one
      gene change. again() makes the comparison with other people, and only() with those pairs. */
   const compared = (still, again, only) => {
     const main = again(xy), checks = {
-      paper: papers.length > 1 && R.key !== 'paper' && only(same), years: V.clock && !['years', 'age', 'onset', 'onset_group'].includes(R.key) && only(about), kin: order && ofPairs(xy, alike, 'kin'), change: !order && ![V, R].some(v => CHART.gene.includes(v.key)) && only(alike),
-      silence: !main.few && silent && again(quiet()), ancestor: !main.few && kindred.size && again(xy.map(p => kindred.has(p.family) ? { ...p, family: kindred.get(p.family) } : p)), one: R.key !== 'paper' && withoutOne(papers, main, still, id => again(xy.filter(p => p.paper !== id))), gene: ofGene && withoutOne(most('change').map(([c]) => c), main, still, c => again(xy.filter(p => p.change !== c))) };
+      paper: papers.length > 1 && R.key !== 'paper' && only(same), years: V.clock && !['years', 'age', ...DATED].includes(R.key) && only(about), kin: order && ofPairs(xy, alike, 'kin'), change: !order && ![V, R].some(v => CHART.gene.includes(v.key)) && only(alike),
+      nerve: !main.few && mixed && again(xy.filter(p => !other(p.i))), silence: !main.few && silent && again(quiet()), ancestor: !main.few && kindred.size && again(xy.map(p => kindred.has(p.family) ? { ...p, family: kindred.get(p.family) } : p)), one: R.key !== 'paper' && withoutOne(papers, main, still, id => again(xy.filter(p => p.paper !== id))), gene: ofGene && withoutOne(most('change').map(([c]) => c), main, still, c => again(xy.filter(p => p.change !== c))) };
     return { still, main, checks: Object.entries(checks).filter(([, r]) => r).map(([by, r]) => ({ by, ...r })) };
   }, ofKind = k => compared(0, some => ofPeople(some, k), pairs => ofAlike(xy, k, pairs));
   return Object.assign(out, { kind }, kind === 'share' ? ofKind(0) : kind === 'shares' ? { still: 0, main: ofPeople(xy, 0), each: V.states.map(([key, name, words], k) => ({ key, name, words, ...ofKind(k) })).filter(s => s.main.counts[0] + s.main.counts[2]) }
     : compared(50, some => ofPairs(some), pairs => ofPairs(xy, pairs)));
 }
 
+/* What a chart adds for two to four gene changes that stand beside each other: for two with enough families it says how sure a difference is, in the first result that can be compared. For the others it only shows
+   the people, in a result that somebody with each of them has. */
+function chartFor(names) {
+  const at = show => settled({ show, by: 'protein_change', pick: names[0], against: names[1], only: [], except: [], without: [] }), enough = names.length === 2 && names.every(name => uniq(COUNTED.filter(p => p.change === name).map(p => p.analysis.family_key)).length >= CHART.least);
+  const shown = enough && ['onset', 'median_motor_velocity_m_s', ...CHART.variables.filter(canShow).map(v => v.key)].find(key => { const { main } = work(at(key)); return main && !main.few; }); return { to: shown ? addressOf(at(shown)) : chartOf(...names), sure: !!shown };
+}
+
 // ---- the drawing
 /* The rows from top to bottom. Gene changes and papers stand in the order of their middle value, and those with one or two people share the last row. On the front page all but the picked one do. */
 function rowsOf({ V, R, people, picked, least = 3 }) {
   if (!R) return [{ name: '', some: people }];
-  const all = R.states.map(([, name], k) => ({ k, name, some: people.filter(p => p.row === k) })).filter(row => row.some.length); if (!['protein_change', 'paper'].includes(R.key)) return all;
+  const all = R.states.map(([, name], k) => ({ k, name, some: people.filter(p => p.row === k) })).filter(row => row.some.length); if (R.two || !['protein_change', 'paper'].includes(R.key)) return all;
   const worth = row => ordered(V) ? halfway(row.some.map(p => p.value)) : -row.some.length, rest = all.filter(row => row.some.length < least && row.k !== picked), own = rest.length > 1 ? all.filter(row => !rest.includes(row)) : all;
   own.sort((a, b) => worth(a) - worth(b) || b.some.length - a.some.length || (a.name < b.name ? -1 : 1)); return rest.length > 1 ? [...own, { name: `${rest.length} other ${R.key === 'paper' ? 'papers' : 'changes'}`, some: rest.flatMap(row => row.some) }] : own;
 }
@@ -214,8 +239,8 @@ const drawing = (w, W) => w.cloud ? inCloud(w, W) : inRows(w, W);
 
 // ---- the words
 const ofMany = words => words.replace(/^who is /, 'who are ').replace(/^who walks /, 'who walk ');   // the words of a group, for more than one person
-const onlyOf = ({ state }) => { const [key, value] = state.only.split(':'); return key && ofMany(LISTED.get(key).states.find(s => s[0] === value)[2]); };
-const titleOf = w => { const S = LISTED.get(w.state.show), B = w.state.by === 'none' ? null : measure(w.state.by, S), only = onlyOf(w); return S.name + (B ? `, by ${lower(B.name)}` : '') + (only && `. Only people ${only}`); };
+const onlyOf = ({ state }) => choicesOf(state.only).map(([, some]) => listing(some.map(c => ofMany(c.words)), 'or')).join(', and '), exceptOf = ({ state }) => listing(state.except.map(c => ofMany(choiceOf(c).words)));
+const titleOf = w => { const S = LISTED.get(w.state.show), B = w.state.by === 'none' ? null : measure(w.state.by, S), only = onlyOf(w), except = exceptOf(w); return S.name + (w.state.against ? `${['protein_change', 'paper'].includes(w.R.key) ? '' : `, by ${lower(B.name)}`}: ${listing(w.R.states.map(s => ['protein_change', 'paper'].includes(w.R.key) ? s[1] : lower(s[1])))}` : B ? `, by ${lower(B.name)}` : '') + (only && `. Only people ${only}`) + (except ? `. Without people ${except}` : ''); };
 const counted = w => `${many(w.people.length, 'person', 'people')} from ${many(w.families, 'family', 'families')}, in ${many(w.papers.length, 'paper')}`, describe = w => `${titleOf(w)}. ${counted(w)}.`;
 const strong = words => make('strong', {}, words), across = (of, turn) => turn ? [100 - of[0], 100 - of[2], 100 - of[1]] : of, wordOf = w => w.kind === 'order' ? 'link' : 'difference';
 const points = v => { const n = whole(v); return n ? `${Math.abs(n)} ${n < 0 ? 'fewer' : 'more'}` : '0'; }, spanOf = of => `95% range ${points(of[1])} to ${points(of[2])}`;
@@ -233,16 +258,26 @@ function keyOf(w) {
 const middleOf = ({ V }, some) => { const m = halfway(some.map(p => p.value)); return inWords(V, m, m === 0 && some.some(p => p.none)); };
 const middles = w => { const [mine, rest] = [true, false].map(own => w.people.filter(p => (p.row === w.picked) === own)); return `The middle value is ${middleOf(w, mine)} for those ${ofMany(ownOf(w))}, and ${middleOf(w, rest)} for ${isTwo(w) ? 'those ' : 'the '}${othersOf(w)}. `; };
 
+/* Three parts of 100 as whole numbers that still add up to 100: each is rounded down, and what is left goes to those that lost the most. */
+const ofHundred = parts => { const low = parts.map(v => Math.floor(Math.max(0, v) + 1e-9)), lost = parts.map((v, k) => v - low[k]), up = [...parts.keys()].sort((a, b) => lost[b] - lost[a] || a - b).slice(0, 100 - sum(low, v => v)); return low.map((v, k) => v + up.includes(k)); };
+
+/* Why nobody is in a chart. */
+function empty({ V, R, state, among, chosen, far }) {
+  const limits = state.only.length || state.except.length || state.without.length, on = limits ? 'Take one of your choices away, or choose something else.' : 'Choose something else.'; if (!among) return 'Nobody in these papers fits all of your choices. Take one of them away.';
+  if (far) return `Where the papers give both, the two are from days more than ${CHART.days} years apart. ${on}`; const missing = [V, R].filter(v => v && chosen.every(i => v.values[i] === null)).map(v => `“${v.name}”`);
+  return `No paper here gives ${missing.length ? listing(missing) : R ? 'both' : 'this'} for ${!limits && !state.against ? 'the same person' : among > 1 ? `any of these ${among} people` : 'this person'}. ${on}`;
+}
+
 /* The answer in a few sentences, as the parts of a paragraph. */
 function finding(w) {
   const { V, R, main, people, picked } = w, own = ownOf(w), others = othersOf(w), middle = some => middleOf(w, some);
-  if (!people.length) return [R ? 'No paper here gives both for the same person. Choose something else.' : 'Nobody here has this. Choose something else.'];
+  if (!people.length) return [empty(w)];
   if (!w.kind) {
     if (R && uniq(people.map(p => p.row)).length === 1) return ['Everyone in this chart is in the same group, so there is nothing to compare.'];
-    if (V.kind !== 'number') return [R && !w.cloud ? 'Pick a group under the chart to compare it with everyone else.' : 'The numbers in the chart say how many people.'];
+    if (V.kind !== 'number') return [R && !w.cloud ? 'Pick a group in step 2, or by its name in the chart, to compare it with everyone else.' : 'The numbers in the chart say how many people.'];
     if (!R) { const s = people.map(p => p.value).sort((a, b) => a - b), q = f => { const k = f * (s.length - 1), i = Math.floor(k); return s[i] + (k - i) * ((s[i + 1] ?? s[i]) - s[i]); }; return ['The middle value is ', strong(middle(people)), `, and half of these people lie between ${round(q(.25), 1)} and ${round(q(.75), 1)}.`]; }
-    const rows = rowsOf(w).filter(row => row.k !== undefined && row.some.length > 2).map(row => [halfway(row.some.map(p => p.value)), row.name]).sort((a, b) => a[0] - b[0]);
-    return [rows.length > 1 && rows[0][0] < rows.at(-1)[0] ? `The middle value goes from ${round(rows[0][0], 1)} (${rows[0][1]}) to ${round(rows.at(-1)[0], 1)} (${rows.at(-1)[1]}). ` : '', 'Pick a group under the chart to compare it with everyone else.'];
+    const named = rowsOf(w).filter(row => row.k !== undefined), rows = named.filter(row => row.some.length > 2).map(row => [halfway(row.some.map(p => p.value)), row.name]).sort((a, b) => a[0] - b[0]);
+    return [rows.length > 1 && rows[0][0] < rows.at(-1)[0] ? `${rows.length < uniq(people.map(p => p.row)).length ? 'Where at least three people can be counted, the' : 'The'} middle value goes from ${round(rows[0][0], 1)} (${rows[0][1]}) to ${round(rows.at(-1)[0], 1)} (${rows.at(-1)[1]}). ` : '', 'Pick a group in step 2, or by its name in the chart, to compare it with everyone else.'];
   }
   if (main.few) return tooFew(w, own, others);
   if (w.kind === 'shares') return [`How many of the ${main.counts[1]} people ${ofMany(own)}, and of the ${main.counts[3]} ${others}, are of each kind:`];
@@ -251,7 +286,7 @@ function finding(w) {
   const [mine, rest] = [true, false].map(own => people.filter(p => (p.row === picked) === own)), apart = w.kind === 'group' && (halfway(mine.map(p => p.value)) - halfway(rest.map(p => p.value))) * (e === 50 ? 0 : main.e - 50);
   const pair = w.kind === 'order' ? `Take two people from different families, one of whom ${R.more}. ` : `Take one person ${own} and one ${isTwo(w) ? restOf(w) : 'of the others'}, from different families. `, who = w.kind === 'order' ? 'that person' : `the one ${own}`;
   if (whole(main.same) < 5) sentence.push('In ', strong(`${e} of 100`), ` such pairs, ${who} ${says} `, range);
-  else { const ahead = whole(across(main.of, turn)[0] - main.same / 2), same = whole(main.same); sentence.push('In ', strong(`${ahead} of 100`), ` such pairs, ${who} ${says}. In ${100 - ahead - same} it is the other way round, and in ${same} both are alike. With those counted as half, that is `, strong(`${e} of 100`), ` ${range}`); }
+  else { const most = across(main.of, turn)[0] - main.same / 2, [ahead, same, rest] = ofHundred([most, main.same, 100 - most - main.same]); sentence.push('In ', strong(`${ahead} of 100`), ` such pairs, ${who} ${says}. In ${rest} it is the other way round, and in ${same} both are alike. With those counted as half, that is `, strong(`${e} of 100`), ` ${range}`); }
   return [strong(verdict(w)), ' ', pair, ...sentence, w.kind === 'group' && V.kind === 'number' && middles(w) + (apart < 0 ? 'The two can point different ways, because in the pairs every family weighs the same. ' : ''), w.cloud && picked >= 0 && people.some(p => p.of === picked) && `This is about everyone in the chart, not only those ${ofMany(w.groups.states[picked][2])}.`].filter(Boolean);
 }
 
@@ -267,18 +302,25 @@ function tooFew(w, own, others) {
 const CHECKS = {
   paper: ['Only pairs from the same paper', 'inside single papers', 'how each paper chose and tested its patients'], years: ['Only pairs who have had it about as long', 'among people who have had it about as long', 'the years that they have had it'],
   change: ['Only pairs with the same gene change', 'among people with the same gene change', 'the gene changes'], kin: ['People with the same gene change, related or not', 'among people with the same gene change', 'the gene changes'],
+  nerve: ['Only people described mainly with a nerve disease', 'among people described mainly with a nerve disease', 'the people in whom the change shows itself mainly in another way'],
   silence: ['Where the papers say nothing, taken as “no”', 'where silence is taken as “no”', 'what the papers leave out'],
   ancestor: ['Families with one likely ancestor, counted as one', 'when families with one likely ancestor count as one', 'what these families have in common'],
 };
 const LEFT_OUT = { one: ['paper', v => paper(v).name], gene: ['gene change', v => v] }, listing = (some, last = 'and') => some.length > 1 ? `${some.slice(0, -1).join(', ')} ${last} ${some.at(-1)}` : some[0];
 
-/* The answer in a few words, for the chart or for one of its kinds (c). What is not seen in one of the checks is not called clear, and what rests on one paper or one gene change, or was not
-   confirmed inside single papers, is said to do so. */
+/* The answer in a few words, for the chart or for one of its kinds (c). What is not seen in one of the checks is not called clear. What rests on one paper or one gene change, or was not
+   confirmed inside single papers or among people described mainly with a nerve disease, is said to do so. */
 const lostIn = ({ main, still, checks }) => sideOf(main, still) ? uniq(checks.filter(c => !LEFT_OUT[c.by] && ['goes', 'turns'].includes(fate(c, main, still))).map(c => CHECKS[c.by][1])) : [];
+/* What limits a clear result: the checks in which it is not seen (lost), what it rests on (on) or may rest on (may), and the checks that do not confirm it (open). */
+function limitsIn(w, c = w) {
+  const { main, still, checks } = c, rests = [...(w.papers.length === 1 ? [['paper', 4]] : []), ...checks.filter(k => k.hangs).map(k => [LEFT_OUT[k.by][0], k.hangs])];
+  return { lost: lostIn(c), on: rests.filter(r => r[1] > 2).map(r => r[0]), may: rests.filter(r => r[1] < 3).map(r => r[0]), open: checks.filter(k => ['paper', 'nerve'].includes(k.by) && fate(k, main, still) !== 'stays').map(k => CHECKS[k.by][1]) };
+}
+/* The same in words, as they stand after “it”: what it rests on, and where it is not confirmed. */
+const inLimits = ({ on, may, open }) => { const one = (some, how) => some.length > 0 && `${how} on one ${some.join(' and one ')}`; return [[one(on, 'rests'), one(may, 'may rest')].filter(Boolean).join(' and '), open.length > 0 && `is not confirmed ${listing(open, 'or')}`].filter(Boolean); };
 function verdict(w, c = w) {
-  const { main, still, checks } = c, word = wordOf(w), lost = lostIn(c); if (!sideOf(main, still)) return `No clear ${word}.`; if (lost.length) return `A ${word}, but it is not seen ${listing(lost, 'or')}.`;
-  const alone = w.papers.length === 1, rests = [...(alone ? [['paper', 4]] : []), ...checks.filter(k => k.hangs).map(k => [LEFT_OUT[k.by][0], k.hangs])], unseen = checks.some(k => k.by === 'paper' && fate(k, main, still) !== 'stays');
-  const on = (some, how) => some.length > 0 && `${how} on one ${some.map(([thing]) => thing).join(' and one ')}`, but = [[on(rests.filter(r => r[1] > 2), 'rests'), on(rests.filter(r => r[1] < 3), 'may rest')].filter(Boolean).join(' and '), unseen && 'is not confirmed inside single papers'].filter(Boolean); return `A clear ${word}${but.length ? `, but it ${but.join(', and it ')}` : ''}.`;
+  const word = wordOf(w); if (!sideOf(c.main, c.still)) return `No clear ${word}.`; const limits = limitsIn(w, c), but = inLimits(limits); if (limits.lost.length) return `A ${word}, but it is not seen ${listing(limits.lost, 'or')}.`;
+  return `A clear ${word}${but.length ? `, but it ${but.join(', and it ')}` : ''}.`;
 }
 
 /* What is left of a clear result without the one paper, or the one gene change, on which most of it hangs. */
@@ -313,23 +355,33 @@ function limitsOf(w) {
 
 const OTHERWISE = { 'hereditary spastic paraplegia': 'spastic paraplegia', 'neuromuscular disease': 'a disease of muscle and nerve' };   // how the change shows itself in these people, in plain words
 
+const madeTogether = (a, b) => { const key = k => k === 'cmtns_any' ? 'cmtns' : k, find = (a, b) => CHART.together.find(([x, some]) => (x === a && some.includes(b)) || (x === b && some.includes(a))); return find(a, b) || find(key(a), key(b)); };
+
+/* In a chart of how people walk: those who walk, but whose papers do not say whether with an aid. Without them more people than there are seem to need help. */
+function aidsIn(w) {
+  const some = [w.state.show, w.state.by].includes('walking') ? w.chosen.filter(i => CHART.walks.includes(i)) : [], mine = w.picked >= 0 && !w.cloud ? some.filter(i => w.R.values[i] === w.picked).length : 0;
+  if (some.length === 1) return `1 more person${mine ? ` ${ownOf(w)}` : ''} walks, but the paper does not say whether with an aid, so this person is not in this chart.`;
+  return some.length > 0 && `${some.length} more people walk, but their papers do not say whether with an aid, so they are not in this chart.${mine ? ` ${mine} of them ${mine > 1 ? 'are people' : 'is a person'} ${(mine > 1 ? ofMany : String)(ownOf(w))}.` : ''}`;
+}
+
 /* Everything that a careful reader would want to know before relying on this chart. Each note is what it says, in parts, and whether it goes along with the picture; set() changes the choices. */
 function watch(w, set) {
-  const { state, V, R, people, picked } = w, notes = [], keys = [state.show, state.by].map(k => k === 'cmtns_any' ? 'cmtns' : k), button = (words, change) => make('button', { type: 'button', cls: 'inline', on: { click: () => set(change) } }, words), known = w.kind && !w.main.few, own = ownOf(w), pairs = w.kind === 'order' || w.kind === 'group';
-  const together = CHART.together.find(([a, some]) => (a === state.show && some.includes(state.by)) || (a === state.by && some.includes(state.show))) || CHART.together.find(([a, some]) => (a === keys[0] && some.includes(keys[1])) || (a === keys[1] && some.includes(keys[0])));
+  const { state, V, R, people, picked } = w, notes = [], button = (words, change, about) => make('button', { type: 'button', cls: 'inline', 'aria-label': about ? `${words}: ${about}` : null, on: { click: () => set(change) } }, words), known = w.kind && !w.main.few, own = ownOf(w), pairs = w.kind === 'order' || w.kind === 'group';
+  const together = madeTogether(state.show, state.by);
   if (together) notes.push({ say: [strong('These two go together by the way they are made. '), together[2]], goes: true });
+  if (aidsIn(w)) notes.push({ say: [aidsIn(w)], goes: true });
   const parts = own && known ? [[people.filter(p => p.row === picked), `people ${ofMany(own)}`], [people.filter(p => p.row !== picked), isTwo(w) ? `people ${othersOf(w)}` : 'others']] : [[people, 'people in this chart']];
   const large = parts.map(([some, who]) => { const [id, most] = [...group(some, p => p.paper)].sort((a, b) => b[1].length - a[1].length)[0] || []; return id && R?.key !== 'paper' && some.length > 3 && most.length * 2 >= some.length && [id, most.length === some.length ? `All ${some.length} ${who}` : `${most.length} of the ${some.length} ${who}`]; }).filter(Boolean);
-  for (const [id, some] of group(large, l => l[0])) notes.push({ say: [strong(`${some.map((l, k) => k ? l[1].replace('All', 'all') : l[1]).join(' and ')} are from one paper, `), cite(id), strong('.'), ' ', w.papers.length > 1 ? button('Leave it out', { without: [...state.without, id] }) : 'It cannot say what other places would find.'], goes: true });
+  for (const [id, some] of group(large, l => l[0])) notes.push({ say: [strong(`${some.map((l, k) => k ? l[1].replace('All', 'all') : l[1]).join(' and ')} are from one paper, `), cite(id), strong('.'), ' ', w.papers.length > 1 ? button('Leave it out', { without: [...state.without, id] }, paper(id).name) : 'It cannot say what other places would find.'], goes: true });
   for (const [some, who] of parts) {
     const home = [...group(some, p => p.family).values()].sort((a, b) => b.length - a.length)[0]; if (home?.length > 3 && home.length * 3 >= some.length && home.length < some.length) notes.push({ say: [`${home.length} of the ${some.length} ${who} are one family. `, !known ? '' : pairs ? 'Every two families weigh the same, so its size does not decide the result.' : 'Everyone counts here, so a large family can decide the result.'], goes: known && !pairs });
   }
   const homes = new Set(people.map(p => p.family)); for (const [id, families] of Object.entries(CHART.shared)) { const n = families.filter(f => homes.has(f)).length; if (known && n > 2) notes.push({ say: [`${n} of the families in this chart, all from `, cite(id), ', probably have an ancestor in common. In the main result they count as separate families.'], goes: true }); }
   if (own && known && V.clock) { const [a, b] = [true, false].map(mine => halfway(people.filter(p => (p.row === picked) === mine && p.years !== null).map(p => p.years))); if (a !== null && b !== null && Math.abs(a - b) >= CHART.within) notes.push({ say: [strong(`They have not had it equally long. `), `At the middle, those ${ofMany(own)} had had it for ${many(Math.round(a), 'year')}, and the others for ${Math.round(b)}.`], goes: true }); }
   /* people in whom the change shows itself mainly in another way than as a nerve disease. The age when it began is then of that, and so is the start of their years */
-  const dated = [state.show, state.by].some(k => ['onset', 'onset_group'].includes(k)), apart = people.filter(p => LISTED.get('illness').values[p.i]), other = apart.map(p => PERSON(p.id).analysis.disease).map(d => OTHERWISE[d] || d), timed = state.by === 'years' || (known && V.clock && state.by !== 'age' && apart.some(p => p.years !== null));
-  if (other.length > 2 && ![state.by, state.show].includes('illness') && !state.only.startsWith('illness')) {
-    const which = [...group(other, of => of)].sort((a, b) => b[1].length - a[1].length), one = which.length === 1; notes.push({ say: [`In ${other.length} of these people the change shows itself mainly ${one ? `as ${which[0][0]}` : `in another way: ${listing(which.map(([of, some]) => `as ${of} in ${some.length}`))}`}. ${dated ? 'The age is when that began. ' : timed ? 'Their years are counted from when that began. ' : ''}`, button('Show only people described mainly with a nerve disease', { only: 'illness:nerve' })], goes: true });
+  const dated = [state.show, state.by].some(k => ['onset', 'onset_group'].includes(k)), apart = people.filter(p => LISTED.get('illness').values[p.i]), other = apart.map(p => PERSON(p.id).analysis.disease).map(d => OTHERWISE[d] || d), timed = [state.show, state.by].some(k => ['years', 'years_at_exam'].includes(k)) || (known && V.clock && state.by !== 'age' && apart.some(p => p.years !== null));
+  if (other.length > 2 && ![state.by, state.show].includes('illness') && !state.only.some(c => c.startsWith('illness:'))) {
+    const which = [...group(other, of => of)].sort((a, b) => b[1].length - a[1].length), one = which.length === 1; notes.push({ say: [`In ${other.length} of these people the change shows itself mainly ${one ? `as ${which[0][0]}` : `in another way: ${listing(which.map(([of, some]) => `as ${of} in ${some.length}`))}`}. ${dated ? 'The age is when that began. ' : timed ? 'Their years are counted from when that began. ' : ''}`, button('Show only people described mainly with a nerve disease', { only: [...state.only, 'illness:nerve'] })], goes: true });
   }
   /* a sign that the paper of someone here blames on another gene, and tests without the age, which a chart of speeds leans on */
   const blamed = people.filter(p => [state.show, state.by].includes(PERSON(p.id).elsewhere?.[0])); if (blamed.length) notes.push({ say: [`In ${blamed.length} of these people the paper puts the ${lower(LISTED.get(PERSON(blamed[0].id).elsewhere[0]).name)} down to a change in another gene (${uniq(blamed.map(p => PERSON(p.id).elsewhere[1])).join(', ')}).`], goes: true });
@@ -381,73 +433,145 @@ async function savePicture(w, png) {
 
 // ---- the page
 const DAY = { exam: 'examination', nerve: 'nerve_test', walk: 'walking' };
-/* The people of a chart with their numbers, for a file. */
-function numbersOf({ V, R, people, picked }) {
+/* The people of a chart with their numbers, for a file. The last two columns say where they are from, and so who was chosen and what was left out. */
+function numbersOf({ V, R, people, picked, state }) {
   const plainly = (v, i) => v.states ? v.states[v.values[i]][0] : v.values[i], head = v => v.key === 'onset' ? 'age_when_it_began_middle' : v.key, days = uniq([V, R].map(v => v?.clock).filter(Boolean)), { age, years } = CHART.clocks;
-  return [['record_id', 'change', 'family_key', 'source_id', 'paper', head(V), ...(R ? [head(R)] : []), ...(picked >= 0 ? ['in_the_picked_group'] : []), ...days.flatMap(d => [`age_at_${DAY[d]}`, `years_since_it_began_at_${DAY[d]}`]), 'note'],
-    ...people.map(p => [p.id, p.change, p.family, p.paper, paper(p.paper).name, p.none ? 'no response' : plainly(V, p.i), ...(R ? [p.left ? 'no response' : plainly(R, p.i)] : []), ...(picked >= 0 ? [p.of === picked ? 'yes' : 'no'] : []), ...days.flatMap(d => [age.values[d][p.i], years.values[d][p.i]]), [p.ring && V.ring, p.ringed && R.ring].filter(Boolean).join('; ')])];
+  return [['record_id', 'change', 'family_key', 'source_id', 'paper', head(V), ...(R ? [head(R)] : []), ...(picked >= 0 ? ['in_the_picked_group'] : []), ...days.flatMap(d => [`age_at_${DAY[d]}`, `years_since_it_began_at_${DAY[d]}`]), 'note', 'dataset_version', 'chart'],
+    ...people.map(p => [p.id, p.change, p.family, p.paper, paper(p.paper).name, p.none ? 'no response' : plainly(V, p.i), ...(R ? [p.left ? 'no response' : plainly(R, p.i)] : []), ...(picked >= 0 ? [p.of === picked ? 'yes' : 'no'] : []), ...days.flatMap(d => [age.values[d][p.i], years.values[d][p.i]]), [p.ring && V.ring, p.ringed && R.ring].filter(Boolean).join('; '), D.version, onSite(addressOf(state))])];
 }
 
+/* Everything else that the papers say of the same people: the same comparison for every other result, the clear ones first, and of those the ones with the fewest limits. all: with the result that is shown. */
+function everyOther(state, all) {
+  const { R, cloud } = gathered(state), about = key => state.only.some(c => c.startsWith(key + ':')); if (!R || (!cloud && !state.pick)) return [];
+  return CHART.variables.filter(v => canShow(v) && (all || v.key !== state.show) && v.key !== state.by && v.key !== 'onset_group' && !madeTogether(v.key, state.by) && !(CHART.gene.includes(v.key) && CHART.gene.includes(state.by)) && !about(v.key)).flatMap(v => {
+    const next = settled({ ...state, show: v.key }); if (next.by !== state.by || (!cloud && next.pick !== state.pick)) return []; const w = work(next); if (!w.main || w.main.few) return [];
+    return (w.kind !== 'shares' ? [w] : v.states.length === 2 ? w.each.slice(0, 1) : w.each).map(c => {
+      const side = sideOf(c.main, c.still), limits = side ? limitsIn(w, c) : null, of = c.main.of; return { w, v, c, side, limits, weight: !side ? 9 : limits.lost.length ? 5 : limits.on.length ? 3 : limits.may.length ? 2 : limits.open.length ? 1 : untold(c) ? .5 : 0, far: Math.abs(of[0] - c.still) / Math.max(1, of[2] - of[1]) };
+    });
+  }).sort((a, b) => a.weight - b.weight || b.far - a.far);
+}
+/* Whether one of the checks does not show a clear result again, because it is smaller there or too few are left. */
+const untold = c => { const found = c.checks.filter(k => !LEFT_OUT[k.by]).map(k => fate(k, c.main, c.still)); return found.includes('shrinks') ? 'smaller in one of the checks' : found.some(f => f !== 'stays') ? 'too few people for one of the checks' : ''; };
+/* One of these results in words: how many on each side, or in how many of 100 pairs. And what limits it. */
+function inLine({ w, c }) {
+  const { V } = w, { main } = c, turn = main.e < 50; if (w.kind === 'order' || w.kind === 'group') return `${turn ? V.less : V.more}, in ${whole(turn ? 100 - main.e : main.e)} of 100 pairs`;
+  const [a, all, b, rest] = main.counts; return `${w.kind === 'shares' ? `${lower(c.name)}: ` : ''}${a} of ${all}, against ${b} of ${rest}`;
+}
+const limitOf = ({ c, limits: { lost, on, may, open } }) => lost.length ? `not seen ${listing(lost, 'or')}` : on.length ? `rests on one ${on.join(' and one ')}` : may.length ? `may rest on one ${may.join(' and one ')}` : open.length ? 'not confirmed' : untold(c) || 'holds in every check';
+
+let LATEST = null;   // the question that was asked last, and the chart that it led to. It is asked again when someone comes back to that chart
+
 function ownChart(asked) {
-  const { state, strange } = readChart(asked), chart = make('div', { cls: 'scroll' }), title = make('figcaption'), key = make('p', { cls: 'key' }), picks = make('div', { cls: 'off-paper' }), said = make('div', { cls: 'said-of' }), command = make('pre'); let w, wide;
+  const { state, strange } = readChart(asked), chart = make('div', { cls: 'scroll' }), title = make('figcaption'), key = make('p', { cls: 'key' }), said = make('div', { cls: 'said-of', tabindex: '-1' }), reply = make('div', { cls: 'reply', tabindex: '-1' }), command = make('pre'), more = make('div'); let w, wide, asking = null;   // asking: how the question was read, until someone changes the chart by hand
   const PARTS = ['Who they are', 'Time', 'When it began', 'Severity', 'Nerve tests', 'Signs'], room = () => { const all = Math.min(1240, document.documentElement.clientWidth) - (narrow() ? 32 : 48); return all > 1000 ? all - 412 : all; };
-  const both = make('div', { cls: 'both' }), set = change => { Object.assign(state, change); settled(state); redrawn(both, () => show(true), () => said.querySelector('button') || picks.querySelector('button')); };
-  const menu = (words, name, change) => { const box = make('select', { 'data-choice': name, on: { change: () => set(change(box.value)) } }); return [box, make('label', {}, words, box)]; };
-  const [showBox, showLabel] = menu('Show', 'show', show => ({ show })), [byBox, byLabel] = menu('Compare by', 'by', by => ({ by })), [onlyBox, onlyLabel] = menu('Only people', 'only', only => ({ only }));
-  const fill = (box, parts, value) => { box.replaceChildren(...parts.map(([part, options]) => { const all = options.map(([v, words, off]) => make('option', { value: v, disabled: off }, words)); return part ? make('optgroup', { label: part }, all) : all; }).flat()); box.value = value; }, sized = (words, n) => `${words}, ${many(n, 'person', 'people')}`;
+  const both = make('div', { cls: 'both' }), set = change => { const chosen = filters.contains(document.activeElement); asking = LATEST = null; Object.assign(state, change); settled(state); redrawn(figure, () => show(true), () => chosen ? filters.querySelector('button') || onlyBox : said); };   // who uses the keyboard goes on with the next choice, or with what the new chart shows
+  const ask = (words, before) => {
+    put(words); asking = ASK.read(words); if (asking.state) Object.assign(state, asking.state); LATEST = { words, at: addressOf(state) }; if (before) return;
+    const gone = panel.contains(document.activeElement) && !box.contains(document.activeElement); examples.open = false; show(true); if (gone) reply.focus({ preventScroll: true }); if (narrow()) { field.blur(); steps.open = false; } panel.scrollIntoView({ block: 'start' });
+  };
+  const examples = make('details', {}, make('summary', {}, 'More examples'), make('div', {}, EXAMPLES.map(([head, some]) => make('div', {}, make('h3', {}, head), make('ul', {}, some.map(exampleOf(ask, 'inline')))))));
+  const { box, field, put } = askBox(ask), panel = make('div', { cls: 'ask' }, box, make('p', { cls: 'small soft' }, 'Fixed rules turn your words into a chart. No AI writes the answers, and what you type stays in your browser.'), reply, make('ul', { cls: 'chips', 'aria-label': 'Questions to start from' }, EXAMPLES[0][1].map(exampleOf(ask))), examples);
+
+  // the steps
+  const select = (name, label, change) => make('select', { 'data-choice': name, 'aria-label': label, on: { change: e => set(change(e.target.value)) } }), taken = (name, list, label, verb) => select(name, label, value => value ? { [list]: [...state[list], value] } : {});
+  const showBox = select('show', 'What to show', show => ({ show })), byBox = select('by', 'Compare people by', by => ({ by, pick: null, against: null })), pickBox = select('pick', 'This group', pick => ({ pick: pick || null })), againstBox = select('against', 'Compared with', against => ({ against: against || null })), onlyBox = taken('only', 'only', 'Only these people'), exceptBox = taken('except', 'except', 'Leave these people out');
+  const second = make('div', { cls: 'menus' }), filters = make('ul', { cls: 'chosen' });
+  const fill = (box, parts, value) => { box.replaceChildren(...parts.map(([part, options]) => { const all = options.map(([v, words, off]) => make('option', { value: v, disabled: off }, words)); return part ? make('optgroup', { label: part }, all) : all; }).flat()); box.value = value; }, sized = (words, n) => `${words.replace(/ \((\w+)\)/, ', $1')} (${n})`;   // how many people
   /* A part that is filled when it is opened, and again when the chart changes. */
-  const folded = (name, fill) => { const head = make('summary'), box = make('div'), part = make('details', { on: { toggle: () => box.replaceChildren(...(part.open ? fill() : [])) } }, head, box); return { part, renew: () => { head.textContent = name(); box.replaceChildren(...(part.open ? fill() : [])); } }; };
+  const folded = (name, fill) => { const head = make('summary'), box = make('div'), part = make('details', { on: { toggle: () => box.replaceChildren(...(part.open ? fill() : [])) } }, head, box); return { part, renew: () => { const words = name(); part.hidden = !words; head.textContent = words; box.replaceChildren(...(part.open && words ? fill() : [])); } }; };
   const col = (v, value, none) => [v.name, p => inWords(v, p[value], p[none], p), { sort: p => p[value] }];
   const everyone = folded(() => `The ${many(w.people.length, 'person', 'people')} in this chart`, () => [grid([['Person', p => link(at('person', p.id), p.id)], ['Gene change', p => p.change && link(at('change', p.change), p.change)], col(w.V, 'value', 'none'), ...(w.R && w.R.key !== 'protein_change' && w.R.key !== 'paper' ? [col(w.R, 'row', 'left')] : []), ['Paper', p => cite(p.paper)]], [...w.people].sort((a, b) => a.row - b.row || a.value - b.value), { trim: true, go: p => 'person/' + p.id, label: '' })]);
   const behind = folded(() => `The ${many(w.papers.length, 'paper')} behind this chart`, () => [make('ul', { cls: 'columns' }, w.papers.map(([id, some]) => make('li', {}, cite(id), `, ${many(some.length, 'person', 'people')} `, w.papers.length > 1 && make('button', { type: 'button', cls: 'inline', 'aria-label': `Leave out ${paper(id).name}`, on: { click: () => set({ without: [...state.without, id] }) } }, 'Leave out'))))]);
   const lists = () => {
-    const S = LISTED.get(state.show), have = (v, also) => { const far = also ? farOf(also, v) : () => false; return w.chosen.filter(i => v.values[i] !== null && (!also || also.values[i] !== null) && !far(i)).length; }, by = (list, f) => PARTS.map(part => [part, list.filter(v => v.part === part).map(f)]).filter(([, some]) => some.length);
-    fill(showBox, by(CHART.variables.filter(v => !['protein_change', 'paper'].includes(v.key)), v => [v.key, sized(v.name, have(v))]), state.show);
-    fill(byBox, [['', [['none', 'Nothing: everyone together']]], ...by([...CHART.variables, ...Object.keys(CHART.clocks).map(k => ({ ...(measure(k, S) || { ...CHART.clocks[k], key: k }), part: 'Time' }))], v => { const n = v.values?.length ? have(v, S) : 0; return [v.key, sized(v.name, n), v.key === S.key || !n]; })], state.by);
-    fill(onlyBox, [['', [['', sized('Everyone', CHART.ids.length)]]], ...CHART.only.map(k => { const v = LISTED.get(k), n = v.states.map((_, s) => v.values.filter(x => x === s).length); return [v.name, v.states.map(([s, words], i) => [`${k}:${s}`, sized(words, n[i]), n[i] < 3]).filter((o, i) => !o[2] || state.only === o[0] || v.states.length < 5)]; })], state.only);
+    const S = LISTED.get(state.show), all = state.against ? gathered({ ...state, against: null }).chosen : w.chosen, have = (v, also) => { const far = also ? farOf(also, v) : () => false; return all.filter(i => v.values[i] !== null && (!also || also.values[i] !== null) && !far(i)).length; }, by = (list, f) => PARTS.map(part => [part, list.filter(v => v.part === part).map(f)]).filter(([, some]) => some.length);
+    fill(showBox, by(CHART.variables.filter(canShow), v => [v.key, sized(v.name, have(v))]), state.show);
+    fill(byBox, [['', [['none', 'Nothing: everyone together']]], ...by([...CHART.variables.filter(canCompare), ...Object.keys(CHART.clocks).map(k => ({ ...(measure(k, S) || { ...CHART.clocks[k], key: k }), part: 'Time' }))], v => { const n = v.values?.length ? have(v, S) : 0; return [v.key, sized(v.name, n), v.key === S.key || !n]; })], state.by);
+    /* the groups of step 2: one of them, and who it is set against */
+    const groups = w.R ? groupsOf(sides(state).R) : null, every = groups ? gathered({ ...state, against: null }).people : [], sizes = groups ? groups.states.map(([k, name], n) => [k, name, every.filter(p => p.of === n).length]).filter(g => g[2] || g[0] === state.pick || g[0] === state.against) : [], named = sizes.length > 5 ? [...sizes].sort((a, b) => b[2] - a[2]) : sizes, option = ([k, name, n]) => [k, `${name} (${n})`], two = groups?.states.length === 2;
+    fill(pickBox, [['', [...(two ? [] : [['', w.cloud ? 'No gene change picked out' : 'Every group, side by side']]), ...named.map(option)]]], state.pick || ''); fill(againstBox, [['', [['', 'everyone else'], ...named.filter(g => g[0] !== state.pick).map(option)]]], state.against || '');
+    second.replaceChildren(make('label', {}, 'Compare people by', byBox), ...(!named.length ? [] : [make('label', {}, w.cloud ? 'Pick out' : 'This group', pickBox), !w.cloud && !two && state.pick && make('label', {}, 'Compared with', againstBox)].filter(Boolean)));
+    const choices = [['', [['', 'Choose …']]], ...CHART.variables.filter(canChoose).map(v => [v.name, v.states.map(([s, words], i) => [`${v.key}:${s}`, sized(words, v.values.filter(x => x === i).length), v.values.filter(x => x === i).length < 3 || state.only.includes(`${v.key}:${s}`) || state.except.includes(`${v.key}:${s}`)]).filter(o => !/^(protein_change|country|paper)/.test(o[0]) || !o[2])])];
+    fill(onlyBox, choices, ''); fill(exceptBox, choices, '');
+    const chip = (list, words, value) => make('li', {}, make('button', { type: 'button', 'aria-label': `${words}. Take this away`, on: { click: () => set({ [list]: state[list].filter(x => x !== value) }) } }, words));
+    const people = c => `people ${ofMany(choiceOf(c).words)}`; filters.replaceChildren(...state.only.map(c => chip('only', `Only ${people(c)}`, c)), ...state.except.map(c => chip('except', `Without ${people(c)}`, c)), ...state.without.map(id => chip('without', `Without ${paper(id).name}`, id)));
   };
+
+  /* What else the papers say of these people. It is worked out once the chart is drawn, and only once for each chart. */
+  const FOUND = new Map(), found = all => { const at = `${addressOf(state)} ${!!all}`; if (!FOUND.has(at)) FOUND.set(at, everyOther(state, all)); return FOUND.get(at); }, mine = () => w.picked >= 0 && !w.cloud ? `people ${ofMany(ownOf(w))}` : '', apart = () => `apart${w.picked >= 0 && isTwo(w) ? ` from people ${othersOf(w)}` : ''}`;
+  const clue = () => mine() ? `What else sets ${mine()} ${apart()}?` : w.cloud ? `What else goes along with ${lower(w.R.name)}?` : '';
+  const listed = all => {
+    const some = found(all), clear = some.filter(x => x.side && x.weight < 5), lost = uniq(some.filter(x => x.weight === 5).map(x => x.v)), rest = some.filter(x => !x.side).length, open = (v, words = v.name) => make('button', { type: 'button', cls: 'inline', on: { click: () => set({ show: v.key }) } }, words);
+    const row = ([v, mine]) => make('li', {}, make('span', {}, open(v)), make('span', {}, mine.map(x => make('span', {}, inLine(x)))), make('small', {}, uniq(mine.map(limitOf)).join(', ')));
+    if (!some.length) return all ? [] : [make('p', {}, 'Too few papers give anything else for both sides.')];
+    return [clear.length ? make('ul', { cls: 'others' }, [...group(clear, x => x.v)].map(row)) : !all && make('p', {}, 'Nothing else here is clearly different.'), lost.length > 0 && make('p', { cls: 'small' }, 'Different at first sight, but not in every check: ', lost.flatMap((v, k) => [k ? ', ' : '', open(v)]), '.'),
+      make('p', { cls: 'small' }, `${clear.length + lost.length ? 'Choose one to see its chart. ' : ''}${many(some.length, 'comparison')} ${some.length > 1 ? 'were' : 'was'} made for this list. By chance alone, about ${CHART.chance} in 100 would look clear. ${rest && clear.length ? `In ${rest} no clear difference is seen. ` : ''}${clear.some(x => x.weight === 1) ? '“Not confirmed” means that a check inside single papers, or among people described mainly with a nerve disease, has too few people or shows no clear difference. ' : ''}What too few papers say is not in it.`)].filter(Boolean);
+  };
+  const others = folded(clue, () => listed()), number = make('span', { cls: 'count' });
+
+  /* The reply to a question: the answer in short, how the question was read, and other ways to look at it. */
+  const replied = () => {
+    if (!asking) return []; if (!asking.state) return noChart(asking);
+    const told = readAs(asking, w), ways = asking.also.filter(s => s.show !== state.show), chips = (head, some) => make('div', { cls: 'ways-on' }, make('span', {}, head), some.map(([words, go]) => make('button', { type: 'button', on: { click: go } }, words)));
+    const asks = asking.count, [head, more] = asking.says && !asking.opens ? answerOf(w, asking.turned) : asks ? [carriersOf(w, asks)] : ['', ''], opens = asking.opens && found(true), clear = opens ? uniq(opens.filter(x => x.side && x.weight < 5).map(x => x.v)).length : 0, brief = asks ? '' : !opens ? inBrief(w, asking.many && !head) : opens.length ? '' : howFew(w), plainly = !asking.asks && brief && /^(Not sure|No clear)/.test(head || ''), change = state.by === 'protein_change' && state.pick;
+    return [opens ? make('p', { cls: 'verdict' }, !opens.length ? 'Too few to compare.' : `${clear ? many(clear, 'result') : 'No result'} here ${clear ? '' : 'clearly '}${clear > 1 ? 'set' : 'sets'} ${mine()} ${apart()}.`) : head && !plainly && make('p', { cls: 'verdict' }, head), (more || brief) && make('p', { cls: 'brief' }, (plainly ? [brief, /^Not/.test(head) ? more : `${head.slice(0, -1)} is seen.`] : [more, brief]).filter(Boolean).join(' ')), ...(opens ? listed(true) : []),
+      make('p', { cls: 'read' }, make('strong', {}, asking.opens || asks ? 'The chart below shows: ' : 'The question was read as: '), wordsOf(w)), told.length > 0 && make('ul', {}, told.map(words => make('li', {}, words))),
+      asking.opens && change && make('p', {}, [state.pick, state.against].filter(Boolean).map((c, i) => [i ? ' and ' : 'See what is known about ', link(at('change', c), c)]), '.'),
+      ways.length > 0 && chips('Other ways to look at it: ', ways.map(s => [LISTED.get(s.show).name, () => set({ ...s })]))].filter(Boolean);
+  };
+  /* What is clearly different as well, though nobody asked: the first three under the answer, and how many there are at the head of the list. */
+  const later = () => {
+    const at = addressOf(state); setTimeout(() => {
+      if (!chart.isConnected || at !== addressOf(state) || both.hidden || !clue()) return; const clear = uniq(found().filter(x => x.side && x.weight < 5).map(x => x.v)); number.textContent = clear.length ? ` ${many(clear.length, 'result')}` : ''; others.part.firstChild.append(number);
+      const named = clear.filter(v => v.part !== 'Who they are' && !['age_at_exam', 'years_at_exam'].includes(v.key)).slice(0, 3); if (!asking?.state || asking.opens || !mine() || !named.length) return;
+      reply.append(make('div', { cls: 'ways-on' }, make('span', {}, 'Not asked, but clearly different: '), named.map(v => make('button', { type: 'button', on: { click: () => set({ show: v.key }) } }, v.name)), clear.length > named.length && make('button', { type: 'button', cls: 'inline', on: { click: () => { others.part.open = true; others.part.scrollIntoView({ block: 'start' }); } } }, `See all ${clear.length}`)));
+    }, 30);
+  };
+
+  const aloud = node => node.innerText.replace(/\s+/g, ' ').trim();   // with a space between the lines
   const show = moved => {
-    w = work(state); wide = room(); lists(); if (w.kind && !w.main.few) LOOKED.set(addressOf(state), w.each ? w.each.length : 1);
-    const { groups, people } = w, own = groups ? groups.states.map(([k, name], n) => [k, name, people.filter(p => p.of === n).length]).filter(([k, , n]) => n > (groups.states.length > 5 ? 2 : 0) || k === state.pick).sort((a, b) => groups.states.length > 5 ? b[2] - a[2] : 0) : [], rest = w.among - people.length - w.far, answer = finding(w), notes = people.length ? watch(w, set) : [];
-    const about = [`${counted(w)}. `, w.cloud && w.picked >= 0 && !people.some(p => p.of === w.picked) && `Nobody ${groups.states[w.picked][2]} is among them. `, rest > 0 && `For the other ${rest} of the ${w.among} people ${state.only || state.without.length ? 'chosen' : 'with signs of the disease'}, the papers do not say, or not in a way that can be compared. `, w.far > 0 && `${many(w.far, 'person is', 'people are')} left out, because the two results are from days more than ${CHART.days} years apart. `, 'Each dot is one person. '];
+    const off = asking && !asking.state; w = work(state); wide = room(); lists(); if (w.kind && !w.main.few) LOOKED.set(addressOf(state), w.each ? w.each.length : 1);
+    const { groups, people } = w, rest = w.among - people.length - w.far, answer = finding(w), notes = people.length ? watch(w, set) : []; both.hidden = !!off;
+    reply.replaceChildren(...replied()); reply.hidden = !asking; panel.classList.toggle('answered', !!asking && !asking.unknown);
+    const about = [`${counted(w)}. `, w.cloud && w.picked >= 0 && !people.some(p => p.of === w.picked) && `Nobody ${groups.states[w.picked][2]} is among them. `, rest > 0 && `For the other ${rest} of the ${w.among} people ${state.only.length || state.except.length || state.without.length || state.against ? 'chosen' : 'with signs of the disease'}, the papers do not say, or not in a way that can be compared. `, w.far > 0 && `${many(w.far, 'person is', 'people are')} left out, because the two results are from days more than ${CHART.days} years apart. `, 'Each dot is one person. '];
     title.replaceChildren(titleOf(w), make('span', {}, ...(people.length ? [about.filter(Boolean).join(''), make('span', { cls: 'off-paper' }, 'Choose a dot to open the record. The same people stand in the list below.')] : [answer[0]])));
     key.replaceChildren(...keyOf(w).map(([shape, colour, words]) => make('span', {}, make('i', { cls: shape, style: shape === 'dot' ? `background:${colour}` : shape === 'ring' ? `border:2px solid ${colour}` : `background:${colour}` }), words)));
-    chart.replaceChildren(...(people.length ? [drawing(w, wide)] : []));
-    picks.replaceChildren(...(own.length > 1 || state.pick ? [make('p', { cls: 'small' }, w.cloud ? 'Pick out one gene change' : 'Compare one group with everyone else'), make('div', { cls: 'whose', role: 'group', 'aria-label': 'Pick out one group' }, groups.states.length > 2 && make('button', { type: 'button', 'aria-pressed': String(!state.pick), on: { click: () => set({ pick: null }) } }, 'None'), own.map(([k, name, n]) => make('button', { type: 'button', 'data-key': `pick ${k}`, 'aria-pressed': String(k === state.pick), on: { click: () => set({ pick: k }) } }, `${name} (${n})`)))] : []));
+    chart.replaceChildren(...(people.length ? [drawing(w, wide)] : [])); more.hidden = !people.length;
     said.replaceChildren(...(strange.length && !moved ? [make('p', { cls: 'wrong' }, `The link names ${listing(strange.map(v => `“${v.slice(0, 40)}”`))}, which cannot be used here.`)] : []),
-      ...(state.without.length ? [make('p', { cls: 'small' }, 'Left out: ', state.without.map((id, i) => [i ? ', ' : '', cite(id), ' ', make('button', { type: 'button', cls: 'inline', 'aria-label': `Put ${paper(id).name} back`, on: { click: () => set({ without: state.without.filter(x => x !== id) }) } }, 'Put it back')]))] : []),
       ...(people.length ? [make('h2', {}, 'What it shows'), make('p', { cls: 'answer' }, ...answer)] : []), ...(w.kind && !w.main.few ? [w.kind === 'shares' && kindsOf(w), make('p', { cls: 'small' }, 'The 95% range, or 95% confidence interval, says how far the number could move if other families had been seen.')].filter(Boolean) : []),
       ...holdsUp(w),
       ...(notes.length ? [make('h2', {}, 'What to watch for'), make('ul', {}, notes.map(note => make('li', {}, note.say)))] : []));
     command.textContent = `python3 any-chart.py "${onSite(addressOf(state))}"`;
-    everyone.renew(); behind.renew(); both.dataset.papers = w.papers.map(([id]) => id).join(' ');
-    if (moved) { history.replaceState(history.state, '', addressOf(state)); say(`${titleOf(w)}. ${counted(w)}. ${w.kind === 'shares' && !w.main.few ? kindsInWords(w) : people.length ? said.querySelector('.answer').textContent : answer[0]}`); }
+    others.renew(); others.part.hidden ||= !!asking?.opens; everyone.renew(); behind.renew(); later(); both.dataset.papers = w.papers.map(([id]) => id).join(' ');
+    if (moved && off) say(aloud(reply)); else if (moved) { history.replaceState(history.state, '', addressOf(state)); say(`${asking ? aloud(reply) : ''} ${titleOf(w)}. ${counted(w)}. ${w.kind === 'shares' && !w.main.few ? kindsInWords(w) : people.length ? said.querySelector('.answer').textContent : answer[0]}`.trim()); }
   };
-  chart.addEventListener('click', e => { const mark = e.target.closest('[data-pick]'); if (mark) set({ pick: w.groups.states[mark.dataset.pick][0] }); });
+  chart.addEventListener('click', e => { const mark = e.target.closest('[data-pick]'); if (mark) set({ pick: w.groups.states[mark.dataset.pick][0], against: state.against && w.groups.states[1 - mark.dataset.pick]?.[0] }); });
   chart.addEventListener('pointerover', e => { const home = e.target.dataset?.home; for (const dot of chart.querySelectorAll('[data-home]')) dot.classList.toggle('kin', !!home && dot.dataset.home === home); });
   const again = () => { if (!chart.isConnected) { removeEventListener('resize', again); return; } if (Math.abs(room() - wide) > 6) show(false); }; addEventListener('resize', again);
   const stop = words => !words || /[.?!]$/.test(words) ? words || '' : words + '.', cited = () => [CITE(), ...w.papers.map(([id]) => { const p = paper(id); return [stop(p.name), stop(p.title), stop([p.journal, p.year].filter(Boolean).join(' ')), p.doi ? `https://doi.org/${p.doi}` : p.url].filter(Boolean).join(' '); })].join('\n');
-  show(false); if (!document.fonts.check('13px Atkinson')) document.fonts.load('13px Atkinson').then(() => { if (chart.isConnected) show(false); });   // the lines are broken by how wide the letters are
-  both.append(make('div', {}, title, key, chart, picks), said, make('div', {},
+  more.append(
     make('div', { cls: 'actions' }, make('button', { type: 'button', on: { click: () => savePicture(w, true) } }, 'Picture for slides (PNG)'), make('button', { type: 'button', on: { click: () => savePicture(w, false) } }, 'Picture (SVG)'),
       make('button', { type: 'button', on: { click: () => save('cmt2e-chart.csv', numbersOf(w)) } }, 'Numbers (CSV)'), copyButton('Copy a link to this chart', () => onSite(addressOf(state))), copyButton('Copy the sources', cited)),
-    everyone.part, behind.part, make('details', {}, make('summary', {}, 'Work out the numbers yourself'),
-      make('p', {}, 'This program reads the public file and works out the numbers of this chart with other tools: ', link(`${D.repo}/blob/main/examples/any-chart.py`, 'any-chart.py'), '. It needs Python 3 with pandas and numpy.'), command, copyButton('Copy the command', () => command.textContent))));
-  const start = ([words, to]) => make('li', {}, make('a', { href: '#/chart?' + to, on: { click: e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); set(readChart(new URLSearchParams(to)).state); } } }, words));
-  return make('figure', { cls: 'live mine' }, make('ul', { cls: 'chips', 'aria-label': 'Questions to start from' }, CHART.starts.map(start)), make('div', { cls: 'tools filters' }, showLabel, byLabel, onlyLabel), both);
+    others.part, everyone.part, behind.part, make('details', {}, make('summary', {}, 'Work out the numbers yourself'),
+      make('p', {}, 'This program reads the public file and works out the numbers of this chart with other tools: ', link(`${D.repo}/blob/main/examples/any-chart.py`, 'any-chart.py'), '. It needs Python 3 with pandas and numpy.'), command, copyButton('Copy the command', () => command.textContent))); both.append(make('div', {}, title, key, chart), said, more);
+  const three = make('ol', {}, make('li', {}, make('h3', {}, 'What to show'), make('label', {}, 'A result or a sign', showBox)), make('li', {}, make('h3', {}, 'Who to compare'), second),
+    make('li', {}, make('h3', {}, 'Which people'), make('div', { cls: 'menus' }, make('label', {}, 'Only people', onlyBox), make('label', {}, 'Leave out people', exceptBox)), filters));
+  const steps = narrow() ? make('details', { cls: 'steps' }, make('summary', {}, make('h2', {}, 'Build your own')), three) : make('section', { cls: 'steps', 'aria-label': 'Build your own chart' }, make('h2', {}, 'Build your own'), three), figure = make('figure', { cls: 'live mine' }, panel, steps, both);   // on a phone the three steps are folded, so that the chart is not far below
+  if (!HANDED && LATEST?.at === addressOf(state)) ask(LATEST.words, true); show(false); if (!document.fonts.check('13px Atkinson')) document.fonts.load('13px Atkinson').then(() => { if (chart.isConnected) show(false); });   // the lines are broken by how wide the letters are
+  if (HANDED) { const words = HANDED; HANDED = ''; setTimeout(() => ask(words)); } return figure;
 }
 
-/* On the front page: the first question of the list with its real chart, and the way to make one's own. */
+/* On the front page: a chart that is really there, and the box for a question of one's own. */
 function chartToTry() {
-  const [[question, choices], ...others] = CHART.starts, to = '#/chart?' + choices, w = { ...work(readChart(new URLSearchParams(choices)).state), least: Infinity }, box = make('a', { href: to, 'aria-label': `${question} Open this chart` });
+  const [question, choices] = CHART.starts[0], to = '#/chart?' + choices, w = { ...work(readChart(new URLSearchParams(choices)).state), least: Infinity }, box = make('a', { href: to, 'aria-label': `${question} Open this chart` });
   const room = () => { const all = Math.min(1240, document.documentElement.clientWidth) - 48; return narrow() ? all + 16 : matchMedia('(min-width: 62.5em)').matches ? Math.round((all - 64) * .58) : all - 48; }, drawn = () => { wide = room(); const svg = drawing(w, wide); svg.style.maxWidth = `${wide * 1.3}px`; for (const dot of svg.querySelectorAll('[data-go]')) dot.removeAttribute('data-go'); box.replaceChildren(svg); }; let wide;
   const again = () => { if (!box.isConnected) removeEventListener('resize', again); else if (Math.abs(room() - wide) > 6) drawn(); }; addEventListener('resize', again); drawn();
   if (!document.fonts.check('13px Atkinson')) document.fonts.load('13px Atkinson').then(() => { if (box.isConnected) drawn(); });
-  return make('section', { cls: 'try' }, make('div', {}, make('h2', {}, 'Make your own chart'),
-      make('p', {}, 'Choose what to show and what to compare it by. You get the chart, how sure the difference is, and the papers behind it. Save it for your slides, or send the link.'),
-      make('p', {}, make('a', { cls: 'button main', href: '#/chart' }, 'Make a chart')), make('p', { cls: 'small soft' }, 'Or start from a question:'),
-      make('ul', { cls: 'chips' }, [others[2], others[6], others[5]].map(([words, to]) => make('li', {}, link('#/chart?' + to, words))))),
-    make('figure', { cls: 'live mine' }, make('figcaption', {}, link(to, question), make('span', {}, `${w.people.length} of the ${w.among} people ${onlyOf(w)}, the ones whose papers give an age that can be compared. Each dot is one person${w.people.some(p => p.ring) ? ', and a ring an age given only as a range' : ''}.`)), box,
+  const ask = words => { HANDED = words; location.hash = '#/chart'; };
+  return make('section', { cls: 'try' }, make('div', {}, make('h2', {}, 'Ask the data a question'),
+      make('p', {}, 'Type it in plain English. You get a chart, how sure the difference is, and the papers behind it. Save it for your slides, or send the link.'),
+      askBox(ask).box, make('p', { cls: 'small soft' }, 'For example:'),
+      make('ul', { cls: 'chips' }, EXAMPLES[0][1].map(exampleOf(ask))), make('p', { cls: 'small' }, link('#/chart', 'Or build a chart step by step'))),
+    make('figure', { cls: 'live mine' }, make('figcaption', {}, link(to, question), make('span', {}, `${w.people.length} of the ${w.among} people ${onlyOf(w) || 'with signs of the disease'}, the ones whose papers give an age that can be compared. Each dot is one person${w.people.some(p => p.ring) ? ', and a ring an age given only as a range' : ''}.`)), box,
       make('p', {}, strong(verdict(w)), ' ', middles(w), link(to, 'See each change, and how sure this is'), '.')));
 }
 

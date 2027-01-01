@@ -23,7 +23,7 @@ left out. [Where the papers came from](#where-the-papers-came-from)
 
 New to this? **[Watch the one-minute video](https://jberon.github.io/cmt2e-evidence/video/cmt2e-evidence.mp4)**. Its numbers are those of version 0.22.0.
 
-> **Status: version 0.30.0, a pre-release.** AI read the papers. The maker of this dataset, who is not a clinician, has compared 60 facts with the words of the papers so far, and all of them matched.
+> **Status: version 0.31.0, a pre-release.** AI read the papers. The maker of this dataset, who is not a clinician, has compared 60 facts with the words of the papers so far, and all of them matched.
 > **Whole records have not been checked by a person yet**, and no clinician or geneticist has reviewed the data.
 > Scripts check that every quote stands in its paper, which does not show that a value was read correctly. Open the paper before you rely on one. Corrections are very welcome: [how to report one](CONTRIBUTING.md).
 >
@@ -117,7 +117,7 @@ Around those people:
 | look for a change under an old name | [every change on record](summaries/VARIANTS.md) |
 | want a reading list | [the papers](summaries/LITERATURE.md), used and not used, or [all 206 as one file](docs/reading-list.ris) for Zotero or EndNote |
 | have a question that needs all the people together | [answers from the data](summaries/ANSWERS.md), each with how sure it is |
-| want to compare two groups of people, or two results, yourself | [make your own chart](https://jberon.github.io/cmt2e-evidence/#/chart). It says how sure a difference is and what else could be behind it, and gives you the picture for your slides. There are [short answers to eight common questions](summaries/OWN_CHART.md) |
+| want to ask something of your own, such as “Is hearing loss more common with N98S?” | [ask it in plain English](https://jberon.github.io/cmt2e-evidence/#/chart), or build the chart step by step. The page says how it read you, how sure a difference is and what else could be behind it, and gives you the picture for your slides. There are [short answers to eight common questions](summaries/OWN_CHART.md) |
 | want to run your own analysis | [`data/analysis.csv`](data/analysis.csv), one row per person, after [how to read the data](data/README.md). There are [short scripts in R and Python](examples/README.md) to start from |
 | use a genome browser, or work with VCF files | [every change on both versions of the genome map](docs/genome/README.md), with links that open them |
 | use genetics software | [a Phenopacket file for each person](phenopackets/README.md), the format that programs for rare diseases read, and [the family trees as a PED file](docs/genome/README.md) |

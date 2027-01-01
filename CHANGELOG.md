@@ -1,5 +1,26 @@
 # Changes
 
+## 0.31.0 (2027-01-01)
+
+**Ask a question in plain English, and get a chart**
+
+- The chart page has a box for a question of your own, such as “Is hearing loss more common with N98S?”. You get a chart, an answer in a full sentence, how sure it is, and the papers behind it. The page shows
+  how it read the question and names the words it does not know. When the data cannot answer, it says why.
+- The box works by fixed rules, without AI. What you type stays in your browser.
+- Any two groups can be set against each other, such as N98S against E396K. Before, a group could only be compared with everyone else.
+- Several filters can be used at once, and a group can be left out. New to choose from are the country, the paper, the class in ClinVar, single signs, and whether a change is new in the family or inherited. New to
+  show are the age and the years with the disease at the examination.
+- Under the answer to a question, the page also names other results that clearly differ between the same people, though nobody asked for them.
+- Every result is worked out once more with only the people described mainly with a nerve disease. The short answers now include everyone, and say whether they hold among these people too. Before, some of them
+  were about these people alone.
+- The search, and the page that sets gene changes side by side, now lead to a chart of the same question.
+- The file with the numbers of a chart now holds the version of the data and the link of the chart, so it shows who was chosen and what was left out.
+- In the sentence on 100 pairs of people, the three numbers now always add up to 100. Before, the last one could be off by one.
+- Turning a phone keeps your place on the page, the words you typed and the lists you opened. Before, the page jumped to its top.
+- [`examples/any-chart.py`](examples/any-chart.py) takes the link of any of these charts and works out its numbers once more. It gave the same numbers as the page for all 52,074 charts that were compared.
+- `node tools/page/questions.js` asks the page 2,278 questions, and fails when one is read in another way than before.
+- Links to charts that were made before still work. No data changed.
+
 ## 0.30.0 (2026-12-31)
 
 **A menu with five sections, and a start page with less on it**

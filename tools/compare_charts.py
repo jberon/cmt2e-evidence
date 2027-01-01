@@ -4,10 +4,16 @@ Node with Playwright, pandas and numpy. Run it when chart.js or any-chart.py has
     node tools/page/charts.js folder && python3 tools/compare_charts.py folder
 
 The first number of AGREED in answer_chart.py is from everyone, as above. The second is from these rounds, one folder each, given to charts.js after the folder:
-    '[{"only": "sex:female"}, {"only": "protein_region:head", "without": ["PMC8830812"]}]' and '[{"without": ["PMC8830812"]}, {"only": "illness:nerve"}]'
+    '[{"only": ["sex:female"]}, {"only": ["protein_region:head"], "without": ["PMC8830812"]}]'
+    '[{"without": ["PMC8830812"]}, {"only": ["illness:nerve"]}]'
+    '[{"against": true}]'   (two groups, one against the other)
+    '[{"only": ["neuropathy_group:axonal", "neuropathy_group:intermediate", "sex:male"], "except": ["country:South Korea"]},
+      {"except": ["protein_change:T88P", "clinvar_class:uncertain"]},
+      {"against": true, "only": ["hearing_loss:yes", "hearing_loss:no"], "except": ["protein_change:N98S"], "without": ["PMC8830812"]}]'
+    '[{"only": ["new_or_inherited:inherited"]}, {"only": ["paper:PMC8830812", "paper:32979786"], "except": ["sex:male"]}]'
 
 The short answers of answer_chart.py are compared too, when their charts are in the folder. With --try-ranges it tries the 95% ranges of a sample of the comparisons on made-up results
-instead, and prints the numbers that the page gives for that (TRIED in answer_chart.py).
+instead, and prints the numbers that the page gives for that (TRIED in answer_chart.py, from the charts of all rounds: put their files into one folder, as charts-b0.jsonl and so on).
 """
 import collections, glob, json, os, random, runpy, statistics, sys
 from concurrent.futures import ProcessPoolExecutor

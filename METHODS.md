@@ -254,8 +254,11 @@ right table or section.
 
 Anyone can [make a chart](https://jberon.github.io/cmt2e-evidence/#/chart) of two results on the web page, and the page works out its numbers. So nobody has looked at each of these charts, but
 [`tools/compare_charts.py`](tools/compare_charts.py) has compared them: [a second program](examples/any-chart.py), written with other tools, works out the numbers of a chart from its link.
-In version 0.28.0 both gave the same numbers for all 5,083 charts with everyone in them, and for 16,551 with only some people or without one paper. The 95% ranges were last tried in version 0.28.0, on 300 comparisons
-drawn at random, with the results dealt out again among the families. On average they held the right answer in 97 of 100 tries, and in the worst of them in 88.
+In version 0.31.0 both gave the same numbers for all 6,212 charts with everyone in them, and for 45,862 with only some people or without one paper. The 95% ranges were last tried in version 0.31.0, on 300 comparisons
+drawn at random, with the results dealt out again among the families. On average they held the right answer in 97 of 100 tries, and in the worst of them in 81.
+
+A question typed on that page is read by fixed rules ([`tools/page/ask.js`](tools/page/ask.js)), and no AI answers it. The rules choose the chart, and the numbers are those of the chart.
+[`tools/page/questions.js`](tools/page/questions.js) asks the page 2,278 questions ([the list](tools/maps/questions.csv)) and fails when one of them is read in another way than before.
 
 The cards of [the checking page](https://jberon.github.io/cmt2e-evidence/#/check) are in the order of a hash (SHA-256) of their IDs. Of every eleven
 cards, seven are people, two are patient groups, one is a laboratory study and one is a family tree. A person with

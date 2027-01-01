@@ -16,8 +16,8 @@ It differs a lot between people. In the largest study, most people walked for de
 
 About one person in a million, as far as can be told. CMT is a group of inherited nerve diseases, and CMT2E is the kind that comes from a change in the NEFL gene. No count of people with CMT2E was found for any country, and [Orphanet](https://www.orpha.net/en/disease/detail/99939), the European database of rare diseases, lists the number as unknown. But two other things have been counted: how many people have CMT of any kind, and how many of those tested have an NEFL change. Multiplied, they give roughly 390 people in the United States and 510 in the European Union. Less than half as many, or nearly three times as many, would fit these counts too.
 
-## [Make your own chart](OWN_CHART.md)
+## [Ask a question, get a chart](OWN_CHART.md)
 
-Compare the people in these papers by gene change, by sex, by the years they have had the disease, or by a test result or a sign. The chart shows everyone whose papers say both. With it you see how sure the difference is, whether it holds inside single papers, and what else could be behind it. The picture, the numbers and a link are free to use, with credit, in slides or in a paper.
+Type a question about the people in these papers, or build a chart step by step. You also see how sure the answer is. The pictures, the numbers and the links are free to use, with credit.
 
 Written by `tools/make_answers.py` from the files in `data/`. Do not edit by hand. <!-- not on the web page -->
