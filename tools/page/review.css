@@ -18,7 +18,7 @@
 .one .checklist tr:has(.pick.right :checked) .ours { font-weight: 400; }
 .one .wide-field { max-width: 720px; margin-top: 22px; }
 .one .checklist .place { margin-left: 4px; }
-.one .button[hidden] { display: none; }
+.one [hidden] { display: none !important; }
 .one main > details { margin-top: 26px; }
 .one ol:not(.all) { padding-left: 24px; }
 @media (max-width: 700px) {

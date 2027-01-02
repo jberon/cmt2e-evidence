@@ -1,8 +1,9 @@
 /* What both pages with a checking list share: the answers and how this browser keeps them, and one line of a list with its three answers. */
 
-const WHY_FIRST = { N98S: 'N98S comes first because it begins in the first years of life, and more laboratory papers look at it than at any other change.' }; // check.py counts the papers
+const WHY_FIRST = { N98S: 'N98S comes first because it began by age two in everyone whose paper gives an age, and more laboratory papers look at it than at any other change.' }; // check.py counts both
 const NOT_ASKED = ['The list has what our main table holds on these people, with a few things left aside: the country, the closest standard name of the disease, whether a biopsy or a muscle scan was reported, foot deformities without a name, thin muscles, and which kinds of feeling are lost, apart from vibration.',
-  'Other tables hold more: the strength of single muscles, other nerves and both sides, when braces or an operation came, biopsies, blood tests, and signs that have no column of their own. The page of each person on the site shows it.'];
+  'Other tables hold more: the strength of single muscles, other nerves and both sides, when braces or an operation came, biopsies, blood tests, and signs that have no column of their own. The page of each person on the site shows it.',
+  'What follows from something else has no line of its own: the group that an age falls in, the years between the beginning and the exam, the part of the protein, the kind of gene change, and which nerve study was taken where there are several. The name of the change in the DNA, its class in ClinVar and who belongs to one family have none either.'];
 
 // ---- the answers, kept in this browser as { card: { fact: [answer, note, kind, order: how the card came, the version of the data] } }
 const ANSWERS = { right: 'Right', wrong: 'Wrong', unsure: 'Can’t tell' };
@@ -46,8 +47,9 @@ function picks(name, now, choose, undo) {
 }
 /* The answers as a table, to copy or to download, with what was typed below the checking lists. add_answers.py reads it. */
 const TYPED_IN = [['checked by', 'who'], ['left out', 'missing']], typedIn = (name, key) => (TYPED.all()[name] || {})[key] || '', typedOn = (...keys) => Object.keys(TYPED.all()).filter(name => keys.some(key => typedIn(name, key)));
-const asRows = (list, names) => [['card', 'order', 'kind', 'fact', 'answer', 'note', 'version'], ...list.map(x => [x.card, x.order, x.kind, x.fact, x.value, x.note, x.version]),
-  ...names.flatMap(name => TYPED_IN.filter(([, key]) => typedIn(name, key)).map(([kind, key]) => [name, 'list', kind, '', '', typedIn(name, key), D.version]))];
+const asTyped = words => words.replace(/^(?=[=+@-])/, "'");   // a spreadsheet would take a note such as =4 or -2 for a formula
+const asRows = (list, names) => [['card', 'order', 'kind', 'fact', 'answer', 'note', 'version'], ...list.map(x => [x.card, x.order, x.kind, x.fact, x.value, asTyped(x.note), x.version]),
+  ...names.flatMap(name => TYPED_IN.filter(([, key]) => typedIn(name, key)).map(([kind, key]) => [name, 'list', kind, '', '', asTyped(typedIn(name, key)), D.version]))];
 const inCsv = rows => rows.map(r => r.map(v => `"${(v || '').replace(/"/g, '""')}"`).join(',')).join('\n');
 const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10); // where the visitor is
 const KEPT_HERE = () => keeps() ? 'Your answers are kept in this browser only, and nobody sees them until you send them. You can stop and go on later. Do that within a week, because Safari may delete them after seven days.' : 'This browser does not keep your answers. Copy or download them before you close the page.';
@@ -70,6 +72,9 @@ addEventListener('resize', () => document.querySelectorAll('textarea').forEach(b
 const unbroken = text => text.split(/(\S*\d[-–−]\d\S*)/).map((part, j) => j % 2 ? make('span', { cls: 'whole' }, part) : part);
 
 const saidOf = l => (answers()[l.person] || {})[l.recorded] || [];
+const REST = ', with the rest', restOf = kind => kind && kind.endsWith(REST) ? REST : '', together = list => list.filter(x => x.value === 'right' && restOf(x.kind)).length;   // REST stands after the name of a line in the saved answers when it was called right with the button for all that was still open on a person, and not by itself
+/* How long some lines take: ten seconds for a plain one, and twenty where we had to judge, because the reason has to be read too. */
+const takes = lines => { const minutes = lines.reduce((n, l) => n + (l.why ? 20 : 10), 0) / 60; return minutes < 1.5 ? 'about a minute' : minutes < 55 ? `about ${minutes < 12 ? Math.round(minutes) : Math.round(minutes / 5) * 5} minutes` : `about ${Math.round(minutes / 30) / 2} hour${minutes < 75 ? '' : 's'}`; };
 /* The words of the paper as they stand there: a sentence in quotation marks, or the cells of a table below each other, each after its heading. l.marks says which words of a long sentence to mark. */
 function inPrint(l) {
   if (!l.words) return make('p', { cls: 'soft' }, 'This paper does not say so. We worked it out, and the reason is given.');
@@ -82,9 +87,10 @@ function inPrint(l) {
    picked is called when someone has answered it by hand, and typed when they write something in the box. */
 function lineRow(l, kind, { picked, typed }) {
   const fact = { words: l.recorded, kind }, [value, words = ''] = saidOf(l);
-  const note = wordBox(words, { rows: 1, 'aria-label': `Line ${l.n}: what should it say?`, placeholder: 'What should it say?', hidden: !value || value === 'right' }, said => { if (saidOf(l)[0]) answer(l.person, fact, saidOf(l)[0], said, 'list'); typed(l); });
-  const draw = () => { const [now = '', said = ''] = saidOf(l); three.forEach(b => { b.checked = b.value === now; }); note.put(said, !!now && now !== 'right'); };
-  const give = (now, said = '') => { answer(l.person, fact, now, said, 'list'); draw(); }, take = () => { takeBack(l.person, l.recorded); draw(); };
+  const asks = now => now === 'unsure' ? 'What is unclear?' : 'What should it say?', label = now => `Line ${l.n}: ${asks(now)[0].toLowerCase()}${asks(now).slice(1)}`;
+  const note = wordBox(words, { rows: 1, 'aria-label': label(value), placeholder: asks(value), hidden: !value || value === 'right' }, said => { if (saidOf(l)[0]) answer(l.person, fact, saidOf(l)[0], said, 'list'); typed(l); });
+  const draw = () => { const [now = '', said = ''] = saidOf(l); three.forEach(b => { b.checked = b.value === now; }); note.parts[0].placeholder = asks(now); note.parts[0].setAttribute('aria-label', label(now)); note.put(said, !!now && now !== 'right'); };
+  const give = (now, said = '', rest) => { answer(l.person, rest ? { ...fact, kind: kind + REST } : fact, now, said, 'list'); draw(); }, take = () => { takeBack(l.person, l.recorded); draw(); };
   const three = picks('line' + l.n, () => saidOf(l)[0], now => { give(now, note.parts[0].value.trim()); picked(l); }, () => { take(); picked(l); say(`Line ${l.n} is open again`); });
   const row = make('tr', { id: 'line-' + l.n }, make('th', { scope: 'row' }, make('span', { cls: 'unseen' }, 'Line '), l.n),
     make('td', { 'data-label': 'The paper says' }, inPrint(l), l.note && make('p', { cls: 'soft small' }, `The paper explains: ${l.note.replaceAll(' ; ', '; ')}`)),

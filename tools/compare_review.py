@@ -26,7 +26,7 @@ FAMILY = {'New in this person: neither parent has the change': ('de novo', 'yes'
           'The change is in only some of this person’s cells (mosaic)': ('mosaic', 'from a mosaic parent'), 'The change is new in this family': (None, 'yes')}
 SCANS = {'Brain scan normal, so the cerebellum has not shrunk': ('normal', 'no'), 'The cerebellum has shrunk, on a brain scan': ('cerebellar atrophy', 'yes'), 'Brain scan: disease of the small blood vessels': ('small vessel disease', None),
          'Brain scan: mild lesions of the white matter': ('mild white matter lesions', None), 'The cerebellum has not shrunk': (None, 'no'), 'No brain scan was made': ('not done', None)}
-WALKS = {'Walks without an aid': ('without an aid', 'no'), 'Can still walk': (None, 'no'), 'Walks with braces': ('with braces', 'no'), 'Walks with an aid': ('with an aid', 'no'), 'Can no longer walk': (None, 'yes')}
+WALKS = {'Walks without an aid': ('without an aid', 'no'), 'Can still walk': (None, 'no'), 'Walks with braces': ('with braces', 'no'), 'Walks with an aid': ('with an aid', 'no'), 'Can no longer walk': (None, 'yes'), 'cannot walk': ('wheelchair or bed', 'yes')}
 LIMB = {'Hands': ('hand_weakness', 'distal_arm_weakness'), 'Feet': ('foot_weakness', 'distal_leg_weakness')}
 WEAK = {'no weakness': ('no', None), 'weak, no grade given': ('yes', 'NR'), 'weak, grade 4': ('yes', 'grade 4'), 'weak, below grade 4': ('yes', 'below grade 4'), 'weak, and the weakness reaches the upper arm': ('yes', 'reaches the upper arm or thigh'),
         'weak, and the weakness reaches the thigh': ('yes', 'reaches the upper arm or thigh')}
@@ -58,7 +58,7 @@ def understood(ours):
         elif m := re.fullmatch(r'A second change in the same gene: (\S+)', s): put('second_variant_id', m[1])
         elif m := re.fullmatch(r'(Male|Female)(?:, examined at age ([\d.]+))?', s): put('sex', m[1].lower()); put('age_at_exam_years', m[2])
         elif m := re.fullmatch(r'Examined at age ([\d.]+)', s): put('age_at_exam_years', m[1])
-        elif s in FAMILY: put('inheritance_group', FAMILY[s][0]); put('family_de_novo', FAMILY[s][1])
+        elif (t := s.replace('Inheritance in the family:', 'Inheritance:')) in FAMILY: put('inheritance_group', FAMILY[t][0]); put('family_de_novo', FAMILY[t][1]); put('only in the family', 'yes' if t != s else 'no' if s.startswith('Inheritance') else None)
         elif m := re.fullmatch(r'(No )?(.+)', s) if (re.sub('^(No|A) ', '', s)[:1].lower() + re.sub('^(No|A) ', '', s)[1:]) in SIGNS else None: put(SIGNS[re.sub('^(No|A) ', '', s)[:1].lower() + re.sub('^(No|A) ', '', s)[1:]], 'no' if s.startswith('No ') else 'yes')
         elif m := re.fullmatch(r'Romberg’s test (not )?positive', s): put('romberg_sign', 'no' if m[1] else 'yes')
         elif m := re.fullmatch(r'Motor milestones (came late|on time)', s): put('motor_delay', 'yes' if m[1] == 'came late' else 'no')
@@ -67,8 +67,9 @@ def understood(ours):
             one, before, low, high, first, last, word, of, _ = m.groups(); put('onset_is_of', of or 'a neuropathy'); put('onset_known_as', 'one age' if one else 'word' if word else 'range')
             if word: put('onset_group', 'under 2' if word.startswith('infancy') else 'childhood or adolescence, age not given')
             else: lo, hi = (decimal(one),) * 2 if one else (0, float(before)) if before else (float(low), float(high)) if low else (int(first) / 12, int(last) / 12); put('onset_min_years', lo); put('onset_max_years', hi)
-        elif m := re.fullmatch(r'(Walks without an aid|Can still walk|Walks with braces|Walks with an aid|Can no longer walk)(?: at age ([\d.]+))?( \(wheelchair or bed\))?', s):
-            way, lost = WALKS[m[1]]; put('walking', 'wheelchair or bed' if m[3] else 'aid not stated' if 'Left open: whether with an aid' in ours else way); put('loss_of_ambulation', lost); put('walking_age_years', m[2])
+        elif m := re.fullmatch(r'(Walks without an aid|Can still walk|Walks with braces|Walks with an aid|Can no longer walk)(?: at age ([\d.]+))?', s):
+            way, lost = WALKS[m[1]]; put('walking', 'aid not stated' if 'Left open: whether with an aid' in ours else way); put('loss_of_ambulation', lost); put('walking_age_years', m[2])
+        elif m := re.fullmatch(r'(?:At age ([\d.]+), c|C)annot walk \(wheelchair or bed\)', s): way, lost = WALKS['cannot walk']; put('walking', way); put('loss_of_ambulation', lost); put('walking_age_years', m[1])
         elif m := re.fullmatch(r'(Hands|Feet|Hands and feet): (.+)', s) if s.split(': ', 1)[-1] in WEAK else None:
             for limb in m[1].replace(' and f', ' F').split():
                 yes, grade = WEAK[m[2]]; put(LIMB[limb][0], yes); put(LIMB[limb][1], grade)
@@ -88,6 +89,7 @@ def understood(ours):
                 k = re.fullmatch(r'(speed|response) (.+?)(?: (?:m/s|mV|µV))?(?: \(the mean of (.+)\))?', x); column = speed if k[1] == 'speed' else size; put(column, k[2])
                 if k[3]: out['mean', column] = k[3].split(' and ')
         elif s in ('This person is ill', 'Counted as a person with CMT2E', 'Carries the change and is not ill'): put('affected', 'no' if 'not ill' in s else 'yes'); put('only_in_family_tree', 'yes' if s == 'This person is ill' else None)
+        elif m := re.fullmatch(r'Ill, with (?:a )?(.+)', s): put('affected', 'yes'); put('disease', m[1])
         elif m := re.fullmatch(r'Perhaps the same person as (.+)', s): put('twice', m[1])
         elif s == 'Counted as two people': pass
         elif m := re.fullmatch(r'Not counted again: this is the person of (.+)', s): put('count_this_person', 'no'); put('again', m[1])
@@ -117,7 +119,7 @@ def compared(a, lines, called=lambda person: person):
         if what == 'no response': said.update({c: a[c] for c in columns if c})
         if what == 'mean' and abs(sum(map(float, columns)) / len(columns) - float(a[nerve])) > .0051: wrong.append(f'{nerve}: {a[nerve]} is not the mean of {columns}')
     for c, v in said.items():
-        if isinstance(c, tuple) or c in ('twice', 'again'): continue
+        if isinstance(c, tuple) or c in ('twice', 'again', 'only in the family'): continue
         t = a[c]
         if c in ('hand_weakness', 'foot_weakness') and t == 'NR' and v != 'NR': t = {'none': 'no', 'NR': 'NR'}.get(a[LIMB['Hands' if c[0] == 'h' else 'Feet'][1]], 'yes')
         if c == 'second_variant_id': t = t.split(':')[-1]
@@ -139,6 +141,9 @@ def compared(a, lines, called=lambda person: person):
         wrong.append(f"{said['again']} is not the paper where this person counts")
     if (a['count_this_person'] == 'no' and a['affected'] == 'yes') != ('count_this_person' in said): wrong.append('the line on a person who is not counted again')
     if (a['affected'] != 'yes' or a['only_in_family_tree'] == 'yes') and 'affected' not in said: wrong.append('no line says whether this person is ill')
+    if said.get('only in the family') == ('no' if a['affected'] == 'no' else 'yes'): wrong.append('inheritance: in the family or of this person')
+    shows = [c for c, v in said.items() if not isinstance(c, tuple) and v != 'NR' and (c in ('onset_known_as', 'neuropathy_group', 'affected', 'fds', 'cmtns', 'other_scores') or v == 'yes' and c in {*SIGNS.values(), 'romberg_sign', 'motor_delay', 'sensory_loss', 'hand_weakness', 'foot_weakness', 'loss_of_ambulation'} or c == 'walking' and 'with ' in v)]
+    if not shows and 'affected' not in said: wrong.append('no line tells of an illness, or that there is none')
     return wrong
 
 
@@ -168,11 +173,11 @@ if __name__ == '__main__':
         for (words, to), lines in zip(s['buttons'], [every, [l for l in every if l['why']]]):
             n = re.search(r'([\d,]+)', words)
             if lines and (not n or int(n[1].replace(',', '')) != len(lines)) and len(lines) > 1: wrong.append(f'{name}: the button says {words!r}, and there are {len(lines)} lines')
-            t = re.search(r'About (\d+(?:\.5)?) (minutes|hours)', words)
-            if t and abs(float(t[1]) * (60 if t[2] == 'hours' else 1) - len(lines) / 6) > (15.1 if t[2] == 'hours' else .51): wrong.append(f'{name}: {t[0]} for {len(lines)} lines')
+            t = re.search(r'About (a minute|(\d+(?:\.5)?) (minutes?|hours?))$', words); need = sum(20 if l['why'] else 10 for l in lines) / 60
+            if lines and (not t or not t[2] and need >= 1.5 or t[2] and abs(float(t[2]) * (60 if t[3][0] == 'h' else 1) - need) > (.51 if need < 12 else 2.6 if need < 55 else 15.1)): wrong.append(f'{name}: {words!r}, and {len(lines)} lines need {need:.1f} minutes at ten seconds for a plain one and twenty for one with a reason')
         if len(people) > 1 and sorted(p.split('/')[1].split('?')[0] for p in screens[f"{s['address']}/people"]['people']) != sorted(a['record_id'] for a in people): wrong.append(f'{name}: the list of people is not that of the table')
     clicked, saved, copied = load('clicked.json'), list(csv.DictReader(open(os.path.join(folder, 'cmt2e-my-answers.csv'), encoding='utf-8-sig', newline=''))), open(os.path.join(folder, 'copied.txt'), encoding='utf-8').read()
     for name, rows in (('file', saved), ('text', list(csv.DictReader(io.StringIO(copied[copied.index('"card"'):]))))):
-        given = [[r['card'], int(r['kind'].split()[1]), r['answer'], r['note']] for r in rows if r['answer']]; facts = all(r['fact'] == listed[r['card']][int(r['kind'].split()[1]) - 1]['recorded'] for r in rows if r['answer'])
+        given = [[r['card'], int(r['kind'].split()[1]), r['answer'], r['note'], r['kind'] == f"line {r['kind'].split()[1]} of {r['card']}, with the rest"] for r in rows if r['answer']]; facts = all(r['fact'] == listed[r['card']][int(r['kind'].split()[1]) - 1]['recorded'] for r in rows if r['answer'])
         if given != clicked['answers'] or not facts or [[r['card'], r['note']] for r in rows if r['kind'] == 'left out'] != clicked['missing'] or [r['note'] for r in rows if r['kind'] == 'checked by'] != [clicked['who']]: wrong.append(f'the saved {name} is not what was clicked')
     print(f'{count} lines on {len(table)} people, {len(groups)} lists and {len(saved)} rows of a saved file: ' + (f'{len(wrong)} WRONG' if wrong else 'the page says what the table holds')); print('\n'.join(wrong[:60])); sys.exit(bool(wrong))

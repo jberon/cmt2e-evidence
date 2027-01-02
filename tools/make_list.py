@@ -6,16 +6,16 @@ at a time (docs/review.html). accuracy/list-n98s.csv has the people with one gen
     this script                 adds what we recorded, worked out from data/analysis.csv, so a list cannot say anything else than the tables
 
 It stops when a value has no line, when a line rests on no column, when the words of a line do not speak of its columns, when something is left open without a reason,
-when two lines of a person say the same, when nothing says whether someone is ill although it matters, or when two people would have the same name.
+when two lines of a person say the same, when nothing says whether or how someone is ill, or when two people would have the same name.
 """
 import collections, functools, itertools, re
 from common import data, many, number, read, write
 from make_analysis import NERVES as MEASURED, results_for
 
-# The columns that need no line: names, counts, and what is worked out from other columns.
+# The columns that need no line: names, counts, and what is worked out from other columns. For some of them checked() asks for a line where it matters.
 NO_LINE = {'record_id', 'source_id', 'paper', 'family_key', 'count_this_person', 'possible_repeat', 'possible_repeat_of', 'affected', 'only_in_family_tree', 'verified', 'facts_checked', 'variant_id', 'dna_change',
            'consequence', 'protein_region', 'clinvar_class', 'change_assumed', 'onset_group', 'onset_is_of', 'years_from_onset_to_exam', 'nerve_studies', 'nerve_study_used', 'age_at_nerve_study_years'}
-# Not in the list, and its page says so.
+# Not in the list, and its page says so. The disease stands there only for someone of whom nothing else tells an illness.
 SKIPPED = {'country', 'country_known_from', 'disease', 'disease_id', 'muscle_mri', 'biopsy'}
 
 ONE_SITTING = ('N98S',)   # the changes that have a list of their own, for one sitting
@@ -57,6 +57,7 @@ def family(a, on):
     if a['inheritance_group'] == 'de novo': return {'yes': 'New in this person: neither parent has the change', 'assumed': 'Taken to be new in this person'}[a['family_de_novo']]
     said = {'isolated case': 'Nobody else in the family is known to have the disease', 'dominant': 'Inheritance: dominant', 'recessive': 'Inheritance: recessive', 'inherited, mode not stated': 'Others in the family carry the change too', 'NR': 'Left open: whether others in the family have it',
             'from a mosaic parent': 'From a parent who has the change in only some of the cells (mosaic)', 'mosaic': 'The change is in only some of this person’s cells (mosaic)'}[a['inheritance_group']]
+    if a['affected'] == 'no': said = said.replace('Inheritance:', 'Inheritance in the family:')
     return said + ('. The change is new in this family' if 'family_de_novo' in on and a['family_de_novo'] == 'yes' else '')
 
 
@@ -79,9 +80,10 @@ def began(a, on):
 
 
 def walks(a, on):
+    if 'walking' in on and a['walking'] == 'wheelchair or bed': return (f"At age {a['walking_age_years']}, cannot walk" if 'walking_age_years' in on and not silent(a['walking_age_years']) else 'Cannot walk') + ' (wheelchair or bed)'
     at = '' if silent(a['walking_age_years']) or 'walking_age_years' not in on else f" at age {a['walking_age_years']}"
     if 'walking' not in on: return {'no': 'Can still walk', 'yes': 'Can no longer walk'}[a['loss_of_ambulation']]
-    return {'without an aid': f'Walks without an aid{at}', 'aid not stated': f'Can still walk{at}. Left open: whether with an aid', 'with braces': f'Walks with braces{at}', 'with an aid': f'Walks with an aid{at}', 'wheelchair or bed': f'Can no longer walk{at} (wheelchair or bed)'}[a['walking']]
+    return {'without an aid': f'Walks without an aid{at}', 'aid not stated': f'Can still walk{at}. Left open: whether with an aid', 'with braces': f'Walks with braces{at}', 'with an aid': f'Walks with an aid{at}'}[a['walking']]
 
 
 def weak(a, on):
@@ -154,7 +156,9 @@ def nerves(a, on):
 
 
 def kind(a, on): return 'Left open: the type of nerve disease' if silent(a['neuropathy_group']) else f"Type of nerve disease: {a['neuropathy_group']}{' (axonal and demyelinating)' * (a['neuropathy_group'] == 'mixed')}"
-def counted_in(a, on): return {'yes': 'This person is ill' if a['only_in_family_tree'] == 'yes' else 'Counted as a person with CMT2E', 'no': 'Carries the change and is not ill'}.get(a['affected'], 'Left open: whether this person is ill')
+def counted_in(a, on):
+    if 'disease' in on: return f"Ill, with {'a ' * bool(re.search('neuropathy$|paraplegia$', a['disease']))}{a['disease']}"
+    return {'yes': 'This person is ill' if a['only_in_family_tree'] == 'yes' else 'Counted as a person with CMT2E', 'no': 'Carries the change and is not ill'}.get(a['affected'], 'Left open: whether this person is ill')
 def twice(a, on):
     """One of the two records names the other one. The line stands with both."""
     others = a['possible_repeat_of'].split('; ') if not silent(a['possible_repeat_of']) else [b['record_id'] for b in data('analysis') if a['record_id'] in b['possible_repeat_of'].split('; ')]
@@ -172,10 +176,10 @@ def other_gene(a, on):
 # The columns that one sentence speaks of, and the function that says it. A line can hold several sentences.
 SAYS = [({'protein_change', 'zygosity', 'second_variant_id'}, change), ({'sex', 'age_at_exam_years'}, person), ({'inheritance_group', 'family_de_novo'}, family), *(({c}, sign(c)) for c in SIGN), ({'onset_min_years', 'onset_max_years', 'onset_known_as', 'onset_group'}, began),
         ({'walking', 'walking_age_years', 'loss_of_ambulation'}, walks), ({c for sign, (grades, *_) in WEAK.items() for c in (sign, grades)}, weak), ({'sensory_loss', 'vibration_sense_reduced'}, feeling), ({'knee_reflexes', 'ankle_reflexes'}, reflexes), ({'cmtns', 'cmtns_version', 'fds', 'other_scores'}, scores), ({'brain_mri', 'cerebellar_atrophy'}, scan),
-        ({c for columns in NERVES.values() for c in columns} | {'age_at_nerve_study_years'}, nerves), ({'possible_repeat', 'possible_repeat_of'}, twice), ({'count_this_person'}, again), ({'affected'}, counted_in), ({'neuropathy_group'}, kind), ({'other_genetic_findings'}, other_gene)]
+        ({c for columns in NERVES.values() for c in columns} | {'age_at_nerve_study_years'}, nerves), ({'possible_repeat', 'possible_repeat_of'}, twice), ({'count_this_person'}, again), ({'affected', 'disease'}, counted_in), ({'neuropathy_group'}, kind), ({'other_genetic_findings'}, other_gene)]
 
 # The order of topics for each person in the list of everyone: who they are, when it began, walking and scores, the exam, the scans and nerve tests, and what the record stands for.
-ORDER = ('protein_change zygosity second_variant_id affected sex age_at_exam_years inheritance_group family_de_novo onset_min_years onset_max_years onset_known_as onset_group motor_delay walking walking_age_years loss_of_ambulation fds cmtns cmtns_version other_scores '
+ORDER = ('protein_change zygosity second_variant_id affected disease sex age_at_exam_years inheritance_group family_de_novo onset_min_years onset_max_years onset_known_as onset_group motor_delay walking walking_age_years loss_of_ambulation fds cmtns cmtns_version other_scores '
          'distal_arm_weakness hand_weakness distal_leg_weakness foot_weakness sensory_loss vibration_sense_reduced knee_reflexes ankle_reflexes pes_cavus scoliosis tremor ataxia sensory_ataxia romberg_sign cerebellar_signs pyramidal_signs hearing_loss facial_weakness '
          'cognitive_or_learning_problem brain_mri cerebellar_atrophy median_motor_velocity_m_s median_cmap_mv ulnar_motor_velocity_m_s ulnar_cmap_mv peroneal_cmap_mv sural_snap_uv age_at_nerve_study_years neuropathy_group other_genetic_findings possible_repeat '
          'possible_repeat_of count_this_person').split()
@@ -189,7 +193,7 @@ SPEAKS = {'zygosity': 'het|hom|htz|cop(y|ies)|allele|dominant|changed letter', '
           'tremor': 'tremor', 'ataxia': 'atax|drunken', 'sensory_ataxia': 'atax', 'romberg_sign': 'romberg', 'pyramidal_signs': 'pyramidal|motor neuron|spastic|plantar response|babinski|pathological reflex|brisk', 'cognitive_or_learning_problem': 'cognitive|memory|development|dementia|learning|intellectual|mental',
           'vibration_sense_reduced': 'vibrat|modalit|sens', 'cerebellar_signs': 'cerebell|atax|dysmetria', 'walking': r'walk|gait|ambul|mobility|scooter|fall|fds|running|steppage|wheelchair|orthos|afo|brace|\baids?\b', 'loss_of_ambulation': r'walk|gait|ambul|mobility|scooter|fall|fds|running|steppage|wheelchair|orthos|afo|brace|\baids?\b',
           'distal_arm_weakness': ARMS, 'hand_weakness': ARMS, 'distal_leg_weakness': LEGS, 'foot_weakness': LEGS, 'sensory_loss': 'vibrat|modalit|sens|pinprick|touch', 'reflexes': r'reflex|dtr|jerk|\b[pa]tr\b', 'cmtns': 'cmtns|neuropathy score', 'fds': 'fds', 'other_scores': 'cmtes|cmtpeds', 'brain_mri': 'mri|imaging|cerebell|brain',
-          'cerebellar_atrophy': 'mri|imaging|cerebell|brain', 'median': 'median|mncv|nerves|, m|upper', 'ulnar': 'ulnar|mncv|nerves|, u|upper', 'peroneal': 'peroneal|mncv|cmap|nerves|lower', 'sural': 'sural|sensory|mncv|nerves|snap', 'affected': 'disease|disorder|diagnosis|phenotype|affected|ipn|asymptomatic|healthy', 'neuropathy_group': 'neuropath|cmt|charcot|type|axonal|demyelinat|conduction',
+          'cerebellar_atrophy': 'mri|imaging|cerebell|brain', 'median': 'median|mncv|nerves|, m|upper', 'ulnar': 'ulnar|mncv|nerves|, u|upper', 'peroneal': 'peroneal|mncv|cmap|nerves|lower', 'sural': 'sural|sensory|mncv|nerves|snap', 'affected': 'disease|disorder|diagnosis|phenotype|affected|ipn|cmt|hmn|asymptomatic|healthy', 'disease': 'disease|disorder|neuropath|cmt|ipn|hmn|spasms', 'neuropathy_group': 'neuropath|cmt|charcot|type|axonal|demyelinat|conduction',
           'possible_repeat': '', 'count_this_person': '', 'other_genetic_findings': 'ush2a|gjb2|notch3', 'age_at_nerve_study_years': r'\d'}
 PRINTED = {'age_at_exam_years', 'cmtns', 'fds', 'other_scores', 'age_at_nerve_study_years', *(c for columns in NERVES.values() for c in columns)}
 IN_WORDS = {w: n for n, w in enumerate('zero one two three four five six seven eight nine ten eleven twelve'.split())}
@@ -273,13 +277,18 @@ def recorded(a, columns):
     return '. '.join([s for s in said if s.removeprefix('Left open: ') not in still] + [f"Left open: {', '.join(still[:-1])}{',' * any(',' in s or ' and ' in s for s in still)} and {still[-1]}"])
 
 
+def seen_ill(a):
+    """Whether what we hold on someone already tells that they are ill: when it began, the type, a score, an aid for walking or a sign."""
+    return any(not silent(a[c]) for c in ('onset_known_as', 'neuropathy_group', 'fds', 'cmtns', 'other_scores')) or a['walking'] in ('with braces', 'with an aid', 'wheelchair or bed') or 'yes' in [a[c] for c in (*SIGN, *WEAK, 'sensory_loss')]
+
+
 def checked(lines, people):
     """The lines again, if they hold everything that analysis.csv has on these people, and say it in words that speak of it. Stops otherwise."""
     who, have, wrong = {a['record_id']: a for a in people}, collections.defaultdict(set), []
     for l in lines: have[l['record_id']] |= set(l['columns'].split('; '))
     for i, a in who.items():
         needed = {c for c, v in a.items() if c not in NO_LINE | SKIPPED and not silent(v)}
-        needed |= {c for c, yes in (('possible_repeat', a['possible_repeat'] == 'yes'), ('count_this_person', a['count_this_person'] == 'no'), ('affected', a['affected'] != 'yes' or a['only_in_family_tree'] == 'yes')) if yes} | ({'age_at_nerve_study_years'} if not silent(a['age_at_nerve_study_years']) else set())
+        needed |= {c for c, yes in (('possible_repeat', a['possible_repeat'] == 'yes'), ('count_this_person', a['count_this_person'] == 'no'), ('affected', a['affected'] != 'yes' or a['only_in_family_tree'] == 'yes' or not seen_ill(a))) if yes} | ({'age_at_nerve_study_years'} if not silent(a['age_at_nerve_study_years']) else set())
         wrong += [f"{i}: {c} has no line" for c in sorted(needed - have[i])]
     twins = [k for k, n in collections.Counter((l['record_id'], l['recorded']) for l in lines).items() if n > 1]; at = lambda l: f"{l['record_id']}, line {l['line']},"
     wrong += [f'{i} says twice: {words}' for i, words in twins] + [f"{at(l)} has no place" for l in lines if l['words'] and not l['link']]
@@ -328,14 +337,15 @@ FOR_REVIEW = ('heading', 'words', 'note', 'recorded', 'why', 'place', 'link')   
 
 
 def besides():
-    """How many results the other tables hold on each person. Nerve results count only where some of them stand behind no line."""
+    """How many results the other tables hold on each person. Nerve results count only where some of them stand behind no line, and the page says where a paper gives them in words alone."""
     held, tested = {table: collections.Counter(r['record_id'] for r in data(table)) for table in BESIDES}, collections.defaultdict(list)
     for e in data('electrophysiology'): tested[e['record_id']].append(e)
     for a in data('analysis'):
         study = [e for e in tested[a['record_id']] if e['study_number'] == a['nerve_study_used']]
         behind = [id(e) for column, which in MEASURED.items() if a[column] != 'NR' for e in results_for(*which, study)]
         if len(set(behind)) == len(tested[a['record_id']]): held['electrophysiology'][a['record_id']] = 0
-    return lambda person: [many(n, *words) for table, words in BESIDES.items() if (n := held[table][person])]
+    only_words = {i for i, some in tested.items() if all(silent(e['value_number']) for e in some)}
+    return lambda person: [many(n, *words) + ' in words' * (table == 'electrophysiology' and person in only_words) for table, words in BESIDES.items() if (n := held[table][person])]
 
 
 def for_review():

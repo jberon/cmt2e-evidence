@@ -33,7 +33,7 @@ function addsUp(name) {
 
 function listPage(name, judged) {
   const every = linesOf(name), all = every.flatMap(p => p.lines), hard = all.filter(l => l.why), people = every.map(p => ({ ...p, lines: judged ? p.lines.filter(l => l.why) : p.lines })).filter(p => p.lines.length), lines = people.flatMap(p => p.lines), address = listAt(name, judged ? { only: 'judged' } : {});
-  const counted = every.filter(p => PERSON(p.id).counted), families = uniq(counted.map(p => PERSON(p.id).analysis.family_key)).length, facts = sum(every, p => num(PERSON(p.id).analysis.facts_checked) || 0), minutes = n => Math.round(n / 6), comma = () => make('span', { cls: 'unseen' }, ', ');
+  const counted = every.filter(p => PERSON(p.id).counted), families = uniq(counted.map(p => PERSON(p.id).analysis.family_key)).length, facts = sum(every, p => num(PERSON(p.id).analysis.facts_checked) || 0), comma = () => make('span', { cls: 'unseen' }, ', ');
   const marks = new Map(), wholes = new Map(), boxes = {}, sums = make('div', {}), bar = make('progress', { max: lines.length, value: 0, 'aria-label': 'Lines done' }), told = make('span', {}), lost = make('strong', { role: 'status' }), where = [make('p', { cls: 'off-paper' }), make('p', { cls: 'off-paper' })], anew = [];
   const next = make('button', { type: 'button', on: { click: () => { const [l] = open(); if (l) { const m = marks.get(l); m.row.scrollIntoView({ block: 'center' }); m.three[0].focus({ preventScroll: true }); } else { end.scrollIntoView(); end.focus({ preventScroll: true }); } } } });
   let last = -1;
@@ -41,12 +41,12 @@ function listPage(name, judged) {
 
   // What was answered: on the lines as they are, and on lines that have changed since
   const kind = l => `line ${l.n} of the ${name} list`, now = new Set(all.map(l => l.person + '\n' + l.recorded));
-  const mine = () => all.filter(l => saidOf(l)[0]).map(l => { const [value, note, , , version = ''] = saidOf(l); return { card: l.person, order: 'list', kind: kind(l), fact: l.recorded, value, note, version, line: l }; });
-  const earlier = () => everyAnswer().filter(x => x.order === 'list' && x.kind.endsWith(` of the ${name} list`) && !now.has(x.card + '\n' + x.fact));
-  const inWords = x => `${cap(x.kind.replace(` of the ${name} list`, ''))}${x.line ? '' : x.version ? ` of version ${x.version}` : ' of an earlier version'} (${every.find(p => p.id === x.card)?.name || x.card}): ${x.fact}. ${ANSWERS[x.value]}.${x.note ? ` ${x.note}` : ''}`;
+  const mine = () => all.filter(l => saidOf(l)[0]).map(l => { const [value, note, , , version = ''] = saidOf(l); return { card: l.person, order: 'list', kind: kind(l) + restOf(saidOf(l)[2]), fact: l.recorded, value, note, version, line: l }; });
+  const earlier = () => everyAnswer().filter(x => x.order === 'list' && x.kind.replace(REST, '').endsWith(` of the ${name} list`) && !now.has(x.card + '\n' + x.fact));
+  const inWords = x => `${cap(x.kind.replace(REST, '').replace(` of the ${name} list`, ''))}${x.line ? '' : x.version ? ` of version ${x.version}` : ' of an earlier version'} (${every.find(p => p.id === x.card)?.name || x.card}): ${x.fact}. ${ANSWERS[x.value]}.${x.note ? ` ${x.note}` : ''}`;
   const rows = () => asRows([...mine(), ...earlier()], [name]);
   const text = () => { const n = tally(mine()), who = typedIn(name, 'who'), missing = typedIn(name, 'missing'), gone = earlier();
-    return [`The checking list of ${name}, CMT2E evidence ${D.version}, ${today()}`, who ? `Checked by: ${who}` : null, `${n.right + n.wrong + n.unsure} of ${all.length} lines checked: ${n.right} right, ${n.wrong} wrong, ${n.unsure} can’t tell`, '',
+    return [`The checking list of ${name}, CMT2E evidence ${D.version}, ${today()}`, who ? `Checked by: ${who}` : null, `${n.right + n.wrong + n.unsure} of ${all.length} lines checked: ${n.right} right, ${n.wrong} wrong, ${n.unsure} can’t tell`, together(mine()) ? `${together(mine())} of the right ones were marked together, with the button for the rest of a person` : null, '',
       ...mine().filter(x => x.value !== 'right').map(inWords), missing ? `\nLeft out: ${missing}` : null, gone.length ? `\nOn lines that have changed since:\n${gone.map(inWords).join('\n')}` : null].filter(x => x !== null).join('\n'); };
 
   const refresh = () => {
@@ -62,7 +62,7 @@ function listPage(name, judged) {
   const block = (p, k) => {
     const source = paper(PERSON(p.id).paper), whole = make('button', { type: 'button', on: { click: () => {
       const undo = whole.done.size > 0, some = undo ? [...whole.done] : p.lines.filter(l => !saidOf(l)[0]);
-      if (undo) { some.forEach(l => marks.get(l).take()); whole.done.clear(); } else { some.forEach(l => { marks.get(l).give('right'); whole.done.add(l); }); last = lines.indexOf(p.lines.at(-1)); }
+      if (undo) { some.forEach(l => marks.get(l).take()); whole.done.clear(); } else { some.forEach(l => { marks.get(l).give('right', '', true); whole.done.add(l); }); last = lines.indexOf(p.lines.at(-1)); }
       say(`${many(some.length, 'line')} ${undo ? 'open again' : 'marked as right'}`); refresh();
     } } }); whole.done = new Set(); wholes.set(p.id, whole); // the lines that this button has marked, as long as nobody has answered them by hand
     return make('section', { cls: 'case' }, make('h2', { id: 'person-' + (every.findIndex(x => x.id === p.id) + 1) }, p.name, comma(), make('small', {}, `${k + 1} of ${people.length}`)),
@@ -99,7 +99,7 @@ function listPage(name, judged) {
     make('p', { cls: 'off-paper' }, make('a', { href: reviewAt(name) }, 'The same list with one person per screen'), ' is easier to read, above all on a phone. Both keep the same answers. This one prints.'),
     where[0],
     make('p', {}, `“Left open” means that the paper does not say it, so our tables hold nothing there. ${judged ? '' : `A reason stands beside the ${hard.length} lines where we had to judge.`}`),
-    make('div', { cls: 'actions which' }, [[false, `All ${all.length} lines`, all.length], [true, `Only the ${hard.length} where we had to judge`, hard.length]].map(([only, words, n]) => make('a', { cls: 'button', href: listAt(name, only ? { only: 'judged' } : {}), 'aria-current': only === judged ? 'true' : null }, words, comma(), make('small', {}, `${minutes(n)} minutes at ten seconds a line`))), make('button', { type: 'button', on: { click: () => print() } }, 'Print it')),
+    make('div', { cls: 'actions which' }, [[false, `All ${all.length} lines`], [true, `Only the ${hard.length} where we had to judge`]].map(([only, words]) => make('a', { cls: 'button', href: listAt(name, only ? { only: 'judged' } : {}), 'aria-current': only === judged ? 'true' : null }, words, comma(), make('small', {}, cap(takes(only ? hard : all))))), make('button', { type: 'button', on: { click: () => print() } }, 'Print it')),
     before > 0 && fromBefore(before),
     gone > 0 && changedSince(gone),
     make('details', { cls: 'whom' }, make('summary', {}, `The ${people.length} reports`), make('ul', {}, people.map(p => { const id = 'person-' + (every.findIndex(x => x.id === p.id) + 1); return make('li', {}, make('a', { href: listAt(name, { ...(judged ? { only: 'judged' } : {}), at: id }), on: { click: jump(id) } }, p.name)); })), make('p', { cls: 'soft small' }, `They are ${many(counted.length, 'person', 'people')} from ${many(families, 'family', 'families')}${every.length > counted.length ? ', because one report is of a person who is in another one too' : ''}.`)),
