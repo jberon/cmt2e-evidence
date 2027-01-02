@@ -23,7 +23,7 @@ left out. [Where the papers came from](#where-the-papers-came-from)
 
 New to this? **[Watch the one-minute video](https://jberon.github.io/cmt2e-evidence/video/cmt2e-evidence.mp4)**. Its numbers are those of version 0.32.0.
 
-> **Status: version 0.33.0, a pre-release.** AI read the papers. The maker of this dataset, who is not a clinician, has compared 60 facts with the words of the papers so far, and all of them matched.
+> **Status: version 0.34.0, a pre-release.** AI read the papers. The maker of this dataset, who is not a clinician, has compared 60 facts with the words of the papers so far, and all of them matched.
 > **Whole records have not been checked by a person yet**, and no clinician or geneticist has reviewed the data.
 > Scripts check that every quote stands in its paper, which does not show that a value was read correctly. Open the paper before you rely on one. Corrections are very welcome: [how to report one](CONTRIBUTING.md).
 >
@@ -93,6 +93,9 @@ Around those people:
 - **What has been tried as a treatment was tried in mice and in cells, never in people.** Of 13 papers, 7 report that it helped, 4 that it helped in part, and 2 that it
   did not. Switching off the altered copy of the gene helped in all four papers that tried it. For T88P, the most common change here, nothing was tried.
   [What was tried, and what came of it](summaries/TRIED.md).
+- **A trial would have almost nothing to compare with yet.** A 2026 paper with recommendations for trials in CMT names 16 kinds of measure. For six of them, the 50 papers read here have no
+  value for anyone with an NEFL change. Strength (66 people) and nerve responses (73 people) are the only ones that were measured in more than a few, and only six people were tested again after a year or more.
+  [The table to cite, measure by measure](summaries/BASELINE.md).
 - **For half of the changes, no laboratory study was found.** That is 21 of the 43, carried by 67 people. Of the 53
   laboratory papers, 32 look at N98S, E396K or P8R.
 - **More than half are uncertain, disputed or missing in ClinVar**, the public record of what gene changes do. That is 24 of
@@ -115,7 +118,7 @@ Around those people:
 | have one gene change in mind | [the web page](https://jberon.github.io/cmt2e-evidence/): everyone reported with it, and the words behind each result. There is also [a plain page for each change](https://jberon.github.io/cmt2e-evidence/change/), to print or send |
 | want to compare gene changes with each other | [the page that shows two to four of them side by side](https://jberon.github.io/cmt2e-evidence/#/compare) |
 | want to see who these people are | [the page to explore them](https://jberon.github.io/cmt2e-evidence/#/explore): sort them by a sign, a gene change, an age or a country, keep one group, and sort that one again. Each step says how many people are left, and of how many the papers say nothing |
-| plan a study or a trial | [which test results are worse in people who have had it longer](https://jberon.github.io/cmt2e-evidence/#/over-time), [when people start to need help walking](https://jberon.github.io/cmt2e-evidence/#/help-walking), [how many people may have CMT2E, for 66 countries](https://jberon.github.io/cmt2e-evidence/#/how-many), [what has been measured, and where to see scans and tissue](summaries/OUTCOMES.md), [what each change looks like](summaries/PHENOTYPES.md), and [where people were found and which hospitals have published them](summaries/COHORTS.md) |
+| plan a study or a trial | [what there is to compare with, for each measure that a trial may use](summaries/BASELINE.md), [how many people on record would fit, by gene change, measure, age and walking](https://jberon.github.io/cmt2e-evidence/#/fit), with a warning where they are too few, [which test results are worse in people who have had it longer](https://jberon.github.io/cmt2e-evidence/#/over-time), [when people start to need help walking](https://jberon.github.io/cmt2e-evidence/#/help-walking), [how many people may have CMT2E, for 66 countries](https://jberon.github.io/cmt2e-evidence/#/how-many), [what has been measured, and where to see scans and tissue](summaries/OUTCOMES.md), [what each change looks like](summaries/PHENOTYPES.md), and [where people were found and which hospitals have published them](summaries/COHORTS.md) |
 | develop or test a treatment | [what has been tried so far, and whether it helped](summaries/TRIED.md), and [all models and laboratory studies](summaries/MODELS.md) |
 | are choosing what to study next | [what is still missing](summaries/GAPS.md) |
 | are writing up a new patient | [a form in Excel](https://jberon.github.io/cmt2e-evidence/new-patient.xlsx) that asks for the same facts as this dataset, and [what papers leave out about a person](summaries/GAPS.md#what-papers-leave-out-about-a-person) |
@@ -176,7 +179,7 @@ genetic counsellor. Please do not post anything about your own health here: ever
 | [`summaries/`](summaries/) | the pages listed above, the charts and the family trees. All are made from the tables |
 | [`phenopackets/`](phenopackets/) | one file per person, for genetics software |
 | [`docs/`](docs/) | the web page, the plain page for each change, the reading list, the files for genome browsers and pedigree programs, and the form for a new patient |
-| [`examples/`](examples/) | two short scripts to start from, in R and in Python, and four that work out an answer for a second time |
+| [`examples/`](examples/) | two short scripts to start from, in R and in Python, and six that work out an answer for a second time |
 | [`screening/`](screening/) | every paper that was looked at, and what was decided |
 | [`accuracy/`](accuracy/) | the checks, and what they found |
 | [`protocol/`](protocol/) | the instructions that the AI readers were given |

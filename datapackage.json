@@ -3,8 +3,8 @@
  "name": "cmt2e-evidence",
  "title": "CMT2E evidence: published people with NEFL changes",
  "description": "175 published people with a change in the gene NEFL (Charcot-Marie-Tooth disease type 2E, also reported as type 1F and as dominant intermediate G), from 50 papers, with the families, nerve results, strength, scores, scans and signs that the papers give for them, and what is published on each change. Read by AI at least twice, with the words behind each person. The maker of this dataset, who is not a clinician, has compared 60 facts with the papers, and all of them matched. Whole records have not been checked by a person yet. Not a registry and not medical advice.",
- "version": "0.33.0",
- "created": "2027-01-01T00:00:00Z",
+ "version": "0.34.0",
+ "created": "2027-01-02T00:00:00Z",
  "homepage": "https://jberon.github.io/cmt2e-evidence/",
  "repository": "https://github.com/jberon/cmt2e-evidence",
  "licenses": [
@@ -1804,6 +1804,250 @@
       "name": "notes",
       "type": "string",
       "description": "Doubts, contradictions in the paper, and anything else needed to read the row"
+     }
+    ],
+    "missingValues": [
+     "",
+     "NR"
+    ],
+    "foreignKeys": [
+     {
+      "fields": "record_id",
+      "reference": {
+       "resource": "individuals",
+       "fields": "record_id"
+      }
+     },
+     {
+      "fields": "source_id",
+      "reference": {
+       "resource": "sources",
+       "fields": "source_id"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "profile": "tabular-data-resource",
+   "name": "baseline",
+   "path": "data/baseline.csv",
+   "title": "One row is one measure that a study of CMT would use, and how many people with signs of the disease have a published value of it",
+   "description": "Worked out by script.",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "bytes": 6791,
+   "hash": "sha256:5d83d645311a00f72bc2b6fb1e1de2f53d021f0a199ac90fcf7c2e30c93daba6",
+   "rowCount": 19,
+   "schema": {
+    "fields": [
+     {
+      "name": "measure",
+      "type": "string",
+      "description": "A short name. Links to baseline_values.csv"
+     },
+     {
+      "name": "group",
+      "type": "string",
+      "description": "What kind of measure it is"
+     },
+     {
+      "name": "name",
+      "type": "string",
+      "description": "Its name here"
+     },
+     {
+      "name": "what_it_is",
+      "type": "string",
+      "description": "What it is, in a few words"
+     },
+     {
+      "name": "named_in_framework",
+      "type": "string",
+      "description": "yes if a paper of 2026 with recommendations for trials in CMT (PMC13438117) names it, cited if that paper only cites the article behind it, no if it does neither. The words are in tools/maps/framework.csv"
+     },
+     {
+      "name": "what_counts",
+      "type": "string",
+      "description": "What counts as a value here, and what does not"
+     },
+     {
+      "name": "people",
+      "type": "integer",
+      "description": "How many people have at least one value. Each person counts once"
+     },
+     {
+      "name": "families",
+      "type": "integer",
+      "description": "Their families"
+     },
+     {
+      "name": "gene_changes",
+      "type": "integer",
+      "description": "How many different changes they carry"
+     },
+     {
+      "name": "papers",
+      "type": "integer",
+      "description": "How many papers the values come from"
+     },
+     {
+      "name": "people_with_age",
+      "type": "integer",
+      "description": "How many of these people have a known age, at the test or else at the examination"
+     },
+     {
+      "name": "people_with_age_at_test",
+      "type": "integer",
+      "description": "For how many the paper gives the age at the test itself. For an ability that was lost and for a milestone it is the age at the event"
+     },
+     {
+      "name": "age_lowest",
+      "type": "number",
+      "description": "The lowest age, in years. Each person counts with the age at the first value"
+     },
+     {
+      "name": "age_middle",
+      "type": "number",
+      "description": "The middle age (median)"
+     },
+     {
+      "name": "age_highest",
+      "type": "integer",
+      "description": "The highest age"
+     },
+     {
+      "name": "people_under_18",
+      "type": "integer",
+      "description": "How many were under 18 at the first value"
+     },
+     {
+      "name": "people_tested_again",
+      "type": "integer",
+      "description": "How many have a second value from a year or more later"
+     },
+     {
+      "name": "people_by_gene_change",
+      "type": "string",
+      "description": "How many people with each change"
+     },
+     {
+      "name": "people_by_paper",
+      "type": "string",
+      "description": "How many people from each paper"
+     },
+     {
+      "name": "what_else_there_is",
+      "type": "string",
+      "description": "What the papers have that comes nearest and does not count"
+     }
+    ],
+    "missingValues": [
+     "",
+     "NR"
+    ],
+    "primaryKey": "measure"
+   }
+  },
+  {
+   "profile": "tabular-data-resource",
+   "name": "baseline_values",
+   "path": "data/baseline_values.csv",
+   "title": "One row is one published value of such a measure, for one person with signs of the disease",
+   "description": "Worked out by script.",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "bytes": 299500,
+   "hash": "sha256:b5dede894ba468a078f012898cab280009afea86f5c6dbf16ec011b8a8238169",
+   "rowCount": 830,
+   "schema": {
+    "fields": [
+     {
+      "name": "measure",
+      "type": "string",
+      "description": "The measure. Links to baseline.csv"
+     },
+     {
+      "name": "record_id",
+      "type": "string",
+      "description": "The person: the paper's ID plus a number. Links to individuals.csv"
+     },
+     {
+      "name": "source_id",
+      "type": "string",
+      "description": "The paper: its PubMed Central ID, or its PubMed ID where it has none. Links to sources.csv"
+     },
+     {
+      "name": "protein_change",
+      "type": "string",
+      "description": "Short name of the protein change"
+     },
+     {
+      "name": "dna_change",
+      "type": "string",
+      "description": "DNA change on NM_006158.5"
+     },
+     {
+      "name": "age_years",
+      "type": "number",
+      "description": "The age that stands with the value, in years"
+     },
+     {
+      "name": "age_is_of",
+      "type": "string",
+      "description": "the test, or the examination where the paper does not give the age at the test, or the event where the value is an age itself"
+     },
+     {
+      "name": "visit",
+      "type": "string",
+      "description": "Which visit or which nerve study, where there are several"
+     },
+     {
+      "name": "what",
+      "type": "string",
+      "description": "What was measured, and where"
+     },
+     {
+      "name": "value",
+      "type": "string",
+      "description": "The value as printed"
+     },
+     {
+      "name": "unit",
+      "type": "string",
+      "description": "Its unit, or what kind of steps it is in"
+     },
+     {
+      "name": "value_number",
+      "type": "number",
+      "description": "The value as a number. 0 where a nerve gave no response, and the middle of a printed range. NR for a grade of strength, because the steps are not all alike"
+     },
+     {
+      "name": "no_response",
+      "type": "string",
+      "description": "yes where a nerve gave no response, no where it did. NR for everything that is no nerve test"
+     },
+     {
+      "name": "from_table",
+      "type": "string",
+      "description": "The table of this dataset that the value comes from"
+     },
+     {
+      "name": "quote",
+      "type": "string",
+      "description": "Words copied from the paper, so that the passage can be found. Cells of a table in the paper are joined with semicolons"
+     },
+     {
+      "name": "place",
+      "type": "string",
+      "description": "Where in the paper the quote stands"
+     },
+     {
+      "name": "link",
+      "type": "string",
+      "description": "A link that opens the paper there"
      }
     ],
     "missingValues": [

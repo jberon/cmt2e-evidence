@@ -1,5 +1,22 @@
 # Changes
 
+## 0.34.0 (2027-01-02)
+
+**What a trial could be compared with, and how many people on record would fit one**
+
+- [Is there a baseline for a trial?](summaries/BASELINE.md) is a new page, with a table to cite. A 2026 paper with recommendations for trials in CMT names the measures that a trial may use. The page says for each of
+  them how many people with an NEFL change have a published value, at what age, and in which papers. For six of the 16 measures, the 50 papers read here have none.
+- [How many people on record would fit a study?](https://jberon.github.io/cmt2e-evidence/#/fit) is a new page too. Choose a gene change, a measure, an age and how people walk. It says how many people in published papers would
+  fit, how many of them have a value, and from how many families these come. It says so plainly when they are too few to learn from. Every value leads to its words in the paper, and each view has a link of its own.
+- Two new tables carry this: [`data/baseline.csv`](data/baseline.csv) with a row for each measure, and [`data/baseline_values.csv`](data/baseline_values.csv) with every single value and the words of its paper.
+- [`examples/baseline.py`](examples/baseline.py) and [`examples/who-would-fit.py`](examples/who-would-fit.py) count both pages a second time, with code of their own. They follow the same rules, so they check the counting and
+  not the rules. The second one agreed with the page on all 3,000 studies that were drawn at random.
+- Claude Fable, which had not built these pages, then counted both again from their words alone, before it read any code. It found no wrong number. Where its own count differed, a rule was missing on the page. Those rules
+  stand there now.
+- The form for a new patient now asks for the measures that no paper gives yet.
+- The menu has a new part, Plan a study.
+- No data changed.
+
 ## 0.33.0 (2027-01-01)
 
 **Explore the people step by step, and see what has been tried as a treatment**

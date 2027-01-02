@@ -19,6 +19,8 @@ This page is written by `tools/make_datapackage.py` from `tools/tables.py`. `dat
 | [`data/biopsies.csv`](#databiopsiescsv) | one biopsy of one person | 11 | read from the papers |
 | [`data/pictures.csv`](#datapicturescsv) | one figure or video in a paper that shows people with NEFL changes, their scans, nerve tests or tissue. Only its place is given: the picture itself stays in the paper | 23 | read from the papers |
 | [`data/blood_tests.csv`](#datablood_testscsv) | one blood test of one person | 31 | read from the papers |
+| [`data/baseline.csv`](#databaselinecsv) | one measure that a study of CMT would use, and how many people with signs of the disease have a published value of it | 19 | worked out by script |
+| [`data/baseline_values.csv`](#databaseline_valuescsv) | one published value of such a measure, for one person with signs of the disease | 830 | worked out by script |
 | [`data/group_results.csv`](#datagroup_resultscsv) | one result that a paper gives only for a group of people, not for each of them | 119 | read from the papers |
 | [`data/variants.csv`](#datavariantscsv) | one NEFL change, on transcript NM_006158.5 and protein NP_006149.2. Every change that a person here carries, that a paper found here names, or that ClinVar lists as disease-causing. Changes that leave the protein as it is are not listed | 123 | looked up |
 | [`data/variant_summary.csv`](#datavariant_summarycsv) | one NEFL change, with what every other table holds on it | 123 | worked out by script |
@@ -387,6 +389,57 @@ One row is one blood test of one person. Read from the papers. 31 rows.
 | `age_at_test_years` | words | Age at the test |
 | `quote` | words | Words copied from the paper, so that the passage can be found. Cells of a table in the paper are joined with semicolons |
 | `notes` | words | Doubts, contradictions in the paper, and anything else needed to read the row |
+
+## `data/baseline.csv`
+
+One row is one measure that a study of CMT would use, and how many people with signs of the disease have a published value of it. Worked out by script. 19 rows.
+
+| Column | Holds | Meaning |
+|---|---|---|
+| `measure` | words | A short name. Links to baseline_values.csv |
+| `group` | words | What kind of measure it is |
+| `name` | words | Its name here |
+| `what_it_is` | words | What it is, in a few words |
+| `named_in_framework` | words | yes if a paper of 2026 with recommendations for trials in CMT (PMC13438117) names it, cited if that paper only cites the article behind it, no if it does neither. The words are in tools/maps/framework.csv |
+| `what_counts` | words | What counts as a value here, and what does not |
+| `people` | whole numbers | How many people have at least one value. Each person counts once |
+| `families` | whole numbers | Their families |
+| `gene_changes` | whole numbers | How many different changes they carry |
+| `papers` | whole numbers | How many papers the values come from |
+| `people_with_age` | whole numbers | How many of these people have a known age, at the test or else at the examination |
+| `people_with_age_at_test` | whole numbers | For how many the paper gives the age at the test itself. For an ability that was lost and for a milestone it is the age at the event |
+| `age_lowest` | numbers | The lowest age, in years. Each person counts with the age at the first value |
+| `age_middle` | numbers | The middle age (median) |
+| `age_highest` | whole numbers | The highest age |
+| `people_under_18` | whole numbers | How many were under 18 at the first value |
+| `people_tested_again` | whole numbers | How many have a second value from a year or more later |
+| `people_by_gene_change` | words | How many people with each change |
+| `people_by_paper` | words | How many people from each paper |
+| `what_else_there_is` | words | What the papers have that comes nearest and does not count |
+
+## `data/baseline_values.csv`
+
+One row is one published value of such a measure, for one person with signs of the disease. Worked out by script. 830 rows.
+
+| Column | Holds | Meaning |
+|---|---|---|
+| `measure` | words | The measure. Links to baseline.csv |
+| `record_id` | words | The person: the paper's ID plus a number. Links to individuals.csv |
+| `source_id` | words | The paper: its PubMed Central ID, or its PubMed ID where it has none. Links to sources.csv |
+| `protein_change` | words | Short name of the protein change |
+| `dna_change` | words | DNA change on NM_006158.5 |
+| `age_years` | numbers | The age that stands with the value, in years |
+| `age_is_of` | words | the test, or the examination where the paper does not give the age at the test, or the event where the value is an age itself |
+| `visit` | words | Which visit or which nerve study, where there are several |
+| `what` | words | What was measured, and where |
+| `value` | words | The value as printed |
+| `unit` | words | Its unit, or what kind of steps it is in |
+| `value_number` | numbers | The value as a number. 0 where a nerve gave no response, and the middle of a printed range. NR for a grade of strength, because the steps are not all alike |
+| `no_response` | words | yes where a nerve gave no response, no where it did. NR for everything that is no nerve test |
+| `from_table` | words | The table of this dataset that the value comes from |
+| `quote` | words | Words copied from the paper, so that the passage can be found. Cells of a table in the paper are joined with semicolons |
+| `place` | words | Where in the paper the quote stands |
+| `link` | words | A link that opens the paper there |
 
 ## `data/group_results.csv`
 

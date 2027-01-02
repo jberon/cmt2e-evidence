@@ -20,6 +20,7 @@ Every table is a plain CSV file. It opens in Excel, and in any statistics progra
 | biopsies, and blood tests | `biopsies.csv`, `blood_tests.csv` | `record_id` |
 | which figures and videos show people with NEFL changes, their scans or their tissue | `pictures.csv` | `record_ids`, `family_key` |
 | results given only for a group of people | `group_results.csv` | `source_id` |
+| what a trial would measure, who has a published value of it, and each of these values | `baseline.csv`, `baseline_values.csv` | `measure`, `record_id` |
 | the NEFL changes | `variants.csv`, and counts of everything in `variant_summary.csv` | `variant_id` |
 | which papers report which change, used here or not | `variant_literature.csv` | `variant_id` |
 | how many people a 2017 review counted for each change | `published_counts.csv` | `variant_id` |

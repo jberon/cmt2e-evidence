@@ -219,7 +219,7 @@ const TOPICS = [
   ['What each change looks like', 'when it began, nerve tests, signs and reflexes, by gene change', '#/phenotypes', ['genotype and phenotype', 'genotype phenotype', 'phenotype', 'severity', 'most severe', 'worst', 'mildest', 'worst mutation', 'most severe mutation', 'mildest mutation']],
   ['What the papers call the disease', 'CMT2E, CMT1F and other names, and what a search finds', '#/names', ['types', 'types of CMT', 'names', 'names of the disease', 'other names', 'synonyms', 'diagnosis', 'subtypes', 'classification of CMT', 'PubMed', 'Europe PMC', 'search terms', 'search strategy', 'literature search', 'systematic review', 'finding papers', 'find papers', 'how to find papers', 'Embase', 'MeSH', 'OMIM', '607684', '607734', '617882', 'nomenclature', 'alias', 'aliases', 'CMT1F', 'CMTDIG', 'CMT2B5']],
   ['Women and girls', many(COUNTED.filter(p => p.analysis.sex === 'female').length, 'person', 'people'), '#/people?sex=female', ['female', 'females', 'women', 'woman', 'girl']], ['Men and boys', many(COUNTED.filter(p => p.analysis.sex === 'male').length, 'person', 'people'), '#/people?sex=male', ['male', 'males', 'men', 'man', 'boy']],
-  ['Nerve tests', 'median, ulnar, peroneal and sural nerve, by gene change', '#/phenotypes', ['nerve conduction velocity', 'motor nerve conduction velocity', 'MNCV', 'sensory nerve conduction velocity', 'SNCV', 'amplitude', 'distal latency', 'nerve conduction study', 'nerve conduction test', 'NCS', 'NCV', 'electrophysiology', 'CMAP', 'SNAP', 'compound muscle action potential', 'sensory nerve action potential', 'peroneal nerve', 'fibular nerve', 'sural nerve', 'ulnar nerve', 'median nerve']],
+  ['Nerve tests', 'median, ulnar, peroneal and sural nerve, by gene change', '#/phenotypes', ['nerve conduction velocity', 'motor nerve conduction velocity', 'MNCV', 'sensory nerve conduction velocity', 'SNCV', 'amplitude', 'distal latency', 'nerve conduction study', 'nerve conduction test', 'NCS', 'NCV', 'electrophysiology', 'CMAP', 'SNAP', 'compound muscle action potential', 'sensory nerve action potential', 'nerve response', 'nerve responses', 'nerve response size', 'size of nerve responses', 'peroneal nerve', 'fibular nerve', 'sural nerve', 'ulnar nerve', 'median nerve']],
   ['People with nerve tests', 'one row each', '#/people?has=electrophysiology', ['EMG~', 'electromyography~', 'needle EMG~']],
   ['Age when it began', 'by gene change', '#/phenotypes', ['age at onset', 'age of onset', 'onset', 'start', 'begin', 'first symptoms', 'first signs']],
   ['CMTNS', 'CMT neuropathy score', '#/people?has=scores', ['severity']], ['Scores', 'CMTNS, FDS, CMTPedS and others', '#/measures', [...uniq(Object.values(D.scores).flat().map(s => s[0].replace('CMTPedS part: ', ''))).filter(s => s !== 'CMTNS'), 'CMT examination score', 'FDS', 'functional disability scale', 'CMTPedS', 'ONLS', 'outcome measures', 'natural history', 'progression', 'follow-up']],
@@ -235,6 +235,8 @@ const TOPICS = [
   ['When people need help with walking', 'after how many years, and how alike relatives are', '#/help-walking', ['prognosis', 'outlook', 'course of the disease', 'disease course', 'walks~', 'walking', 'walking aids', 'wheelchair', 'wheelchair bound', 'stop walking', 'loss of walking', 'siblings', 'variability within families', 'survival analysis']],
   ['How long people live with it', 'no paper used here has studied it', '#/gaps?at=rarely-measured-in-people', ['life expectancy', 'lifespan', 'life span', 'length of life', 'survival', 'mortality', 'death', 'die', 'died', 'dying', 'fatal', 'live', 'live long']],
   ['Which results get worse with the years', 'nerve tests and scores beside the years since it began', '#/over-time', ['progression', 'progress', 'progressive', 'prognosis', 'natural history', 'over time', 'worsening', 'worse', 'disease duration', 'duration']],
+  ['Is there a baseline for a trial?', 'for each measure that a trial may use, who has a published value', '#/baseline', ['baseline', 'baselines', 'clinical trial', 'clinical trials', 'trials', 'trial', 'trial design', 'trial readiness', 'natural history', 'natural history study', 'outcome', 'outcomes', 'outcome measure', 'outcome measures', 'clinical outcome assessment', 'COA', 'endpoint', 'endpoints', 'end point', 'primary endpoint', 'external control', 'external controls', 'historical control', 'historical controls', 'control group', 'comparison group', 'placebo', 'CMT-FOM', 'CMTFOM', 'functional outcome measure', 'CMTInfS', 'CMT infant scale', 'CMT-HI', 'health index', 'quality of life', 'QoL', 'patient reported outcome', 'patient-reported outcomes', 'PRO', 'wearable', 'wearables', 'sensor', 'sensors', 'responsiveness', 'sensitivity to change', 'longitudinal', 'follow-up', 'follow up', 'rate of progression', 'progression', 'dynamometry', 'dynamometer', 'grip strength', 'timed tests', '10-meter walk', '6-minute walk', 'six minute walk', 'plan a study']],
+  ['How many people would fit a study', 'by gene change, measure, age and walking, with a warning where they are too few', '#/fit', ['inclusion criteria', 'inclusion', 'exclusion criteria', 'criteria', 'eligibility', 'eligible', 'eligible patients', 'qualify', 'who would qualify', 'how many people would qualify', 'enrollment', 'enrolment', 'enroll', 'enrol', 'recruitment', 'recruit', 'feasibility', 'trial size', 'sample size', 'power', 'power calculation', 'statistical power', 'study design', 'study population', 'plan a study', 'planning a study', 'plan a trial', 'clinical trial', 'how many patients for a trial']],
   ['How many people may have CMT2E', 'an estimate for any place', '#/how-many', ['how many people have CMT2E', 'prevalence', 'epidemiology', 'how common', 'how rare', 'rare', 'rare disease', 'number of patients', 'recruitment', 'trial size', 'gnomAD', 'allele frequency']],
   ['Ask a question, get a chart', 'any two results, signs or groups, and how sure the difference is', '#/chart', ['make your own chart', 'build a chart', 'chart', 'ask a question', 'question', 'graph', 'plot', 'figure', 'statistics', 'statistical test', 'p value', 'confidence interval', 'correlation', 'association', 'genotype-phenotype correlation', 'genotype phenotype', 'analysis', 'compare groups', 'men and women', 'sex differences', 'subgroup']],
   ['Explore the people', 'sort them, narrow them down step by step, and see what sets a group apart', '#/explore', ['explore', 'explorer', 'data explorer', 'analytics', 'dashboard', 'drill down', 'breakdown', 'break down', 'subgroup', 'subgroups', 'cohort', 'cohorts', 'filter', 'filters', 'filter people', 'group by', 'sort people', 'cross table', 'crosstab', 'cross tabulation', 'contingency table', 'pivot', 'pivot table', 'heat map', 'heatmap', 'every person', 'each person', 'dot plot', 'which signs go together', 'signs that go together', 'co-occurrence', 'cooccurrence']],
@@ -987,7 +989,8 @@ function home() {
     make('div', { cls: 'wide' },
       make('ul', { cls: 'numbers' }, number('#/people', COUNTED.length, 'people'), number('#/papers', papersWith, 'papers that describe them'), number('#/changes', CHANGES.flatMap(c => c.dna).length, 'gene changes'), number('#/trees', Object.keys(D.trees).length, 'family trees'), number('#/models', D.tally['laboratory papers'], 'laboratory papers')),
       make('div', { cls: 'first-row' }, make('div', { cls: 'actions' }, make('a', { cls: 'button main', href: EXCEL }, 'Download everything (Excel)'), make('a', { cls: 'button', href: '#/about?at=download' }, 'Other files, and how to cite it')),
-        make('p', {}, make('strong', {}, 'Living with CMT2E?'), ' If you or someone close to you has it, ', link('#/about?at=close-to-you', 'read this first'), '.')),
+        make('p', {}, make('strong', {}, 'Living with CMT2E?'), ' If you or someone close to you has it, ', link('#/about?at=close-to-you', 'read this first'), '.'),
+        make('p', {}, make('strong', {}, 'Planning a trial?'), ' See ', link('#/baseline', 'what there is to compare with'), ' and ', link('#/fit', 'how many people on record would fit'), '.')),
     chartToTry(),
     narrow() ? dotList(5) : figure('people-by-change'),
     make('div', { cls: 'rearrange' }, make('p', {}, 'Arrange these people another way:'), make('ul', { cls: 'chips' }, [['sign', 'Signs'], ['onset', 'Age when it began'], ['walks', 'How they walk'], ['type', 'Type of nerve disease'], ['has&color=none', 'What was measured']].map(([by, words]) => make('li', {}, link('#/explore?by=' + by, words))))),
@@ -1089,7 +1092,7 @@ function changePage(name, asked) {
   ];
   const file = kind => `NEFL-${c.name.replace(/\*/g, 'ter').replace(/\W+/g, '_')}-${kind}`;
   const plainPage = make('a', { cls: 'button', href: `change/${c.name.replace(/\*/g, 'ter').replace(/\W+/g, '_')}.html` }, 'Plain page to print or send');
-  if (counted.length) out.push(make('div', { cls: 'actions' }, make('a', { cls: 'button', href: comparing([c.name, partner(c.name)]) }, 'Compare with another change'), counted.length > 1 && make('a', { cls: 'button', href: explorer.from({ change: c.name }) }, `Explore these ${counted.length} people`), make('button', { type: 'button', on: { click: () => save(file('people') + '.csv', peopleCsv(mine)) } }, 'Download these people (CSV)'),
+  if (counted.length) out.push(make('div', { cls: 'actions' }, make('a', { cls: 'button', href: comparing([c.name, partner(c.name)]) }, 'Compare with another change'), counted.length > 1 && make('a', { cls: 'button', href: explorer.from({ change: c.name }) }, `Explore these ${counted.length} people`), fit.has(c.name) && make('a', { cls: 'button', href: fit.address({ ...fit.START, change: c.name }) }, 'Would they fit a study?'), make('button', { type: 'button', on: { click: () => save(file('people') + '.csv', peopleCsv(mine)) } }, 'Download these people (CSV)'),
     mine.some(p => D.nerves[p.id]) && make('button', { type: 'button', on: { click: () => save(file('nerve-tests') + '.csv', nerveCsv(mine)) } }, 'Download their nerve tests (CSV)'),
     copyButton('Copy PubMed numbers', () => pmids([...papers, ...other.map(r => r.source_id)]).join(', ')), plainPage, D.lists[c.name] && make('a', { cls: 'button', href: listAt(c.name) }, 'Check these cases line by line')));
   else out.push(make('div', { cls: 'actions' }, plainPage));
@@ -1582,20 +1585,23 @@ const MENU = [
   ['People', [
     ['explore', 'Explore the people', 'Sort them, narrow them down and compare them'],
     ['people', 'All people here', `${COUNTED.length}, to filter by change, sign or country`],
-    ['measures', 'What has been measured', 'Scores, walking, strength, blood and biopsies'],
     ['trees', 'Family trees', `${Object.keys(D.trees).length} trees from the papers, drawn in one style`],
     ['groups', 'Where people were tested', 'How often an NEFL change is found, by country']]],
+  ['Plan a study', [
+    ['baseline', 'Is there a baseline for a trial?', 'For each measure, who has a published value'],
+    ['fit', 'How many people would fit a study?', 'By gene change, measure, age and walking'],
+    ['measures', 'What has been measured', 'Scores, walking, strength, blood and biopsies'],
+    ['gaps', 'What is still missing', 'Open questions, and a form for new patients']]],
   ['Papers', [
     ['papers', 'All papers', 'Those used here, and those that could not be'],
     ['names', 'Names of the disease', 'Why a search for CMT2E misses most people'],
-    ['models', 'Laboratory studies', 'Mice, patient cells and the altered protein'],
-    ['gaps', 'What is still missing', 'Open questions, and a form for new patients']]],
+    ['models', 'Laboratory studies', 'Mice, patient cells and the altered protein']]],
   ['About', [
     ['about', 'About this page', 'Why and how it was made'],
     ['about?at=download', 'Download and cite', 'Excel, CSV, Zotero, EndNote and Phenopackets'],
     ['check', 'Check some yourself', 'One fact at a time, beside the paper’s words'],
     ['contribute', 'Contribute', 'Report a mistake or suggest a paper']]]];
-const VIEWS = { '': home, change: changePage, compare: comparePage, person: personPage, people: peoplePage, search: searchPage, about: aboutPage, contribute: contributePage, check: checkPage, explore: explorer.page };
+const VIEWS = { '': home, change: changePage, compare: comparePage, person: personPage, people: peoplePage, search: searchPage, about: aboutPage, contribute: contributePage, check: checkPage, explore: explorer.page, fit: fit.page };
 /* Each page opened gets a number, kept in the browser's history, so that going back returns to the same place on it. */
 const places = new Map(); let current = null, back = false, count = Date.now();
 
@@ -1610,7 +1616,7 @@ function render() {
   current = history.state ?? ++count; PLACE = null;
   const known = VIEWS[name] || (document.getElementById('view-' + name) ? (_, asked) => summary(name, asked) : () => [make('h1', {}, 'That page does not exist'), make('p', {}, link('#/', 'Go to the front page'), '.')]);
   main.replaceChildren(...known(id, new URLSearchParams(query)).flat(9).filter(Boolean));
-  if (!['', 'about', 'compare', 'check', 'person', 'search', 'people', 'explore'].includes(name)) contents(path);
+  if (!['', 'about', 'compare', 'check', 'person', 'search', 'people', 'explore', 'fit'].includes(name)) contents(path);
   sideways(main);
   const heading = main.querySelector('h1'); heading.tabIndex = -1;
   document.body.classList.toggle('home', name === '');

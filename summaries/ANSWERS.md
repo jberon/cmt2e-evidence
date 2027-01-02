@@ -4,6 +4,10 @@ Questions that matter for research on CMT2E, answered from the people in these p
 
 AI read the papers, and the maker of this dataset has checked 60 facts so far. Open the paper before you rely on a value.
 
+## [Is there a baseline for a trial?](BASELINE.md)
+
+Not yet. A 2026 paper with recommendations for trials in CMT ([Abrams 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13438117/)) names 16 kinds of measure. For six of them, the 50 papers read here have no value for anyone with an NEFL change. For six more, only one or two people have one. Strength (66 people) and the size of nerve responses (73 people) are the only ones that were measured in more than a few, and nearly all of these people were tested once.
+
 ## [Which test results are worse in people who have had it longer?](OVER_TIME.md)
 
 The disability score is higher, and hands and feet are weaker, in people who have had the disease for longer. The speed of their nerves shows no clear link with the years. Each person counts once, so this compares people. It does not show how fast one person changes.

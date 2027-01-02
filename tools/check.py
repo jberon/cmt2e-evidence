@@ -299,8 +299,17 @@ check('every variant with a wrong or impossible printed form says so', [v['varia
 
 # ---- 9. the tables and pages worked out from the others are up to date
 def fresh(module, function='build'): return getattr(importlib.import_module(module), function)()
-for table, module, function in (('phenotypes', 'make_phenotypes', 'build'), ('analysis', 'make_analysis', 'build'), ('variant_literature', 'make_variant_tables', 'literature'), ('variant_summary', 'make_variant_tables', 'summary')):
+for table, module, function in (('phenotypes', 'make_phenotypes', 'build'), ('analysis', 'make_analysis', 'build'), ('variant_literature', 'make_variant_tables', 'literature'), ('variant_summary', 'make_variant_tables', 'summary'), ('baseline', 'make_baseline', 'measures'), ('baseline_values', 'make_baseline', 'single_values')):
     check(f'{table}.csv is what {module}.py builds from the other files', [] if data(table) == fresh(module, function) else [f'run tools/{module}.py'])
+# Which papers name a measure of a trial, by the words in tools/maps/framework.csv: looked up again in every paper that has people in it.
+def written_in(s):
+    """All that a paper and its supplements say, as one line of text. Empty where the paper is not here."""
+    texts = [f'{PAPERS}/{d}/{s}.txt' for d in ('full', 'abstracts', '.')]
+    return ' '.join(re.sub(r'\s+', ' ', open(p, encoding='utf-8', errors='replace').read()) for p in [p for p in texts if os.path.exists(p)][:1] + sorted(glob.glob(f'{PAPERS}/supplementary/{s}__*.txt')))
+written = {s: written_in(s) for s in sorted({p['source_id'] for p in people})}
+if all(written.values()):
+    named = lambda m: sorted(s for s, x in written.items() if re.search(m['looked_for'], x, re.I))
+    check(f'the papers that name a measure of a trial are the ones in framework.csv ({len(written)} papers searched)', [(m['measure'], named(m)) for m in read('tools', 'maps', 'framework.csv') if m['looked_for'] != 'NR' and named(m) != sorted(x for x in m['mentioned_in'].split('; ') if x != 'NR')])
 
 for folder, module in (('summaries', 'make_summaries'), ('summaries/figures', 'make_figures')):
     built = fresh(module) | (fresh('make_trees') | fresh('make_answers', 'charts') if folder.endswith('figures') else fresh('make_answers'))

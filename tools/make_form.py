@@ -76,9 +76,10 @@ SIGNS = {
     'Nerves': '0012645'}
 USUAL = [('median', 'motor nerve conduction velocity', 'm/s'), ('median', 'CMAP', 'mV'), ('ulnar', 'motor nerve conduction velocity', 'm/s'), ('ulnar', 'CMAP', 'mV'), ('peroneal', 'motor nerve conduction velocity', 'm/s'), ('peroneal', 'CMAP', 'mV'),
          ('tibial', 'motor nerve conduction velocity', 'm/s'), ('tibial', 'CMAP', 'mV'), ('median', 'sensory nerve conduction velocity', 'm/s'), ('median', 'SNAP', 'µV'), ('ulnar', 'SNAP', 'µV'), ('sural', 'SNAP', 'µV')]   # the tests that papers print most often
-OTHER = [('CMT neuropathy score, second version (CMTNSv2)', 'the parts too, if you can', '0 to 36'), ('CMT examination score, second version (CMTESv2)', 'for when there are no nerve tests', '0 to 28'), ('CMT score for children (CMTPedS)', 'the parts too, if you can', '0 to 44'), ('Functional disability scale (FDS)', '', '0 to 8'),
+OTHER = [('CMT neuropathy score, second version (CMTNSv2)', 'the parts too, if you can', '0 to 36'), ('CMT examination score, second version (CMTESv2)', 'for when there are no nerve tests', '0 to 28'), ('CMT score for children (CMTPedS)', 'the parts too, if you can', '0 to 44'), ('CMT score for infants (CMTInfS)', 'for children up to age 4, the parts too if you can', ''), ('CMT functional outcome measure for adults (CMT-FOM)', 'the parts too, if you can', '0 to 100'), ('CMT Health Index (CMT-HI)', 'what the person reports', ''), ('Functional disability scale (FDS)', '', '0 to 8'),
+         ('Walking test', 'which one, such as 6 minutes or 10 meters, and with or without an aid', 'meters or seconds'), ('Strength measured with a device', 'which movement, which side and which device', ''),
          ('Muscle strength', 'which movement, and which side', '0 to 5'), ('Neurofilament light in the blood', 'which test, and what is normal for that age', 'pg/mL'),
-         ('Creatine kinase in the blood', 'what is normal there', 'U/L'), ('MRI of the leg muscles', 'which muscle, and how it was graded', ''), ('Biopsy of a nerve or a muscle', 'which one, and what was seen', '')]
+         ('Creatine kinase in the blood', 'what is normal there', 'U/L'), ('MRI of the leg muscles', 'which muscle, and how it was graded', ''), ('Fat in a leg muscle on MRI, measured', 'which muscle, and how it was measured', '%'), ('Biopsy of a nerve or a muscle', 'which one, and what was seen', '')]
 
 
 def known(where):

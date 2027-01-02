@@ -190,7 +190,11 @@ them with the papers. They caught 84 of the 85, and none of the other 1,575 turn
 | `imaging` | Copied by script from the supplementary tables of PMC8830812 |
 | `published_counts` | Copied from a table of the 2017 review by Horga and colleagues (PMC5580821) |
 | `screening/variant_mentions` | Read once, from the papers or their abstracts |
-| `phenotypes`, `analysis`, `variant_summary`, `variant_literature` | Worked out by script from the tables above |
+| `phenotypes`, `analysis`, `variant_summary`, `variant_literature`, `baseline`, `baseline_values` | Worked out by script from the tables above |
+
+Which measures a trial may use is in [`tools/maps/framework.csv`](tools/maps/framework.csv), for [the page on the baseline](summaries/BASELINE.md). Claude Opus read them once, on 2 January 2027, from
+[a paper with recommendations for trials in CMT](https://doi.org/10.1111/jns.70146), which names them in its text and requires none of them. `tools/check.py` looks for the names of these measures in the 50 papers with people,
+and stops the release when that file says anything else.
 
 What came of each test of a treatment is sorted in [`tools/maps/tried.csv`](tools/maps/tried.csv), for [the page on what has been tried](summaries/TRIED.md). Claude Opus did this once, on 1 January 2027,
 by the words in which each paper gives its result. It also looked through the 50 papers with people for a medicine against the disease itself, and found none.
@@ -277,6 +281,12 @@ drawn at random, with the results dealt out again among the families. On average
 [The page to explore the people](https://jberon.github.io/cmt2e-evidence/#/explore) works out its numbers in the browser too. [`tools/compare_explorer.py`](tools/compare_explorer.py) works them out once more from the files
 in `data/`, with code of its own. In version 0.33.0 both gave the same numbers for all 3,000 views that were drawn at random, and for 96 comparisons of a group with the others.
 The others are only people of whom the papers say that they do not belong to the group. Where the papers are silent, nobody is counted on either side.
+
+[The page on who would fit a study](https://jberon.github.io/cmt2e-evidence/#/fit) also counts in the browser. [`tools/compare_fit.py`](tools/compare_fit.py) sets it against [a second program](examples/who-would-fit.py), which
+has code of its own. In version 0.34.0 both said the same for all 3,000 studies that were drawn at random: who fits, who may fit, who has which value, from how many families, and where the middle lies. The table on
+[the baseline](summaries/BASELINE.md) was counted a second time too, by [another script](examples/baseline.py), with the same numbers. Both second programs follow the rules of the pages, so they check the counting and not the rules.
+So Claude Fable, which had built neither page, counted both again from their words alone, before it read any code. For the baseline it got the same number of people for 12 of 13 measures, and for the other page the same answer for 14 of 18
+studies. No number on the pages was wrong. The differences came from rules that the pages had not stated, and they state them now.
 
 A question typed on the chart page is read by fixed rules ([`tools/page/ask.js`](tools/page/ask.js)), and no AI answers it. The rules choose the chart, and the numbers are those of the chart.
 [`tools/page/questions.js`](tools/page/questions.js) asks the page 2,278 questions ([the list](tools/maps/questions.csv)) and fails when one of them is read in another way than before.

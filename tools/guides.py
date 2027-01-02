@@ -10,6 +10,7 @@ import answer_how_many as size
 import answer_names as names
 import answer_one_copy as one
 import answer_tried
+import trial
 import answer_walking as walking
 import make_list
 from add_answers import MAKER
@@ -64,6 +65,7 @@ def pieces():
     nerves, scores, strength, imaging, cohorts, studies = (data(t) for t in ('electrophysiology', 'scores', 'strength', 'imaging', 'cohorts', 'models_and_therapies'))
     variants, pairs = data('variants'), data('duplicates')
     closed, looked, second = (read('screening', f) for f in ('not-included.csv', 'screened.csv', 'second-search.csv'))
+    for_trial = {s['m']['measure']: s for s in trial.summary()}; asked_for = [s for s in for_trial.values() if s['m']['named_there'] == 'yes']; no_value = word(sum(not s['people'] for s in asked_for)); again_ = len(set().union(*(s['again'] for s in for_trial.values())))   # what a trial would measure
     count = collections.Counter; tests = answer_tried.counted(); came = count(t.result for t in tests)
     quick = {(q['about'], q['says']) for q in quick_check()['questions']}; by_hand, person_says = {k: v for k, v in by_fact().items() if k in quick}, by_people(); verdicts = count(by_hand.values()); off = verdicts['wrong']; sure = off + verdicts['right']   # what people said in the quick check, each fact once
     z, off = 1.96, off / sure; most = 100 * (off + z * z / 2 / sure + z * (off * (1 - off) / sure + (z / 2 / sure) ** 2) ** .5) / (1 + z * z / sure)   # the upper end of the 95% Wilson range
@@ -136,7 +138,8 @@ def pieces():
     checked = make_list.lists()['N98S']; reports, hard = len({l['record_id'] for l in checked}), sum(l['why'] != '' for l in checked)   # the checking list
     f, c, k, r, t = (gold(name) for name in ('family', 'cohort', 'kim', 'prose', 'parsed')); answers = [x[4] for x in own.short_answers()]
     return {
-        'README.md': [by_people()['says'], f'Of {len(tests)} papers, {came["helped"]} report that it helped, {came["in part"]} that it helped in part, and {came["did not help"]} that it did not.', f'helped in all {word(sum(t.idea == "copy" for t in tests))} papers that tried it.', f'holds on the {reports} reports of people with N98S, {len(checked)} lines for one sitting', f'[short answers to {word(len(answers))} common questions](summaries/OWN_CHART.md)', f'The last search for new papers was on {SEARCHED_ON}.', f'[Donate to Team Julia]({JULIA})',
+        'README.md': [f'names {len(asked_for)} kinds of measure. For {no_value} of them, the {len({p["source_id"] for p in data("individuals")})} papers read here have no value for anyone with an NEFL change. Strength ({len(for_trial["strength"]["people"])} people) and nerve responses ({len(for_trial["nerves"]["people"])} people) are the only ones', f'only {word(again_)} people were tested again after a year or more.',
+            by_people()['says'], f'Of {len(tests)} papers, {came["helped"]} report that it helped, {came["in part"]} that it helped in part, and {came["did not help"]} that it did not.', f'helped in all {word(sum(t.idea == "copy" for t in tests))} papers that tried it.', f'holds on the {reports} reports of people with N98S, {len(checked)} lines for one sitting', f'[short answers to {word(len(answers))} common questions](summaries/OWN_CHART.md)', f'The last search for new papers was on {SEARCHED_ON}.', f'[Donate to Team Julia]({JULIA})',
             by_people()['unread'],
             f'{len(rows)} records from {papers} papers. {Word(T["repeats"])} of them repeat someone from another paper, which leaves {P} people with {len(here)} different NEFL changes: {T["with signs"]} with signs of the disease, {T["without signs"]} without, and {word(T["health not known"])} whose health the paper does not know. {Word(maybe)} of the {P} may be repeats too. The count is {P - maybe} if all of them are, and [LIMITATIONS.md](LIMITATIONS.md) (5) has it by every rule.',
             f'A review of 2017 counted {in_review["N98S"]} people with N98S, some of them the same, and the disease began by age 3 in {reviewed_young}.',
@@ -180,7 +183,7 @@ def pieces():
             f'Of the {in_trees(drawn("no"))} people drawn as well, {known(drawn("no"))} have a known result.', f'Two papers supply {sum(n for _, n in now_in.most_common(2))} of the {P} people',
             f'{again} people were examined more than once with results.', f'The {found["second search"]} papers of the second search and the {word(found["third search"])} of the third', f'{why["excluded on rights grounds"]} papers were left out under this rule', f'12 of the {why["excluded on rights grounds"]} had been read for early versions',
             f'{sum(i == "not coded" for i in wordings.values())} of the {len(wordings):,} wordings have no standard name', f'It has {len(studies)} entries from {lab} papers, one for each change and kind of model in a paper, so entries are not studies. {abstracts} of them were read from the abstract alone.', f'found {asked["wrong"]} wrong, most of them about groups or in notes'],
-        'METHODS.md': [by_people()['says'], f'It also looked through the {answer_tried.with_people()} papers with people for a medicine', f'on the {reports} reports of people with this change, in {len(checked)} lines', f'which is so for {hard} lines', f'both gave the same numbers for all {own.AGREED[1]:,} charts with everyone in them, and for {own.AGREED[2]:,} with only some people or without one paper.',
+        'METHODS.md': [f'the names of these measures in the {answer_tried.with_people()} papers with people', by_people()['says'], f'It also looked through the {answer_tried.with_people()} papers with people for a medicine', f'on the {reports} reports of people with this change, in {len(checked)} lines', f'which is so for {hard} lines', f'both gave the same numbers for all {own.AGREED[1]:,} charts with everyone in them, and for {own.AGREED[2]:,} with only some people or without one paper.',
             f"asks the page {len(read('tools', 'maps', 'questions.csv')):,} questions ([the list](tools/maps/questions.csv))",
             f'The 95% ranges were last tried in version {own.TRIED[3]}, on {own.TRIED[0]} comparisons drawn at random, with the results dealt out again among the families. On average they held the right answer in {own.TRIED[1]} of 100 tries, and in the worst of them in {own.TRIED[2]}.', f'The last search for new papers was on {SEARCHED_ON}.', f'asks about {len(quick_check()["questions"])} facts, one at a time', f'{quick_check()["facts_that_fit_the_rule"]:,} facts fit that rule', 
             f'has the {len(doubted)} that they questioned, and what was decided.', f'It returned {len(looked)} records.', f'{forward - back} went forward and {len(looked) - forward + back} did not.', f'the full text of 371 of the {len(looked) - forward + back} papers that had been excluded',
@@ -230,15 +233,15 @@ def pieces():
         'CITATION.cff': [
             f'{P} published people with a change in the gene NEFL (Charcot-Marie-Tooth disease type 2E, also reported as 1F and as dominant intermediate G), from {papers} papers',
             f'Also {one_tree} family trees, {len(variants)} NEFL changes, {len(cohorts)} groups of patients who were tested, and {len(studies)} laboratory entries from {lab} papers.', by_people()['short'], 'cff-version: 1.2.0'],
-        'CHANGELOG.md': [f'{len(tests)} papers tried something in mice or in cells, and none in people.'],   # the newest entry only
+        'CHANGELOG.md': [f'For {no_value} of the {len(asked_for)} measures, the {len({p["source_id"] for p in data("individuals")})} papers read here have none.'],   # the newest entry only
     }
 
 
 # What the data cannot give: the searches, the readings, and what earlier versions said. These come from the records kept while the work was done.
 TOLD = {
-    'README.md': ['That filled 232 ', f'but {AGAIN[0]} other things did not match, such as', 'You need Python 3.12 or newer', 'It compared 15 people with their papers', 'Together they describe more than 80 people.', '© 2026 Joshua Beron'],
+    'README.md': ['A 2026 paper with recommendations for trials in CMT', 'That filled 232 ', f'but {AGAIN[0]} other things did not match, such as', 'You need Python 3.12 or newer', 'It compared 15 people with their papers', 'Together they describe more than 80 people.', '© 2026 Joshua Beron'],
     'LIMITATIONS.md': ['Another one, of 1,575 values in the main table,', f'and {AGAIN[0]} things came to light that did not match, {AGAIN[1]} of them larger:', 'Of about 4,700 gaps, 232 are filled', '21 of people with N98S, and 211 of everyone else', 'The first found 8 of those 21, and 82 of the 186 that', 'The last is FC930-1, aged 63,', 'while FC930-3, aged 37,', 'a wrong detail in 20 of 64 patient groups', 'A later check, of 4,110 sentences,', 'Together they describe more than 80 people', '(see 13)', '(see 14)'],
-    'METHODS.md': ['gave the same numbers for all 3,000 views that were drawn at random, and for 96 comparisons of a group with the others.',
+    'METHODS.md': ['both said the same for all 3,000 studies that were drawn at random', 'For the baseline it got the same number of people for 12 of 13 measures, and for the other page the same answer for 14 of 18 studies.', 'gave the same numbers for all 3,000 views that were drawn at random, and for 96 comparisons of a group with the others.',
         'a script wrote 1,620 values of `analysis.csv` as short claims, made 45 of them wrong and added 40 on', 'They caught 84 of the 85, and none of the other 1,575 turned out',
         'It covered 37 columns of', 'were looked at again on 26 December.', 'The four papers added on 26 December and the two added on 1 January were read once', 'It gave 259, and 98 of them were on no list here. By their titles and abstracts, none of the 98 studies', 'for the gene together with each of the 122 changes', 'The last two came from ClinVar on', 'So on 26 December the full texts in Europe PMC were searched', 'It returned 754 records, and 658 of them were on no list here', 'A script could read 522 of those.', '(section 10)', 'Corrections followed on 25 and 26 December', '([section 10](#10-an-audit-from-outside))', 'the audit in section 10.', '26 mistakes were made on purpose in a copy', 'Each of the 26 was caught.', 'what a review of 2017 says of papers',
         'The audit compared 15 people with the 11 papers', '| "178 people" and "78 laboratory studies" can be taken', 'The 78 were entries, from 47 papers |', '(5) and the web page', '| Yes, and it was 15 |', '| "Children under 5 are left out"', 'A Chinese paper of 2019', 'whether FC930-1 and FC930-3 in',
@@ -250,7 +253,7 @@ TOLD = {
         'written out as 4,285 short sentences. A script made 175 of them wrong on purpose', 'It caught 167 of the 175, and'],
     'data/README.md': ['[Step 3 of the first scripts', 'and type 2B5 are four names', 'Of the 13 families with `shared_ancestor` `likely`, 10 are related', 'A score of 0 is a result', 'the grade from 0 to 5', 'prints 0 for it, and `value` keeps that 0', 'a 2017 review counted', '"second decade" becomes 10 and 19, and never 15', 'Position 54 is a C', 'Mersiyanova 2000'],
     'phenopackets/README.md': ['Phenopacket format (version 2.0)', 'chromosome 8 of GRCh38', '(GRCh38)', 'type 2E, type 1F and'],
-    'CHANGELOG.md': ['the same numbers for all 3,000 views that were drawn at random'],
+    'CHANGELOG.md': ['A 2026 paper with recommendations for trials in CMT', 'agreed with the page on all 3,000 studies that were drawn at random'],
     'accuracy/README.md': [f'But {AGAIN[0]} other things did not match, {AGAIN[1]} of them larger,',
         'which filled 232 of them, and so were its values.', 'says on 98 people as 1,620 short claims', 'They come from 38 papers.', 'The script then made 45 of the claims wrong and added 40 on',
         '**They caught 84 of the 85 planted mistakes**, which is 99% (likely range 94% to nearly 100%).', 'said of the other 1,575:', '| 508 | 6 | 0 |', '| 470 | 23 | 0 |', '| 169 | 2 | 0 |', '| 142 | 0 | 0 |', '| 90 | 1 | 0 |', '| 196 | 2 | 0 |', '| **1,575** | **34** | **0** |',
