@@ -300,10 +300,16 @@ column of the person can be shown with its headings, and when the number or word
 the size of patient groups. The kinds take turns, every paper comes once before one comes again, and a hash decides the rest. A question keeps its place for as long as its fact is in the data, so a new paper does not move what people have answered. So the quick check shows how often plain facts
 were copied wrongly. It says nothing about signs and symptoms, or about what was left out.
 
-[The list of every case with N98S](https://jberon.github.io/cmt2e-evidence/#/check?list=N98S) is for someone who knows CMT. It has what `analysis.csv` holds on the 20 reports of people with this change, in 240 lines. For each line, Claude Opus
-copied the words of the paper, and wrote down the reason where the value had needed a judgment, which is so for 108 lines. Two scripts keep the list honest. `make_places.py` stops when the words of a line do not stand in the paper, and says
-where they do. [`tools/make_list.py`](tools/make_list.py) writes what we recorded from `analysis.csv` itself, and stops when a value there has no line, when a line does not speak of its value, or when something is left open without a reason. So the list cannot say anything else than the tables, and it leaves no value out except in
-the few columns that the page names. [`tools/add_answers.py`](tools/add_answers.py) takes in what people answer. A fact that two people checked counts once, as wrong if one of them says so.
+[The page that shows one person at a time](https://jberon.github.io/cmt2e-evidence/review.html) is for someone who knows CMT. It has what `analysis.csv` holds on all 183 records, in 1,854 lines. [The list of every case with N98S](https://jberon.github.io/cmt2e-evidence/#/check?list=N98S) has the 240 lines on the 20
+reports of people with this change, in one piece and for paper. For each line, Claude Opus copied the words of the paper, and wrote down the reason where the value had needed a judgment, which is so for 658 lines, 108 of them on people with N98S. Two scripts keep the
+lines honest. `make_places.py` stops when the words of a line do not stand in the paper, and says where they do. [`tools/make_list.py`](tools/make_list.py) writes what we recorded from `analysis.csv` itself, and stops when a value there has no line, when a line does
+not speak of its value, or when something is left open without a reason. So the lines cannot say anything else than the tables, and they leave no value out except in the few columns that the page names.
+
+A third script, [`tools/compare_review.py`](tools/compare_review.py), does not trust the first two. It reads the page as it stands in a browser, turns each sentence back into values with rules of its own, and compares them with `analysis.csv` in both directions.
+In version 0.35.0 all 1,854 lines agreed. To see what it would miss, 2,946 mistakes were put into the lines, one at a time. It noticed every changed word and number. What it did not notice were 75 whole lines that had been taken out, and each of those said only that
+something is left open, or repeated another line. This shows that the page says what the table holds. It does not show that the table is right, and that is what the page is for.
+
+[`tools/add_answers.py`](tools/add_answers.py) takes in what people answer. A fact that two people checked counts once, as wrong if one of them says so.
 
 [`tools/fetch_papers.py`](tools/fetch_papers.py) lets anyone repeat this. With papers freshly downloaded by it, all 2,289 quotes from papers in PubMed Central or from free abstracts
 matched. The other 67 come from the four papers that are not there, and matched the copies of the publisher or the university library.

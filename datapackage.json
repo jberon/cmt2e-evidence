@@ -3,7 +3,7 @@
  "name": "cmt2e-evidence",
  "title": "CMT2E evidence: published people with NEFL changes",
  "description": "175 published people with a change in the gene NEFL (Charcot-Marie-Tooth disease type 2E, also reported as type 1F and as dominant intermediate G), from 50 papers, with the families, nerve results, strength, scores, scans and signs that the papers give for them, and what is published on each change. Read by AI at least twice, with the words behind each person. The maker of this dataset, who is not a clinician, has compared 60 facts with the papers, and all of them matched. Whole records have not been checked by a person yet. Not a registry and not medical advice.",
- "version": "0.34.0",
+ "version": "0.35.0",
  "created": "2027-01-02T00:00:00Z",
  "homepage": "https://jberon.github.io/cmt2e-evidence/",
  "repository": "https://github.com/jberon/cmt2e-evidence",
@@ -3818,8 +3818,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 84011,
-   "hash": "sha256:2a43fd590de43072677882e6123d50991a1b071c11f28e5d1284b2ea2142ea45",
+   "bytes": 84253,
+   "hash": "sha256:5863d893a5898b93b32e51d78047fe5f09b2d6185721d45863cd275460604108",
    "rowCount": 240,
    "schema": {
     "fields": [
@@ -3884,6 +3884,91 @@
      "NR"
     ],
     "primaryKey": "line",
+    "foreignKeys": [
+     {
+      "fields": "record_id",
+      "reference": {
+       "resource": "individuals",
+       "fields": "record_id"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "profile": "tabular-data-resource",
+   "name": "list-everyone",
+   "path": "accuracy/list-everyone.csv",
+   "title": "One row is one line of the page that shows one person at a time: what is recorded on a person, beside the words of the paper",
+   "description": "Worked out by script.",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "bytes": 670045,
+   "hash": "sha256:052f1779ececa5aefb7f3c14e6705bc81933f1b37ea830a3c9c06fb6fb4535b4",
+   "rowCount": 1854,
+   "schema": {
+    "fields": [
+     {
+      "name": "line",
+      "type": "integer",
+      "description": "Its number among the lines of this person, as on the page"
+     },
+     {
+      "name": "record_id",
+      "type": "string",
+      "description": "The person: the paper's ID plus a number. Links to individuals.csv"
+     },
+     {
+      "name": "person",
+      "type": "string",
+      "description": "The paper, and what it calls the person"
+     },
+     {
+      "name": "heading",
+      "type": "string",
+      "description": "Where the words are cells of a table: the headings of these cells, joined with semicolons. Empty where the words are a sentence"
+     },
+     {
+      "name": "words",
+      "type": "string",
+      "description": "The words of the paper. Cells of a table are joined with semicolons. Empty where no paper says it, because it comes from comparing two of them"
+     },
+     {
+      "name": "note",
+      "type": "string",
+      "description": "What the paper says of a sign or a short form in these words"
+     },
+     {
+      "name": "recorded",
+      "type": "string",
+      "description": "What the tables here say, worked out from analysis.csv. \"Left open\" means that the paper does not say it, so the tables hold nothing there"
+     },
+     {
+      "name": "why",
+      "type": "string",
+      "description": "The reason, where the value needed a judgment"
+     },
+     {
+      "name": "columns",
+      "type": "string",
+      "description": "The columns of analysis.csv that rest on these words"
+     },
+     {
+      "name": "place",
+      "type": "string",
+      "description": "Where the words stand: a table, a section of the text, the abstract or a supplementary file"
+     },
+     {
+      "name": "link",
+      "type": "string",
+      "description": "Opens the paper there"
+     }
+    ],
+    "missingValues": [
+     "",
+     "NR"
+    ],
     "foreignKeys": [
      {
       "fields": "record_id",

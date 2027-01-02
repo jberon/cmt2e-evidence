@@ -39,6 +39,7 @@ This page is written by `tools/make_datapackage.py` from `tools/tables.py`. `dat
 | [`screening/second-screen.csv`](#screeningsecond-screencsv) | one of the 62 papers of the first search that were screened a second time, without sight of the first decision | 62 | a record of the work |
 | [`accuracy/third-reading.csv`](#accuracythird-readingcsv) | one kind of difference that the third reading found, or the second reading of the pictures, and what was done | 19 | a record of the work |
 | [`accuracy/list-n98s.csv`](#accuracylist-n98scsv) | one line of the checking list for N98S: what is recorded on a person with this change, beside the words of the paper | 240 | worked out by script |
+| [`accuracy/list-everyone.csv`](#accuracylist-everyonecsv) | one line of the page that shows one person at a time: what is recorded on a person, beside the words of the paper | 1,854 | worked out by script |
 | [`accuracy/adjudication-log.csv`](#accuracyadjudication-logcsv) | one difference between the first two readings, and how it was settled | 745 | a record of the work |
 
 ## `data/analysis.csv`
@@ -830,6 +831,24 @@ One row is one line of the checking list for N98S: what is recorded on a person 
 | Column | Holds | Meaning |
 |---|---|---|
 | `line` | whole numbers | Its number, as on the web page and on paper |
+| `record_id` | words | The person: the paper's ID plus a number. Links to individuals.csv |
+| `person` | words | The paper, and what it calls the person |
+| `heading` | words | Where the words are cells of a table: the headings of these cells, joined with semicolons. Empty where the words are a sentence |
+| `words` | words | The words of the paper. Cells of a table are joined with semicolons. Empty where no paper says it, because it comes from comparing two of them |
+| `note` | words | What the paper says of a sign or a short form in these words |
+| `recorded` | words | What the tables here say, worked out from analysis.csv. "Left open" means that the paper does not say it, so the tables hold nothing there |
+| `why` | words | The reason, where the value needed a judgment |
+| `columns` | words | The columns of analysis.csv that rest on these words |
+| `place` | words | Where the words stand: a table, a section of the text, the abstract or a supplementary file |
+| `link` | words | Opens the paper there |
+
+## `accuracy/list-everyone.csv`
+
+One row is one line of the page that shows one person at a time: what is recorded on a person, beside the words of the paper. Worked out by script. 1,854 rows.
+
+| Column | Holds | Meaning |
+|---|---|---|
+| `line` | whole numbers | Its number among the lines of this person, as on the page |
 | `record_id` | words | The person: the paper's ID plus a number. Links to individuals.csv |
 | `person` | words | The paper, and what it calls the person |
 | `heading` | words | Where the words are cells of a table: the headings of these cells, joined with semicolons. Empty where the words are a sentence |

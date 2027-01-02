@@ -9,29 +9,13 @@ const CHANGES = Object.values(D.changes).sort((a, b) => a.codon - b.codon || a.n
 const COUNTED = D.people.filter(p => p.counted), BY_ID = new Map(D.people.map(p => [p.id, p])), PERSON = id => BY_ID.get(id);
 const SEEN = CHANGES.filter(c => c.dna.some(d => d.people));
 
+/*BASICS*/
 // ------------------------------------------------------------------ small tools
-function make(tag, props = {}, ...children) {
-  const el = document.createElement(tag);
-  for (const [k, v] of Object.entries(props)) {
-    if (v === null || v === undefined || v === false) continue;
-    if (k === 'on') Object.entries(v).forEach(([name, f]) => el.addEventListener(name, f));
-    else el.setAttribute(k === 'cls' ? 'class' : k, v === true ? '' : v);
-  }
-  el.append(...children.flat(9).filter(c => c !== null && c !== undefined && c !== false && c !== ''));
-  return el;
-}
-const link = (to, ...words) => make('a', { href: to }, ...words);
 const at = (page, id) => `#/${page}/${encodeURIComponent(id).replace(/\*/g, '%2A')}`;
 const onSite = part => location.href.replace(/[?#].*/, '') + part;   // a link to a part of the page, to copy. What stands before the #, such as ?count=off, is one visitor's own choice
-const many = (n, one, more) => `${n.toLocaleString('en')} ${n === 1 ? one : more || one + 's'}`;
-const sum = (list, f) => list.reduce((n, x) => n + f(x), 0);
-const cap = s => s.charAt(0).toUpperCase() + s.slice(1), low = s => /^(Achilles|Babinski|Romberg|MRI|CMTNS)\b/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1);
-const num = x => /^-?\d+(\.\d+)?$/.test(x ?? '') ? Number(x) : null;
-const uniq = list => [...new Set(list)];
 const paper = id => D.papers[id] || { name: id, url: '' };
 const NARROW = '(max-width: 47.5em)', narrow = () => matchMedia(NARROW).matches;   // 760 px, and wider where someone has set bigger letters in the browser
 const cite = id => paper(id).url ? link(paper(id).url, paper(id).name) : paper(id).name;
-const say = words => { document.getElementById('said').textContent = words; };
 const tidy = quote => quote.replace(/\s+;\s+/g, '; ').replace(/[\s;|]+$/, ''); // table cells are joined with " ; " in the data
 // A place in a paper, as a link. Most of them open the paper at the quoted words, which the browser then highlights.
 const there = ([place, to]) => link(to, place);
@@ -40,29 +24,6 @@ const spots = (id, part) => ((D.where[id] || {})[part] || []).map(([place, to]) 
 const inPaper = (id, part) => { const all = spots(id, part); return all.length > 0 && make('p', { cls: 'soft small' }, all.length > 1 ? 'Each value is a link to its own words in the paper.' : ['In the paper: ', there(all[0])]); };
 const sourced = (id, part, k, value) => { const all = spots(id, part); return all.length > 1 ? make('a', { cls: 'sourced', href: all[k][1], title: `In the paper: ${all[k][0]}` }, value) : value; };
 const inQuotes = (quote, place) => make('div', { cls: 'quote' }, `“${tidy(quote)}”`, place && [' ', there(place)]);
-
-function group(list, key) {
-  const out = new Map();
-  for (const x of list) { const k = key(x); out.has(k) ? out.get(k).push(x) : out.set(k, [x]); }
-  return out;
-}
-
-function save(name, rows) {
-  const cell = x => '"' + String(x ?? '').replace(/"/g, '""') + '"';
-  const file = new Blob(['\ufeff' + rows.map(r => r.map(cell).join(',')).join('\r\n') + '\r\n'], { type: 'text/csv;charset=utf-8' });
-  const a = make('a', { href: URL.createObjectURL(file), download: name });
-  document.body.append(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-}
-
-function copyButton(label, text) {
-  const byHand = make('label', { cls: 'by-hand', hidden: true }, 'This browser does not let the button copy. Select these words and copy them:', make('textarea', { rows: 5, readonly: true, on: { focus: () => { box.value = text(); box.select(); } } })), box = byHand.lastChild;
-  const b = make('button', { type: 'button', on: { click: async () => {
-    try { await navigator.clipboard.writeText(text()); b.textContent = 'Copied'; say('Copied'); byHand.hidden = true; setTimeout(() => { b.textContent = label; }, 1800); }
-    catch { (b.closest('.actions') || b).after(byHand); byHand.hidden = false; box.blur(); box.focus(); } // it takes the words when it is clicked, so they are never older than the answers
-  } } }, label);
-  return b;
-}
 
 // ------------------------------------------------------------------ names: the same change is written in many ways
 const LETTER = { ala: 'a', arg: 'r', asn: 'n', asp: 'd', cys: 'c', gln: 'q', glu: 'e', gly: 'g', his: 'h', ile: 'i', leu: 'l', lys: 'k', met: 'm', phe: 'f', pro: 'p', ser: 's', thr: 't', trp: 'w', tyr: 'y', val: 'v' };
@@ -250,7 +211,7 @@ const TOPICS = [
   ['Two ways to have NEFL disease', 'one changed copy of the gene, or both', '#/phenotypes?at=two-ways-to-have-nefl-disease', ['dominant', 'autosomal dominant', 'dominant CMT', 'recessive', 'autosomal recessive', 'recessive CMT', 'heterozygous', 'inheritance', 'inherited', 'hereditary', 'pass on', 'will my children get it', 'genetic~', 'is it genetic', 'is it inherited', 'is it hereditary', 'contagious']],
   ['Carriers without signs', `${many(COUNTED.filter(p => illOf(p) === 'no').length, 'person', 'people')} who have a change and no signs of the disease`, '#/people?ill=no', ['carrier', 'carriers', 'asymptomatic', 'asymptomatic carriers', 'unaffected', 'unaffected carriers', 'healthy', 'presymptomatic', 'without symptoms', 'no symptoms', 'without signs', 'no signs', 'without any symptoms', 'without any signs', 'free of symptoms', 'symptom-free', 'penetrance']],
   ['What is still missing', 'changes nobody has studied and measures nobody has taken', '#/gaps', ['gaps', 'research questions']], ['Writing up a new patient', 'what others need to know, and a form for it', '#/gaps?at=what-papers-leave-out-about-a-person', ['form', 'case report', 'template', 'minimum data set', 'common data elements']], ['Download', 'Excel, CSV and how to cite', '#/about', ['cite', 'citation', 'Excel', 'CSV', 'licence', 'license']],
-  ['Check it yourself', 'compare the data with the words of the papers', '#/check', ['quick check', 'verify', 'validate', 'validation', 'accuracy', 'quality', 'review', 'expert review', 'how reliable']], ...Object.keys(D.lists).map(name => [`Check every case with ${name}`, 'line by line, beside the words of the papers', '#/check?list=' + name, ['expert review', 'checklist', 'verify', 'validate']]),
+  ['Check it yourself', 'compare the data with the words of the papers', '#/check', ['quick check', 'verify', 'validate', 'validation', 'accuracy', 'quality', 'review', 'expert review', 'how reliable']], ...Object.keys(D.lists).map(name => [`Check every case with ${name}`, 'line by line, beside the words of the papers', reviewAt(name), ['expert review', 'checklist', 'verify', 'validate']]),
   ['Contribute', 'mistakes, missing papers, ideas and email', '#/contribute', ['mistake', 'error', 'correction', 'feature', 'request', 'suggest', 'missing paper', 'contact', 'email', 'feedback', 'how to help', 'how can I help', 'help out', 'volunteer', 'help~']],
 ];
 for (const [name, words, go, more = []] of TOPICS) enter('Topic', name, words, go, [name, ...(/^\d/.test(words) ? [] : [words]), ...more], 30);   // “82 people” is no name for anything
@@ -1094,7 +1055,7 @@ function changePage(name, asked) {
   const plainPage = make('a', { cls: 'button', href: `change/${c.name.replace(/\*/g, 'ter').replace(/\W+/g, '_')}.html` }, 'Plain page to print or send');
   if (counted.length) out.push(make('div', { cls: 'actions' }, make('a', { cls: 'button', href: comparing([c.name, partner(c.name)]) }, 'Compare with another change'), counted.length > 1 && make('a', { cls: 'button', href: explorer.from({ change: c.name }) }, `Explore these ${counted.length} people`), fit.has(c.name) && make('a', { cls: 'button', href: fit.address({ ...fit.START, change: c.name }) }, 'Would they fit a study?'), make('button', { type: 'button', on: { click: () => save(file('people') + '.csv', peopleCsv(mine)) } }, 'Download these people (CSV)'),
     mine.some(p => D.nerves[p.id]) && make('button', { type: 'button', on: { click: () => save(file('nerve-tests') + '.csv', nerveCsv(mine)) } }, 'Download their nerve tests (CSV)'),
-    copyButton('Copy PubMed numbers', () => pmids([...papers, ...other.map(r => r.source_id)]).join(', ')), plainPage, D.lists[c.name] && make('a', { cls: 'button', href: listAt(c.name) }, 'Check these cases line by line')));
+    copyButton('Copy PubMed numbers', () => pmids([...papers, ...other.map(r => r.source_id)]).join(', ')), plainPage, make('a', { cls: 'button', href: reviewAt(c.name) }, counted.length > 1 ? 'Check these people line by line' : 'Check this person line by line')));
   else out.push(make('div', { cls: 'actions' }, plainPage));
   out.push(make('details', { cls: 'names' }, make('summary', {}, 'Names and genome positions'), c.dna.map(d => make('dl', { cls: 'said' }, namesOf(c, d).flatMap(([k, v]) => [make('dt', {}, k), make('dd', {}, v)])))));
   const alongside = counted.length ? [c.name, ...byPeople().filter(n => spot.some(x => x.name === n))].slice(0, 4) : [];
@@ -1306,7 +1267,7 @@ function personPage(id) {
       make('div', { cls: 'next' }, same[i - 1] && make('a', { cls: 'button', href: at('person', same[i - 1].id) }, '‹ Previous'), same[i + 1] && make('a', { cls: 'button', href: at('person', same[i + 1].id) }, 'Next ›'))),
     self.length > 0 && make('p', { cls: 'note' }, p.repeat === 'sure' ? REPEAT.sure : compared.some(d => d.verdict === 'same person') ? 'This person is also in another paper here, and is counted only once.' : REPEAT.maybe, ' See ', also(uniq(self)), '.'),
     a.change_assumed === 'yes' && make('p', { cls: 'note' }, 'The paper says that this person was not tested for the change. It still counts the person as a carrier.'),
-    make('div', { cls: 'actions' }, source.url && make('a', { cls: 'button', href: treeOnly(p) ? D.trees[a.family_key].link : exact ? start[1] : source.url }, treeOnly(p) ? 'Open the family tree in the paper' : exact ? 'Open the paper at this person' : 'Open the paper'), make('a', { cls: 'button', href: tellAbout(p.id) }, 'Report a mistake'), p.counted && make('a', { cls: 'button', href: '#/check?card=' + p.id }, 'Check this record'), copyButton('Copy link', () => `${location.origin}${location.pathname}${at('person', p.id)}`)),
+    make('div', { cls: 'actions' }, source.url && make('a', { cls: 'button', href: treeOnly(p) ? D.trees[a.family_key].link : exact ? start[1] : source.url }, treeOnly(p) ? 'Open the family tree in the paper' : exact ? 'Open the paper at this person' : 'Open the paper'), make('a', { cls: 'button', href: tellAbout(p.id) }, 'Report a mistake'), make('a', { cls: 'button', href: reviewAt(p.id) }, 'Check this person line by line'), copyButton('Copy link', () => `${location.origin}${location.pathname}${at('person', p.id)}`)),
     ...checkedAlready(id),
     make('h2', {}, 'The person and the disease'),
     rows([['Sex', a.sex], ['Country', a.country && `${a.country}${a.country_known_from === 'person' ? '' : ' (where the paper’s patients come from)'}`], ['Ancestry', r.ancestry], ['Age when it began', began(p) && (num(began(p)) !== null ? `${began(p)} years` : began(p))], ['First sign', r.first_symptom], ['Age when examined', r.age_at_exam_years && `${r.age_at_exam_years} years`], ['Age when last seen', r.age_at_last_followup_years && `${r.age_at_last_followup_years} years`], ['Age at death', r.deceased_age],
@@ -1512,7 +1473,7 @@ function contributePage(_, asked) {
     [form('feature'), 'Request a feature', 'Opens a form on GitHub. It can be a chart, a column, a file format, or a question that you could not answer here. It helps most to know what you are trying to do.'],
     ['new-patient.xlsx', 'Get the form for a new patient', 'If you are writing up someone with an NEFL change, this Excel form asks for the facts that papers often leave out. Put it in the supplement of your paper, and suggest the paper here once it is out.'],
     ['#/check', 'Check some of it', `The quick check shows one fact at a time beside the words of the paper. You need no medical knowledge. `],
-    ...Object.keys(D.lists).map(name => [listAt(name), `Go through every case with ${name}`, 'For someone who knows CMT and has one sitting to spare: each line of our data beside the words of the paper, on the screen or on paper.']),
+    [reviewAt(), 'Check person by person', 'For someone who knows CMT: one person per screen, every line of our main table beside the words of the paper. Start with the people who have N98S, or with a paper that you know well.'],
     [MAIL, 'Write an email', ['To Josh Beron, who built this. You need no GitHub account, and what you write is not public. The address is ', make('span', { cls: 'whole' }, MAIL.slice(7))]]];
   return [...(about || [make('h1', {}, 'Contribute'), make('p', { cls: 'lead' }, 'Corrections, missing papers and ideas are all welcome. You do not have to be a researcher.')]),
     make('p', { cls: 'note' }, make('strong', {}, 'Only published cases go in.'), ' Please never send details about a patient that are not already published, on GitHub or by email. That includes your own and those of a relative. ', make('strong', {}, 'What you post on GitHub is public'), ', and you need a free account for it.'),

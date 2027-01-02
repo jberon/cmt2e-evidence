@@ -1,4 +1,4 @@
-"""Write docs/change/: a plain page for each gene change, and a list of them. Also docs/sitemap.xml, which tells search engines about them.
+"""Write docs/change/: a plain page for each gene change, and a list of them. Also docs/sitemap.xml, which tells search engines about them and about the two web pages.
 
 They are for people who come from a web search, print a page or send a link. They need no JavaScript, and the web page (docs/index.html) has more.
 Run after make_datapackage.py. Every number comes from the same functions as the pages in summaries/.
@@ -240,7 +240,7 @@ def build():
 
 def sitemap(pages):
     day = json.load(open(os.path.join(ROOT, 'datapackage.json'), encoding='utf-8'))['created'][:10]
-    places = [''] + ['change/' + (n if n != 'index.html' else '') for n in sorted(pages) if n.endswith('.html')]
+    places = ['', 'review.html'] + ['change/' + (n if n != 'index.html' else '') for n in sorted(pages) if n.endswith('.html')]
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{PAGE}{p}</loc><lastmod>{day}</lastmod></url>\n' for p in places) + '</urlset>\n'
 
 

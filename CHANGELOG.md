@@ -1,5 +1,20 @@
 # Changes
 
+## 0.35.0 (2027-01-02)
+
+**A check for people who know CMT: one person per screen, every line beside the words of its paper**
+
+- [Is this what the papers say?](https://jberon.github.io/cmt2e-evidence/review.html) is a new page for someone who knows CMT. Each screen has one person: what our main table holds on them, line by line, beside the sentence or the cells of a table that it
+  comes from. You say right, wrong or can’t tell, and what it should say instead. At the end, your answers are a file that you can hand back.
+- It starts with the 20 reports of people with N98S, 240 lines for one sitting. You can choose any other gene change, one paper, one person, or everyone. Each choice has a link of its own, to hand it to somebody else.
+  It can also show only the lines where we had to judge.
+- It is one file of its own, works without a connection, and sends and counts nothing.
+- The words behind the lines were copied from the papers for all 183 records. That makes 1,854 lines, and 658 of them say what we had to judge. [`accuracy/list-everyone.csv`](accuracy/list-everyone.csv) has them as a table, and
+  [this is how they were made](accuracy/README.md#every-line-beside-its-words).
+- `tools/compare_review.py` reads the page as it stands, turns every line back into values, and compares them with the main table in both directions. They agree for all 1,854 lines.
+- The checking page is shorter, and every gene change and every person has a button that opens the new page at the right place.
+- No data changed.
+
 ## 0.34.0 (2027-01-02)
 
 **What a trial could be compared with, and how many people on record would fit one**

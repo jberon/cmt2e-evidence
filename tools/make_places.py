@@ -1,5 +1,6 @@
 """Work out where in its paper each quote stands: the table, the section or the supplementary file, and a link that opens the paper there
-with the quoted words highlighted. Writes data/quote_places.csv. It does the same for the lines of a checking list, tools/maps/list_words.csv.
+with the quoted words highlighted. Writes data/quote_places.csv. It does the same for the lines of the checking lists, tools/maps/list_words.csv, where
+the words can also be cells of a table: then the headings and the row of this person decide which cells are meant. With the word list after it, it does only these.
 
 It needs the papers, so it is not part of build.sh. Run fetch_papers.py first, and this again after a quote was added or changed. The links
 use text fragments, which current versions of Chrome, Edge, Safari and Firefox understand. An older browser opens the same table or section
@@ -223,40 +224,112 @@ def build():
     return list({(r['source_id'], r['quote']): r for r in rows}.values()), missed   # the same words can stand behind a person and a family
 
 
-# People whose column in a table is not headed with the name that the paper gives them.
-COLUMN = {'PMC11707620-2': ('table 3', 'NEFL')}
+# Where the column or the row of a person does not go by the name that the paper gives them: the words at the top of the column of a table, or a cell
+# that stands in their rows. And the tables that are about one person only.
+COLUMN = {('PMC11707620-2', 'table 3'): 'NEFL', ('PMC11707620-1', 'table 2'): 'NEFL', ('PMC4782242-1', 'table 2'): 'NEFL', ('PMC11091643-2', 'table 1'): 'Patient 7',
+          ('PMC11091643-3', 'table 1'): 'Patient 8', ('PMC9480926-1', 'table 5'): 'Our patient (C18)', ('PMC10345048-1', 'table 3'): 'ALS-HSP-CMT group NEFL; SPG11',
+          ('PMC4782242-1', 'appendix s2'): 'Q332P'}
+ROW = {'PMC8830812-39': 'FC804', 'PMC8830812-40': 'FC838', 'PMC5580821-5': 'L311P', 'PMC8340036-1': 'p.Glu396Lys', 'PMC12735297-1': 'NEFL', 'PMC4994270-1': 'p.Phe104Val', 'PMC4994270-2': 'p.Glu396Lys',
+       'PMC3849068-1': 'p.Asp343del', 'PMC3900263-1': 'p.Asp343del', 'PMC6627755-1': '4', 'PMC6627755-2': '5'}
+ALONE = {('PMC8926773-1', 'table 1')}
+PART = 'Part of the table'   # how a line calls the name that stands above a group of rows
 REACH = 700   # letters, about the length of the longest row
 close = lambda s: re.sub(r'[\s,;|]', '', s.translate(DASH)).casefold()
 same_heading = lambda typed, printed: any(close(''.join(p)).endswith(close(typed)) for p in product(*((x, x[:-1]) for x in printed.split(', '))))   # a small letter or a star at the end leads to a note
 in_cell = lambda words, cell: bool(re.search(r'(?<!\w)' + r'\s*'.join(map(re.escape, bare(words))) + r'(?!\w)', re.sub('[;|]', ' ', cell.translate(DASH)))) if letters(words) > 1 else bare(words) == bare(cell)
 
 
+def typed_tables(text):
+    """The tables of a paper that is kept as plain text: a line for each row, with its cells apart by " ; ", or with one cell for each numbered patient."""
+    lines = text.splitlines()
+    if rows := [l.split(' ; ') for l in lines if l.count(' ; ') > 9]: return [('', rows, 1)]
+    top = next(l.split() for l in lines if l.startswith('Patient 1 2 3'))
+    rows = [(' '.join(c[:1 - len(top)]), *c[1 - len(top):]) for l in lines if len(c := l.replace('þ', '+').split()) >= len(top)]
+    return [('', rows[rows.index(next(r for r in rows if r[0] == 'Patient')):], 1)]
+
+
+def parts_about(person, label, name, rows, heads):
+    """The parts of a table that are about one person: their column, each of their rows, or the whole table. A part is a list of cells, each with what
+    it may be called and the row that it stands in."""
+    from make_questions import headings, short
+    key, head = (person, name.lower()), [headings(rows, heads, c) for c in range(max(map(len, rows)))]
+    called = {short(COLUMN.get(key, label)), short(re.sub(r' \(.*\)$', '', COLUMN.get(key, label)))} - {short('NR')}   # "Patient 1 (III-1)"
+    mine = [c for c in range(1, len(head)) if any(c < len(r) and short(r[c]) in called for r in rows[:heads])]
+    if mine: return [[((r[0], f'{r[0]}, {head[c]}'), r[c], r) for r in rows[heads:] for c in mine if c < len(r)]]
+    whole = lambda x: short(x) in called or short(re.split(r'[,/(]|\.\s', x)[0]) in called   # "4, F" and "19/M"
+    fits = next((f for f in (lambda r: whole(r[0]), lambda r: any(map(whole, r[:4])), lambda r: len(short(label)) > 4 and any(short(x).startswith(short(label)[:5]) for x in r[:4])) if any(map(f, rows[heads:]))), None)
+    def about(r):
+        if person in ROW: return any(short(x) == short(ROW[person]) or x.startswith(ROW[person] + ' ') or ROW[person] in x.split(', ') for x in r)
+        return label != 'NR' and fits and fits(r)
+    parts, group, yes = [], '', False
+    for r in rows[heads:]:
+        if len({x for x in r if x}) == 1 and r[0]: group = r[0]; continue   # the name of the rows below it
+        yes = about(r) or yes and not r[0]   # a later visit, with no name of its own
+        if yes or key in ALONE: parts.append([((h, f'{group}, {h}', *(f'{y}, {h}' for y in r if y and key in ALONE)), x, r) for h, x in zip(head, r)] + [((PART,), group, r)])
+    return [sum(parts, [])] if key in ALONE else parts
+
+
+def rows_of(part, heads, cells):
+    """The rows in which the cells of a line stand, or nothing. They are looked for one after the other: "distal" can stand below "arms" and below "legs"."""
+    out, at = [], 0
+    for h, w in zip(heads, cells, strict=True):
+        k = next((k for k in (*range(at, len(part)), *range(at)) if any(same_heading(h, a) for a in part[k][0]) and in_cell(w, part[k][1])), None)
+        if k is None: return []
+        at = k + 1
+        if part[k][2] not in out: out.append(part[k][2])
+    return out
+
+
 def list_places():
-    """The lines of the checking lists, each with its place and link. A line is a sentence of the text, or cells of a table with their headings, in the row
-    or the column of its person. Stops when the words or the note of a line do not stand in the paper."""
-    from make_questions import headings, short, tables   # which reads the places that this script writes
+    """The lines of the checking lists, each with its place and link. A line is a sentence of the text or more of them, or cells of a table with their
+    headings, in the row or the column of its person. Stops when the words, the note or a quote in the reason of a line do not stand in the paper."""
+    from make_questions import tables   # which reads the places that this script writes
     lines, called, books = read('tools', 'maps', 'list_words.csv'), {p['record_id']: p for p in data('individuals')}, {}
     by_hand, missed = read('tools', 'maps', 'places_by_hand.csv'), []
 
-    def find(source_id, person, heading, words):
-        root, page = books[source_id] if source_id in books else books.setdefault(source_id, opened(source_id))
-        address, label = url(source_id), called[person]['individual_label']
-        def link(spot): block = page.blocks[spot[0]]; return named(block.place), address + '#' + block.anchor + (fragment(page, spot)[0] or '')
-        if not heading and (spots := page.spots(words)): return link(max(spots, key=lambda s: fragment(page, s)[1]))
-        heads_, cells = heading.split(' ; '), words.split(' ; ')
-        for name, rows, heads in tables(source_id) if heading else ():
-            table, column = COLUMN.get(person, (name.lower(), label))
-            if name.lower() != table: continue
-            mine = {c for r in rows[:heads] for c in range(1, len(r)) if label != 'NR' or person in COLUMN if short(r[c]) and short(r[c]) == short(column)}
-            for r in rows[heads:]:
-                pairs = [(r[0], r[c]) for c in mine if c < len(r)] or [(headings(rows, heads, c), x) for c, x in enumerate(r)] * any(short(x).startswith(short(label)[:5]) for x in r[:4])
-                if all(any(same_heading(h, a) and in_cell(w, b) for a, b in pairs) for h, w in zip(heads_, cells, strict=True)): return link(page.spots(' ; '.join(r))[0])
-        for f in sorted(glob.glob(f'{PAPERS}/supplementary/{source_id}__*.txt')):
-            name, text = os.path.basename(f)[:-4].split('__', 1)[1], bare(open(f, encoding='utf-8', errors='replace').read())
-            for marks in (cells, words.split()):   # a PDF breaks a cell into lines, with the lines of the next cells between them
-                if any(in_order(text, m.start(), marks) and (label == 'NR' or bare(label) in text[max(0, m.start() - REACH):m.start() + REACH]) for m in re.finditer(re.escape(bare(marks[0])), text)):
-                    return f'the supplementary file {name}', address + supplement(root, name)
-        if known := [r for r in by_hand if r['source_id'] == source_id and words.startswith(r['quote_begins'])]: return known[0]['place'], known[0]['link']
+    def book(source_id):
+        """A paper: its page, its tables, the text of its supplementary files by name, and its own text where it is kept as plain text."""
+        if source_id not in books:
+            (root, page), plain = opened(source_id), f'{PAPERS}/{source_id}.txt'
+            more = {os.path.basename(f)[:-4].split('__', 1)[1]: bare(open(f, encoding='utf-8', errors='replace').read()) for f in sorted(glob.glob(f'{PAPERS}/supplementary/{source_id}__*.txt'))}
+            text = open(plain, encoding='utf-8').read() if os.path.exists(plain) else ''
+            books[source_id] = root, page, typed_tables(text) if text else tables(source_id), more, bare(re.sub(r'(\w)-\n(?=[a-z])', r'\1', text))
+        return books[source_id]
+
+    def find(source_id, person, heading, words, table):
+        root, page, grids, more, text = book(source_id)
+        address, label, cells = url(source_id), called[person]['individual_label'], words.split(' ; ')
+        known = next(((r['place'], r['link']) for r in by_hand if r['source_id'] == source_id and words.startswith(r['quote_begins'])), None)
+
+        def link(spots):
+            """A link that marks every one of these places. The browser goes to the first."""
+            block = page.blocks[spots[0][0]]
+            marks = [m for m in dict.fromkeys(fragment(page, s)[0] for s in spots) if m]
+            return named(block.place), address + '#' + block.anchor + '&'.join([*marks[:1], *(m.removeprefix(':~:') for m in marks[1:])])
+
+        def spot(row, name):
+            """Where a row stands: in this table, and the longest piece of it, because a cell that reaches over more rows is in the first of them only."""
+            for a, b in sorted(((a, b) for a in range(len(row)) for b in range(a + 1, len(row) + 1)), key=lambda p: p[0] - p[1]):
+                if (piece := ' ; '.join(row[a:b])) and (here := [s for s in page.spots(piece) if page.blocks[s[0]].place == ('table', name)]): return here[0]
+
+        if text:   # the paper itself is not in PubMed Central
+            if not heading: return known if all(bare(w) in text for w in words.split(' […] ')) else None
+            if any(rows_of(p, heading.split(' ; '), cells) for _, rows, heads in grids for p in parts_about(person, label, '', rows, heads)):
+                return next((r['place'].removesuffix(', ' + table), r['link']) for r in by_hand if r['source_id'] == source_id and r['place'].endswith(table or 'Table 1'))
+        elif table:
+            for name, t in more.items():
+                for marks in (cells, words.split()):   # a PDF breaks a cell into lines, with the lines of the next cells between them
+                    top = COLUMN.get((person, table.lower()))
+                    if any(in_order(t, m.start(), marks) and (bare(top) in t if top else label == 'NR' or bare(label) in t[max(0, m.start() - REACH):m.start() + REACH]) for m in re.finditer(re.escape(bare(marks[0])), t)):
+                        return f'the supplementary file {name}', address + supplement(root, name)
+            return known
+        elif not heading:
+            spots = [max(s, key=lambda x: fragment(page, x)[1]) for w in words.split(' […] ') if (s := page.spots(w))]
+            return link(spots) if len(spots) == words.count(' […] ') + 1 else known
+        for name, rows, heads in grids:
+            for p in parts_about(person, label, name, rows, heads):
+                if found := rows_of(p, heading.split(' ; '), cells): return link([spot(r, name) for r in found])
+        return known
 
     def in_order(text, k, marks):
         """Whether these words follow each other from a place on, as the cells of one row do in a file without columns."""
@@ -268,15 +341,14 @@ def list_places():
 
     for l in lines:
         source_id = l['record_id'].rsplit('-', 1)[0]
-        if l['words']: found = find(source_id, l['record_id'], l['heading'], l['words'])
-        else: found = '', ''   # the paper has no words on this
+        found = find(source_id, *(l[k] for k in ('record_id', 'heading', 'words', 'table'))) if l['words'] else ('', '')   # the paper can have no words on this
         if not found: missed.append((l['record_id'], l['heading'], l['words'][:80])); continue
         l['place'], l['link'] = found
-        if ('supplementary file' in l['place']) != bool(l['table']): missed.append((l['record_id'], l['heading'], 'the table of a supplementary file has to be named, and no other')); continue
-        texts = [books[source_id][1].joined] if source_id in books else []
-        texts += [bare(open(f, encoding='utf-8', errors='replace').read()) for f in glob.glob(f'{PAPERS}/supplementary/{source_id}__*.txt')]
-        missed += [(l['record_id'], 'the note', part[:80]) for part in l['note'].split(' ; ') if not any(bare(part) in t for t in texts)] if l['note'] else []
-        if l['table'] and not any(bare(l['table']) in t for t in texts): missed.append((l['record_id'], 'the table', l['table']))
+        _, page, _, more, text = book(source_id)
+        texts = [page.joined if page else '', *more.values(), text]
+        missed += [(l['record_id'], 'the note', x[:80]) for x in l['note'].split(' ; ') if x and not any(bare(x) in t for t in texts)]
+        missed += [(l['record_id'], 'the reason', x[:80]) for x in re.findall('“([^”]+)”', l['why']) if not any(bare(x.rstrip('.')).casefold() in t.casefold() for t in texts)]
+        if l['table'] and not any(bare(l['table']) in t for t in (*texts, bare(l['link']), bare(' '.join(r['place'] for r in by_hand if r['source_id'] == source_id)))): missed.append((l['record_id'], 'the table', l['table']))
         if l['table']: l['place'] = f"{l['table']}, in {l['place']}"
     return lines, missed
 

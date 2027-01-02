@@ -24,6 +24,9 @@ caught 84 of 85 mistakes that had been hidden among them. [How that was done](#e
 **In January 2027, every record was compared with its paper once more**, by Claude in a separate chat. Again no gene change, sex, age, score or nerve result had been copied wrongly. But 74 other things did not match, 27 of them
 larger, such as three patients who were counted twice and two people who were counted as ill although their paper does not say how they are. Each was looked up in the papers and corrected. [What they were](../METHODS.md#11-a-re-reading-of-every-record).
 
+**Since then, what the main table holds on each person stands beside the words of the paper**, one person per screen, for someone who knows CMT to go through. No person has done that yet.
+[How it was made](#every-line-beside-its-words)
+
 ## How the first two readings compared
 
 The first two readings found the same people. This is how often they differed over one of the 160 rows from the first search. No two readings gave
@@ -151,7 +154,7 @@ It is the only check here by an AI that is not one of the same company's models.
 ## Every case with N98S, value by value and gap by gap
 
 [The list of every case with N98S](https://jberon.github.io/cmt2e-evidence/#/check?list=N98S) has what `analysis.csv` holds on the 20 reports of people with this change, in 240 lines, beside
-the words of the papers. The few columns that it leaves out are named at its end. It is there for someone who knows CMT to go through in one sitting. No person has done that yet. [`list-n98s.csv`](list-n98s.csv) is the same list as a table.
+the words of the papers. The few columns that it leaves out are named at its end. It is there for someone who knows CMT to go through in one sitting, in one piece or [one person at a time](https://jberon.github.io/cmt2e-evidence/review.html#N98S). No person has done that yet. [`list-n98s.csv`](list-n98s.csv) is the same list as a table.
 
 To write it, Claude Opus compared these 20 records with their 17 papers once more, for version 0.27.0. It looked at every gap as well as at every value:
 
@@ -228,6 +231,17 @@ This is what they said of the other 1,575:
 hang on what a column means, or the paper can be read both ways. All of them stay as they were, and two people have a new note.
 
 So the values in the main table hold up. This does not rule out a mistake that all models of this company would make in the same way, because the readings and this check come from the same family of models.
+
+## Every line beside its words
+
+For version 0.35.0, Claude Opus copied the words of the papers behind what `analysis.csv` has on the other 163 records, as it had done before for the 20 with N98S. Only the few columns that the page names are left out. That makes 1,854 lines. [One page](https://jberon.github.io/cmt2e-evidence/review.html) shows them,
+one person at a time, and [`list-everyone.csv`](list-everyone.csv) is the same as a table.
+
+- **1,834 lines** quote the paper: a sentence, or the cells of a table with their headings. A script stops when these words do not stand in the paper.
+- **20 lines** have no words, because the paper does not say it and we worked it out. 17 of them are about people who stand in the dataset twice, or may do so, and three give the sex of a child, which only a later paper prints.
+- **658 lines** needed a judgment, and say which. For example, a paper marks high arches and clawed toes together, and the line says that we took the mark for the arches.
+
+Every value had its words or its reason, so no value was changed. But the one who copied the words is the same model that had read the papers before. Whether it understood them is for a person to say. No person has done that yet.
 
 ## Checked by a person
 

@@ -1,0 +1,32 @@
+
+/* The page that shows one person at a time (review.js). The rest of its look is that of the main page. */
+.one main { padding-top: 24px; }
+.one .checklist mark, .one .picture mark { background: #ffe9ad; color: inherit; font-weight: inherit; border-radius: 3px; padding: 1px 2px; margin-inline: -2px; }
+#way { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 16px; font-size: 1rem; }
+#way:empty { display: none; }
+#way progress { flex: 0 1 220px; min-width: 80px; height: 10px; accent-color: var(--stain); }
+#way .place { margin-right: auto; padding-left: 16px; border-left: 1px solid var(--line); font-weight: 600; }
+.one .which .button.main small { color: #e3eefa; }
+.who h1 { max-width: none; }
+.who h1 small, .all small { font-size: .72em; font-weight: 400; color: var(--soft); }
+.who p { margin: 8px 0 0; }
+.all small { font-size: 1em; }
+.all { columns: 3 320px; column-gap: 32px; padding-left: 40px; }
+.all li { break-inside: avoid; margin: 0; padding: 3px 0; }
+/* what was called right steps back, so the eye goes to what is open */
+.one .checklist tr:has(.pick.right :checked) td { color: var(--soft); }
+.one .checklist tr:has(.pick.right :checked) .ours { font-weight: 400; }
+.one .wide-field { max-width: 720px; margin-top: 22px; }
+.one .checklist .place { margin-left: 4px; }
+.one .button[hidden] { display: none; }
+.one main > details { margin-top: 26px; }
+.one ol:not(.all) { padding-left: 24px; }
+@media (max-width: 700px) {
+  .one .top .wide { flex-wrap: wrap; gap: 6px 14px; }
+  #way { display: contents; }
+  .one .mark { margin-right: auto; }
+  #way a { order: 1; }
+  #way .place { order: 2; padding-left: 0; border: 0; }
+  #way .soft { order: 3; }
+  #way progress { order: 4; flex: 1 0 100%; }
+}

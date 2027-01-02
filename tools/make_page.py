@@ -1,6 +1,8 @@
-"""Write docs/index.html, the whole dataset as one web page. It loads nothing from anywhere else, so it also works offline. On the web it counts visits (count.js).
+"""Write docs/index.html, the whole dataset as one web page, and docs/review.html, which shows one person at a time to be checked. Both load nothing from anywhere else, so they also work
+offline. On the web the first one counts visits (count.js). The second one sends nothing and counts nothing.
 
-Run after make_summaries.py. The parts are in tools/page/: page.html (the frame), style.css, app.js, check.js, list.js, answers.js, chart.js, ask.js, explore.js, count.js and the typeface.
+Run after make_summaries.py. The parts are in tools/page/: page.html (the frame), style.css, app.js, basics.js, marks.js, check.js, list.js, answers.js, chart.js, ask.js, explore.js, fit.js, count.js and
+the typeface. The second page is review.html, review.css and review.js, and it shares style.css, basics.js, marks.js and the typeface.
 The pages in summaries/ are shown as they are, so the web page and GitHub never say different things.
 """
 import base64, collections, datetime, functools, hashlib, html, json, os, re
@@ -17,7 +19,7 @@ from answer_walking import for_page as help_walking
 from explorer import for_page as to_explore
 from fit import choices, people as who_is_ill
 from make_answers import PAGES as ANSWERS
-from make_list import for_page as checking_lists
+from make_list import for_page as checking_lists, for_review
 from make_figures import FIGURES, NARROW, STYLE, cells, mostly_spastic
 from make_summaries import CLINVAR_READ, KINDS_OF_PICTURE, PAGE, PAGES, PROGRAMS, PUBMED, REPO_ONLY, RESULTS, SCORES, SIGNS, SILENCE, SPEEDS, WALK_HEADS, WARNING, about_people, behind, both_copies, came_from, clinvar, counting, found_by_sign, judged, listed, nerve_profile, new_again, one_origin, only_together, other_cause, people_here, predicted, rare, read_first, remark, review, reviewed_onset, shown_in, walk_words, ways, when
 from make_trees import FIGURES as TREES, names as tree_names, parents, person, trees
@@ -333,25 +335,46 @@ def described():
     }
 
 
-def build():
-    part = lambda name, mode='r': open(os.path.join(ROOT, 'tools', 'page', name), mode, **({} if 'b' in mode else {'encoding': 'utf-8'})).read()
-    font = lambda name: base64.b64encode(part('fonts/' + name, 'rb')).decode()
-    views = ''.join(f'<template id="view-{route}">\n{to_html((PAGES | ANSWERS)[name]())}\n</template>\n' for name, (route, _) in ROUTES.items())
-    both_ways = {'baseline': baseline_chart, 'one-copy': one_copy_chart, 'names': names_chart, 'tried': tried_chart}   # drawn in two widths by one function each
-    figures = ''.join(f'<template id="figure-{name}">{draw(page=True)}</template>\n' for name, draw in (FIGURES | TREES | both_ways).items()) + ''.join(f'<template id="figure-{name}-narrow">{draw(page=True, narrow=True)}</template>\n' for name, draw in (NARROW | both_ways).items())
-    style = part('style.css').replace('__LATIN__', font('atkinson-latin.woff2')).replace('__LATIN_EXT__', font('atkinson-latin-ext.woff2')) + STYLE.replace('system-ui,', 'inherit,system-ui,')
-    script = lambda what: json.dumps(what, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
-    app = part('app.js').replace('/*CHECK*/', part('check.js') + part('list.js')).replace('/*ANSWERS*/', part('answers.js')).replace('/*CHART*/', part('chart.js') + part('ask.js')).replace('/*EXPLORE*/', part('explore.js') + part('fit.js'))
-    named = re.findall(r'^(?:async )?function (\w+)', app, re.M)
-    if twice := {name for name in named if named.count(name) > 1}: raise SystemExit(f'make_page.py: the scripts of the page share their names, and the second function called {" and ".join(sorted(twice))} would silently take the place of the first. Rename one.')
-    page = part('page.html')
-    for mark, text in (('/*STYLE*/', style), ('<!--WARNING-->', WARNING), ('<!--VIEWS-->', views), ('<!--FIGURES-->', figures), ('/*DATASET*/', script(described())), ('/*DATA*/', script(everything())), ('/*COUNT*/', part('count.js')), ('/*APP*/', app)):
+part = lambda name, mode='r': open(os.path.join(ROOT, 'tools', 'page', name), mode, **({} if 'b' in mode else {'encoding': 'utf-8'})).read()
+font = lambda name: base64.b64encode(part('fonts/' + name, 'rb')).decode()
+look = lambda: part('style.css').replace('__LATIN__', font('atkinson-latin.woff2')).replace('__LATIN_EXT__', font('atkinson-latin-ext.woff2'))
+script = lambda what: json.dumps(what, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+
+
+def filled(page, **parts):
+    """A page from its frame, with each part at its place."""
+    for mark, text in parts.items():
+        mark = f'<!--{mark}-->' if mark in ('WARNING', 'VIEWS', 'FIGURES') else f'/*{mark}*/'
         assert page.count(mark) == 1, mark
         page = page.replace(mark, text)
     return page
 
 
+def no_twins(app):
+    named = re.findall(r'^(?:async )?(?:function|const|let|class) (\w+)', app, re.M)
+    if twice := {name for name in named if named.count(name) > 1}: raise SystemExit(f'make_page.py: the scripts of the page share their names, and {" and ".join(sorted(twice))} stands there twice, so one would take the place of the other or the page would not start. Rename one.')
+    return app
+
+
+def build():
+    views = ''.join(f'<template id="view-{route}">\n{to_html((PAGES | ANSWERS)[name]())}\n</template>\n' for name, (route, _) in ROUTES.items())
+    both_ways = {'baseline': baseline_chart, 'one-copy': one_copy_chart, 'names': names_chart, 'tried': tried_chart}   # drawn in two widths by one function each
+    figures = ''.join(f'<template id="figure-{name}">{draw(page=True)}</template>\n' for name, draw in (FIGURES | TREES | both_ways).items()) + ''.join(f'<template id="figure-{name}-narrow">{draw(page=True, narrow=True)}</template>\n' for name, draw in (NARROW | both_ways).items())
+    style = look() + STYLE.replace('system-ui,', 'inherit,system-ui,')
+    app = part('app.js').replace('/*BASICS*/', part('basics.js')).replace('/*CHECK*/', part('marks.js') + part('check.js') + part('list.js')).replace('/*ANSWERS*/', part('answers.js')).replace('/*CHART*/', part('chart.js') + part('ask.js')).replace('/*EXPLORE*/', part('explore.js') + part('fit.js'))
+    return filled(part('page.html'), STYLE=style, WARNING=WARNING, VIEWS=views, FIGURES=figures, DATASET=script(described()), DATA=script(everything()), COUNT=part('count.js'), APP=no_twins(app))
+
+
+def to_review():
+    """docs/review.html, which shows one person at a time to someone who knows the disease. It stands alone, so that it can be sent as a file."""
+    people = data('analysis'); here = {p['source_id'] for p in people}
+    held = {'version': described()['version'], 'site': PAGE, 'human': {k: by_people()[k] for k in ('says', 'lay')}, 'papers': {i: {k: p[k] for k in ('name', 'title', 'url')} for i, p in papers().items() if i in here},
+            'order': sorted((p['record_id'] for p in people), key=lambda i: hashlib.sha256(i.encode()).hexdigest()), 'people': for_review()}
+    return filled(part('review.html'), STYLE=look() + part('review.css'), DATA=script(held), SCRIPT=no_twins(part('review.js').replace('/*BASICS*/', part('basics.js')).replace('/*MARKS*/', part('marks.js'))))
+
+
 if __name__ == '__main__':
-    page = build()
-    with open(os.path.join(ROOT, 'docs', 'index.html'), 'w', encoding='utf-8') as f: f.write(page)
-    print(f'docs/index.html: {len(page.encode()) // 1024} KB')
+    for name, make in (('index', build), ('review', to_review)):
+        page = make()
+        with open(os.path.join(ROOT, 'docs', f'{name}.html'), 'w', encoding='utf-8') as f: f.write(page)
+        print(f'docs/{name}.html: {len(page.encode()) // 1024} KB')

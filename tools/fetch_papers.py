@@ -5,7 +5,7 @@
 
 Full texts and supplementary files come from the open data of PubMed Central, and abstracts from PubMed. Both offer them for reading by
 programs. The files go to papers/, which Git leaves alone. Keep them there: each paper has its own licence, and not all of them may be passed on.
-Needs openpyxl, and pdftotext (part of Poppler) for four supplements that are PDF files.
+Needs openpyxl, and pdftotext (part of Poppler) for the supplements that are PDF files.
 """
 import io, os, re, shutil, subprocess, tempfile, urllib.parse, urllib.request, warnings, zipfile
 import xml.etree.ElementTree as ET
@@ -19,7 +19,7 @@ PUBMED = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&re
 
 def get(address, most=None):
     """What stands at an address, or only its first `most` bytes."""
-    with urllib.request.urlopen(urllib.request.Request(address, headers={'User-Agent': 'cmt2e-evidence'}), timeout=120) as r: return r.read(most)
+    with urllib.request.urlopen(urllib.request.Request(address, headers={'User-Agent': 'Mozilla/5.0'}), timeout=120) as r: return r.read(most)
 
 
 def files_of(pmcid):

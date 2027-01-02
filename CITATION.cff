@@ -5,7 +5,7 @@ type: dataset
 authors:
   - family-names: "Beron"
     given-names: "Joshua"
-version: 0.34.0
+version: 0.35.0
 doi: 10.5281/zenodo.25584001
 date-released: 2027-01-02
 license: CC-BY-4.0

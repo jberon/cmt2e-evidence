@@ -8,7 +8,7 @@ this dataset, or a description, in the words that the table should have. These w
 unless the word same comes after them and says that it is the same person. End the description of someone who is neither a clinician nor a geneticist with
 "not a clinician", because the guides say that nobody who knows the field has looked, as long as that is so.
 
-The answers can be from the quick check, from a checking list or from whole cards. A later answer of the same person to the same question takes the
+The answers can be from the quick check, from a checking list, from the page that shows one person at a time, or from whole cards. A later answer of the same person to the same question takes the
 place of the first, except where second_look already says what was found. An answer to a question or a line that has changed since is only printed here,
 and so is what a checker of a list found left out. The sentences of a card are not in a file, so there the version says which data they were about.
 An email can be saved as it came (.eml or text), with the table in it or attached. When a part of the table is missing, nothing is added. What else stands below or beside
@@ -20,7 +20,7 @@ from common import MAKER, ROOT, data, read, write
 
 COLUMNS = ['card', 'order', 'kind', 'fact', 'answer', 'note']   # and version, since 0.27.0
 ORDERS = [['quick'], ['list'], ['random'], ['picked']]   # how a card came
-TYPED = {'checked by': 'The person who checked is described there as:', 'left out': 'Left out, in the words of the person who checked:'}
+TYPED = {'checked by': 'The person who checked is described there as:', 'left out': 'Left out of {card}, in the words of the person who checked:'}
 csv.field_size_limit(10 ** 9)   # a quote that is never closed swallows the rest of the file, and that is said below
 GAP = r'[^\w\n]'; HEAD = re.compile(rf'(?mi)^{GAP}*{(GAP + "+").join(COLUMNS)}\b.*$')
 CHANGED = r'(?i)#(name|ref|value|num|null|div|n/a)|^\d{1,4}[-./]\d{1,2}[-./]\d{2,4}\b|^\d{1,2}[-.] ?[^\W\d]{3,9}\.?([-./ ]{1,2}\d{2,4})?$'   # what a spreadsheet makes of 4/5 or = both
@@ -74,6 +74,14 @@ def on_record():
     return cards, {'quick': quick, 'list': lines}
 
 
+def belonging(saved):
+    """Which answers on record should be in this file too, as a function of the row. The page with one person at a time ("line 3 of PMC5580821-1") saves what was answered on
+    any list. The page with one list ("line 3 of the N98S list") saves that list. A file without lines of a list is from the quick check or the cards."""
+    kinds = {r['kind'] for r in saved if r['answer']}; lines = {k for k in kinds if k.startswith('line ')}; lists = {k.split(' of the ')[1].split()[0].lower() for k in lines if ' of the ' in k}
+    people = {l['record_id'] for path in glob.glob(os.path.join(ROOT, 'accuracy', 'list-*.csv')) if path[:-4].rsplit('list-', 1)[1] in lists for l in read(path)}
+    return lambda row: any(' of the ' not in k for k in lines) or row['about'] in people if row['kind'].startswith('line ') else kinds != lines
+
+
 if __name__ == '__main__':
     if len(sys.argv) not in (4, 5) or sys.argv[4:] not in ([], ['same']): sys.exit(__doc__)
     path, day, who = sys.argv[1:4]; person = MAKER if who.strip().lower() == 'maker' else plain(who)
@@ -82,8 +90,8 @@ if __name__ == '__main__':
     if on > datetime.date.today(): sys.exit(f'{day} has not come yet.')
     if not person: sys.exit('Say who checked: maker, or a description.')
     if '@' in person: sys.exit('Leave out the email address. Everyone can read the table.')
-    cards, sentences = on_record(); saved, below, beside = answers_in(opened(path), cards); typed = [(r['kind'], r['note']) for r in saved if not r['answer']]; before = read('accuracy', 'human-check.csv')
-    for kind, words in typed:
+    cards, sentences = on_record(); saved, below, beside = answers_in(opened(path), cards); typed = [(r['kind'], r['card'], r['note']) for r in saved if not r['answer']]; before = read('accuracy', 'human-check.csv')
+    for kind, _, words in typed:
         if kind == 'checked by' and person == MAKER: sys.exit(f'The file says who checked: "{words}". Give these words, or better ones, and not maker.')
     earlier = sorted({r['date'] for r in before if r['checked_by'].lower() == person.lower()})
     if earlier and person != MAKER and not sys.argv[4:]: sys.exit(f'There are answers by "{person}" already, of {", ".join(earlier)}. If this is the same person, put the word same at the end. If not, describe this one in other words.')
@@ -93,7 +101,7 @@ if __name__ == '__main__':
     rows, new, changed, held, gone = {(r['checked_by'], r['about'], r['fact']): r for r in before}, 0, 0, 0, []
     unknown = sorted({r['card'] for r in saved if r['answer']} - cards)
     if unknown: sys.exit(f'Nothing here has the name {", ".join(unknown[:5])}. Nothing was added.')
-    given, part = set(), lambda kind: kind.split(' of the ')[1] if kind.startswith('line ') else 'cards'   # a list, or the quick check with the cards
+    given = set()
     for r in saved:
         if not r['answer']: continue
         fact = sentences[r['order']].get((r['card'], bare(r['fact']))) if r['order'] in sentences else r['fact']
@@ -106,10 +114,10 @@ if __name__ == '__main__':
     if new or changed: write('accuracy/human-check.csv', list(rows.values()))
     print(f'accuracy/human-check.csv: {len(rows)} answers. By {person}: {new} new, {changed} changed, {held} as before.')
     for r in gone: print(f"Not added, because the sentence has changed since{' version ' + r['version'] if r.get('version') else ''}: {r['card']}, {r['kind']}: {r['fact']} {r['answer']}. {r['note']}".rstrip())
-    for kind, words in typed: print(TYPED[kind], words)
+    for kind, card, words in typed: print(TYPED[kind].format(card=card), words)
     if below: print('Not read, because it stands below the table:', ' / '.join(below)[:500])
     if beside: print('Not stored, because it stands beside the table:', ' / '.join(beside))
     odd = [f"{r['card']}, {r['kind']}: {r['note']}" for r in saved if re.search(CHANGED, r['note'])]
     if odd: print('A spreadsheet may have changed these notes, so ask what they said:', ' / '.join(odd))
-    parts = {part(r['kind']) for r in saved if r['answer']}; absent = [r for (by, about, fact), r in rows.items() if by == person and part(r['kind']) in parts and (about, fact) not in given]
+    ours = belonging(saved); absent = [r for (by, about, fact), r in rows.items() if by == person and ours(r) and (about, fact) not in given]
     if absent: print(f"On record for this person, but not in this file: {len(absent)}. They stay. If one of them was taken back, delete its row: " + ' / '.join(f"{r['about']}, {r['kind']}: {r['fact']} {r['answer']}." for r in absent[:20]) + ' …' * (len(absent) > 20))

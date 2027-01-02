@@ -99,55 +99,6 @@ function chosen(id, facts) {
   return facts.filter(f => ends.includes(f) || some.includes(f));
 }
 
-// ---- the answers, kept in this browser as { card: { fact: [answer, note, kind, order: how the card came, the version of the data] } }
-const ANSWERS = { right: 'Right', wrong: 'Wrong', unsure: 'Can’t tell' };
-const STORES = [], keeps = () => STORES.every(s => s.safe);
-let toGitHub = () => {}; // brings the address of the button for GitHub up to date, because it carries the answers
-let shownAgain = () => {}; // what a page does when another tab has changed the answers, or when the browser stops keeping them
-
-/* Words that this browser keeps for the visitor, as { card or list: { name: value } }. The page may be open in two tabs, so each change starts from what the browser holds at that moment. A browser that is full or
-   told to keep nothing loses them when the page is closed, and then the page says so. What it could not keep is changed again on top of the rest as soon as it can. */
-function kept(key, fits) {
-  let here = null, late = [];
-  const held = () => {
-    let x = null;
-    try { x = localStorage.getItem(key); } catch { s.safe = false; }
-    try { x = JSON.parse(x); } catch { x = null; }
-    return x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([name, all]) => [name, Object.fromEntries(Object.entries(all || {}).filter(([, value]) => fits(value)))])) : null;
-  };
-  const again = x => { late.forEach(f => f(x)); return x; };
-  const s = { safe: true, all: () => here = here || again(held() || {}) };
-  s.change = f => {
-    const was = s.safe, now = held(); late.push(f);
-    if (now) here = again(now); else f(s.all());
-    try { localStorage.setItem(key, JSON.stringify(here)); s.safe = true; late = []; } catch { s.safe = false; addEventListener('beforeunload', ask); }
-    if (s.safe !== was) shownAgain();
-    toGitHub();
-  };
-  addEventListener('storage', e => { if (e.key === key && e.newValue) { here = null; shownAgain(); } });
-  s.all(); STORES.push(s); return s;
-}
-const ask = e => { if (!keeps()) { e.preventDefault(); e.returnValue = true; } }; // the browser then asks before it closes the page
-
-const GIVEN = kept('cmt2e-check', x => Array.isArray(x) && x[0] in ANSWERS), TYPED = kept('cmt2e-list', x => typeof x === 'string'), answers = GIVEN.all;
-const answer = (card, fact, value, note, random) => GIVEN.change(all => { (all[card] = all[card] || {})[fact.words] = [value, value === 'right' ? '' : note, fact.kind, typeof random === 'string' ? random : random ? 'random' : 'picked', D.version]; });
-const takeBack = (card, words) => GIVEN.change(all => { delete (all[card] || {})[words]; });
-const everyAnswer = () => Object.entries(answers()).flatMap(([card, facts]) => Object.entries(facts).map(([fact, [value, note, kind, order, version = '']]) => ({ card, fact, value, note, kind, order, version })));
-/* The three answers to choose from. The chosen one chosen again is taken back, but not by the second click of a double click. */
-function picks(name, now, choose, undo) {
-  let when = -1e4;
-  const again = (b, e) => { if (now() !== b.value || performance.now() - when < 500) return; if (e.type === 'keyup') e.preventDefault(); b.checked = false; undo(); };
-  return Object.keys(ANSWERS).map(v => { const b = make('input', { type: 'radio', name, value: v, checked: now() === v, on: { click: e => again(b, e), keyup: e => e.key === ' ' && again(b, e), change: () => { if (b.checked) { when = performance.now(); choose(v); } } } }); return b; });
-}
-/* The answers as a table, to copy or to download, with what was typed below the checking lists. add_answers.py reads it. */
-const TYPED_IN = [['checked by', 'who'], ['left out', 'missing']], typedIn = (name, key) => (TYPED.all()[name] || {})[key] || '';
-const asRows = (list, names) => [['card', 'order', 'kind', 'fact', 'answer', 'note', 'version'], ...list.map(x => [x.card, x.order, x.kind, x.fact, x.value, x.note, x.version]),
-  ...names.flatMap(name => TYPED_IN.filter(([, key]) => typedIn(name, key)).map(([kind, key]) => [name, 'list', kind, '', '', typedIn(name, key), D.version]))];
-const inCsv = rows => rows.map(r => r.map(v => `"${(v || '').replace(/"/g, '""')}"`).join(',')).join('\n');
-const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10); // where the visitor is
-const KEPT_HERE = () => keeps() ? 'Your answers are kept in this browser only, and nobody sees them until you send them. You can stop and go on later. Do that within a week, because Safari may delete them after seven days.' : 'This browser does not keep your answers. Copy or download them before you close the page.';
-const tally = list => Object.fromEntries(Object.keys(ANSWERS).map(k => [k, list.filter(x => x.value === k).length]));
-
 /* The share of mistakes that fits what was seen, from lowest to highest (Wilson, 95%). */
 function likely(wrong, n) {
   const z = 1.96, mid = (wrong + z * z / 2) / (n + z * z), half = z * Math.sqrt(wrong * (n - wrong) / n + z * z / 4) / (n + z * z);
@@ -158,12 +109,12 @@ function likely(wrong, n) {
 const isWrong = all => all.filter(x => x.value !== 'right').map(x => `- ${x.card}: ${x.fact} ${ANSWERS[x.value]}.${x.note ? ` ${x.note}` : ''}`);
 /* The lines that an address has room for, each of them whole: one that is too long is left out, and shorter ones after it still go in. In an address, a space or a quotation mark takes three characters or more. */
 function roomFor(lines, room) { return lines.filter(l => { const size = encodeURIComponent(l + '\r\n').length; if (size > room) return false; room -= size; return true; }); }
-const inNumbers = all => { const n = tally(all); return `${n.right} right, ${n.wrong} wrong, ${n.unsure} can’t tell`; }, by = () => uniq(Object.keys(D.lists).map(name => typedIn(name, 'who')).filter(Boolean)).map(who => `Checked by: ${who}`);
-const allAsText = () => [`CMT2E evidence ${D.version}, checked against the papers on ${today()}`, ...by(), inNumbers(everyAnswer()), '', inCsv(asRows(everyAnswer(), Object.keys(D.lists)))].join('\n');
+const inNumbers = all => { const n = tally(all); return `${n.right} right, ${n.wrong} wrong, ${n.unsure} can’t tell`; }, by = () => uniq(typedOn('who').map(name => typedIn(name, 'who'))).map(who => `Checked by: ${who}`);
+const allAsText = () => [`CMT2E evidence ${D.version}, checked against the papers on ${today()}`, ...by(), inNumbers(everyAnswer()), '', inCsv(asRows(everyAnswer(), typedOn('who', 'missing')))].join('\n');
 function sending(byEmail = true) {
   const issue = () => { const all = everyAnswer(), n = tally(all), wrong = isWrong(all), some = roomFor(wrong, 5000), more = wrong.length - some.length; return `${D.repo}/issues/new?title=${encodeURIComponent(`Checked ${many(all.length, 'fact')}: ${n.right} right, ${n.wrong} wrong`)}&body=${encodeURIComponent(`${[`Version ${D.version}`, ...by()].join('\n')}\n\n${[...some, ...(more ? [`- and ${more} more, in the answers below`] : [])].join('\n')}\n\nAll my answers (use the button “Copy my answers”, then paste them here):\n\n`)}`; };
   const form = make('a', { cls: 'button', href: issue(), target: '_blank', rel: 'noopener', title: 'Opens a form on GitHub, where a free account is needed. What you send there is public.' }, 'Send them through GitHub'); toGitHub = () => { form.href = issue(); };
-  return make('div', { cls: 'actions' }, byEmail && make('a', { cls: 'button', href: '#/contribute?about=my-answers' }, 'Send them by email'), form, copyButton('Copy my answers', allAsText), make('button', { type: 'button', on: { click: () => save('cmt2e-my-answers.csv', asRows(everyAnswer(), Object.keys(D.lists))) } }, 'Download them (CSV)'));
+  return make('div', { cls: 'actions' }, byEmail && make('a', { cls: 'button', href: '#/contribute?about=my-answers' }, 'Send them by email'), form, copyButton('Copy my answers', allAsText), make('button', { type: 'button', on: { click: () => save('cmt2e-my-answers.csv', asRows(everyAnswer(), typedOn('who', 'missing'))) } }, 'Download them (CSV)'));
 }
 
 function result() {
@@ -185,12 +136,6 @@ function question(id, fact, n, main_, random) {
   drawnAgain.push(() => { const [v = '', words = ''] = said(); three.forEach(b => { b.checked = b.value === v; }); why.hidden = !v || v === 'right'; if (why !== document.activeElement) why.value = words; });
   return make('fieldset', { cls: 'fact' }, make('legend', {}, fact.words), elsewhere.length > 0 && make('p', { cls: 'soft small' }, 'See ', elsewhere.map(([place, to], j) => [j ? ', ' : '', make('a', { href: to, target: '_blank', rel: 'noopener' }, place)])), make('div', { cls: 'picks' }, three.map(b => make('label', { cls: 'pick ' + b.value }, b, ANSWERS[b.value]))), why);
 }
-
-const SHORTHAND = () => make('details', { cls: 'shorthand' }, make('summary', {}, 'Shorthand that papers use'), make('dl', { cls: 'said' }, [
-  ['F, M', 'female, male'], ['In a family tree', 'squares are men, circles are women, filled means affected, and a line or a cross through a symbol means that the person has died'], ['Het, Hom', 'heterozygous (one copy of the gene is changed), homozygous (both are)'], ['AD, AR', 'autosomal dominant, autosomal recessive: how it is inherited'], ['+, −, ND, NA', 'found, not found, not done, not available. Look for a note under the table'],
-  ['MNCV, SNCV', 'how fast a motor or a sensory nerve conducts, in meters per second'], ['CMAP, SNAP', 'how strong the response of a muscle or a sensory nerve is'], ['DTR, LE, UE', 'tendon reflexes, legs, arms'], ['CMTNS, FDS', 'the CMT neuropathy score and the functional disability scale. Higher is worse'],
-  ['A gene change', 'E396K, Glu396Lys and p.Glu396Lys are the same. Ala is A, Arg R, Asn N, Asp D, Cys C, Gln Q, Glu E, Gly G, His H, Ile I, Leu L, Lys K, Met M, Phe F, Pro P, Ser S, Thr T, Trp W, Tyr Y, Val V, and a stop is *, X or Ter'],
-].flatMap(([k, v]) => [make('dt', {}, k), make('dd', {}, v)])));
 
 /* The quick check, a round of questions at a time. make_questions.py chose the facts by a rule and put them in order by chance. */
 const ROUND = 20, SAME = { right: 'Yes, they match', wrong: 'No, they don’t match', unsure: 'I can’t tell' };
@@ -235,21 +180,22 @@ function checkPage(_, asked) {
   const at_ = k => '#/check?' + new URLSearchParams(from ? { paper: from, n: k } : { n: k }), done = id => { const facts = chosen(id, cardOf(id).facts), mine = answers()[id] || {}; return facts.every(f => mine[f.words]); };
   const n = one ? 1 : Number(asked.get('n')) || 0, id = list[n - 1], card = id && cardOf(id);
   if (!card) {
-    const next = 1 + list.findIndex(x => !done(x)), named = ([x, ids]) => { const s = D.papers[x] || cardOf(ids[0]).source; return [x, `${s.name}: ${s.title.length > 80 ? s.title.slice(0, 78) + '…' : s.title}`]; };
-    const pick = make('select', { on: { change: e => { if (e.target.value) location.hash = '#/check?' + new URLSearchParams({ paper: e.target.value, n: 1 }); } } }, make('option', { value: '' }, 'Choose a paper'), [...papers].map(named).sort((a, b) => a[1].localeCompare(b[1])).map(([x, words]) => make('option', { value: x }, words)));
+    const next = 1 + list.findIndex(x => !done(x)), alive = new Set(D.people.map(p => p.paper)), begun = everyAnswer().some(x => !['quick', 'list'].includes(x.order)), named = ([x, ids]) => { const s = D.papers[x] || cardOf(ids[0]).source; return [x, `${s.name}: ${s.title.length > 80 ? s.title.slice(0, 78) + '…' : s.title}`]; };
+    const pick = make('select', { on: { change: e => { if (e.target.value) location.href = alive.has(e.target.value) ? reviewAt(e.target.value) : '#/check?' + new URLSearchParams({ paper: e.target.value, n: 1 }); } } }, make('option', { value: '' }, 'Choose a paper'), [...papers].map(named).sort((a, b) => a[1].localeCompare(b[1])).map(([x, words]) => make('option', { value: x }, words)));
     return [make('h1', {}, 'Check it yourself'),
       make('p', { cls: 'lead' }, 'An AI read these papers. Only a person can say how often it copied something wrong.'), make('p', {}, D.human.says),
       make('h2', {}, 'The quick check, for anyone'), make('p', {}, `You see one sentence from our data and, beside it, the words of the paper. You only say whether the two match. You don’t need to know what the medical words mean, and “I can’t tell” is a good answer too. ${ROUND} questions make a round.`),
       make('div', { cls: 'actions' }, make('a', { cls: 'button main', href: quickAt(quickNext() || 1) }, quickDone() ? 'Go on with the quick check' : 'Start the quick check')),
-      ...Object.keys(D.lists).flatMap(name => { const all = linesOf(name).flatMap(p => p.lines), mine = all.filter(l => saidOf(l)[0]).length; return [make('h2', {}, `Every case with ${name}, for someone who knows CMT`),
-        make('p', {}, `One list has what our main table holds on the ${D.lists[name].length} published reports of people with ${name}: ${all.length} lines, beside the words of the papers. It is made for one sitting, a button marks everything on a person as right, and it prints. ${WHY_FIRST[name]}`),
-        make('div', { cls: 'actions' }, make('a', { cls: 'button', href: listAt(name) }, mine ? `Go on with the ${name} list` : `Open the ${name} list`), mine > 0 && make('span', { cls: 'soft' }, `${mine} of ${all.length} lines done`))]; }),
-      make('h2', {}, 'Whole cards, for people who know the field'), make('p', {}, 'Each card is about one person, one group of patients, one laboratory study or one family tree. You open the paper from the card, compare every sentence, and choose Right, Wrong or Can’t tell. Most links jump to the right words and highlight them. If nothing is highlighted, look for the table or section that is named beside the button.'),
-      make('p', {}, `There are ${list.length} cards, in a random order that nobody chose. So even the first ten say something about all of them.`),
-      make('div', { cls: 'actions' }, make('a', { cls: 'button', href: at_(next || 1) }, everyAnswer().some(x => !['quick', 'list'].includes(x.order)) ? 'Go on with the next card' : 'Start with the first card')),
-      make('p', { cls: 'soft' }, KEPT_HERE()),
-      result(),
-      make('h2', {}, 'Did you write one of these papers, or do you know one well?'), make('p', {}, 'Then you can check just that one, and your answers are worth the most.'), make('div', { cls: 'tools choose' }, make('label', {}, `One of ${papers.size} papers`, pick))];
+      make('h2', {}, 'Person by person, for someone who knows CMT'), make('p', {}, 'One person fills the screen: every line of our main table, beside the words of the paper. You choose Right, Wrong or Can’t tell, and one button marks the rest as right. Take everyone with one gene change, everyone in one paper, or just one person, and stop whenever you like. At the end you save your answers as a file and hand it back. It is a page of its own, so you can also send its link to someone who knows the disease.'),
+      make('div', { cls: 'actions' }, make('a', { cls: 'button', href: reviewAt() }, 'Check person by person')),
+      make('h2', {}, 'Did you write one of these papers, or do you know one well?'), make('p', {}, 'Then you can check just that one, and your answers are worth the most.'), make('div', { cls: 'tools choose' }, make('label', {}, `One of ${papers.size} papers`, pick)),
+      make('details', { cls: 'whom', open: begun }, make('summary', {}, 'Two other ways'),
+        Object.keys(D.lists).map(name => { const all = linesOf(name).flatMap(p => p.lines), mine = all.filter(l => saidOf(l)[0]).length; return [make('h3', {}, `Every case with ${name} on one page, to print`), make('p', {}, `The same lines and the same answers as person by person, below each other: ${all.length} lines on ${D.lists[name].length} published reports.`),
+          make('div', { cls: 'actions' }, make('a', { cls: 'button', href: listAt(name) }, `Open the ${name} list`), mine > 0 && make('span', { cls: 'soft' }, `${mine} of ${all.length} lines done`))]; }),
+        make('h3', {}, 'Whole cards'), make('p', {}, 'They go beyond the main table, to groups of patients, laboratory studies and family trees. You open the paper from the card, compare every sentence, and choose Right, Wrong or Can’t tell. Most links jump to the right words and highlight them. If nothing is highlighted, look for the table or section that is named beside the button.'),
+        make('p', {}, `There are ${list.length} cards, in a random order that nobody chose. So even the first ten say something about all of them.`),
+        make('div', { cls: 'actions' }, make('a', { cls: 'button', href: at_(next || 1) }, begun ? 'Go on with the next card' : 'Start with the first card'))),
+      result() || make('p', { cls: 'soft' }, KEPT_HERE())];
   }
   const facts = one ? card.facts : chosen(id, card.facts), [place, to] = card.at[0] || [], state = make('p', { cls: 'soft', role: 'status' }), send = make('section', { cls: 'send', hidden: true }), mine = card.at.map(x => x[1]);
   progress = () => {

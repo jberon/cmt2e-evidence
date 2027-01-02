@@ -330,9 +330,13 @@ for name, lines in make_list.lists().items():   # it stops when a value on one o
     check(f'the checking list for {name} is what make_list.py builds: {len(lines)} lines, one or more for everything that analysis.csv has on these people', [] if read('accuracy', f'list-{name.lower()}.csv') == [{k: str(v) for k, v in l.items()} for l in lines] else ['run tools/make_list.py'])
     studied = collections.Counter(short for short, _ in {(v['protein_short'], m['pmid']) for m in models for v in variants if v['variant_id'] == m['variant_id']})
     check(f'more laboratory papers look at {name} than at any other change, as the page says', [(c, n) for c, n in studied.items() if c != name and n >= studied[name]])
+lines = make_list.everyone()
+check(f'the checking list for everyone is what make_list.py builds: {len(lines):,} lines, one or more for everything that analysis.csv has on the {len({l["record_id"] for l in lines})} people', [] if read('accuracy', 'list-everyone.csv') == [{k: str(v) for k, v in l.items()} for l in lines] else ['run tools/make_list.py'])
+check('review.js takes a line apart in the order in which make_list.py gives it', [] if re.findall(r"'(\w+)'", re.search(r'const LINE = \[(.*?)\]', kept('tools/page/review.js'))[1]) == [*make_list.FOR_REVIEW, 'marks'] else ['LINE is not FOR_REVIEW'])
 check('list.js takes a line apart in the order in which make_list.py gives it', [] if ['line', *re.findall(r"'(\w+)'", re.search(r'const LINE = \[(.*?)\]', kept('tools/page/list.js'))[1])[1:]] == list(make_list.PARTS) else ['LINE is not PARTS'])
 page = make_page.build(); part = lambda view: page.split(f'id="view-{view}"')[-1].split('</template>')[0]
 check('docs/index.html is what make_page.py builds', [] if kept('docs/index.html') == page else ['run tools/make_page.py'])
+check('docs/review.html is what make_page.py builds', [] if kept('docs/review.html') == make_page.to_review() else ['run tools/make_page.py'])
 # app.js and check.js take rows apart by position, and the last part, k, says where the quote stands. A new column that one of them misses would move k.
 held, taken = make_page.everything(), [(name, m[2], m[1].count(',') + 1) for name in ('app.js', 'check.js') for m in re.finditer(r"\[([\w, ]*, k)\]\)? (?:=>|of) .*?'(\w+)'(?:, k\b|\)\[k\])", kept(f'tools/page/{name}'), re.S)]
 check(f'the web page takes every row apart into as many columns as it has ({len(taken)} places)', [t for t in taken if {len(r) for rows in held[t[1]].values() for r in rows} != {t[2]}] if len(taken) == 12 else ['12 places expected'])

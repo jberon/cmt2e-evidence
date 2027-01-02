@@ -284,6 +284,12 @@ TABLES = {
     'words': 'The words of the paper. Cells of a table are joined with semicolons. Empty where no paper says it, because it comes from comparing two of them',
     'note': 'What the paper says of a sign or a short form in these words', 'recorded': 'What the tables here say, worked out from analysis.csv. "Left open" means that the paper does not say it, so the tables hold nothing there',
     'why': 'The reason, where the value needed a judgment', 'columns': 'The columns of analysis.csv that rest on these words', 'place': 'Where the words stand: a table, a section of the text, the abstract or a supplementary file', 'link': 'Opens the paper there'}),
+'accuracy/list-everyone.csv': ('one line of the page that shows one person at a time: what is recorded on a person, beside the words of the paper', WORKED_OUT, {
+    'line': 'Its number among the lines of this person, as on the page', 'person': 'The paper, and what it calls the person',
+    'heading': 'Where the words are cells of a table: the headings of these cells, joined with semicolons. Empty where the words are a sentence',
+    'words': 'The words of the paper. Cells of a table are joined with semicolons. Empty where no paper says it, because it comes from comparing two of them',
+    'note': 'What the paper says of a sign or a short form in these words', 'recorded': 'What the tables here say, worked out from analysis.csv. "Left open" means that the paper does not say it, so the tables hold nothing there',
+    'why': 'The reason, where the value needed a judgment', 'columns': 'The columns of analysis.csv that rest on these words', 'place': 'Where the words stand: a table, a section of the text, the abstract or a supplementary file', 'link': 'Opens the paper there'}),
 'accuracy/adjudication-log.csv': ('one difference between the first two readings, and how it was settled', LOG, {
     'round': 'Which batch of papers: 2, 3, 5 or 6. The first was the pilot, and the papers of the fourth were removed in version 0.10.0', 'field': 'The column that differed', 'pass_a': 'What the first reading had', 'pass_b': 'What the second reading had', 'kept': 'What was kept', 'why': 'Why'}),
 }

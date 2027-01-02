@@ -1,11 +1,9 @@
 /* The checking list of one gene change: what the main table holds on the people with it, line by line, beside the words of the papers, for someone who knows the disease and has one sitting. It also prints.
    make_list.py writes the lines. The answers are kept with those of the other checks, in the order “list”. What is typed at the end is kept apart. */
 const LINE = ['n', 'heading', 'words', 'note', 'recorded', 'why', 'columns', 'place', 'link'];
-const WHY_FIRST = { N98S: 'N98S comes first because it begins in the first years of life, and more laboratory papers look at it than at any other change.' }; // check.py counts the papers
 const listAt = (name, more = {}) => '#/check?' + new URLSearchParams({ list: name, ...more });
 const listNamed = words => Object.keys(D.lists).find(name => name.toLowerCase() === (words || '').toLowerCase());
 const linesOf = name => D.lists[name].map(p => ({ ...p, lines: p.lines.map(l => ({ person: p.id, name: p.name, ...Object.fromEntries(LINE.map((k, j) => [k, l[j]])) })) }));
-const saidOf = l => (answers()[l.person] || {})[l.recorded] || [];
 
 /* What the people with the change have in common, from the columns of analysis.csv: yes, no, or nothing said. */
 const yesNo = column => [[column], a => a[column]], oneOf = (column, yes, no) => [[column], a => a[column] === yes ? 'yes' : no.includes(a[column]) ? 'no' : ''];
@@ -33,22 +31,6 @@ function addsUp(name) {
     said('Type of nerve disease', kinds), said('Speed of the motor fibres in the median nerve, in the arm', speed)];
 }
 
-/* A box that grows with the words in it, and the same words for paper, where a box would cut them off. */
-function wordBox(words, props, typed) {
-  const box = make('textarea', { ...props, on: { input: () => { fit(); typed(box.value.trim()); } } }), copy = make('span', { cls: 'on-paper typed' });
-  const fit = () => {
-    copy.textContent = box.hidden ? '' : box.value.trim(); box.classList.toggle('filled', !!copy.textContent);
-    if (!box.hidden && !CSS.supports('field-sizing', 'content')) { box.style.height = ''; box.style.height = `${box.scrollHeight + box.offsetHeight - box.clientHeight}px`; } // where the style sheet cannot do it
-  };
-  const put = (text, shown = true) => { box.hidden = !shown; if (shown && box !== document.activeElement && box.value.trim() !== text) box.value = text; fit(); };
-  box.value = words; box.fit = fit; setTimeout(fit);
-  return { put, parts: [box, copy] };
-}
-addEventListener('resize', () => document.querySelectorAll('textarea').forEach(box => box.fit?.()));
-
-/* A range such as 35-40 or p.35–40 stays on one line. */
-const unbroken = text => text.split(/(\S*\d[-–−]\d\S*)/).map((part, j) => j % 2 ? make('span', { cls: 'whole' }, part) : part);
-
 function listPage(name, judged) {
   const every = linesOf(name), all = every.flatMap(p => p.lines), hard = all.filter(l => l.why), people = every.map(p => ({ ...p, lines: judged ? p.lines.filter(l => l.why) : p.lines })).filter(p => p.lines.length), lines = people.flatMap(p => p.lines), address = listAt(name, judged ? { only: 'judged' } : {});
   const counted = every.filter(p => PERSON(p.id).counted), families = uniq(counted.map(p => PERSON(p.id).analysis.family_key)).length, facts = sum(every, p => num(PERSON(p.id).analysis.facts_checked) || 0), minutes = n => Math.round(n / 6), comma = () => make('span', { cls: 'unseen' }, ', ');
@@ -73,36 +55,19 @@ function listPage(name, judged) {
     lost.textContent = keeps() ? '' : 'This browser does not keep your answers. Send them before you close the page.'; where.forEach(w => { w.textContent = KEPT_HERE(); }); anew.forEach(f => f());
     sums.replaceChildren(...addsUp(name));
   };
-  const drawn = l => { const [value = '', note = ''] = saidOf(l), m = marks.get(l); m.three.forEach(b => { b.checked = b.value === value; }); m.note.put(note, !!value && value !== 'right'); };
-  const give = (l, value, note = '') => { answer(l.person, { words: l.recorded, kind: kind(l) }, value, note, 'list'); drawn(l); };
-  const take = l => { takeBack(l.person, l.recorded); drawn(l); };
   const byHand = l => { wholes.get(l.person).done.delete(l); last = lines.indexOf(l); refresh(); }; // “Take that back” leaves alone what was answered by hand since
-  shownAgain = () => { lines.forEach(l => { if (!saidOf(l)[0]) marks.get(l).note.parts[0].value = ''; drawn(l); }); for (const [key, b] of Object.entries(boxes)) b.put(typedIn(name, key)); refresh(); };
+  shownAgain = () => { lines.forEach(l => marks.get(l).again()); for (const [key, b] of Object.entries(boxes)) b.put(typedIn(name, key)); refresh(); };
 
-  const printed = l => {
-    if (!l.words) return make('p', { cls: 'soft' }, 'No paper says this. It comes from comparing two of them.');
-    const heads = l.heading.split(' ; ').filter(Boolean), cells = heads.length > 1 ? l.words.split(' ; ') : [l.words], over = heads.splice(0, heads.length - cells.length), place = [' ', make('a', { cls: 'small', href: l.link, target: '_blank', rel: 'noopener' }, cap(l.place).replace(/^(Table|Figure) (?=\S+$)/, '$1\u00a0'))];
-    if (!l.heading) return make('p', {}, '“', unbroken(l.words), '”', place);
-    return [over.length > 0 && make('p', { cls: 'soft' }, over.join(', ')), ...cells.map((c, j) => make('p', {}, make('span', { cls: 'soft' }, heads[j] + ': '), unbroken(c), j === cells.length - 1 && place))];
-  };
-  const row = l => {
-    const [value, words = ''] = saidOf(l), note = wordBox(words, { rows: 1, 'aria-label': `Line ${l.n}: what should it say?`, placeholder: 'What should it say?', hidden: !value || value === 'right' }, typed => { if (saidOf(l)[0]) answer(l.person, { words: l.recorded, kind: kind(l) }, saidOf(l)[0], typed, 'list'); wholes.get(l.person).done.delete(l); });
-    const three = picks('line' + l.n, () => saidOf(l)[0], v => { give(l, v, note.parts[0].value.trim()); byHand(l); }, () => { take(l); byHand(l); say(`Line ${l.n} is open again`); });
-    const tr = make('tr', { id: 'line-' + l.n }, make('th', { scope: 'row' }, make('span', { cls: 'unseen' }, 'Line '), l.n),
-      make('td', { 'data-label': 'The paper says' }, printed(l), l.note && make('p', { cls: 'soft small' }, `The paper explains: ${l.note.replaceAll(' ; ', '; ')}`)),
-      make('td', { 'data-label': 'We recorded' }, make('p', { cls: 'ours' }, unbroken(l.recorded)), l.why && make('p', { cls: 'soft small' }, l.why)),
-      make('td', {}, make('div', { cls: 'picks', role: 'radiogroup', 'aria-label': `Line ${l.n}, is it right?` }, three.map(b => make('label', { cls: 'pick ' + b.value }, b, ANSWERS[b.value]))), note.parts));
-    marks.set(l, { row: tr, three, note }); return tr;
-  };
+  const row = l => { const r = lineRow(l, kind(l), { picked: byHand, typed: () => { wholes.get(l.person).done.delete(l); } }); marks.set(l, r); return r.row; };
   const block = (p, k) => {
     const source = paper(PERSON(p.id).paper), whole = make('button', { type: 'button', on: { click: () => {
       const undo = whole.done.size > 0, some = undo ? [...whole.done] : p.lines.filter(l => !saidOf(l)[0]);
-      if (undo) { some.forEach(take); whole.done.clear(); } else { some.forEach(l => { give(l, 'right'); whole.done.add(l); }); last = lines.indexOf(p.lines.at(-1)); }
+      if (undo) { some.forEach(l => marks.get(l).take()); whole.done.clear(); } else { some.forEach(l => { marks.get(l).give('right'); whole.done.add(l); }); last = lines.indexOf(p.lines.at(-1)); }
       say(`${many(some.length, 'line')} ${undo ? 'open again' : 'marked as right'}`); refresh();
     } } }); whole.done = new Set(); wholes.set(p.id, whole); // the lines that this button has marked, as long as nobody has answered them by hand
     return make('section', { cls: 'case' }, make('h2', { id: 'person-' + (every.findIndex(x => x.id === p.id) + 1) }, p.name, comma(), make('small', {}, `${k + 1} of ${people.length}`)),
       make('p', { cls: 'soft small' }, source.title.replace(/\.?$/, '. '), make('span', { cls: 'off-paper' }, make('a', { href: source.url, target: '_blank', rel: 'noopener' }, 'Open the paper'), ' or ', link(at('person', p.id), 'see everything recorded'), '.'), make('span', { cls: 'on-paper' }, source.url.replace('https://', '').replace(/\/$/, '')), p.lines.some(l => /supplementary file/.test(l.place)) && [' Some words are in a separate file.', make('span', { cls: 'off-paper' }, ' Its link opens the part of the paper that lists the files.')]),
-      make('table', { cls: 'checklist' }, make('thead', {}, make('tr', {}, ['Line', 'The paper says', 'We recorded', 'Is it right?'].map(h => make('th', { scope: 'col' }, h)))), make('tbody', {}, p.lines.map(row))), make('div', { cls: 'actions' }, whole));
+      linesTable(p.lines.map(row)), make('div', { cls: 'actions' }, whole));
   };
   /* A second person at the same computer needs an empty list. It asks before it deletes. */
   const startAnew = () => {
@@ -131,6 +96,7 @@ function listPage(name, judged) {
     make('p', { cls: 'on-paper soft' }, `Version ${D.version}, free to use under CC BY 4.0 with credit. ${onSite(address).replace('https://', '')}`),
     make('p', { cls: 'lead' }, judged ? `The short list: the ${hard.length} lines on people with ${name} where we had to judge, each with the reason, beside the words of the papers. The full list has ${all.length - hard.length} lines more.` : `What our main table holds on the ${every.length} published reports of people with ${name}, line by line, beside the words of the papers. It is for someone who knows CMT and has one sitting to spare.`),
     make('p', {}, `AI read the papers. Whether it understood them is for a person to say${facts ? `, and so far ${facts < all.length / 2 ? 'only ' : ''}${many(facts, 'fact')} about these people ${facts === 1 ? 'has' : 'have'} been compared by a person` : ''}. Choose Right, Wrong or Can’t tell for each line. The same answer chosen again is taken back. When everything on a person is right, one button says so. On paper or in an email the numbers are enough: “${judged ? 'The short list is right' : 'All right'} except ${example(.24)} and ${example(.47)}.”`),
+    make('p', { cls: 'off-paper' }, make('a', { href: reviewAt(name) }, 'The same list with one person per screen'), ' is easier to read, above all on a phone. Both keep the same answers. This one prints.'),
     where[0],
     make('p', {}, `“Left open” means that the paper does not say it, so our tables hold nothing there. ${judged ? '' : `A reason stands beside the ${hard.length} lines where we had to judge.`}`),
     make('div', { cls: 'actions which' }, [[false, `All ${all.length} lines`, all.length], [true, `Only the ${hard.length} where we had to judge`, hard.length]].map(([only, words, n]) => make('a', { cls: 'button', href: listAt(name, only ? { only: 'judged' } : {}), 'aria-current': only === judged ? 'true' : null }, words, comma(), make('small', {}, `${minutes(n)} minutes at ten seconds a line`))), make('button', { type: 'button', on: { click: () => print() } }, 'Print it')),
@@ -138,8 +104,7 @@ function listPage(name, judged) {
     gone > 0 && changedSince(gone),
     make('details', { cls: 'whom' }, make('summary', {}, `The ${people.length} reports`), make('ul', {}, people.map(p => { const id = 'person-' + (every.findIndex(x => x.id === p.id) + 1); return make('li', {}, make('a', { href: listAt(name, { ...(judged ? { only: 'judged' } : {}), at: id }), on: { click: jump(id) } }, p.name)); })), make('p', { cls: 'soft small' }, `They are ${many(counted.length, 'person', 'people')} from ${many(families, 'family', 'families')}${every.length > counted.length ? ', because one report is of a person who is in another one too' : ''}.`)),
     SHORTHAND(), top_, ...blocks, end,
-    make('p', {}, 'The list has what our main table holds on these people, with a few things left aside: the country, the closest standard name of the disease, whether a biopsy or a muscle scan was reported, foot deformities without a name, thin muscles, and which kinds of feeling are lost, apart from vibration.'),
-    make('p', {}, 'Other tables hold more, and the page of each person shows it: the strength of single muscles, other nerves and both sides, when braces or an operation came, biopsies, blood tests, and signs that have no column of their own.'),
+    NOT_ASKED.map(words => make('p', {}, words)),
     make('div', { cls: 'fields' }, field('missing', 'What else do these papers say that matters?', '', 3), field('who', 'Who checked this?', 'A description such as “a neurologist who sees people with CMT”. We show it beside the answers, so give your name only if you want to see it here.', 1)),
     make('h2', { id: 'send' }, 'Send your answers'), make('p', { cls: 'off-paper' }, 'Copy them into an email to whoever sent you here, or to the address on ', link('#/contribute', 'the page Contribute'), '. You can also attach the file that the second button saves. Attach it as it is, because a spreadsheet program can turn a note such as 4/5 into a date.'),
     make('p', { cls: 'on-paper' }, `Please send this list, or just the numbers, to whoever gave it to you. An address is also on ${onSite('#/contribute').replace('https://', '')}`),

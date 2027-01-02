@@ -6,8 +6,9 @@ All of these are also on [one page of the web page](https://jberon.github.io/cmt
 [form on GitHub](https://github.com/jberon/cmt2e-evidence/issues/new?template=mistake.yml) is public and needs a free account. On the [web page](https://jberon.github.io/cmt2e-evidence/), each person and each gene change has a link for this too, which fills in what it is about.
 One wrong value is worth reporting.
 
-**Want to check some of it?** [The checking page](https://jberon.github.io/cmt2e-evidence/#/check) has a quick check that needs no medical knowledge, and whole cards for people who know the field. At the end, you can send your
-answers by email or through GitHub. If you know CMT and have one sitting to spare, [the list of every case with N98S](https://jberon.github.io/cmt2e-evidence/#/check?list=N98S) helps most. Answers of "right" matter as much as mistakes, because together they show how far the dataset can be trusted.
+**Want to check some of it?** [The checking page](https://jberon.github.io/cmt2e-evidence/#/check) has a quick check that needs no medical knowledge. If you know CMT, going through
+[one person after the other](https://jberon.github.io/cmt2e-evidence/review.html) helps most. It starts with the people with N98S, for one sitting. At the end of each, you can send your answers by email, and those of the quick check through GitHub too. Answers of "right" matter as much as mistakes,
+because together they show how far the dataset can be trusted.
 
 **Know a paper that is missing?** Look for it on the [list of papers](summaries/LITERATURE.md) first, which also has the ones that could not be used. If it is not there, [suggest it](https://github.com/jberon/cmt2e-evidence/issues/new?template=missing-paper.yml)
 with its PubMed ID or DOI.
