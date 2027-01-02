@@ -79,7 +79,7 @@ Read this before you use any number in it.
     as the paper gives them. `features` is free text from two readings and can say the same thing twice, so count signs in
     `phenotypes.csv` instead.
 
-11. **Some entries rest on judgement.** Each is explained in its notes.
+11. **Some entries rest on judgment.** Each is explained in its notes.
     - PMC13033916 prints c.54G>C with p.Tyr18\*. That DNA change is not possible on NM_006158.5. It is recorded as printed and marked.
     - One person in 32979786 (32979786-3) is counted by the paper as a carrier but was not tested. `change_assumed` in `analysis.csv` marks this person.
     - PMC8830812 counts 37 patients, and 40 records are from it. Its table of signs has all 37. Two more are relatives whom only its family trees show. The
@@ -96,7 +96,7 @@ Read this before you use any number in it.
     change that it lists nobody with can still be carried by people with CMT2E. No class in any table is this dataset's own opinion. A score from a prediction program is a computer's estimate and not a finding in people. Near
     the start of the protein, such scores give no evidence even for changes that are known to cause disease.
 
-13. **Papers were left out for rights reasons.** A paper is used only if it has an open licence or a notice that allows text
+13. **Papers were left out for rights reasons.** A paper is used only if it has an open license or a notice that allows text
     mining. 24 papers were left out under this rule, although most are free to read. Together they describe more than 80 people,
     among them the first family reported with this disease and several of the largest families. Leaving them out says nothing about
     their quality. Read them too. 12 of the 24 had been read for early versions of this dataset, before the rule was set. What came
@@ -114,10 +114,10 @@ Read this before you use any number in it.
     easier to miss, and that too makes the share look higher. For ten groups the number comes from a table in another paper, and not from their own.
     The counts of how many people have CMT differ even more, because each looked for people in its own way. For most of them only the free abstract was read.
 
-16. **The list of laboratory work is a list, not a judgement.** It has 98 entries from 53 papers, one for each change and kind of model in a paper, so
+16. **The list of laboratory work is a list, not a judgment.** It has 98 entries from 53 papers, one for each change and kind of model in a paper, so
     entries are not studies. 65 of them were read from the abstract alone. Several papers can use
     cells from the same person, and the notes say where that is known. Only published work
-    is there. A programme that has been announced or funded, but not published, is not in it, and that says nothing about whether
+    is there. A program that has been announced or funded, but not published, is not in it, and that says nothing about whether
     the work continues.
 
 17. **The family trees cannot show how often someone carries a change and stays well.** Papers print the trees in which the change goes with

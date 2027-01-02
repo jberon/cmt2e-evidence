@@ -1,5 +1,19 @@
 # Changes
 
+## 0.33.0 (2027-01-01)
+
+**Explore the people step by step, and see what has been tried as a treatment**
+
+- [Explore the people](https://jberon.github.io/cmt2e-evidence/#/explore) is a new page. Sort everyone by a sign, a gene change, an age, a country or how they walk. Keep one group, sort it again by something else, and go on.
+  Each step says how many people are left, and of how many the papers say nothing. Every dot is one person and opens with a click.
+- The same people can be shown as dots, as shares or as a table, in the colors of another result, and two gene changes can stand side by side. The page also says what sets a group apart from the people who are said
+  not to belong to it, and how sure that is. Each view has a link of its own, and can be saved as a picture or as numbers.
+- [What has been tried as a treatment, and did it help?](summaries/TRIED.md) is a new page too. 13 papers tried something in mice or in cells, and none in people. It sorts them by idea, says what came of each in the
+  words of the paper, and which changes nothing was tried for.
+- The page of a gene change and the list of the people now lead to the same people on the new page.
+- `tools/compare_explorer.py` counts what the new page shows once more, with code of its own. It gave the same numbers for all 3,000 views that were drawn at random.
+- No data changed.
+
 ## 0.32.0 (2027-01-01)
 
 **175 people instead of 178, and three new pages**

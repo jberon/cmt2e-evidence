@@ -101,14 +101,14 @@ The first search set three papers aside because they are in Chinese or French. T
 NEFL change and are now on the list (PMC7389102 and 19942244). The third names only a silent change (12673592). It tells of a group
 in which nobody had a change that causes disease, so since 29 December it is on the list too.
 
-**The rights rule.** A paper is used only if it has an open licence, or a notice in its PubMed Central copy that it is available for text
+**The rights rule.** A paper is used only if it has an open license, or a notice in its PubMed Central copy that it is available for text
 mining. Being free to read is not enough. A paper with neither is left out, and so is one whose publisher reserves text-and-data-mining
 or AI rights for it. The terms of the 91 papers taken from PubMed Central were compared with PubMed Central's own records on 23 December,
 and on 29 December for the five newest. All were as recorded here. The terms of the other 4 were read on the page of the publisher or of the university library that offers them.
 PubMed marks none of the 95 papers as retracted. Two have a published correction, and neither touches NEFL: PMC3242783 (the spelling of an
 author's name) and PMC4082881 (another gene).
 
-Of the 95 papers, 81 have a Creative Commons licence: 50 allow any use with credit, and 31 forbid commercial use, of which 12 also forbid
+Of the 95 papers, 81 have a Creative Commons license: 50 allow any use with credit, and 31 forbid commercial use, of which 12 also forbid
 changed versions. The other 14 have PubMed Central's text-mining notice. This dataset takes facts and short quotes from them, not their
 tables or figures. For two papers the facts cover whole tables: Tables 2 and 3 and supplementary Tables S2 to S4 of PMC8830812, and
 Table 1 of 32979786. They are arranged in this dataset's own columns.
@@ -192,6 +192,9 @@ them with the papers. They caught 84 of the 85, and none of the other 1,575 turn
 | `screening/variant_mentions` | Read once, from the papers or their abstracts |
 | `phenotypes`, `analysis`, `variant_summary`, `variant_literature` | Worked out by script from the tables above |
 
+What came of each test of a treatment is sorted in [`tools/maps/tried.csv`](tools/maps/tried.csv), for [the page on what has been tried](summaries/TRIED.md). Claude Opus did this once, on 1 January 2027,
+by the words in which each paper gives its result. It also looked through the 50 papers with people for a medicine against the disease itself, and found none.
+
 `phenotypes.csv` gives each wording of a sign or symptom its Human Phenotype Ontology term (release 2026-12-09), from
 [`tools/maps/phenotype_map.csv`](tools/maps/phenotype_map.csv). A muscle grade below full strength counts as weakness of that part, and feeling that is reduced “in all modalities”, or a “loss of all sensations”, as a reduced sense of vibration, pain and touch. Weak
 hands also get the term for a weak lower arm and hand, and a weak ankle the one for a weak lower leg and foot, because the ontology does
@@ -242,9 +245,9 @@ each one finds. In PubMed, "CMT2E" finds 4 of them and "NEFL" 29. It did the sam
 
 ## 8. People reported twice
 
-Papers with the same change and an overlapping group or country were compared, and the 20 judgements are in
+Papers with the same change and an overlapping group or country were compared, and the 20 judgments are in
 [`data/duplicates.csv`](data/duplicates.csv). Eight rows are confirmed repeats of a person in another paper, so 183 rows are 175 people.
-Nine of the 175 may be repeats too, which cannot be settled from what is printed. [LIMITATIONS.md](LIMITATIONS.md) (5) has the count by every rule. The first seven judgements were
+Nine of the 175 may be repeats too, which cannot be settled from what is printed. [LIMITATIONS.md](LIMITATIONS.md) (5) has the count by every rule. The first seven judgments were
 made twice, separately, with the same result. The rest were made once. Two people whom a printed fact tells apart at once, such as a man and a girl, have no row.
 
 ## 9. Checks
@@ -271,7 +274,11 @@ Anyone can [make a chart](https://jberon.github.io/cmt2e-evidence/#/chart) of tw
 In version 0.31.0 both gave the same numbers for all 6,212 charts with everyone in them, and for 45,862 with only some people or without one paper. The 95% ranges were last tried in version 0.31.0, on 300 comparisons
 drawn at random, with the results dealt out again among the families. On average they held the right answer in 97 of 100 tries, and in the worst of them in 81.
 
-A question typed on that page is read by fixed rules ([`tools/page/ask.js`](tools/page/ask.js)), and no AI answers it. The rules choose the chart, and the numbers are those of the chart.
+[The page to explore the people](https://jberon.github.io/cmt2e-evidence/#/explore) works out its numbers in the browser too. [`tools/compare_explorer.py`](tools/compare_explorer.py) works them out once more from the files
+in `data/`, with code of its own. In version 0.33.0 both gave the same numbers for all 3,000 views that were drawn at random, and for 96 comparisons of a group with the others.
+The others are only people of whom the papers say that they do not belong to the group. Where the papers are silent, nobody is counted on either side.
+
+A question typed on the chart page is read by fixed rules ([`tools/page/ask.js`](tools/page/ask.js)), and no AI answers it. The rules choose the chart, and the numbers are those of the chart.
 [`tools/page/questions.js`](tools/page/questions.js) asks the page 2,278 questions ([the list](tools/maps/questions.csv)) and fails when one of them is read in another way than before.
 
 The cards of [the checking page](https://jberon.github.io/cmt2e-evidence/#/check) are in the order of a hash (SHA-256) of their IDs. Of every eleven
@@ -284,7 +291,7 @@ the size of patient groups. The kinds take turns, every paper comes once before 
 were copied wrongly. It says nothing about signs and symptoms, or about what was left out.
 
 [The list of every case with N98S](https://jberon.github.io/cmt2e-evidence/#/check?list=N98S) is for someone who knows CMT. It has what `analysis.csv` holds on the 20 reports of people with this change, in 240 lines. For each line, Claude Opus
-copied the words of the paper, and wrote down the reason where the value had needed a judgement, which is so for 108 lines. Two scripts keep the list honest. `make_places.py` stops when the words of a line do not stand in the paper, and says
+copied the words of the paper, and wrote down the reason where the value had needed a judgment, which is so for 108 lines. Two scripts keep the list honest. `make_places.py` stops when the words of a line do not stand in the paper, and says
 where they do. [`tools/make_list.py`](tools/make_list.py) writes what we recorded from `analysis.csv` itself, and stops when a value there has no line, when a line does not speak of its value, or when something is left open without a reason. So the list cannot say anything else than the tables, and it leaves no value out except in
 the few columns that the page names. [`tools/add_answers.py`](tools/add_answers.py) takes in what people answer. A fact that two people checked counts once, as wrong if one of them says so.
 

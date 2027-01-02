@@ -548,7 +548,7 @@ One row is one NEFL change studied in one kind of model in one paper, so a paper
 | `journal` | words | Journal |
 | `title` | words | Title of the paper |
 | `evidence_source` | words | full text with its ID, or abstract where only that was read |
-| `license` | words | The licence or the text-mining notice that the paper is under. Where none was found, only its abstract was used |
+| `license` | words | The license or the text-mining notice that the paper is under. Where none was found, only its abstract was used |
 | `quote` | words | Words copied from the paper, so that the passage can be found. Cells of a table in the paper are joined with semicolons |
 | `variant_named_in` | words | same: the text that was read names it. Otherwise the review or the full paper that names it, with its words |
 | `notes` | words | Doubts, contradictions in the paper, and anything else needed to read the row |
@@ -631,7 +631,7 @@ One row is one paper that was used, and how much of it was read. Read from the p
 | `cohort_only_data` | words | Results that the paper gives only for the group |
 | `full_text_source` | words | Where the full text came from |
 | `supplement` | words | What was done with the supplementary files |
-| `license` | words | The licence, or the text-mining notice, that allows its use here |
+| `license` | words | The license, or the text-mining notice, that allows its use here |
 | `screening_decision` | words | What was decided from the title and abstract in the first search: include or maybe, or exclude for seven papers that the second and the third search brought back. NR for papers that only the second search found |
 | `notes` | words | Doubts, contradictions in the paper, and anything else needed to read the row |
 | `country` | words | Where its patients come from |
@@ -652,7 +652,7 @@ One row is one comparison: are these rows the same person. Read from the papers.
 | `first_records` | words | The rows on one side |
 | `second_records` | words | The rows on the other side |
 | `verdict` | words | same person, different people, cannot tell, or cannot tell, probably the same person |
-| `confidence` | words | How sure the judgement is: high, medium or low |
+| `confidence` | words | How sure the judgment is: high, medium or low |
 | `judged` | words | twice where two readings judged it without seeing each other, once where one did |
 | `evidence` | words | What the papers say |
 | `what_would_settle_it` | words | What would decide it |
@@ -783,7 +783,7 @@ One row is one line of the checking list for N98S: what is recorded on a person 
 | `words` | words | The words of the paper. Cells of a table are joined with semicolons. Empty where no paper says it, because it comes from comparing two of them |
 | `note` | words | What the paper says of a sign or a short form in these words |
 | `recorded` | words | What the tables here say, worked out from analysis.csv. "Left open" means that the paper does not say it, so the tables hold nothing there |
-| `why` | words | The reason, where the value needed a judgement |
+| `why` | words | The reason, where the value needed a judgment |
 | `columns` | words | The columns of analysis.csv that rest on these words |
 | `place` | words | Where the words stand: a table, a section of the text, the abstract or a supplementary file |
 | `link` | words | Opens the paper there |

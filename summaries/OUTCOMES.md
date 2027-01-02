@@ -142,7 +142,7 @@ Neurofilament light is the usual blood marker of nerve damage, and it is the pro
 | [Rossor 2022](https://pubmed.ncbi.nlm.nih.gov/34851050/) | 9 | not named | median 5.58 pg/mL (3.84 to 17.6) in plasma. One by one, from the chart: 3.8, 4.6, 5.0, 5.2, 5.6, 6.8, 7.7, 7.7, 17.6. 25 healthy people had a median of 7.54 (4.52 to 15.8) | no (P = .939) |
 | [Oeztuerk 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13100818/) | 3 | L97I | 43 pg/mL at age 50 (Z-score 2.22); 74 pg/mL at age 40 (Z-score > 2.5); 49 pg/mL at age 5 (Z-score not printed) in serum | yes, for their age, the paper says |
 
-Neither can stand for everyone with NEFL disease. The first does not say which changes its nine people carry. The three people in the second are from two families with one change, L97I, which ClinVar calls uncertain. The two also used different tests, one on plasma and one on serum, so their numbers cannot be compared. The authors of the first give two possible reasons for the low values: less of the protein in the nerve fibres, or a changed protein that the antibodies in the test no longer recognise.
+Neither can stand for everyone with NEFL disease. The first does not say which changes its nine people carry. The three people in the second are from two families with one change, L97I, which ClinVar calls uncertain. The two also used different tests, one on plasma and one on serum, so their numbers cannot be compared. The authors of the first give two possible reasons for the low values: less of the protein in the nerve fibres, or a changed protein that the antibodies in the test no longer recognize.
 
 Other blood tests of single people are in [`data/blood_tests.csv`](../data/blood_tests.csv): creatine kinase (12), GDF15 (3), FGF21 (3), periaxin (3), NCAM1 (3), gamma fraction of the serum proteins (1), kappa light chains (1), lambda light chains (1), vitamin B12 (1).
 
@@ -168,7 +168,7 @@ Other blood tests of single people are in [`data/blood_tests.csv`](../data/blood
 
 The pictures in all the papers used here were looked through for this list. [Family trees](TREES.md) have their own page, and the numbers in charts are with the group results below.
 
-| Kind | Change | What can be seen | People | Where | Licence of the paper |
+| Kind | Change | What can be seen | People | Where | License of the paper |
 |---|---|---|---|---|---|
 | Photographs | Y18\*, E266\* | Mild weakness of the face in two people, wasted forearms and hands in a third, and a shoulder blade that stands out in one of the first two | [PMC13033916-1](https://jberon.github.io/cmt2e-evidence/#/person/PMC13033916-1), [PMC13033916-2](https://jberon.github.io/cmt2e-evidence/#/person/PMC13033916-2), [PMC13033916-5](https://jberon.github.io/cmt2e-evidence/#/person/PMC13033916-5) | [Figure 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC13033916/#jns70119-fig-0001), da Silva Gomes 2026 | CC BY 4.0 |
 | Photographs | L97I | The lower legs, feet and hands of three people. In the first two, the lower legs and the hands are wasted. In the third, a girl of 5, the examination found no wasting | [PMC13100818-1](https://jberon.github.io/cmt2e-evidence/#/person/PMC13100818-1), [PMC13100818-2](https://jberon.github.io/cmt2e-evidence/#/person/PMC13100818-2), [PMC13100818-3](https://jberon.github.io/cmt2e-evidence/#/person/PMC13100818-3) | [Figure 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC13100818/#f1), Oeztuerk 2026 | CC BY-NC 4.0 |
@@ -194,7 +194,7 @@ The pictures in all the papers used here were looked through for this list. [Fam
 | Muscle biopsy | R421\* | Muscle stained for the NEFL protein, which lies where nerve and muscle meet, as in healthy muscle | [PMC4227917-2](https://jberon.github.io/cmt2e-evidence/#/person/PMC4227917-2) | [Figure 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC4227917/#F3), Agrawal 2014 | author manuscript: text mining and fair use |
 | Nerve test curves | Y18\*, E266\* | The ulnar nerve tested at four points of the arm in four people, with responses that are spread out in time | [PMC13033916-1](https://jberon.github.io/cmt2e-evidence/#/person/PMC13033916-1), [PMC13033916-2](https://jberon.github.io/cmt2e-evidence/#/person/PMC13033916-2), [PMC13033916-4](https://jberon.github.io/cmt2e-evidence/#/person/PMC13033916-4), [PMC13033916-5](https://jberon.github.io/cmt2e-evidence/#/person/PMC13033916-5) | [Figure 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC13033916/#jns70119-fig-0002), da Silva Gomes 2026 | CC BY 4.0 |
 
-Pictures in the papers without a Creative Commons licence may not be used again without permission. A licence covers the picture and not the wishes of the person in it, so take care with the photographs and the video.  Quotes and notes are in [`data/pictures.csv`](../data/pictures.csv).
+Pictures in the papers without a Creative Commons license may not be used again without permission. A license covers the picture and not the wishes of the person in it, so take care with the photographs and the video.  Quotes and notes are in [`data/pictures.csv`](../data/pictures.csv).
 
 ## Results given only for a group
 

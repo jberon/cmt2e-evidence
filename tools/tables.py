@@ -218,7 +218,7 @@ TABLES = {
 'data/models_and_therapies.csv': ('one NEFL change studied in one kind of model in one paper, so a paper can have several rows', READ, {
     'study_row_id': 'The row: PubMed ID, change and a word for the model', 'variant_id': 'The NEFL change, or NR where the study is not about one change', 'protein': 'Protein change on NP_006149.2',
     'variant_as_printed': 'The change as the paper prints it. Mouse and rat proteins count one higher from about position 268', 'study_kind': 'mouse model, zebrafish model, patient cells, patient tissue, cell assay or protein assay',
-    'model': 'What was studied', 'intervention_tested': 'What was tested to undo the effect of the change, or none', 'evidence_source': 'full text with its ID, or abstract where only that was read', 'license': 'The licence or the text-mining notice that the paper is under. Where none was found, only its abstract was used',
+    'model': 'What was studied', 'intervention_tested': 'What was tested to undo the effect of the change, or none', 'evidence_source': 'full text with its ID, or abstract where only that was read', 'license': 'The license or the text-mining notice that the paper is under. Where none was found, only its abstract was used',
     'variant_named_in': 'same: the text that was read names it. Otherwise the review or the full paper that names it, with its words'}),
 'data/cohorts.csv': ('one group of people who were tested, and how many of them had an NEFL change', READ, {
     'source_id': 'The paper. Links to sources.csv, or to screening/not-included.csv where only the abstract was read', 'cohort_id': "The group: the paper's ID plus C and a number", 'read_from': 'full text, or abstract only where the paper could not be used. For ten groups the number with an NEFL change comes from a table of earlier studies in another open paper, PMC8329958 (seven groups), PMC4516002 (two) or PMC9312503 (one), as in: abstract, and a table in PMC8329958', 'country': 'Where the people come from',
@@ -242,11 +242,11 @@ TABLES = {
     'centre': 'Hospital or institute, city and country: where the paper says that the patients were seen or tested, or else the address of the corresponding author, or of the first author where none is marked. Every place has the same name in all papers',
     'centre_from': "Where that is known from: paper, or author's address", 'individuals_reported': 'How many NEFL carriers the paper itself reports',
     'individuals_extracted': 'How many people from this paper have a row in individuals.csv', 'why_numbers_differ': 'Why that is not the number that the paper reports, for papers with people described one by one', 'cohort_only_data': 'Results that the paper gives only for the group',
-    'full_text_source': 'Where the full text came from', 'supplement': 'What was done with the supplementary files', 'license': 'The licence, or the text-mining notice, that allows its use here',
+    'full_text_source': 'Where the full text came from', 'supplement': 'What was done with the supplementary files', 'license': 'The license, or the text-mining notice, that allows its use here',
     'found_in': 'first, second or third search', 'screening_decision': 'What was decided from the title and abstract in the first search: include or maybe, or exclude for seven papers that the second and the third search brought back. NR for papers that only the second search found'}),
 'data/duplicates.csv': ('one comparison: are these rows the same person', READ, {
     'pair': 'Number of the comparison', 'papers': 'The papers compared', 'variants': 'The NEFL change that both sides carry', 'first_records': 'The rows on one side', 'second_records': 'The rows on the other side',
-    'verdict': 'same person, different people, cannot tell, or cannot tell, probably the same person', 'confidence': 'How sure the judgement is: high, medium or low',
+    'verdict': 'same person, different people, cannot tell, or cannot tell, probably the same person', 'confidence': 'How sure the judgment is: high, medium or low',
     'judged': 'twice where two readings judged it without seeing each other, once where one did', 'evidence': 'What the papers say', 'what_would_settle_it': 'What would decide it'}),
 'data/quote_places.csv': ('one quote, with the place in the paper where it stands and a link that opens the paper there', WORKED_OUT, {
     'source_id': 'The paper that the quote is from. Links to sources.csv, or to models_and_therapies.csv for a laboratory study of which only the abstract was read', 'quote': 'The quote, exactly as it stands in the other tables. Match on source_id and quote',
@@ -273,7 +273,7 @@ TABLES = {
     'heading': 'Where the words are cells of a table: the headings of these cells, joined with semicolons. Empty where the words are a sentence',
     'words': 'The words of the paper. Cells of a table are joined with semicolons. Empty where no paper says it, because it comes from comparing two of them',
     'note': 'What the paper says of a sign or a short form in these words', 'recorded': 'What the tables here say, worked out from analysis.csv. "Left open" means that the paper does not say it, so the tables hold nothing there',
-    'why': 'The reason, where the value needed a judgement', 'columns': 'The columns of analysis.csv that rest on these words', 'place': 'Where the words stand: a table, a section of the text, the abstract or a supplementary file', 'link': 'Opens the paper there'}),
+    'why': 'The reason, where the value needed a judgment', 'columns': 'The columns of analysis.csv that rest on these words', 'place': 'Where the words stand: a table, a section of the text, the abstract or a supplementary file', 'link': 'Opens the paper there'}),
 'accuracy/adjudication-log.csv': ('one difference between the first two readings, and how it was settled', LOG, {
     'round': 'Which batch of papers: 2, 3, 5 or 6. The first was the pilot, and the papers of the fourth were removed in version 0.10.0', 'field': 'The column that differed', 'pass_a': 'What the first reading had', 'pass_b': 'What the second reading had', 'kept': 'What was kept', 'why': 'Why'}),
 }

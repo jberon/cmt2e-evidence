@@ -47,7 +47,7 @@ Of the 175 people here, this many have each result. [OUTCOMES.md](OUTCOMES.md) h
 - Blood creatine kinase: 11
 - Functional disability scale (FDS): 38
 - Hearing, normal or not: 43
-- A walking test in metres or seconds, grip in kilograms, quality of life, and data from wearable sensors: none found. For three people the paper says roughly how far they can walk
+- A walking test in meters or seconds, grip in kilograms, quality of life, and data from wearable sensors: none found. For three people the paper says roughly how far they can walk
 - How long people with an NEFL change live: no paper used here has studied it. They give the age at death of only one person with such a change: 35, with R421\*. The family trees show 8 more ill relatives as deceased, without an age
 
 No published study was found that follows a group of people with NEFL changes over time and reports them separately.
@@ -76,7 +76,7 @@ How many of the 175 people have each of these. Anyone who writes up a new person
 Two more things help:
 
 - **Say whether the person or the family was in an earlier paper.** 9 people here may be the same as someone else here, and the papers do not say so.
-- **Publish under an open licence**, or post a copy that has one. Of the 78 papers that belong here but could not be used, 73 are behind a subscription or do not clearly allow their reuse.
+- **Publish under an open license**, or post a copy that has one. Of the 78 papers that belong here but could not be used, 73 are behind a subscription or do not clearly allow their reuse.
 
 ## Reports that do not agree
 

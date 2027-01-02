@@ -843,7 +843,7 @@ def cohorts():
     out += ['', '## Where the people described one by one live or were seen', '',
             f'The paper gives a country for {known["person"]} of the {len(people)} people themselves. For {known["paper"]} it is where the paper says its patients come from, and for {known["authors\' addresses"]} it is the address of the authors.', '']
     out += table(['Country', 'People', 'Families', 'Changes'], [[k, len(ps), len({p['family_key'] for p in ps}), ', '.join(f'{star(c)} {n}' for c, n in collections.Counter(p['protein_change'] for p in ps).most_common())] for k, ps in sorted(place.items(), key=lambda x: (-len(x[1]), x[0]))], ('People', 'Families'))
-    out += ['', 'The same tables as a file, with centres, dates, methods and quotes: [`data/cohorts.csv`](../data/cohorts.csv).', '', MADE]
+    out += ['', 'The same tables as a file, with centers, dates, methods and quotes: [`data/cohorts.csv`](../data/cohorts.csv).', '', MADE]
     return out
 
 
@@ -951,9 +951,9 @@ def pictures_section(people, papers):
         return names if p['record_ids'] != 'NR' else f'The paper does not say who of these is shown: {names}' if names else 'A group'
     out = ['## Pictures and videos', '', f'{still} figures and {word(films)} video{"s" if films > 1 else ""} in {len({p["source_id"] for p in P})} papers show people with NEFL changes, their scans, nerve tests or tissue. At least {len(whole)} of the people here are in them. Each link opens the paper at the picture; none is copied here.', '',
            'The pictures in all the papers used here were looked through for this list. [Family trees](TREES.md) have their own page, and the numbers in charts are with the group results below.', '']
-    out += table(['Kind', 'Change', 'What can be seen', 'People', 'Where', 'Licence of the paper'], [[p['kind'][0].upper() + p['kind'][1:], ', '.join(dict.fromkeys(star(V[i]['protein_short']) for i in p['variant_ids'].split('; '))) if p['variant_ids'] != 'NR' else '—', p['shows'], who(p),
+    out += table(['Kind', 'Change', 'What can be seen', 'People', 'Where', 'License of the paper'], [[p['kind'][0].upper() + p['kind'][1:], ', '.join(dict.fromkeys(star(V[i]['protein_short']) for i in p['variant_ids'].split('; '))) if p['variant_ids'] != 'NR' else '—', p['shows'], who(p),
                  f"[{p['picture']}]({p['picture_link']}), {papers[p['source_id']]}", S[p['source_id']]['license']] for p in P])
-    return out + ['', 'Pictures in the papers without a Creative Commons licence may not be used again without permission. A licence covers the picture and not the wishes of the person in it, so take care with the photographs and the video.'
+    return out + ['', 'Pictures in the papers without a Creative Commons license may not be used again without permission. A license covers the picture and not the wishes of the person in it, so take care with the photographs and the video.'
                   '  Quotes and notes are in [`data/pictures.csv`](../data/pictures.csv).']
 
 
@@ -1079,7 +1079,7 @@ def outcomes():
     out += table(['Paper', 'People', 'NEFL change', 'Result', 'Raised?'], [[link(g['source_id'], papers[g['source_id']]), g['people'], 'not named', f"median {g['value']} {g['unit']} ({g['low']} to {g['high']}) in plasma. One by one, from the chart: {', '.join(single[0]['value'].split('; '))}. 25 healthy people had a median of 7.54 (4.52 to 15.8)", 'no (P = .939)'] for g in nfl] +
                  [[link(one[0]['source_id'], papers[one[0]['source_id']]), len(one), ', '.join(dict.fromkeys(star(ids[b['record_id']]['protein_change']) for b in one)), '; '.join(f"{b['value']} {b['unit']} at age {ids[b['record_id']]['age_at_exam_years']} (Z-score {score(b)})" for b in one) + ' in serum', 'yes, for their age, the paper says']], ('People',))
     out += ['', f'Neither can stand for everyone with NEFL disease. The first does not say which changes its nine people carry. The three people in the second are from {word(len({ids[b["record_id"]]["family_key"] for b in one}))} families with one change, L97I, which ClinVar calls uncertain. '
-            'The two also used different tests, one on plasma and one on serum, so their numbers cannot be compared. The authors of the first give two possible reasons for the low values: less of the protein in the nerve fibres, or a changed protein that the antibodies in the test no longer recognise.', '',
+            'The two also used different tests, one on plasma and one on serum, so their numbers cannot be compared. The authors of the first give two possible reasons for the low values: less of the protein in the nerve fibres, or a changed protein that the antibodies in the test no longer recognize.', '',
             'Other blood tests of single people are in [`data/blood_tests.csv`](../data/blood_tests.csv): ' + ', '.join(f'{t} ({len({b["record_id"] for b in bs})})' for t, bs in cells([b for b in blood if b['test'] != 'neurofilament light'], 'test').items()) + '.', '',
             '## Biopsies', '']
     out += table(['Person', 'Change', 'Tissue', 'Age', 'What was seen', 'Paper'], [[f"[{b['record_id']}]({PAGE}#/person/{b['record_id']})", star(ids[b['record_id']]['protein_change']), (b['site'] + ' ' if b['site'] != 'NR' else '') + b['tissue'], dash(b['age_at_biopsy_years']), b['findings'], link(b['source_id'], papers[b['source_id']])] for b in data('biopsies')])
@@ -1116,7 +1116,7 @@ def models():
     tested = [m for m in M if not m['intervention_tested'].startswith('none')]
     paper = lambda m: f"[{short(m)}]({url(m['pmcid']) if m['pmcid'] != 'NR' else url(m['pmid'])})"
     out = ['# Models and laboratory studies', '',
-           f'{len(M)} entries from {len({m["pmid"] for m in M})} papers: animals, patient cells, and tests of the altered protein in cells or on its own. A paper has one entry for each change and each kind of model that it studied. This is a list of what exists, not a judgement of it. Several papers can use cells from the same person, so more papers are not always more people. The notes say where that is known.', '',
+           f'{len(M)} entries from {len({m["pmid"] for m in M})} papers: animals, patient cells, and tests of the altered protein in cells or on its own. A paper has one entry for each change and each kind of model that it studied. This is a list of what exists, not a judgment of it. Several papers can use cells from the same person, so more papers are not always more people. The notes say where that is known.', '',
            f'Of the {len(changes)} changes in the DNA carried by people here, {len(changes) - len(bare)} have at least one such study, and {len(bare)} have none that was found. {sum(int(s["people"]) for s in bare)} of the {sum(here.values())} people carry one of those {len(bare)}. [GAPS.md](GAPS.md) lists them.', '',
            'It covers published papers only. Work that a company or charity has announced but not published is not here, and that says nothing about whether the work continues. Most entries were read from the abstract. “Read from” says which ones.', '', WARNING, '', '## How much there is, by change', '',
            'Each number counts papers, and one paper can stand in more than one column. Changes with people here and no paper at all are in [GAPS.md](GAPS.md).', '']
@@ -1126,7 +1126,7 @@ def models():
     out += table(['Change', 'People here', 'Papers'] + [h for h, _ in kinds_] + ['Something tested to change the course'],
                  [[f"[{star(c)}]({PAGE}#/change/{quote(c)})", carried[c], papers_in(ms)] + [papers_in(ms, lambda m: m['study_kind'] == k) for _, k in kinds_] + [papers_in(ms, lambda m: not m['intervention_tested'].startswith('none'))] for c, ms in sorted(proteins.items(), key=lambda x: (-papers_in(x[1]), -carried[x[0]], x[0]))],
                  ('People here', 'Papers', *(h for h, _ in kinds_), 'Something tested to change the course'))
-    out += ['', '## Anything tested as a treatment, or to change the course', '', 'All of this was done in animals, in cells or on the protein alone, and not in people.', '']
+    out += ['', '## Anything tested as a treatment, or to change the course', '', 'All of this was done in animals, in cells or on the protein alone, and not in people. [What came of it, sorted by idea](TRIED.md).', '']
     out += table(['What was tested', 'Change', 'In', 'What the paper says', 'Paper', 'Read from'], [[m['intervention_tested'], change(V[m['variant_id']]) if m['variant_id'] != 'NR' else star(m['variant_as_printed']), m['model'], f"“{star(m['quote'])}”", paper(m), 'full text' if m['evidence_source'].startswith('full') else 'abstract'] for m in sorted(tested, key=lambda m: m['year'])])
     order = sorted((i for i in by if i != 'NR'), key=lambda i: (int(V[i]['codon']), i))
     names = {'mouse model': 'Mouse', 'zebrafish model': 'Zebrafish', 'patient cells': 'Patient cells', 'patient tissue': 'Patient tissue', 'cell assay': 'Cells', 'protein assay': 'Protein'}
@@ -1300,7 +1300,7 @@ def gaps():
     split = sorted(((c, collections.Counter(p['neuropathy_group'] for p in ps)) for c, ps in kinds_by.items() if len({p['neuropathy_group'] for p in ps}) > 1), key=lambda x: -sum(x[1].values()))
     out += ['', '† One or more may be the same person as someone else here.', '', '## Rarely measured in people', '',
             f'Of the {total} people here, this many have each result. [OUTCOMES.md](OUTCOMES.md) has all of them.', ''] + [f'- {name}: {n}' for name, n in few]
-    out += ['- A walking test in metres or seconds, grip in kilograms, quality of life, and data from wearable sensors: none found. For three people the paper says roughly how far they can walk',
+    out += ['- A walking test in meters or seconds, grip in kilograms, quality of life, and data from wearable sensors: none found. For three people the paper says roughly how far they can walk',
             f"- How long people with an NEFL change live: no paper used here has studied it. They give the age at death of {'only one person' if len(gone) == 1 else many(len(gone), 'person', 'people')} with such a change: {listed([p['deceased_age'] for p in gone])}, with {listed(sorted({star(shown[p['record_id']]) for p in gone}))}. The family trees show {drawn} more ill relatives as deceased, without an age", '',
             'No published study was found that follows a group of people with NEFL changes over time and reports them separately.', '',
             '## What papers leave out about a person', '',
@@ -1320,7 +1320,7 @@ def gaps():
     called = cells([p for p in people if p['disease'] != 'NR'], 'disease'); by_change = [len({p['disease'] for p in ps if p['disease'] != 'NR'}) for ps in cells(people, 'protein_change').values()]
     out += ['', 'Two more things help:', '',
             f"- **Say whether the person or the family was in an earlier paper.** {sum(p['duplicate_of'].startswith('possible') for p in whole)} people here may be the same as someone else here, and the papers do not say so.",
-            f'- **Publish under an open licence**, or post a copy that has one. Of the {len(N)} papers that belong here but could not be used, {closed} are behind a subscription or do not clearly allow their reuse.', '', '## Reports that do not agree', '',
+            f'- **Publish under an open license**, or post a copy that has one. Of the {len(N)} papers that belong here but could not be used, {closed} are behind a subscription or do not clearly allow their reuse.', '', '## Reports that do not agree', '',
             '- **Neurofilament light in the blood.** One paper found it no higher than in healthy people (9 people, changes not named), and another found it raised (3 people, all with L97I). They used different tests. The numbers are in [OUTCOMES.md](OUTCOMES.md).',
             '- **The type of nerve disease.** Papers give more than one type for the same change, so a study that takes one type only would leave out some of the people who carry it: ' + '; '.join(f"{star(c)} ({', '.join(f'{n} {k}' for k, n in ks.most_common())})" for c, ks in split) + '.',
             f"- **Whether one cut-short copy of the gene is enough.** {word(len(ill)).capitalize()} people of one family are ill with {star(ill[0]['protein_change'])} in one of their two copies. The parents known to have another cut-short copy are well. [Who is ill, who is well, and what would settle it](ONE_COPY.md).",

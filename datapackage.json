@@ -3,7 +3,7 @@
  "name": "cmt2e-evidence",
  "title": "CMT2E evidence: published people with NEFL changes",
  "description": "175 published people with a change in the gene NEFL (Charcot-Marie-Tooth disease type 2E, also reported as type 1F and as dominant intermediate G), from 50 papers, with the families, nerve results, strength, scores, scans and signs that the papers give for them, and what is published on each change. Read by AI at least twice, with the words behind each person. The maker of this dataset, who is not a clinician, has compared 60 facts with the papers, and all of them matched. Whole records have not been checked by a person yet. Not a registry and not medical advice.",
- "version": "0.32.0",
+ "version": "0.33.0",
  "created": "2027-01-01T00:00:00Z",
  "homepage": "https://jberon.github.io/cmt2e-evidence/",
  "repository": "https://github.com/jberon/cmt2e-evidence",
@@ -2583,7 +2583,7 @@
      {
       "name": "license",
       "type": "string",
-      "description": "The licence or the text-mining notice that the paper is under. Where none was found, only its abstract was used"
+      "description": "The license or the text-mining notice that the paper is under. Where none was found, only its abstract was used"
      },
      {
       "name": "quote",
@@ -2968,7 +2968,7 @@
      {
       "name": "license",
       "type": "string",
-      "description": "The licence, or the text-mining notice, that allows its use here"
+      "description": "The license, or the text-mining notice, that allows its use here"
      },
      {
       "name": "screening_decision",
@@ -3060,7 +3060,7 @@
      {
       "name": "confidence",
       "type": "string",
-      "description": "How sure the judgement is: high, medium or low"
+      "description": "How sure the judgment is: high, medium or low"
      },
      {
       "name": "judged",
@@ -3617,7 +3617,7 @@
      {
       "name": "why",
       "type": "string",
-      "description": "The reason, where the value needed a judgement"
+      "description": "The reason, where the value needed a judgment"
      },
      {
       "name": "columns",

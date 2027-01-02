@@ -186,8 +186,8 @@ def velocity(page=False, narrow=False):
     rows = [(c, [(float(p['median_motor_velocity_m_s']),) * 2 + (note(p), p['record_id'], not dated(p)) for p in ps]) for c, ps in cells(people, 'protein_change').items() if len(ps) >= 2]
     rows.sort(key=lambda r: statistics.median(v[0] for v in r[1])); rings = sum(v[4] for _, vs in rows for v in vs)
     return strip(rows, 'Motor conduction speed in the median nerve of the arm, by gene change', f'{sum(len(v) for _, v in rows)} people with {len(rows)} changes.', 10, 62, range(10, 61, 10),
-                 ('Metres per second. A dot is a person, and the upright', 'line is the median of three or more. A ring is a', f'person whose age at the test is not given ({rings} here).') if narrow else
-                 ('Metres per second. A dot is a person, and the upright line is the median of three or more.',
+                 ('Meters per second. A dot is a person, and the upright', 'line is the median of three or more. A ring is a', f'person whose age at the test is not given ({rings} here).') if narrow else
+                 ('Meters per second. A dot is a person, and the upright line is the median of three or more.',
                   f'A ring is a person whose age at the test is not given ({rings} here). In a small child, nerves are still speeding up.'), page, narrow,
                  (38, '38, demyelinating below, axonal above' if narrow else '38 m/s, the usual line between demyelinating and axonal'))
 
@@ -296,21 +296,26 @@ def share(page=False, narrow=False):
     return d.svg()
 
 
-def measured_rows():
-    """What has been recorded, and for how many people: (what, how many)."""
+def measured_by():
+    """What has been recorded, and for whom: a short name, the words for it, and the people."""
     people = [p for p in data('analysis') if p['count_this_person'] == 'yes']; ids = {p['record_id'] for p in people}
-    had = lambda table, keep=lambda r: True: len({r['record_id'] for r in data(table) if keep(r)} & ids)
+    had = lambda table, keep=lambda r: True: {r['record_id'] for r in data(table) if keep(r)} & ids
     visits = collections.defaultdict(set)
     for e in data('electrophysiology'): visits[e['record_id']].add((e['study_number'], e['age_at_study_years']))
     # Two sets of numbers at the same age, with no label in the paper, are not two visits.
     again = {i for i, seen in visits.items() if len({n for n, _ in seen}) > 1 and len({age for _, age in seen}) > 1} | {s['record_id'] for s in data('scores') if s['visit'] not in ('NR', 'first')}
     for i, scans in cells(data('imaging'), 'record_id').items():
         if len({s['scan_number'] for s in scans}) > 1: again.add(i)
-    known = lambda c: sum(p[c] not in ('NR', 'no') for p in people)
-    return [('Age when it began, at least roughly', sum(p['onset_group'] != 'NR' for p in people)), ('Age when examined', known('age_at_exam_years')), ('Any nerve test result', had('electrophysiology')),
-            ('How the person walks', known('walking')), ('Muscle strength in grades (MRC scale)', had('strength')), ('CMT neuropathy score (CMTNS)', known('cmtns')), ('CMT examination score (CMTES)', had('scores', lambda r: r['scale'].startswith('CMTES'))), ('Hearing, normal or not', sum(p['hearing_loss'] != 'NR' for p in people)), ('Functional disability scale (FDS)', known('fds')),
-            ('Blood creatine kinase', had('blood_tests', lambda r: r['test'] == 'creatine kinase')), ('MRI of leg muscles or nerves, measured', had('imaging')), ('Nerve or muscle biopsy', had('biopsies')),
-            ('Examined more than once, with results', len(again & ids)), ('Blood neurofilament light', had('blood_tests', lambda r: r['test'] == 'neurofilament light')), ('CMT score for children (CMTPedS)', had('scores', lambda r: r['scale'] == 'CMTPedS'))], len(people)
+    known = lambda c, no=('NR', 'no'): {p['record_id'] for p in people if p[c] not in no}
+    return [('onset', 'Age when it began, at least roughly', known('onset_group', ('NR',))), ('exam', 'Age when examined', known('age_at_exam_years')), ('electrophysiology', 'Any nerve test result', had('electrophysiology')),
+            ('walking', 'How the person walks', known('walking')), ('strength', 'Muscle strength in grades (MRC scale)', had('strength')), ('cmtns', 'CMT neuropathy score (CMTNS)', known('cmtns')), ('cmtes', 'CMT examination score (CMTES)', had('scores', lambda r: r['scale'].startswith('CMTES'))), ('hearing', 'Hearing, normal or not', known('hearing_loss', ('NR',))), ('fds', 'Functional disability scale (FDS)', known('fds')),
+            ('creatine-kinase', 'Blood creatine kinase', had('blood_tests', lambda r: r['test'] == 'creatine kinase')), ('imaging', 'MRI of leg muscles or nerves, measured', had('imaging')), ('biopsies', 'Nerve or muscle biopsy', had('biopsies')),
+            ('again', 'Examined more than once, with results', again & ids), ('neurofilament', 'Blood neurofilament light', had('blood_tests', lambda r: r['test'] == 'neurofilament light')), ('cmtpeds', 'CMT score for children (CMTPedS)', had('scores', lambda r: r['scale'] == 'CMTPedS'))]
+
+
+def measured_rows():
+    """What has been recorded, and for how many people: (what, how many)."""
+    return [(name, len(who)) for _, name, who in measured_by()], sum(p['count_this_person'] == 'yes' for p in data('analysis'))
 
 
 def measured(page=False, narrow=False):

@@ -188,7 +188,7 @@ function question(id, fact, n, main_, random) {
 
 const SHORTHAND = () => make('details', { cls: 'shorthand' }, make('summary', {}, 'Shorthand that papers use'), make('dl', { cls: 'said' }, [
   ['F, M', 'female, male'], ['In a family tree', 'squares are men, circles are women, filled means affected, and a line or a cross through a symbol means that the person has died'], ['Het, Hom', 'heterozygous (one copy of the gene is changed), homozygous (both are)'], ['AD, AR', 'autosomal dominant, autosomal recessive: how it is inherited'], ['+, −, ND, NA', 'found, not found, not done, not available. Look for a note under the table'],
-  ['MNCV, SNCV', 'how fast a motor or a sensory nerve conducts, in metres per second'], ['CMAP, SNAP', 'how strong the response of a muscle or a sensory nerve is'], ['DTR, LE, UE', 'tendon reflexes, legs, arms'], ['CMTNS, FDS', 'the CMT neuropathy score and the functional disability scale. Higher is worse'],
+  ['MNCV, SNCV', 'how fast a motor or a sensory nerve conducts, in meters per second'], ['CMAP, SNAP', 'how strong the response of a muscle or a sensory nerve is'], ['DTR, LE, UE', 'tendon reflexes, legs, arms'], ['CMTNS, FDS', 'the CMT neuropathy score and the functional disability scale. Higher is worse'],
   ['A gene change', 'E396K, Glu396Lys and p.Glu396Lys are the same. Ala is A, Arg R, Asn N, Asp D, Cys C, Gln Q, Glu E, Gly G, His H, Ile I, Leu L, Lys K, Met M, Phe F, Pro P, Ser S, Thr T, Trp W, Tyr Y, Val V, and a stop is *, X or Ter'],
 ].flatMap(([k, v]) => [make('dt', {}, k), make('dd', {}, v)])));
 

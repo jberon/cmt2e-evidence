@@ -4,7 +4,7 @@ Every check prints PASS or FAIL with what is at fault. A release needs every one
 The papers' own texts are not in this repository. fetch_papers.py downloads those that PubMed Central has, and says where the other four are.
 A quote whose paper is not in papers/ is reported as SKIPPED, never as a pass."""
 import collections, csv, glob, html, importlib, json, os, re, sys, unicodedata, urllib.parse, zipfile
-from common import ABSENT, CODE, EXONS, PAIR, ROOT, coding, counted, data, evidence, number, quoted, read, url
+from common import ABSENT, CODE, EXONS, PAIR, ROOT, coding, counted, data, evidence, number, quoted, read, read_in, url
 
 PAPERS = os.path.join(ROOT, 'papers')
 fails, skipped = [], 0
@@ -66,6 +66,7 @@ quotes('pictures.csv', ((r['source_id'], r['picture_id'], r['quote']) for r in p
 quotes('published_counts.csv', ((r['source_id'], r['variant_id'], r['quote']) for r in counts))
 # Who else is known with a cut-short copy. The words of ClinVar's entries cannot be compared here. What another paper tells of someone stands in that paper, which the note names.
 cut_short = read('tools', 'maps', 'cut_short.csv')
+quotes('tools/maps/tried.csv', ((next(read_in(m)[0] for m in models if m['pmid'] == r['pmid']), r['pmid'], r['quote']) for r in read('tools', 'maps', 'tried.csv')))
 quotes('tools/maps/cut_short.csv', ((re.search(r'words are those of .*?\((PMC\d+)\)', r['notes'])[1] if r['known_from'] == 'another paper' else r['source'], r['protein_short'], r['said']) for r in cut_short if r['known_from'] != 'ClinVar'))
 # How common CMT is, where someone counted. The number stands in the paper itself, in its abstract, or in another paper that cites it.
 quotes('cmt_counts.csv', (((re.search(r'PMC\d+', r['read_from']) or [r['pmcid'] if r['read_from'] == 'full text' else r['pmid']])[0], r['pmid'], r['quote']) for r in cmt))

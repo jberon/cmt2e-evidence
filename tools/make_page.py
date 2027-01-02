@@ -1,6 +1,6 @@
 """Write docs/index.html, the whole dataset as one web page. It loads nothing from anywhere else, so it also works offline. On the web it counts visits (count.js).
 
-Run after make_summaries.py. The parts are in tools/page/: page.html (the frame), style.css, app.js, check.js, list.js, answers.js, chart.js, ask.js, count.js and the typeface.
+Run after make_summaries.py. The parts are in tools/page/: page.html (the frame), style.css, app.js, check.js, list.js, answers.js, chart.js, ask.js, explore.js, count.js and the typeface.
 The pages in summaries/ are shown as they are, so the web page and GitHub never say different things.
 """
 import base64, collections, datetime, functools, hashlib, html, json, os, re
@@ -10,8 +10,10 @@ from answer_chart import for_page as own_chart
 from answer_how_many import for_page as how_many
 from answer_names import names_chart
 from answer_one_copy import on_its_page, one_copy_chart
+from answer_tried import tried_chart
 from answer_over_time import over_time
 from answer_walking import for_page as help_walking
+from explorer import for_page as to_explore
 from make_answers import PAGES as ANSWERS
 from make_list import for_page as checking_lists
 from make_figures import FIGURES, NARROW, STYLE, cells, mostly_spastic
@@ -23,7 +25,7 @@ REPO = 'https://github.com/jberon/cmt2e-evidence'
 ROUTES = {'VARIANTS.md': ('changes', 'Every change'), 'PHENOTYPES.md': ('phenotypes', 'What each change looks like'), 'OUTCOMES.md': ('measures', 'What has been measured'), 'COHORTS.md': ('groups', 'Where people were tested'),
           'TREES.md': ('trees', 'Family trees'), 'MODELS.md': ('models', 'Laboratory studies'), 'CURATION.md': ('curators', 'For classifying variants'), 'LITERATURE.md': ('papers', 'The papers'), 'GAPS.md': ('gaps', 'What is still missing'),
           'ANSWERS.md': ('answers', 'Answers from the data'), 'OVER_TIME.md': ('over-time', 'Which test results are worse in people who have had it longer?'), 'HELP_WALKING.md': ('help-walking', 'When do people start to need help walking?'),
-          'HOW_MANY.md': ('how-many', 'How many people may have CMT2E?'), 'ONE_COPY.md': ('one-copy', 'Does one cut-short copy of NEFL cause CMT2E?'), 'NAMES.md': ('names', 'Does a search for CMT2E find the people who have it?'), 'OWN_CHART.md': ('chart', 'Ask a question, get a chart')}
+          'HOW_MANY.md': ('how-many', 'How many people may have CMT2E?'), 'TRIED.md': ('tried', 'What has been tried as a treatment, and did it help?'), 'ONE_COPY.md': ('one-copy', 'Does one cut-short copy of NEFL cause CMT2E?'), 'NAMES.md': ('names', 'Does a search for CMT2E find the people who have it?'), 'OWN_CHART.md': ('chart', 'Ask a question, get a chart')}
 THREE = dict(zip('ARNDCQEGHILKMFPSTWYV', 'Ala Arg Asn Asp Cys Gln Glu Gly His Ile Leu Lys Met Phe Pro Ser Thr Trp Tyr Val'.split()))
 
 
@@ -300,7 +302,7 @@ def everything():
         'models': [kept(m, 'pmcid', 'doi', 'journal', 'first_author', 'year') | {'name': short(m), 'change': dna.get(m['variant_id'], 'NR'), 'url': url(m['pmcid']) or url(m['pmid']), 'place': place(m)} for m in data('models_and_therapies')],
         'trees': pedigrees(), 'pictures': pictures(), 'compared': comparisons(), 'where': where(), 'results': [name for name, _ in RESULTS], 'notes': {'speeds': SPEEDS, 'scores': SCORES, 'silence': SILENCE}, 'tally': tally(), 'counting': counting(), 'spastic': mostly_spastic(), 'everyone': profile(people_here()), 'columns': [c for c in data('analysis')[0] if c not in LEFT_OUT],
         'origin': one_origin(), 'mainSigns': SIGNS, 'words': {r['sign']: [r[k].split('; ') if r[k] else [] for k in ('words', 'less', 'more', 'without', 'also')] for r in read('tools', 'maps', 'sign_words.csv')}, 'broader': {t['hpo_label']: [[i, called_[i]] for i in t['broader'].split('; ')] for t in terms if t['broader'] != 'NR'}, 'tested': collections.Counter(x for c in data('cohorts') for x in c['country'].split('; ') if x != 'NR' and not re.match(r'\d|several', x)),
-        'cds': coding(), 'answers': answered(), 'lists': checking_lists(),
+        'cds': coding(), 'answers': answered(), 'explore': to_explore(), 'lists': checking_lists(),
     }
 
 
@@ -327,11 +329,11 @@ def build():
     part = lambda name, mode='r': open(os.path.join(ROOT, 'tools', 'page', name), mode, **({} if 'b' in mode else {'encoding': 'utf-8'})).read()
     font = lambda name: base64.b64encode(part('fonts/' + name, 'rb')).decode()
     views = ''.join(f'<template id="view-{route}">\n{to_html((PAGES | ANSWERS)[name]())}\n</template>\n' for name, (route, _) in ROUTES.items())
-    both_ways = {'one-copy': one_copy_chart, 'names': names_chart}   # drawn in two widths by one function each
+    both_ways = {'one-copy': one_copy_chart, 'names': names_chart, 'tried': tried_chart}   # drawn in two widths by one function each
     figures = ''.join(f'<template id="figure-{name}">{draw(page=True)}</template>\n' for name, draw in (FIGURES | TREES | both_ways).items()) + ''.join(f'<template id="figure-{name}-narrow">{draw(page=True, narrow=True)}</template>\n' for name, draw in (NARROW | both_ways).items())
     style = part('style.css').replace('__LATIN__', font('atkinson-latin.woff2')).replace('__LATIN_EXT__', font('atkinson-latin-ext.woff2')) + STYLE.replace('system-ui,', 'inherit,system-ui,')
     script = lambda what: json.dumps(what, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
-    app = part('app.js').replace('/*CHECK*/', part('check.js') + part('list.js')).replace('/*ANSWERS*/', part('answers.js')).replace('/*CHART*/', part('chart.js') + part('ask.js'))
+    app = part('app.js').replace('/*CHECK*/', part('check.js') + part('list.js')).replace('/*ANSWERS*/', part('answers.js')).replace('/*CHART*/', part('chart.js') + part('ask.js')).replace('/*EXPLORE*/', part('explore.js'))
     named = re.findall(r'^(?:async )?function (\w+)', app, re.M)
     if twice := {name for name in named if named.count(name) > 1}: raise SystemExit(f'make_page.py: the scripts of the page share their names, and the second function called {" and ".join(sorted(twice))} would silently take the place of the first. Rename one.')
     page = part('page.html')

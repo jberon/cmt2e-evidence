@@ -16,9 +16,13 @@ It differs a lot between people. In the largest study, most people walked for de
 
 About one person in a million, as far as can be told. CMT is a group of inherited nerve diseases, and CMT2E is the kind that comes from a change in the NEFL gene. No count of people with CMT2E was found for any country, and [Orphanet](https://www.orpha.net/en/disease/detail/99939), the European database of rare diseases, lists the number as unknown. But two other things have been counted: how many people have CMT of any kind, and how many of those tested have an NEFL change. Multiplied, they give roughly 390 people in the United States and 510 in the European Union. Less than half as many, or nearly three times as many, would fit these counts too.
 
+## [What has been tried as a treatment, and did it help?](TRIED.md)
+
+In people, the papers here tell only of support and surgery, such as braces, walking aids and operations on the feet. In the laboratory, 13 papers tried something in mice or in cells. Seven report that it helped, four that it helped in part, and two that it did not. Switching off the altered copy of the gene has the most behind it: it helped in all four papers that tried it, in mice and in cells grown from patients.
+
 ## [Does one cut-short copy of NEFL cause CMT2E?](ONE_COPY.md)
 
-Mostly not, as far as can be told. Everyone has two copies of the NEFL gene, and some changes (nonsense, frameshift and splice-site changes) cut a copy short, so that it gives a shortened protein or none. All 20 people on record with both copies cut short are ill, and it began before the age of ten in everyone whose age is told. About one person in 6,700 has only one such copy, and probably no more than about two in a hundred of them have CMT2E that doctors recognise. The ten parents whose health is told are well. But six people with only one such copy are ill, four of them in one family, and nobody knows yet why.
+Mostly not, as far as can be told. Everyone has two copies of the NEFL gene, and some changes (nonsense, frameshift and splice-site changes) cut a copy short, so that it gives a shortened protein or none. All 20 people on record with both copies cut short are ill, and it began before the age of ten in everyone whose age is told. About one person in 6,700 has only one such copy, and probably no more than about two in a hundred of them have CMT2E that doctors recognize. The ten parents whose health is told are well. But six people with only one such copy are ill, four of them in one family, and nobody knows yet why.
 
 ## [Does a search for CMT2E find the people who have it?](NAMES.md)
 

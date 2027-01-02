@@ -192,7 +192,7 @@ def page(c, S, ps, more, labels, papers, families, other, studies, beside):
             [[a(url(i), name), n, esc(cap(whom)) if whom != 'NR' else '<span class="soft">Single people or families, not a tested group</span>'] for i, name, n, whom in came_from(ps)])]
         seen, ours = [v for v in pictures() if name in v['changes']], {p['record_id'] for p in ps}
         shown = lambda v: ('' if v['sure'] else 'some of ') + ', '.join(a(on_page('person', i), i) for i in v['people'] if i in ours)
-        if seen: out += ['<h2>Pictures and videos</h2>', '<p class="soft">The papers show these. Each link opens the paper at the picture.</p>', table(['Where', 'Kind', 'What can be seen', 'People with this change', 'Licence of the paper'],
+        if seen: out += ['<h2>Pictures and videos</h2>', '<p class="soft">The papers show these. Each link opens the paper at the picture.</p>', table(['Where', 'Kind', 'What can be seen', 'People with this change', 'License of the paper'],
             [[a(v['link'], v['name']) + ', ' + esc(papers[v['paper']]), esc(cap(v['kind'])), esc(v['shows']) + (f'<div class="soft">{esc(v["note"])}</div>' if v['note'] else ''), shown(v), esc(v['licence'])] for v in seen])]
         kin = [f['family_key'] for f in families if f['family_key'] in trees()]
         if kin: out += [f'<h2>Family tree{"s" if len(kin) > 1 else ""}</h2>', '<p class="soft">Squares are men, circles are women, and filled means affected. Under a symbol, +/− means one changed copy of the gene, +/+ two, and −/− none, in brackets where only the words of the paper say so. The blue number is the last part of the person’s record. '

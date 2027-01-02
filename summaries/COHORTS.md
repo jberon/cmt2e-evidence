@@ -341,6 +341,6 @@ The paper gives a country for 14 of the 175 people themselves. For 152 it is whe
 | Slovenia; Bosnia and Herzegovina | 1 | 1 | N98S 1 |
 | several countries | 1 | 1 | N98S 1 |
 
-The same tables as a file, with centres, dates, methods and quotes: [`data/cohorts.csv`](../data/cohorts.csv).
+The same tables as a file, with centers, dates, methods and quotes: [`data/cohorts.csv`](../data/cohorts.csv).
 
 Written by `tools/make_summaries.py` from the files in `data/`. Do not edit by hand. <!-- not on the web page -->

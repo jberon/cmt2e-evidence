@@ -81,7 +81,7 @@ With one choice made differently at a time.
 |---|---|---:|
 | Europe | As above | 1.13 |
 | Europe | Everyone sent for a CMT test counts too, whether or not they have CMT (28 of 5,731) | 0.80 |
-| Europe | Three Italian centres count instead of Italy's register (17 of 4,156) | 0.67 |
+| Europe | Three Italian centers count instead of Italy's register (14 of 2,946) | 0.78 |
 | Europe | Only groups in which the commoner causes had been ruled out first, if those causes are half of all CMT (18 of 946) | 1.56 |
 | Europe | Without the group that raises it most (Italy, Pisciotta 2023) | 0.78 |
 | Europe | Without the group that lowers it most (Germany, Gess 2013) | 1.34 |

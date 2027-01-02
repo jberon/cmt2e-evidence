@@ -23,7 +23,7 @@ left out. [Where the papers came from](#where-the-papers-came-from)
 
 New to this? **[Watch the one-minute video](https://jberon.github.io/cmt2e-evidence/video/cmt2e-evidence.mp4)**. Its numbers are those of version 0.32.0.
 
-> **Status: version 0.32.0, a pre-release.** AI read the papers. The maker of this dataset, who is not a clinician, has compared 60 facts with the words of the papers so far, and all of them matched.
+> **Status: version 0.33.0, a pre-release.** AI read the papers. The maker of this dataset, who is not a clinician, has compared 60 facts with the words of the papers so far, and all of them matched.
 > **Whole records have not been checked by a person yet**, and no clinician or geneticist has reviewed the data.
 > Scripts check that every quote stands in its paper, which does not show that a value was read correctly. Open the paper before you rely on one. Corrections are very welcome: [how to report one](CONTRIBUTING.md).
 >
@@ -85,11 +85,14 @@ Around those people:
   390 people in the United States and 510 in the European Union. Less than half as many, or nearly three times as many, would fit these counts too. In South Korea it gives 62, and 42 are already known from
   these papers, so the real number there is probably higher. [How it was worked out, how sure it is, and other places](summaries/HOW_MANY.md).
 - **One cut-short copy of the gene mostly does not cause CMT2E, as far as can be told.** Everyone has two copies. All 20 people on record with both cut short are ill.
-  About one person in 6,700 has only one such copy, and probably no more than about two in a hundred of them have CMT2E that doctors recognise. But six people with only one
+  About one person in 6,700 has only one such copy, and probably no more than about two in a hundred of them have CMT2E that doctors recognize. But six people with only one
   are ill, four of them in one family, and nobody knows yet why. [Both sides, and what would settle it](summaries/ONE_COPY.md).
 - **A search for "CMT2E" finds hardly any of these papers.** 49 papers describe the 167 affected people. A search of
   PubMed for "CMT2E" finds four of them, and one for "NEFL" finds 29. In full texts "NEFL" finds 42, and six of the other seven name the gene only in an extra file. The people go by 17 names: the standard name closest to
   the paper's words is type 2E for 14 people, type 1F for 15, dominant intermediate G for 27 and hereditary spastic paraplegia for 22. [All the names, and what each search finds](summaries/NAMES.md).
+- **What has been tried as a treatment was tried in mice and in cells, never in people.** Of 13 papers, 7 report that it helped, 4 that it helped in part, and 2 that it
+  did not. Switching off the altered copy of the gene helped in all four papers that tried it. For T88P, the most common change here, nothing was tried.
+  [What was tried, and what came of it](summaries/TRIED.md).
 - **For half of the changes, no laboratory study was found.** That is 21 of the 43, carried by 67 people. Of the 53
   laboratory papers, 32 look at N98S, E396K or P8R.
 - **More than half are uncertain, disputed or missing in ClinVar**, the public record of what gene changes do. That is 24 of
@@ -111,8 +114,9 @@ Around those people:
 |---|---|
 | have one gene change in mind | [the web page](https://jberon.github.io/cmt2e-evidence/): everyone reported with it, and the words behind each result. There is also [a plain page for each change](https://jberon.github.io/cmt2e-evidence/change/), to print or send |
 | want to compare gene changes with each other | [the page that shows two to four of them side by side](https://jberon.github.io/cmt2e-evidence/#/compare) |
+| want to see who these people are | [the page to explore them](https://jberon.github.io/cmt2e-evidence/#/explore): sort them by a sign, a gene change, an age or a country, keep one group, and sort that one again. Each step says how many people are left, and of how many the papers say nothing |
 | plan a study or a trial | [which test results are worse in people who have had it longer](https://jberon.github.io/cmt2e-evidence/#/over-time), [when people start to need help walking](https://jberon.github.io/cmt2e-evidence/#/help-walking), [how many people may have CMT2E, for 66 countries](https://jberon.github.io/cmt2e-evidence/#/how-many), [what has been measured, and where to see scans and tissue](summaries/OUTCOMES.md), [what each change looks like](summaries/PHENOTYPES.md), and [where people were found and which hospitals have published them](summaries/COHORTS.md) |
-| develop or test a treatment | [models and laboratory studies](summaries/MODELS.md) |
+| develop or test a treatment | [what has been tried so far, and whether it helped](summaries/TRIED.md), and [all models and laboratory studies](summaries/MODELS.md) |
 | are choosing what to study next | [what is still missing](summaries/GAPS.md) |
 | are writing up a new patient | [a form in Excel](https://jberon.github.io/cmt2e-evidence/new-patient.xlsx) that asks for the same facts as this dataset, and [what papers leave out about a person](summaries/GAPS.md#what-papers-leave-out-about-a-person) |
 | classify gene changes | [the published evidence](summaries/CURATION.md): what stands out, what there is on each change that ClinVar leaves open, which papers the entries in ClinVar cite, how every change runs in families, and what prediction programs say. There is also [whether one cut-short copy is enough](summaries/ONE_COPY.md), and [how often a change can be seen in the general population and still fit](summaries/HOW_MANY.md#how-common-a-single-gene-change-can-be) |
@@ -147,7 +151,7 @@ Read [LIMITATIONS.md](LIMITATIONS.md) before you rely on any number, and [METHOD
 
 ## Where the papers came from
 
-- **Every paper used allows it.** 81 have a Creative Commons licence, of which 31 forbid commercial use and 12 of those also
+- **Every paper used allows it.** 81 have a Creative Commons license, of which 31 forbid commercial use and 12 of those also
   forbid changed versions. The other 14 have a notice in PubMed Central that allows text mining. It does not give leave to
   print their pictures again. The terms of each paper are in [`data/sources.csv`](data/sources.csv).
 - **No paper behind a subscription was read.** For those, only what the free abstract says is used, or a table in an open paper that counts their patients, and it is marked.
@@ -201,15 +205,15 @@ are not in PubMed Central. They are skipped, and the script says where to find t
 `sh tools/build.sh` rebuilds every file that is worked out from the others and then runs the same checks. You need Python 3.12 or newer, the package
 `openpyxl` for Excel files, and `pdftotext` for four supplements that are PDF files.
 
-The papers' texts are not shared here, because each has its own licence.
+The papers' texts are not shared here, because each has its own license.
 
-## Licence and citation
+## License and citation
 
 [CC BY 4.0](LICENSE): use it for anything, and say where it came from. Please cite it by its DOI,
 [10.5281/zenodo.25584001](https://doi.org/10.5281/zenodo.25584001), which always leads to the newest version ([CITATION.cff](CITATION.cff)), and
 cite the original papers too, because they are the evidence.
 
-The licence covers this dataset, its guides and its scripts, © 2026 Joshua Beron. It does not cover:
+The license covers this dataset, its guides and its scripts, © 2026 Joshua Beron. It does not cover:
 
 - the short quotes from papers. They stay under the terms of each paper, which are in [`data/sources.csv`](data/sources.csv)
 - the titles of papers, and what comes from ClinVar, dbSNP, gnomAD, Genebass, UniProt, AlphaMissense, ESM1b and the Human Phenotype Ontology.

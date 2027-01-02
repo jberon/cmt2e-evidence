@@ -419,16 +419,21 @@ function picture(w) {
   if (limits.length) soft(limits.join(' ')); for (const note of watch(w, () => {}).filter(note => note.goes)) soft(wordsOf(note.say));
   y += 10; write(`${w.kind && !w.main.few ? 'What goes together need not be cause and effect, and papers often describe the more severe or unusual cases. ' : ''}Read from published papers by AI. CMT2E evidence, version ${D.version}, free to use with credit (CC BY 4.0). ${D.site}`, 13, { soft: true }); y += 20;
   back.setAttribute('height', y); svg.setAttribute('viewBox', `0 0 ${W} ${y.toFixed(0)}`); svg.setAttribute('width', W); svg.setAttribute('height', y.toFixed(0));
+  return finished(svg);
+}
+/* A picture that stands by itself: without what only the page can do, and with its own letters. */
+function finished(svg) {
   for (const el of svg.querySelectorAll('*')) for (const a of ['data-go', 'data-tip', 'data-home', 'data-pick', 'pointer-events']) el.removeAttribute(a);
   const letters = [...document.styleSheets].flatMap(s => [...s.cssRules]).filter(r => r instanceof CSSFontFaceRule).map(r => r.cssText).join(''), look = document.createElementNS('http://www.w3.org/2000/svg', 'style');
   look.textContent = `${letters}text{font-family:Atkinson,Helvetica,Arial,sans-serif;font-size:13px;fill:#53616e}.ink{fill:${INK}}.rule{stroke:#e4eaf0;stroke-width:1}.axis{stroke:#9aa8b5;stroke-width:1}`; svg.prepend(look); return svg;
 }
 
 function keep(name, file) { const a = make('a', { href: URL.createObjectURL(file), download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
-async function savePicture(w, png) {
-  const svg = picture(w), file = new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml' }); if (!png) { keep('cmt2e-chart.svg', file); return; }
+const savePicture = (w, png) => keepPicture(picture(w), 'cmt2e-chart', png);
+async function keepPicture(svg, name, png) {
+  const file = new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml' }); if (!png) { keep(name + '.svg', file); return; }
   const image = new Image(), from = URL.createObjectURL(file), much = 2.5, canvas = make('canvas', { width: svg.getAttribute('width') * much, height: svg.getAttribute('height') * much }); image.src = from; await image.decode(); await new Promise(go => setTimeout(go, 120));   // the letters are read after the picture
-  canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height); URL.revokeObjectURL(from); canvas.toBlob(blob => keep('cmt2e-chart.png', blob), 'image/png');
+  canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height); URL.revokeObjectURL(from); canvas.toBlob(blob => keep(name + '.png', blob), 'image/png');
 }
 
 // ---- the page
@@ -444,12 +449,13 @@ function numbersOf({ V, R, people, picked, state }) {
 function everyOther(state, all) {
   const { R, cloud } = gathered(state), about = key => state.only.some(c => c.startsWith(key + ':')); if (!R || (!cloud && !state.pick)) return [];
   return CHART.variables.filter(v => canShow(v) && (all || v.key !== state.show) && v.key !== state.by && v.key !== 'onset_group' && !madeTogether(v.key, state.by) && !(CHART.gene.includes(v.key) && CHART.gene.includes(state.by)) && !about(v.key)).flatMap(v => {
-    const next = settled({ ...state, show: v.key }); if (next.by !== state.by || (!cloud && next.pick !== state.pick)) return []; const w = work(next); if (!w.main || w.main.few) return [];
-    return (w.kind !== 'shares' ? [w] : v.states.length === 2 ? w.each.slice(0, 1) : w.each).map(c => {
-      const side = sideOf(c.main, c.still), limits = side ? limitsIn(w, c) : null, of = c.main.of; return { w, v, c, side, limits, weight: !side ? 9 : limits.lost.length ? 5 : limits.on.length ? 3 : limits.may.length ? 2 : limits.open.length ? 1 : untold(c) ? .5 : 0, far: Math.abs(of[0] - c.still) / Math.max(1, of[2] - of[1]) };
-    });
-  }).sort((a, b) => a.weight - b.weight || b.far - a.far);
+    const next = settled({ ...state, show: v.key }); if (next.by !== state.by || (!cloud && next.pick !== state.pick)) return []; return weighed(work(next), v);
+  }).sort(clearFirst);
 }
+/* The comparisons that one chart makes, each with its side and its limits. weight: its place in a list. */
+const weighed = (w, v) => !w.main || w.main.few ? [] : (w.kind !== 'shares' ? [w] : v.states.length === 2 ? w.each.slice(0, 1) : w.each).map(c => {
+  const side = sideOf(c.main, c.still), limits = side ? limitsIn(w, c) : null, of = c.main.of; return { w, v, c, side, limits, weight: !side ? 9 : limits.lost.length ? 5 : limits.on.length ? 3 : limits.may.length ? 2 : limits.open.length ? 1 : untold(c) ? .5 : 0, far: Math.abs(of[0] - c.still) / Math.max(1, of[2] - of[1]) };
+}), clearFirst = (a, b) => a.weight - b.weight || b.far - a.far;
 /* Whether one of the checks does not show a clear result again, because it is smaller there or too few are left. */
 const untold = c => { const found = c.checks.filter(k => !LEFT_OUT[k.by]).map(k => fate(k, c.main, c.still)); return found.includes('shrinks') ? 'smaller in one of the checks' : found.some(f => f !== 'stays') ? 'too few people for one of the checks' : ''; };
 /* One of these results in words: how many on each side, or in how many of 100 pairs. And what limits it. */
@@ -458,6 +464,9 @@ function inLine({ w, c }) {
   const [a, all, b, rest] = main.counts; return `${w.kind === 'shares' ? `${lower(c.name)}: ` : ''}${a} of ${all}, against ${b} of ${rest}`;
 }
 const limitOf = ({ c, limits: { lost, on, may, open } }) => lost.length ? `not seen ${listing(lost, 'or')}` : on.length ? `rests on one ${on.join(' and one ')}` : may.length ? `may rest on one ${may.join(' and one ')}` : open.length ? 'not confirmed' : untold(c) || 'holds in every check';
+
+/* The dataset and some of its papers, as references. */
+const sourcesOf = ids => { const stop = words => !words || /[.?!]$/.test(words) ? words || '' : words + '.'; return [CITE(), ...ids.map(id => { const p = paper(id); return [stop(p.name), stop(p.title), stop([p.journal, p.year].filter(Boolean).join(' ')), p.doi ? `https://doi.org/${p.doi}` : p.url].filter(Boolean).join(' '); })].join('\n'); };
 
 let LATEST = null;   // the question that was asked last, and the chart that it led to. It is asked again when someone comes back to that chart
 
@@ -547,14 +556,14 @@ function ownChart(asked) {
   chart.addEventListener('click', e => { const mark = e.target.closest('[data-pick]'); if (mark) set({ pick: w.groups.states[mark.dataset.pick][0], against: state.against && w.groups.states[1 - mark.dataset.pick]?.[0] }); });
   chart.addEventListener('pointerover', e => { const home = e.target.dataset?.home; for (const dot of chart.querySelectorAll('[data-home]')) dot.classList.toggle('kin', !!home && dot.dataset.home === home); });
   const again = () => { if (!chart.isConnected) { removeEventListener('resize', again); return; } if (Math.abs(room() - wide) > 6) show(false); }; addEventListener('resize', again);
-  const stop = words => !words || /[.?!]$/.test(words) ? words || '' : words + '.', cited = () => [CITE(), ...w.papers.map(([id]) => { const p = paper(id); return [stop(p.name), stop(p.title), stop([p.journal, p.year].filter(Boolean).join(' ')), p.doi ? `https://doi.org/${p.doi}` : p.url].filter(Boolean).join(' '); })].join('\n');
+  const cited = () => sourcesOf(w.papers.map(([id]) => id));
   more.append(
     make('div', { cls: 'actions' }, make('button', { type: 'button', on: { click: () => savePicture(w, true) } }, 'Picture for slides (PNG)'), make('button', { type: 'button', on: { click: () => savePicture(w, false) } }, 'Picture (SVG)'),
       make('button', { type: 'button', on: { click: () => save('cmt2e-chart.csv', numbersOf(w)) } }, 'Numbers (CSV)'), copyButton('Copy a link to this chart', () => onSite(addressOf(state))), copyButton('Copy the sources', cited)),
     others.part, everyone.part, behind.part, make('details', {}, make('summary', {}, 'Work out the numbers yourself'),
       make('p', {}, 'This program reads the public file and works out the numbers of this chart with other tools: ', link(`${D.repo}/blob/main/examples/any-chart.py`, 'any-chart.py'), '. It needs Python 3 with pandas and numpy.'), command, copyButton('Copy the command', () => command.textContent))); both.append(make('div', {}, title, key, chart), said, more);
   const three = make('ol', {}, make('li', {}, make('h3', {}, 'What to show'), make('label', {}, 'A result or a sign', showBox)), make('li', {}, make('h3', {}, 'Who to compare'), second),
-    make('li', {}, make('h3', {}, 'Which people'), make('div', { cls: 'menus' }, make('label', {}, 'Only people', onlyBox), make('label', {}, 'Leave out people', exceptBox)), filters));
+    make('li', {}, make('h3', {}, 'Which people'), make('div', { cls: 'menus' }, make('label', {}, 'Only people', onlyBox), make('label', {}, 'Leave out people', exceptBox)), filters, make('p', { cls: 'small' }, 'To narrow them down by signs and more, ', link('#/explore', 'explore the people'), '.')));
   const steps = narrow() ? make('details', { cls: 'steps' }, make('summary', {}, make('h2', {}, 'Build your own')), three) : make('section', { cls: 'steps', 'aria-label': 'Build your own chart' }, make('h2', {}, 'Build your own'), three), figure = make('figure', { cls: 'live mine' }, panel, steps, both);   // on a phone the three steps are folded, so that the chart is not far below
   if (!HANDED && LATEST?.at === addressOf(state)) ask(LATEST.words, true); show(false); if (!document.fonts.check('13px Atkinson')) document.fonts.load('13px Atkinson').then(() => { if (chart.isConnected) show(false); });   // the lines are broken by how wide the letters are
   if (HANDED) { const words = HANDED; HANDED = ''; setTimeout(() => ask(words)); } return figure;

@@ -1,6 +1,6 @@
 # Models and laboratory studies
 
-98 entries from 53 papers: animals, patient cells, and tests of the altered protein in cells or on its own. A paper has one entry for each change and each kind of model that it studied. This is a list of what exists, not a judgement of it. Several papers can use cells from the same person, so more papers are not always more people. The notes say where that is known.
+98 entries from 53 papers: animals, patient cells, and tests of the altered protein in cells or on its own. A paper has one entry for each change and each kind of model that it studied. This is a list of what exists, not a judgment of it. Several papers can use cells from the same person, so more papers are not always more people. The notes say where that is known.
 
 Of the 43 changes in the DNA carried by people here, 22 have at least one such study, and 21 have none that was found. 67 of the 175 people carry one of those 21. [GAPS.md](GAPS.md) lists them.
 
@@ -44,7 +44,7 @@ Each number counts papers, and one paper can stand in more than one column. Chan
 
 ## Anything tested as a treatment, or to change the course
 
-All of this was done in animals, in cells or on the protein alone, and not in people.
+All of this was done in animals, in cells or on the protein alone, and not in people. [What came of it, sorted by idea](TRIED.md).
 
 | What was tested | Change | In | What the paper says | Paper | Read from |
 |---|---|---|---|---|---|
