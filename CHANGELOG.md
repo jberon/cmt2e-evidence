@@ -27,6 +27,7 @@ New:
 - ClinVar was read again on 1 January 2027. No change here has another class than before. One that it lists as disease-causing had been missed, Q373\*, so there are now 123 changes.
 - In ClinVar, laboratories name seven papers that were on no list here. Two are laboratory studies, and they were added. Five tested patients but are behind a subscription, so they are now on the list of papers that
   could not be used. For papers that nobody here can read, the entries also say which changes they saw in people, and that is noted for 13 more.
+- The one-minute video has the numbers of this version. It counts 175 people.
 - `node tools/page/open_pages.js` now follows every mark of a chart that leads somewhere.
 
 ## 0.31.0 (2027-01-01)

@@ -21,7 +21,7 @@ Or **[download everything as one Excel file](cmt2e-evidence.xlsx)**.
 **Every paper used here allows it, and none came from behind a paywall.** When the terms did not allow it, or were not clear, the paper was
 left out. [Where the papers came from](#where-the-papers-came-from)
 
-New to this? **[Watch the one-minute video](https://jberon.github.io/cmt2e-evidence/video/cmt2e-evidence.mp4)**. Its numbers are those of version 0.22.0.
+New to this? **[Watch the one-minute video](https://jberon.github.io/cmt2e-evidence/video/cmt2e-evidence.mp4)**. Its numbers are those of version 0.32.0.
 
 > **Status: version 0.32.0, a pre-release.** AI read the papers. The maker of this dataset, who is not a clinician, has compared 60 facts with the words of the papers so far, and all of them matched.
 > **Whole records have not been checked by a person yet**, and no clinician or geneticist has reviewed the data.
