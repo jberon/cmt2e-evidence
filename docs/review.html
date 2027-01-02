@@ -370,9 +370,10 @@ main th, main td { overflow-wrap: normal; }   /* a column is as wide as its long
   .top nav .here > summary { box-shadow: inset 0 -3px var(--stain); border-radius: 7px 7px 0 0; }
   .top nav details ul { position: absolute; left: 0; top: calc(100% + 8px); z-index: 6; width: 372px; padding: 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 10px 34px rgba(15, 45, 85, .17); }
   .top > div { flex-wrap: wrap; }
-  .top .small-find { flex: 1 1 150px; max-width: 230px; margin-left: auto; }
+  .top .small-find { flex: 1 1 182px; max-width: 230px; margin-left: auto; }   /* wide enough for the words in it, at every width */
   .home .make { margin-left: auto; }
 }
+@media (min-width: 68.75em) and (max-width: 76.25em) { .top nav summary { padding-inline: 7px; } }   /* so that all of it stays in one row */
 @media not all and (min-width: 68.75em) {
   .wide-only { display: none; }
   .top > div { flex-wrap: wrap; }
