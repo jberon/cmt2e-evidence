@@ -402,24 +402,32 @@ function kindsInWords(w) {
 }
 
 // ---- the picture to download
-/* The chart with its title, what it rests on, the answer, what limits it and the credit, as one drawing that stands on its own. */
-function picture(w) {
-  const W = 960, pad = 28, wide = W - 2 * pad, { svg, add } = draw(W, 100, describe(w)), text = (x, y, words, size, a = {}) => add('text', { x, y, style: `font-size:${size}px;${a.bold ? 'font-weight:700;' : ''}`, class: a.soft ? '' : 'ink' }, words); let y = 14;
-  const back = add('rect', { x: 0, y: 0, width: W, height: 100, fill: '#fff' }), write = (words, size, a = {}) => { for (const line of wrapped(words, wide * 13 / size, a.bold ? 700 : 400)) { y += size * 1.35; text(pad, y, line, size, a); } }, soft = words => { y += 3; write(words, 13.5, { soft: true }); };
-  write(titleOf(w), 23, { bold: true }); y += 3; write(`${counted(w)}. Each dot is one person.${w.state.without.length ? ` Left out: ${w.state.without.map(id => paper(id).name).join(', ')}.` : ''}`, 15, { soft: true });
-  const key = keyOf(w); if (key.length) {
+/* A chart as one drawing that stands on its own: its title, what it rests on, the key, the chart, the answer, what limits it and the credit. */
+function onSheet({ label, title, under, key, inner, answer, limits, beware = '' }) {
+  const W = SHEET + 56, pad = 28, { svg, add } = draw(W, 100, label), text = (x, y, words, size, a = {}) => add('text', { x, y, style: `font-size:${size}px;${a.bold ? 'font-weight:700;' : ''}`, class: a.soft ? '' : 'ink' }, words); let y = 14;
+  const back = add('rect', { x: 0, y: 0, width: W, height: 100, fill: '#fff' }), write = (words, size, a = {}) => { for (const line of wrapped(words, SHEET * 13 / size, a.bold ? 700 : 400)) { y += size * 1.35; text(pad, y, line, size, a); } };
+  write(title, 23, { bold: true }); y += 3; write(under, 15, { soft: true });
+  if (key.length) {
     y += 24; let x = pad;
     for (const [shape, colour, words] of key) {
       const long = widthOf(words) * 14.5 / 13; if (x > pad && x + 18 + long > W - pad) { x = pad; y += 22; }
-      if (shape === 'bar') add('line', { x1: x + 6, x2: x + 6, y1: y - 12, y2: y + 2, stroke: colour, 'stroke-width': 2.5, 'stroke-linecap': 'round' }); else add('circle', { cx: x + 6, cy: y - 5, ...dotOrRing(6, colour, shape === 'ring') }); text(x + 18, y, words, 14.5); x += 44 + long;
+      if (shape === 'bar') add('line', { x1: x + 6, x2: x + 6, y1: y - 12, y2: y + 2, stroke: colour, 'stroke-width': 2.5, 'stroke-linecap': 'round' }); else if (shape === 'line') add('line', { x1: x - 2, x2: x + 13, y1: y - 5, y2: y - 5, stroke: colour, 'stroke-width': 1.5, opacity: .65 });
+      else if (shape === 'band') add('rect', { x: x - 2, y: y - 12, width: 15, height: 14, fill: colour, opacity: .16 }); else add('circle', { cx: x + 6, cy: y - 5, ...dotOrRing(6, colour, shape === 'ring') }); text(x + 18, y, words, 14.5); x += 44 + long;
     }
   }
-  const inner = drawing(w, wide), box = add('g', { transform: `translate(${pad} ${y += 18})` }); box.append(...inner.childNodes); y += Number(inner.getAttribute('viewBox').split(' ')[3]) + 8;
-  const wordsOf = parts => make('p', {}, ...parts.filter(x => x?.tagName !== 'BUTTON')).textContent.trim(), limits = limitsOf(w); if (w.kind) write(w.kind === 'shares' && !w.main.few ? kindsInWords(w) : wordsOf(finding(w)), 15.5); y += 4;
-  if (limits.length) soft(limits.join(' ')); for (const note of watch(w, () => {}).filter(note => note.goes)) soft(wordsOf(note.say));
-  y += 10; write(`${w.kind && !w.main.few ? 'What goes together need not be cause and effect, and papers often describe the more severe or unusual cases. ' : ''}Read from published papers by AI. CMT2E evidence, version ${D.version}, free to use with credit (CC BY 4.0). ${D.site}`, 13, { soft: true }); y += 20;
+  const box = add('g', { transform: `translate(${pad} ${y += 18})` }); box.append(...inner.childNodes); y += Number(inner.getAttribute('viewBox').split(' ')[3]) + 8;
+  if (answer) write(answer, 15.5); y += 4; for (const words of limits) { y += 3; write(words, 13.5, { soft: true }); }
+  y += 10; write(`${beware}Read from published papers by AI. CMT2E evidence, version ${D.version}, free to use with credit (CC BY 4.0). ${D.site}`, 13, { soft: true }); y += 20;
   back.setAttribute('height', y); svg.setAttribute('viewBox', `0 0 ${W} ${y.toFixed(0)}`); svg.setAttribute('width', W); svg.setAttribute('height', y.toFixed(0));
   return finished(svg);
+}
+const SHEET = 904;   // how wide the chart is on it
+const plainWords = parts => make('p', {}, ...[parts].flat().filter(x => x?.tagName !== 'BUTTON')).textContent.trim();
+function picture(w) {
+  const limits = limitsOf(w);
+  return onSheet({ label: describe(w), title: titleOf(w), under: `${counted(w)}. Each dot is one person.${w.state.without.length ? ` Left out: ${w.state.without.map(id => paper(id).name).join(', ')}.` : ''}`, key: keyOf(w), inner: drawing(w, SHEET),
+    answer: w.kind && (w.kind === 'shares' && !w.main.few ? kindsInWords(w) : plainWords(finding(w))), limits: [limits.join(' '), ...watch(w, () => {}).filter(note => note.goes).map(note => plainWords(note.say))].filter(Boolean),
+    beware: w.kind && !w.main.few ? 'What goes together need not be cause and effect, and papers often describe the more severe or unusual cases. ' : '' });
 }
 /* A picture that stands by itself: without what only the page can do, and with its own letters. */
 function finished(svg) {
@@ -468,15 +476,15 @@ const limitOf = ({ c, limits: { lost, on, may, open } }) => lost.length ? `not s
 /* The dataset and some of its papers, as references. */
 const sourcesOf = ids => { const stop = words => !words || /[.?!]$/.test(words) ? words || '' : words + '.'; return [CITE(), ...ids.map(id => { const p = paper(id); return [stop(p.name), stop(p.title), stop([p.journal, p.year].filter(Boolean).join(' ')), p.doi ? `https://doi.org/${p.doi}` : p.url].filter(Boolean).join(' '); })].join('\n'); };
 
-let LATEST = null;   // the question that was asked last, and the chart that it led to. It is asked again when someone comes back to that chart
+const QUESTION_OF = new Map();   // the question that led to a chart, by the address of the chart. It is asked again when someone comes back to it. One without an answer is not kept, and only the open page knows them
 
 function ownChart(asked) {
   const { state, strange } = readChart(asked), chart = make('div', { cls: 'scroll' }), title = make('figcaption'), key = make('p', { cls: 'key' }), said = make('div', { cls: 'said-of', tabindex: '-1' }), reply = make('div', { cls: 'reply', tabindex: '-1' }), command = make('pre'), more = make('div'); let w, wide, asking = null;   // asking: how the question was read, until someone changes the chart by hand
   const PARTS = ['Who they are', 'Time', 'When it began', 'Severity', 'Nerve tests', 'Signs'], room = () => { const all = Math.min(1240, document.documentElement.clientWidth) - (narrow() ? 32 : 48); return all > 1000 ? all - 412 : all; };
-  const both = make('div', { cls: 'both' }), set = change => { const chosen = filters.contains(document.activeElement); asking = LATEST = null; Object.assign(state, change); settled(state); redrawn(figure, () => show(true), () => chosen ? filters.querySelector('button') || onlyBox : said); };   // who uses the keyboard goes on with the next choice, or with what the new chart shows
-  const ask = (words, before) => {
-    put(words); asking = ASK.read(words); if (asking.state) Object.assign(state, asking.state); LATEST = { words, at: addressOf(state) }; if (before) return;
-    const gone = panel.contains(document.activeElement) && !box.contains(document.activeElement); examples.open = false; show(true); if (gone) reply.focus({ preventScroll: true }); if (narrow()) { field.blur(); steps.open = false; } panel.scrollIntoView({ block: 'start' });
+  const both = make('div', { cls: 'both' }), set = change => { const chosen = filters.contains(document.activeElement); asking = null; Object.assign(state, change); settled(state); redrawn(figure, () => show(true), () => chosen ? filters.querySelector('button') || onlyBox : said); };   // who uses the keyboard goes on with the next choice, or with what the new chart shows
+  const ask = (words, before, handed) => {   // before: on the way back to this chart. handed: typed on the start page, where Back leads to
+    put(words); asking = ASK.read(words); if (asking.state) { Object.assign(state, asking.state); QUESTION_OF.set(addressOf(state), words); } if (before) return;
+    const gone = panel.contains(document.activeElement) && !box.contains(document.activeElement); examples.open = false; show(true, !handed); if (gone) reply.focus({ preventScroll: true }); if (narrow()) { field.blur(); steps.open = false; } panel.scrollIntoView({ block: 'start' });
   };
   const examples = make('details', {}, make('summary', {}, 'More examples'), make('div', {}, EXAMPLES.map(([head, some]) => make('div', {}, make('h3', {}, head), make('ul', {}, some.map(exampleOf(ask, 'inline')))))));
   const { box, field, put } = askBox(ask), panel = make('div', { cls: 'ask' }, box, make('p', { cls: 'small soft' }, 'Fixed rules turn your words into a chart. No AI writes the answers, and what you type stays in your browser.'), reply, make('ul', { cls: 'chips', 'aria-label': 'Questions to start from' }, EXAMPLES[0][1].map(exampleOf(ask))), examples);
@@ -490,7 +498,7 @@ function ownChart(asked) {
   const folded = (name, fill) => { const head = make('summary'), box = make('div'), part = make('details', { on: { toggle: () => box.replaceChildren(...(part.open ? fill() : [])) } }, head, box); return { part, renew: () => { const words = name(); part.hidden = !words; head.textContent = words; box.replaceChildren(...(part.open && words ? fill() : [])); } }; };
   const col = (v, value, none) => [v.name, p => inWords(v, p[value], p[none], p), { sort: p => p[value] }];
   const everyone = folded(() => `The ${many(w.people.length, 'person', 'people')} in this chart`, () => [grid([['Person', p => link(at('person', p.id), p.id)], ['Gene change', p => p.change && link(at('change', p.change), p.change)], col(w.V, 'value', 'none'), ...(w.R && w.R.key !== 'protein_change' && w.R.key !== 'paper' ? [col(w.R, 'row', 'left')] : []), ['Paper', p => cite(p.paper)]], [...w.people].sort((a, b) => a.row - b.row || a.value - b.value), { trim: true, go: p => 'person/' + p.id, label: '' })]);
-  const behind = folded(() => `The ${many(w.papers.length, 'paper')} behind this chart`, () => [make('ul', { cls: 'columns' }, w.papers.map(([id, some]) => make('li', {}, cite(id), `, ${many(some.length, 'person', 'people')} `, w.papers.length > 1 && make('button', { type: 'button', cls: 'inline', 'aria-label': `Leave out ${paper(id).name}`, on: { click: () => set({ without: [...state.without, id] }) } }, 'Leave out'))))]);
+  const behind = folded(() => `The ${many(w.papers.length, 'paper')} behind this chart`, () => [make('ul', { cls: 'columns leaving' }, w.papers.map(([id, some]) => make('li', {}, cite(id), `, ${many(some.length, 'person', 'people')} `, w.papers.length > 1 && make('button', { type: 'button', cls: 'inline', 'aria-label': `Leave out ${paper(id).name}`, on: { click: () => set({ without: [...state.without, id] }) } }, 'Leave out'))))]);
   const lists = () => {
     const S = LISTED.get(state.show), all = state.against ? gathered({ ...state, against: null }).chosen : w.chosen, have = (v, also) => { const far = also ? farOf(also, v) : () => false; return all.filter(i => v.values[i] !== null && (!also || also.values[i] !== null) && !far(i)).length; }, by = (list, f) => PARTS.map(part => [part, list.filter(v => v.part === part).map(f)]).filter(([, some]) => some.length);
     fill(showBox, by(CHART.variables.filter(canShow), v => [v.key, sized(v.name, have(v))]), state.show);
@@ -537,7 +545,8 @@ function ownChart(asked) {
   };
 
   const aloud = node => node.innerText.replace(/\s+/g, ' ').trim();   // with a space between the lines
-  const show = moved => {
+  let shown = addressOf(state);   // the chart that is there
+  const show = (moved, step = true) => {
     const off = asking && !asking.state; w = work(state); wide = room(); lists(); if (w.kind && !w.main.few) LOOKED.set(addressOf(state), w.each ? w.each.length : 1);
     const { groups, people } = w, rest = w.among - people.length - w.far, answer = finding(w), notes = people.length ? watch(w, set) : []; both.hidden = !!off;
     reply.replaceChildren(...replied()); reply.hidden = !asking; panel.classList.toggle('answered', !!asking && !asking.unknown);
@@ -551,10 +560,10 @@ function ownChart(asked) {
       ...(notes.length ? [make('h2', {}, 'What to watch for'), make('ul', {}, notes.map(note => make('li', {}, note.say)))] : []));
     command.textContent = `python3 any-chart.py "${onSite(addressOf(state))}"`;
     others.renew(); others.part.hidden ||= !!asking?.opens; everyone.renew(); behind.renew(); later(); both.dataset.papers = w.papers.map(([id]) => id).join(' ');
-    if (moved && off) say(aloud(reply)); else if (moved) { history.replaceState(history.state, '', addressOf(state)); say(`${asking ? aloud(reply) : ''} ${titleOf(w)}. ${counted(w)}. ${w.kind === 'shares' && !w.main.few ? kindsInWords(w) : people.length ? said.querySelector('.answer').textContent : answer[0]}`.trim()); }
+    if (moved && off) say(aloud(reply)); else if (moved) { const to = addressOf(state); if (to !== shown) addressIs(to, step); shown = to; say(`${asking ? aloud(reply) : ''} ${titleOf(w)}. ${counted(w)}. ${w.kind === 'shares' && !w.main.few ? kindsInWords(w) : people.length ? said.querySelector('.answer').textContent : answer[0]}`.trim()); }
   };
   chart.addEventListener('click', e => { const mark = e.target.closest('[data-pick]'); if (mark) set({ pick: w.groups.states[mark.dataset.pick][0], against: state.against && w.groups.states[1 - mark.dataset.pick]?.[0] }); });
-  chart.addEventListener('pointerover', e => { const home = e.target.dataset?.home; for (const dot of chart.querySelectorAll('[data-home]')) dot.classList.toggle('kin', !!home && dot.dataset.home === home); });
+  chart.addEventListener('pointerover', e => { if (e.isTrusted && onKeys()) return; const home = e.target.dataset?.home; for (const dot of chart.querySelectorAll('[data-home]')) dot.classList.toggle('kin', !!home && dot.dataset.home === home); });
   const again = () => { if (!chart.isConnected) { removeEventListener('resize', again); return; } if (Math.abs(room() - wide) > 6) show(false); }; addEventListener('resize', again);
   const cited = () => sourcesOf(w.papers.map(([id]) => id));
   more.append(
@@ -565,14 +574,14 @@ function ownChart(asked) {
   const three = make('ol', {}, make('li', {}, make('h3', {}, 'What to show'), make('label', {}, 'A result or a sign', showBox)), make('li', {}, make('h3', {}, 'Who to compare'), second),
     make('li', {}, make('h3', {}, 'Which people'), make('div', { cls: 'menus' }, make('label', {}, 'Only people', onlyBox), make('label', {}, 'Leave out people', exceptBox)), filters, make('p', { cls: 'small' }, 'To narrow them down by signs and more, ', link('#/explore', 'explore the people'), '.')));
   const steps = narrow() ? make('details', { cls: 'steps' }, make('summary', {}, make('h2', {}, 'Build your own')), three) : make('section', { cls: 'steps', 'aria-label': 'Build your own chart' }, make('h2', {}, 'Build your own'), three), figure = make('figure', { cls: 'live mine' }, panel, steps, both);   // on a phone the three steps are folded, so that the chart is not far below
-  if (!HANDED && LATEST?.at === addressOf(state)) ask(LATEST.words, true); show(false); if (!document.fonts.check('13px Atkinson')) document.fonts.load('13px Atkinson').then(() => { if (chart.isConnected) show(false); });   // the lines are broken by how wide the letters are
-  if (HANDED) { const words = HANDED; HANDED = ''; setTimeout(() => ask(words)); } return figure;
+  if (!HANDED && QUESTION_OF.has(shown)) ask(QUESTION_OF.get(shown), true); show(false); if (!document.fonts.check('13px Atkinson')) document.fonts.load('13px Atkinson').then(() => { if (chart.isConnected) show(false); });   // the lines are broken by how wide the letters are
+  if (HANDED) { const words = HANDED; HANDED = ''; setTimeout(() => ask(words, false, true)); } return figure;
 }
 
 /* On the front page: a chart that is really there, and the box for a question of one's own. */
 function chartToTry() {
-  const [question, choices] = CHART.starts[0], to = '#/chart?' + choices, w = { ...work(readChart(new URLSearchParams(choices)).state), least: Infinity }, box = make('a', { href: to, 'aria-label': `${question} Open this chart` });
-  const room = () => { const all = Math.min(1240, document.documentElement.clientWidth) - 48; return narrow() ? all + 16 : matchMedia('(min-width: 62.5em)').matches ? Math.round((all - 64) * .58) : all - 48; }, drawn = () => { wide = room(); const svg = drawing(w, wide); svg.style.maxWidth = `${wide * 1.3}px`; for (const dot of svg.querySelectorAll('[data-go]')) dot.removeAttribute('data-go'); box.replaceChildren(svg); }; let wide;
+  const [question, choices] = CHART.starts[0], to = '#/chart?' + choices, w = { ...work(readChart(new URLSearchParams(choices)).state), least: Infinity }, box = make('a', { href: to });
+  const room = () => { const all = Math.min(1240, document.documentElement.clientWidth) - 48; return narrow() ? all + 16 : matchMedia('(min-width: 62.5em)').matches ? Math.round((all - 64) * .58) : all - 48; }, drawn = () => { wide = room(); const svg = drawing(w, wide); svg.style.maxWidth = `${wide * 1.3}px`; svg.setAttribute('aria-label', `${question} Open this chart`); for (const dot of svg.querySelectorAll('[data-go]')) dot.removeAttribute('data-go'); box.replaceChildren(svg); }; let wide;
   const again = () => { if (!box.isConnected) removeEventListener('resize', again); else if (Math.abs(room() - wide) > 6) drawn(); }; addEventListener('resize', again); drawn();
   if (!document.fonts.check('13px Atkinson')) document.fonts.load('13px Atkinson').then(() => { if (box.isConnected) drawn(); });
   const ask = words => { HANDED = words; location.hash = '#/chart'; };

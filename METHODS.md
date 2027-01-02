@@ -291,6 +291,10 @@ studies. No number on the pages was wrong. The differences came from rules that 
 A question typed on the chart page is read by fixed rules ([`tools/page/ask.js`](tools/page/ask.js)), and no AI answers it. The rules choose the chart, and the numbers are those of the chart.
 [`tools/page/questions.js`](tools/page/questions.js) asks the page 2,278 questions ([the list](tools/maps/questions.csv)) and fails when one of them is read in another way than before.
 
+[`tools/page/open_pages.js`](tools/page/open_pages.js) opens every kind of page at the width of a phone, a tablet and a laptop, and follows every mark of a chart that leads somewhere. It fails when a page is
+empty, has an error or is wider than the screen, and when the arrow keys do not reach every mark of its charts. For version 0.36.0 the same pages were opened in the engines of Safari and Firefox too, and an automatic check
+for screen readers and low vision (axe-core, for WCAG 2.2 level AA) went over 37 views at two widths. What they found is put right. Nobody who uses a screen reader has tried the page yet.
+
 The cards of [the checking page](https://jberon.github.io/cmt2e-evidence/#/check) are in the order of a hash (SHA-256) of their IDs. Of every eleven
 cards, seven are people, two are patient groups, one is a laboratory study and one is a family tree. A person with
 more than ten facts shows ten: the gene change, the next fact, what the paper does not say, and a choice of the rest that also comes from a hash. MRI values are not on the cards.

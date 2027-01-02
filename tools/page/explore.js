@@ -163,11 +163,11 @@ const explorer = (() => {
     return [...colored, ...(w.sign && state.as === 'dots' ? [['A ring: said not to have the sign', ['#7f8fa0'], true]] : [])];
   };
   const under = m => {
-    const { w, state, shown, tone, own, people, unsure } = m, shares = state.as === 'shares', inTable = state.as === 'table', uses = (...keys) => keys.includes(w.key) || (!shares && keys.includes(state.color)), plain = !tone && state.color !== 'none' && !shares && `To ${inTable ? 'have a column for each' : 'color them by'} ${low(WAYS.get(state.color).name)}, keep up to ${MOST} first.`, colored = tone ? `, and its color shows ${hue(state.color)}` : '';
+    const { w, state, shown, tone, own, people, unsure, others } = m, shares = state.as === 'shares', well = others.filter(i => illOf(PEOPLE[i]) !== 'yes').length, inTable = state.as === 'table', uses = (...keys) => keys.includes(w.key) || (!shares && keys.includes(state.color)), plain = !tone && state.color !== 'none' && !shares && `To ${inTable ? 'have a column for each' : 'color them by'} ${low(WAYS.get(state.color).name)}, keep up to ${MOST} first.`, colored = tone ? `, and its color shows ${hue(state.color)}` : '';
     const dated = ['onset', 'years'].includes(w.key) ? shown.filter(i => w.told.has(i)) : [], elsewise = dated.filter(i => otherIllness(PEOPLE[i])), which = [...group(elsewise, i => otherIllness(PEOPLE[i]))].sort((a, b) => b[1].length - a[1].length);   // in whom something else began then, and not the nerve disease alone
     return [`From ${many(familiesOf(shown), 'family', 'families')}, in ${many(papersOf(shown).length, 'paper')}.`, own && `Marked: ${people.length === 1 ? 'the one' : `the ${people.length}`} ${wordsOf(own, people.length)}.`,
       shares ? `Each bar is a share of the people whose papers say.${w.open ? ' Here silence is counted as a no, so more may have had it.' : ''}` : inTable ? w.sign ? 'Each cell tells how many have the sign, of those whose papers speak of it.' : 'Each cell is a number of people.' : `Each dot is one person${colored}.${w.single || shown.length < 2 ? '' : ' Someone can stand in several rows.'}`,
-      plain, w.sign && (state.as === 'dots' ? 'Where the papers say nothing of a sign, a person is not in its row.' : 'Papers mostly name a sign when it is there, so this does not show how common a sign is.'), shares && unsure.length >= FEW && `Of ${unsure.length} other people the papers do not say whether they fit, so they are in no bar.`,
+      plain, w.sign && (state.as === 'dots' ? 'Where the papers say nothing of a sign, a person is not in its row.' : 'Papers mostly name a sign when it is there, so this does not show how common a sign is.'), shares && unsure.length >= FEW && `Of ${unsure.length} other people the papers do not say whether they fit, so they are in no bar.`, shares && well > 0 && `${well} of the others ${well === 1 ? 'has' : 'have'} no signs of the disease, or it is not known.`,
       which.length > 0 && `In ${elsewise.length} of the ${dated.length}, what began was described as ${which.length > 1 ? 'something else, mostly ' : ''}${which[0][0]}.`, uses('score') && 'The score has two versions that are not quite the same scale, and both are counted here.',
       uses('examined', 'years') && 'Each person was seen at one age, so this does not show how someone changes with the years.'].filter(Boolean).join(' ');
   };
@@ -182,7 +182,7 @@ const explorer = (() => {
     /* A new choice. A step, or another arrangement, can be taken back with the Back button of the browser. Colors and the view just change the address. */
     const go = change => {
       const next = { ...state, ...change }, to = address(next); if (to === address(state)) return; if ('by' in change) every = false;
-      if (next.by !== state.by || address({ ...next, by: 'change' }) !== address({ ...next, steps: state.steps, by: 'change' })) { places.set(current, scrollY); current = ++count; history.pushState(current, '', to); } else history.replaceState(history.state, '', to);
+      addressIs(to, next.by !== state.by || address({ ...next, by: 'change' }) !== address({ ...next, steps: state.steps, by: 'change' }));
       state = next; show(true);
     };
     const button = (at, words, f, more) => make('button', { type: 'button', 'data-at': at, on: f && { click: f }, ...more }, words), toggle = (steps, k) => {
@@ -224,12 +224,12 @@ const explorer = (() => {
         make('tbody', {}, list.map(r => make('tr', { 'data-k': r.quiet ? null : r.k, cls: r.on ? 'on' : null }, make('th', { scope: 'row' }, r.quiet ? r.name : button(`row ${r.value}`, r.name, null, { cls: 'inline', 'aria-pressed': String(r.on), disabled: !r.yes.length && !r.on })), cell(r, null), cols.map(([, k]) => cell(r, k)), make('td', { cls: 'n' }, String(familiesOf(r.yes))))))));
     };
     const choose = e => {
-      const mark = e.target.closest('i[data-p]'); if (mark && fine.matches) { location.hash = at('person', X.ids[mark.dataset.p]); return; }
+      const mark = e.target.closest('i[data-p]'); if (mark && (fine.matches || !e.detail)) { location.hash = at('person', X.ids[mark.dataset.p]); return; }
       const line = e.target.closest('[data-k]'), r = line && m.rows.find(r => r.k === Number(line.dataset.k)); if (r && (r.yes.length || r.on) && !getSelection().toString()) toggle(state.steps, r.k);
     };
     /* The same person in the other rows, and the relatives, stand out while someone points at a dot. */
     const point = e => {
-      const mark = e.type === 'pointerover' && e.target.closest('i[data-p]'), i = mark ? Number(mark.dataset.p) : -1; if (mark) mark.dataset.tip = `${whoIs(i)}. Click to open.`;
+      if (e.isTrusted && onKeys()) return; const mark = e.type === 'pointerover' && e.target.closest('i[data-p]'), i = mark ? Number(mark.dataset.p) : -1; if (mark) mark.dataset.tip = `${whoIs(i)}. ${e.isTrusted ? 'Click to open' : 'Enter opens it'}.`;
       for (const d of e.currentTarget.querySelectorAll('i[data-p]')) { const j = Number(d.dataset.p); d.classList.toggle('same', j === i); d.classList.toggle('kin', i >= 0 && j !== i && PEOPLE[j].analysis.family_key === PEOPLE[i].analysis.family_key); }
     };
 

@@ -1,4 +1,4 @@
-/* Opens every kind of page at the width of a phone, a tablet and a laptop, and fails when one is empty, has an error or is wider than the screen. On the laptop it also follows every mark of a
+/* Opens every kind of page at the width of a phone, a tablet and a laptop, and fails when one is empty, has an error or is wider than the screen, or when the arrow keys do not reach every mark of its charts. On the laptop it also follows every mark of a
    chart that leads somewhere, and every link to a part of a page, and fails when the page or the part is not there, or the list is empty. Run it before a version goes out.
    node tools/page/open_pages.js [every] [file]     every: each gene change and each person, in place of one in nine. file: another copy of docs/index.html. Needs Playwright. */
 const { chromium } = require('playwright'), path = require('path');
@@ -18,6 +18,13 @@ async function opened([address, wait]) {
 }
 /* Runs in the page: where the marks of its charts lead, and its links to a part of a page. */
 const leads = () => [...[...document.querySelectorAll('main [data-go]')].map(mark => target(mark.dataset.go)), ...[...document.querySelectorAll('main a[href^="#/"]')].map(a => a.getAttribute('href')).filter(to => /[?&]at=/.test(to))];
+/* Runs in the page: whether the keyboard gets to each chart, and the arrow keys from its first mark to all the others. */
+function unreached() {
+  return [...document.querySelectorAll('main svg, main .sorted, main .kins')].filter(box => box.getClientRects().length && !box.closest('a, button') && box.querySelector(MARKS)).some(box => {
+    const rows = rowsIn(box), seen = new Set(), next = [rows[0][0][0].el]; while (next.length) { const at = next.pop(); if (at && !seen.has(at)) { seen.add(at); next.push(...['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].map(key => stepIn(rows, at, key))); } }
+    return box.getAttribute('tabindex') !== '0' || seen.size < rows.flat(2).length;
+  }) ? ['the keyboard does not reach every mark of a chart'] : [];
+}
 /* Runs in the page that such an address led to: what is missing. */
 function missing(address) {
   const main = document.querySelector('main'), at = new URLSearchParams(address.split('?')[1]).get('at'), wrong = [];
@@ -32,7 +39,7 @@ function missing(address) {
     await page.goto('file://' + path.resolve(file)); if (!await page.evaluate(() => document.querySelector('main h1'))) { wrong++; console.log(`${width} px, the first page: empty`, ...errors); }
     const lead = new Map();
     for (const address of new Set(await page.evaluate(addresses, every))) {
-      errors.length = 0; n++; const found = [...await page.evaluate(opened, [address, 60]), ...errors]; if (found.length) { wrong++; console.log(`${width} px, ${address}: ${found.join(', ')}`); }
+      errors.length = 0; n++; const found = [...await page.evaluate(opened, [address, 60]), ...await page.evaluate(unreached), ...errors]; if (found.length) { wrong++; console.log(`${width} px, ${address}: ${found.join(', ')}`); }
       if (width === 1280) for (const to of await page.evaluate(leads)) if (!lead.has(to)) lead.set(to, address);
     }
     for (const [to, from] of lead) { errors.length = 0; n++; const found = [...await page.evaluate(opened, [to.slice(1), 12]), ...await page.evaluate(missing, to), ...errors]; if (found.length) { wrong++; console.log(`${to}, which ${from} leads to: ${found.join(', ')}`); } }

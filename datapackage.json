@@ -3,7 +3,7 @@
  "name": "cmt2e-evidence",
  "title": "CMT2E evidence: published people with NEFL changes",
  "description": "175 published people with a change in the gene NEFL (Charcot-Marie-Tooth disease type 2E, also reported as type 1F and as dominant intermediate G), from 50 papers, with the families, nerve results, strength, scores, scans and signs that the papers give for them, and what is published on each change. Read by AI at least twice, with the words behind each person. The maker of this dataset, who is not a clinician, has compared 60 facts with the papers, and all of them matched. Whole records have not been checked by a person yet. Not a registry and not medical advice.",
- "version": "0.35.0",
+ "version": "0.36.0",
  "created": "2027-01-02T00:00:00Z",
  "homepage": "https://jberon.github.io/cmt2e-evidence/",
  "repository": "https://github.com/jberon/cmt2e-evidence",
@@ -480,8 +480,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 290168,
-   "hash": "sha256:181e9fb1c6d3fee9b9ddba71941dbc3551ef57ec3f16f379ac81f713bb3c5608",
+   "bytes": 290277,
+   "hash": "sha256:59beced31283612e2da2fe63f8bfc81876f6ccb45f3d571840a6b4845b8e4586",
    "rowCount": 183,
    "schema": {
     "fields": [
@@ -2541,8 +2541,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 63179,
-   "hash": "sha256:ca0137c4d430eded1321a70a3bb63d5b30c8ba435ede1035691fbbd21cddf4e0",
+   "bytes": 63274,
+   "hash": "sha256:ab293f63b72e9e1df178dea0495140ec1f439534389f315c9ecb06fb4d17bf31",
    "rowCount": 330,
    "schema": {
     "fields": [
@@ -3543,8 +3543,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 26743,
-   "hash": "sha256:090cb7b07bbface7e213abac264247c76a8c3d661465981a63ce1bd9a1271076",
+   "bytes": 26838,
+   "hash": "sha256:901c2e7f70e6c3fcc9f4ef99081ebcc41b5e423acd31de7c1a36c4575c040990",
    "rowCount": 115,
    "schema": {
     "fields": [

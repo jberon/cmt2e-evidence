@@ -70,6 +70,9 @@ svg.fig { font-family: inherit !important; font-size: 13px; }
 svg [data-go] { cursor: pointer; }
 svg text[data-go]:hover, svg text[data-go]:focus-visible { fill: var(--stain) !important; text-decoration: underline; }
 svg circle[data-go]:hover { stroke: var(--ink) !important; stroke-width: 2 !important; }
+[data-walk]:focus { outline: none; } [data-walk=on]:focus { outline: 3px solid var(--stain); outline-offset: 5px; } .scroll > [data-walk=on]:focus { outline-offset: -3px; }   /* only while the chart takes the keys, and not after a click or a tap */
+@supports selector(:has(a)) { .scroll > [data-walk=on]:focus { outline: none; } .scroll:has(> [data-walk=on]:focus) { outline: 3px solid var(--stain); outline-offset: 5px; border-radius: 3px; } }   /* around the frame, which would cut it off */
+svg .walked { stroke: var(--ink) !important; } svg .walked:not(line) { stroke-width: 3 !important; } svg text.walked { stroke: none !important; font-weight: 700; text-decoration: underline; } i.walked { outline: 3px solid var(--ink); outline-offset: 1px; }
 #tip { position: fixed; z-index: 20; max-width: 330px; padding: 7px 11px; background: var(--ink); color: #fff; font-size: .9375rem; line-height: 1.35; border-radius: 7px; pointer-events: none; }
 .dots { list-style: none; padding: 0; margin: 14px 0 0; }
 .dots li { display: grid; grid-template-columns: 6.2em 1fr; align-items: baseline; max-width: none; border-top: 1px solid var(--hair); padding: 6px 0; margin: 0; }
@@ -346,7 +349,7 @@ main th, main td { overflow-wrap: normal; }   /* a column is as wide as its long
 .top nav li a[aria-current] { background: var(--pick); color: var(--deep); }
 .home .small-find { display: none; }
 @media (forced-colors: active) { .top nav .here > summary, .top nav a[aria-current], .make[aria-current] { text-decoration: underline; } }
-@media (min-width: 68.75em) {
+@media (min-width: 73.75em) {
   .narrow-only, #menu { display: none; }
   #nav { display: flex; gap: 2px; margin-left: 14px; }
   #nav > li { position: relative; }
@@ -358,10 +361,10 @@ main th, main td { overflow-wrap: normal; }   /* a column is as wide as its long
   .top .small-find { flex: 1 1 182px; max-width: 230px; margin-left: auto; }   /* wide enough for the words in it, at every width */
   .home .make { margin-left: auto; }
 }
-@media (min-width: 68.75em) and (max-width: 76.25em) { .top nav summary { padding-inline: 7px; } }   /* so that all of it stays in one row */
-@media not all and (min-width: 68.75em) {
+@media (min-width: 73.75em) and (max-width: 76.25em) { .top nav summary { padding-inline: 7px; } }   /* so that all of it stays in one row */
+@media not all and (min-width: 73.75em) {
   .wide-only { display: none; }
-  .top > div { flex-wrap: wrap; }
+  .top > div { flex-wrap: wrap; reading-flow: flex-visual; }   /* the Tab key follows the eye, where the browser can do that */
   .mark { margin-right: auto; }
   .top nav { display: contents; }
   .top .small-find { order: 1; flex: 1 1 200px; max-width: 380px; }
@@ -465,7 +468,7 @@ main th, main td { overflow-wrap: normal; }   /* a column is as wide as its long
 .live { margin: 26px 0 34px; }
 .over { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 12fr); gap: 0 52px; align-items: start; }
 .tests { --name: 190px; --said: 34px; }
-.tests h3 { font-size: 1rem; margin: 16px 0 2px; padding-left: 10px; }
+.tests h2 { font-size: 1rem; margin: 16px 0 2px; padding-left: 10px; }
 .tests > button, .tests .axis { display: grid; grid-template-columns: var(--name) minmax(0, 1fr) var(--said); gap: 0 20px; align-items: center; width: 100%; }
 .tests > button { border: 0; border-left: 4px solid transparent; border-radius: 0; padding: 6px 0 6px 8px; min-height: 46px; text-align: left; color: var(--ink); }
 .tests > button:hover { background: var(--wash); }
@@ -818,3 +821,14 @@ button.inline:hover { color: var(--deep); text-decoration-thickness: 2px; }
   .tallies, .tallies thead, .tallies tbody { display: block; } .tallies tr { display: grid; grid-template-columns: 1fr 4.2em 4.6em; border-bottom: 1px solid var(--hair); } .tallies tr > * { border: 0; } .tallies tr > :last-child { grid-column: 1 / -1; padding-top: 0; } .tallies thead tr > :last-child { display: none; }
 }
 @media print { .wanted, .tries, .freed { display: none; } .judged, .told, .kins, .fits figure { break-inside: avoid; } }
+
+/* More room for a finger. Lists and buttons get higher, and the rest looks as it did and can be touched a little above and below it. */
+@media (pointer: coarse) {
+  .map li { padding: 0; } .map a { display: inline-block; padding: 9px 12px 9px 0; }
+  .ask details li .inline, .tries .inline { padding-block: 8px; } .live .whose button { min-height: 42px; padding-inline: 15px; } .turns button { min-height: 42px; }
+  .mark, .rowname, button.inline, div.small > a:only-child, dd > a:only-child { position: relative; }
+  .mark::after, .rowname::after, button.inline::after, div.small > a:only-child::after, dd > a:only-child::after { content: ""; position: absolute; inset: -11px -7px; }
+  .ask details li .inline::after, .tries .inline::after { inset: 0; } div.small > a:only-child::after { inset: -1px -7px -14px; }   /* where another one stands above it */
+  .leaving li { margin: 0; padding-block: 9px; } .leaving .inline::after { inset: -9px -7px; }
+}
+@media print { #tip { display: none; } [data-walk=on]:focus, .scroll:has(> [data-walk=on]:focus) { outline: none !important; } }

@@ -16,13 +16,14 @@ function overTime(asked) {
   let chosen = tests.find(t => t.key === asked.get('test')) || tests[0], change = asked.get('change');
   const here = () => `#/over-time?test=${chosen.key}` + (change ? `&change=${encodeURIComponent(change)}` : '');
   const line = ([value, low, high], k) => [make('i', { cls: 'reach', style: `left:${low}%;width:${high - low}%;background:${TINTS[k]}` }), make('i', { cls: 'at' + (k ? ' hollow' : ''), style: `left:${value}%;--tint:${TINTS[k]}` })];
-  const row = t => { const b = make('button', { type: 'button', 'data-test': t.key, 'aria-label': `${t.name}, ${t.scale}. People from different families: ${t.apart[0]} of 100 pairs, 95% range ${t.apart[1]} to ${t.apart[2]}. People with the same gene change: ${t.same[0]}, ${t.same[1]} to ${t.same[2]}.`, on: { click: () => { chosen = t; show(true); } } },
-    make('span', { cls: 'test' }, t.name, make('small', {}, t.scale)), make('span', { cls: 'track' }, make('span', {}, line(t.apart, 0)), make('span', {}, line(t.same, 1))), make('span', { cls: 'scored' }, make('b', {}, t.apart[0]), make('span', {}, t.same[0]))); return b; };
-  rows.append(scaleOf([['never', 0], ['no difference', 50], ['always', 100]]), ...groups.flatMap(g => [make('h3', {}, g), ...tests.filter(t => t.group === g).map(row)]));
+  const pairs = (who, [value, low, high]) => [make('span', { cls: 'unseen' }, `. ${who}: `), value, make('span', { cls: 'unseen' }, ` of 100 pairs, 95% range ${low} to ${high}`)];
+  const row = t => { const b = make('button', { type: 'button', 'data-test': t.key, on: { click: () => { chosen = t; show(true); } } },
+    make('span', { cls: 'test' }, t.name, make('small', {}, t.scale)), make('span', { cls: 'track' }, make('span', {}, line(t.apart, 0)), make('span', {}, line(t.same, 1))), make('span', { cls: 'scored' }, make('b', {}, pairs('People from different families', t.apart)), make('span', {}, pairs('People with the same gene change', t.same)))); return b; };
+  rows.append(scaleOf([['never', 0], ['no difference', 50], ['always', 100]]), ...groups.flatMap(g => [make('h2', {}, g), ...tests.filter(t => t.group === g).map(row)]));
   const show = moved => {
     for (const b of rows.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.test === chosen.key);
     panel.replaceChildren(...theirs(chosen, change, c => { change = c; redrawn(panel, () => show(true), () => panel.querySelector('[aria-pressed=true]')); }, () => onSite(here()))); if (narrow()) rows.querySelector(`[data-test="${chosen.key}"]`).after(panel); else if (panel.parentNode !== both) both.append(panel);
-    if (moved) history.replaceState(history.state, '', here());
+    if (moved) addressIs(here());
   };
   const both = make('div', { cls: 'over' }, rows, panel); show();
   return make('figure', { cls: 'live' }, make('figcaption', {}, 'Does the person who has had it longer have the worse result?', make('span', {}, 'Take two people, one of whom has had the disease for longer. The dot says how often, in 100 such pairs, that person’s result is the worse one. At 50 the years make no difference. Choose a test to see the people behind it.')),
@@ -66,7 +67,7 @@ function helpWalking(asked) {
       make('p', { cls: 'small' }, make('strong', {}, `By the curve, half of these people use an aid ${after('aid')}, and depend on a wheelchair ${after('wheelchair')}. `),
         who === 'main' ? `The study says for each of its ${g.aid.people} patients how they walk, but not who wears braces.` : `Braces do not count as an aid here. The first number comes from ${g.aid.people} people and the second from ${g.wheelchair.people}, because some papers say that a person walks, but not whether with an aid. A line runs back to when the aid or the wheelchair began, where the paper says so.`, ' Choose a dot to open the record.'),
       make('div', { cls: 'actions' }, make('button', { type: 'button', on: { click: () => save('cmt2e-help-walking.csv', [['record_id', 'change', 'family_key', 'paper', 'years_since_it_began', 'how_they_walk', 'aid_or_wheelchair_since', 'in_the_curves'], ...some().map(([id, state, now, , words, other]) => [id, PERSON(id).change, PERSON(id).analysis.family_key, paper(PERSON(id).paper).name, now, state, words, other ? 'no, shows itself mainly in another way' : state === 'walks, aid not stated' ? 'for the wheelchair only' : 'yes'])]) } }, 'Download these numbers (CSV)'), copyButton('Copy a link to this view', () => onSite(here()))));
-    if (moved) { history.replaceState(history.state, '', here()); holder.querySelector('[aria-pressed=true]').focus(); }
+    if (moved) { addressIs(here()); holder.querySelector('[aria-pressed=true]').focus(); }
   };
   show();
   return make('figure', { cls: 'live' }, make('figcaption', {}, 'How many use an aid or depend on a wheelchair, by years since the disease began', make('span', {}, 'Above is the share of people, with the 95% range. Below, each dot is one person on the day that the paper describes.')),
@@ -141,7 +142,7 @@ function howMany(asked) {
       make('p', {}, `A study that reached ${now.reach}% of them would have ${reached(size) < 1 ? 'fewer than one person' : `about ${about(reached(size))}`}.`, parts && ` With ${now.change} there would be ${between(...parts.map(v => v * size))} in all, and ${between(...parts.map(v => reached(v * size)))} in the study.${own ? '' : ` With the doubt about the total as well, it could be ${least * parts[0] < 1 ? '' : 'anything from '}${between(least * parts[0], most * parts[1])} in all.`} The share of ${now.change} comes from the families and people here and in a review of 2017, and one country can differ a lot.`));
     from.replaceChildren(now.place === WORLD ? 'These are the numbers of East Asia for the places there and those of Europe for every other place, weighted by how many people live there. '
       : `${p.lent ? `We found no count of both ${inThe(now.place)}, so the numbers of Europe stand in. ` : `These are the numbers of ${p.region} as a whole. `}${usual.cmt()} is ${r.cmt.length === 2 ? `halfway between the only two counts of CMT in ${p.region}, ${r.cmt.join(' and ')}` : `the middle one of ${r.cmt.length} counts of CMT in ${p.region}, which go from ${round(r.cmt[0], 1)} to ${round(r.cmt.at(-1), 1)}`}. ${usual.share()}% stands for ${r.found} of ${r.tested.toLocaleString('en')} tested there, and ${round(r.share[1], 2)}% to ${round(r.share[2], 2)}% would fit too. `, 'Put in your own numbers if you have better ones. What a study could reach is only a guess to start from.');
-    if (moved) history.replaceState(history.state, '', here());
+    if (moved) addressIs(here());
   };
   fill(); show();
   const every = () => [['place', 'inhabitants', 'people_with_cmt2e', 'low', 'high', 'already_found_at_least', 'worked_out_with_the_numbers_of'], ...names.map(name => { const p = places.get(name); return [name, p.people, ...M.regions[p.region].rate.map(v => (v * p.people / 1e6).toFixed(1)), p.least, p.region === WORLD ? 'Europe and East Asia' : p.region]; })];

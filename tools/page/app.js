@@ -68,8 +68,8 @@ function holds(text, word) {
 }
 
 const INDEX = [];
-/* keys: the words that lead there. One with a ~ behind it is offered, and never the exact name. typed: longer ways to say it, which count only from their beginning. rulesOut: the sign that nobody behind this entry has. */
-const keyed = (word, change) => { const text = word.replace(/~$/, ''), words = change ? '' : plain(text); return { norm: norm(text), words, sure: text === word, turns: words.split(' ').some(w => TURNS.has(w)) }; };
+/* keys: the words that lead there. One with a ~ behind it is offered, and never the exact name. One with a ^ is not a name at all, and stands behind all that are, as the mouse of a laboratory study does. typed: longer ways to say it, which count only from their beginning. rulesOut: the sign that nobody behind this entry has. */
+const keyed = (word, change) => { const text = word.replace(/[~^]$/, ''), words = change ? '' : plain(text); return { norm: norm(text), words, sure: text === word, most: word.endsWith('^') ? 115 : 1000, turns: words.split(' ').some(w => TURNS.has(w)) }; };
 const enter = (kind, label, detail, go, keys, weight = 0, typed = [], rulesOut = '') => INDEX.push({ kind, label, detail, go, weight, rulesOut, keys: uniq(keys).map(w => keyed(w, kind === 'Change')).filter(k => k.norm), typed: uniq(typed.map(norm)).filter(Boolean) });
 const listOf = f => { const c = new Map(); for (const p of COUNTED) for (const x of uniq(f(p))) c.set(x, (c.get(x) || 0) + 1); return [...c].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])); };
 const OTHER_NAMES = { Australia: ['Australian'], Belgium: ['Belgian'], Brazil: ['Brazilian'], Canada: ['Canadian'], China: ['Chinese'], 'China (Hong Kong)': ['Hong Kong'], 'Bosnia and Herzegovina': ['Bosnia', 'Bosnian', 'Herzegovina'], Slovenia: ['Slovenian', 'Slovene'], 'Czech Republic': ['Czechia', 'Czech'], Denmark: ['Danish'], Finland: ['Finnish'], France: ['French'], Germany: ['German'], India: ['Indian'], Iran: ['Iranian'], Italy: ['Italian'], Japan: ['Japanese'], Netherlands: ['Holland', 'Dutch'], Norway: ['Norwegian'], Palestine: ['Palestinian'], Portugal: ['Portuguese'],
@@ -101,7 +101,7 @@ function changeOf(word) {
 }
 for (const p of D.people) enter('Person', p.id, `${p.change}, ${paper(p.paper).name}`, at('person', p.id), [p.id], 5);
 for (const [id, s] of Object.entries(D.papers)) enter('Paper', s.name, s.title, s.people ? `#/people?paper=${id}` : `#/papers?find=${encodeURIComponent(s.name)}`, [s.name, s.name.replace(/(\d)[a-z]$/, '$1'), id, s.pmid || '', s.doi || '', s.title], s.people ? 20 + s.people : 1);
-for (const [pmid, [m]] of group(D.models, m => m.pmid)) enter('Laboratory study', m.name, m.title, `#/models?find=${encodeURIComponent(m.name)}`, [m.name, pmid, m.title], 3);
+for (const [pmid, all] of group(D.models, m => m.pmid)) { const [m] = all; enter('Laboratory study', m.name, m.title, `#/models?find=${encodeURIComponent(m.name)}`, [m.name, pmid, m.title, ...uniq(all.flatMap(x => [x.study_kind, x.model])).map(w => w + '^'), ...(all.some(x => /stem cell/.test(x.model)) ? ['iPSC^', 'induced pluripotent stem cells^'] : [])], 3); }   // also by what was used: a mouse, a patient's stem cells
 for (const [name, n] of COUNTRIES) enter('Country', name, many(n, 'person', 'people'), `#/people?country=${encodeURIComponent(name)}`, [name, ...(OTHER_NAMES[name] || [])], 60 + n);
 for (const [name, n] of Object.entries(D.tested)) enter('Patient group', name, many(n, 'group of patients', 'groups of patients'), `#/groups?find=${encodeURIComponent(name)}`, [name, ...(OTHER_NAMES[name] || [])], 50 + n);
 /* Words for the signs, from tools/maps/sign_words.csv: other names, what someone who has the sign has less of, as in “hearing” for hearing loss, or more of, words for someone who does not have it, and words that only bring it up. */
@@ -238,10 +238,10 @@ function rank(text) {
     const change = e.kind === 'Change'; let best = 0;
     if (shift && change && D.changes[e.label].kind === 'frameshift' && D.changes[e.label].codon === shift.n) best = shift.short ? 900 : 125;
     if (spot) { best = change ? atPlace(e, spot, q) : e.keys.some(k => k.norm === q) ? 1000 : spot.letter && e.keys.some(k => ` ${k.words}`.includes(` ${q}`)) ? 110 : 0; if (best) scored.push([best * 1000 + e.weight, best, e]); continue; }
-    for (const k of e.keys) best = Math.max(best, k.norm === q || !change && words && k.words === words ? (k.sure ? 1000 : 600)
+    for (const k of e.keys) best = Math.max(best, Math.min(k.most, k.norm === q || !change && words && k.words === words ? (k.sure ? 1000 : 600)
       : whole ? (!change && ` ${k.words} `.includes(whole) ? 120 : 0)   // the title of a paper may name it
       : k.norm.startsWith(q) ? cut(k.norm, q) ? 125 : 500 - far(k.norm, q) : !change && words && (k.words + ' ').startsWith(words + end) ? cut(k.words, words) ? 125 : 500 - far(k.words, words)
-      : q.length > 2 && (change ? holds(k.norm, q) : words && (turned || !k.turns) && holds(k.words + ' ', words + end)) ? 120 : 0);
+      : q.length > 2 && (change ? holds(k.norm, q) : words && (turned || !k.turns) && holds(k.words + ' ', words + end)) ? 120 : 0));
     for (const k of best < 1000 && !whole ? e.typed : []) best = Math.max(best, k === q ? 1000 : k.startsWith(q) ? 400 - far(k, q) : 0);
     if (best) scored.push([best * 1000 + e.weight, best, e]);
   }
@@ -1197,7 +1197,7 @@ function comparePage(_, asked) {
   const body = make('div', { cls: 'versus-all' }), about = make('p', { cls: 'note', hidden: !amiss.length }, amiss.map((words, i) => [i ? ' ' : '', words]));
   const show = (first = false) => {
     const names = state.filter(Boolean), sides = names.map(name => ({ c: D.changes[name], people: COUNTED.filter(p => p.change === name) })), same = names.find((n, i) => names.indexOf(n) < i);
-    if (!first) { about.hidden = true; history.replaceState(history.state, '', comparing(names)); document.title = `${inARow(names)} compared | CMT2E evidence`; say(same ? 'Choose different changes' : inARow(names)); }   // until something is chosen, the address stays as it was asked for
+    if (!first) { about.hidden = true; addressIs(comparing(names)); document.title = `${inARow(names)} compared | CMT2E evidence`; say(same ? 'Choose different changes' : inARow(names)); }   // until something is chosen, the address stays as it was asked for
     if (same) { body.replaceChildren(make('p', { cls: 'note' }, `${same} is chosen twice. Choose another change to compare it with.`)); return; }
     /* At what age which illness began: for most people with T88P it was not a nerve disease. */
     const others_ = sides.map(s => [s, s.people.filter(p => range(p)), s.people.filter(p => range(p) && otherIllness(p))]).filter(x => x[2].length).map(([s, all, some]) => ` With ${s.c.name}, what began was ${inARow([...group(some, otherIllness)].map(([illness, ps]) => `${illness} in ${ps.length}`))}, of ${all.length}.`).join('');
@@ -1338,7 +1338,7 @@ function peoplePage(_, asked) {
   };
   const refresh = (first = false) => {
     const list = pool().sort((a, b) => codon(a) - codon(b) || a.change.localeCompare(b.change) || paper(a.paper).name.localeCompare(paper(b.paper).name)), asks = new URLSearchParams(Object.entries(state).filter(([, v]) => v)).toString();
-    if (!first) history.replaceState(history.state, '', '#/people' + (asks ? '?' + asks : ''));
+    if (!first) addressIs('#/people' + (asks ? '?' + asks : ''));
     count.textContent = state.repeats ? `${many(list.length, 'row')}, people counted twice included` : `${list.length} of ${many(COUNTED.length, 'person', 'people')}`; if (!first) say(count.textContent);
     /* What stands in the box for a word, said with filters, which can tell yes from no. A filter that is set stays as it is. */
     const { changes, said: sense, left } = state.q ? takenApart(state.q) : { changes: [] }, one = changes.length === 1 ? changes[0] : '', who = one ? ` with ${one}` : '', to = more => instead({ ...(one ? { change: one } : {}), ...more }, ['q']);
@@ -1504,7 +1504,8 @@ function contents(path) {
   if (heads.length < 3 || main.scrollHeight < innerHeight * 3) return;
   const go = h => e => { e.preventDefault(); h.scrollIntoView(); h.tabIndex = -1; h.focus({ preventScroll: true }); };
   const list = make('nav', { cls: 'contents', 'aria-label': 'On this page' }, make('details', { open: !narrow() }, make('summary', {}, 'On this page'), make('ul', {}, heads.map(h => make('li', {}, make('a', { href: `#${path}?at=${h.id}`, on: { click: go(h) } }, h.textContent))))));
-  const first = main.querySelector('h1').parentElement.closest('.name') ? heads[0] : main.querySelector('h1 ~ p')?.nextElementSibling; const live = main.querySelector('.live'); live ? live.after(list) : (first || heads[0]).before(list);
+  let first = main.querySelector('h1').parentElement.closest('.name') ? heads[0] : main.querySelector('h1 ~ p')?.nextElementSibling; while (first?.tagName === 'P') first = first.nextElementSibling;   // after the opening lines
+  const live = main.querySelector('.live'); live ? live.after(list) : (first || heads[0]).before(list);
 }
 
 /* A table that is a list on a phone has no dashes. Each of its rows ends with what is not given, and the sentence on the dash says so there. */
@@ -1564,7 +1565,14 @@ const MENU = [
     ['contribute', 'Contribute', 'Report a mistake or suggest a paper']]]];
 const VIEWS = { '': home, change: changePage, compare: comparePage, person: personPage, people: peoplePage, search: searchPage, about: aboutPage, contribute: contributePage, check: checkPage, explore: explorer.page, fit: fit.page };
 /* Each page opened gets a number, kept in the browser's history, so that going back returns to the same place on it. */
-const places = new Map(); let current = null, back = false, count = Date.now();
+const places = new Map(), keysAt = new Map(); let current = null, back = false, count = Date.now();
+/* The address follows what someone chooses on a page. step: the Back button undoes the choice. Who goes through a closed list with the arrow keys makes one step of it. Safari allows a hundred changes in ten seconds and then throws: the page goes on, and the next change writes it. */
+let stepped = { list: null, when: 0 };
+function addressIs(to, step = false) {
+  const at = document.activeElement, list = at?.tagName === 'SELECT' ? at.dataset.at || at.dataset.choice || at.getAttribute('aria-label') : null, when = performance.now(), on = step && list !== null && stepped.list === list && when - stepped.when < 1500;
+  if (step) stepped = { list, when }; if (on) step = false; if (step) { places.set(current, scrollY); current = ++count; }
+  try { step ? history.pushState(current, '', to) : history.replaceState(to === undefined ? current : history.state, '', to); } catch { /* too many at once */ }
+}
 
 /* On paper, the address of this page, with the filters that are set. */
 const whereFrom = () => { const foot = document.getElementById('foot'), line = foot.querySelector('.on-paper') || foot.appendChild(make('p', { cls: 'on-paper' })); line.textContent = `This page: ${D.site.replace('https://', '')}${location.hash}`; };
@@ -1573,7 +1581,7 @@ function render() {
   const [path, query = ''] = location.hash.replace(/^#/, '').split('?'), [, name = '', ...rest] = path.split('/');
   if (name === 'change' && !rest.join('')) { location.replace('#/changes'); return; }
   let id = rest.join('/'); try { id = decodeURIComponent(id); } catch { /* a stray % in the address: use it as it is */ }
-  if (current !== null) places.set(current, scrollY);
+  if (current !== null) { places.set(current, scrollY); keysAt.set(current, touched < 0 ? stood || keysNow() : null); }
   current = history.state ?? ++count; PLACE = null;
   const known = VIEWS[name] || (document.getElementById('view-' + name) ? (_, asked) => summary(name, asked) : () => [make('h1', {}, 'That page does not exist'), make('p', {}, link('#/', 'Go to the front page'), '.')]);
   main.replaceChildren(...known(id, new URLSearchParams(query)).flat(9).filter(Boolean));
@@ -1585,11 +1593,11 @@ function render() {
   document.title = name === '' ? 'CMT2E evidence: published people with NEFL changes' : `${title} | CMT2E evidence`;
   for (const a of document.querySelectorAll('#nav a, .make')) a.getAttribute('href') === '#/' + ({ change: 'changes', person: 'people' }[name] || name) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   for (const part of menuParts) part.classList.toggle('here', !!part.querySelector('[aria-current]'));
-  tip.hidden = true; unfolded(false); whereFrom();
-  const part = !back && partNamed(), next = !back && new URLSearchParams(query).has('quick') && places.size > 0 && narrow(), spot = back ? places.get(current) || 0 : 0; back = false; // on a phone the next question starts below the menu
-  history.replaceState(current, '');
+  letGo(); unfolded(false); whereFrom();
+  const part = !back && partNamed(), next = !back && new URLSearchParams(query).has('quick') && places.size > 0 && narrow(), spot = back ? places.get(current) || 0 : 0, keys = back && keysAt.get(current); back = false; // on a phone the next question starts below the menu
+  addressIs();
   const here = current, land = () => here === current && showFrom(part || next && main, spot); setTimeout(land); if (spot) setTimeout(land, 60); // on the way back the browser moves the page too, and the two can add up
-  return part || heading;
+  return keys && keysTo(keys) ? null : part || heading;
 }
 /* The part of a page that its address names, a view that starts at a part or at a height, and the keyboard's place on the page. */
 const partNamed = () => document.getElementById(new URLSearchParams(location.hash.split('?')[1]).get('at') || ' ');
@@ -1606,7 +1614,7 @@ const goToPlace = ({ above, part }) => {
 
 /* A part of the menu opens on a click, a tap or the Enter key, one at a time. A choice, another click, a click beside it, Escape and a change of page close it. On a narrow screen the parts
    stand under one button, and the part with the page that is shown is open already. */
-const navBar = document.querySelector('.top nav'), menuButton = document.getElementById('menu'), wideTop = matchMedia('(min-width: 68.75em)');
+const navBar = document.querySelector('.top nav'), menuButton = document.getElementById('menu'), wideTop = matchMedia('(min-width: 73.75em)');
 const menuParts = MENU.map(([name, pages]) => make('details', {}, make('summary', {}, name), make('ul', {}, pages.map(([to, title, words]) => make('li', {}, make('a', { href: '#/' + to }, title, make('span', {}, words)))))));
 const unfolded = open => { menuButton.setAttribute('aria-expanded', String(open)); for (const part of menuParts) part.open = open && part.classList.contains('here'); };
 document.getElementById('nav').append(...menuParts.map(part => make('li', {}, part)));
@@ -1640,14 +1648,88 @@ document.addEventListener('click', e => {
   location.hash = target(mark.dataset.go);
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') tip.hidden = true; if (e.key === 'Enter' && e.target.matches?.('text[data-go]')) location.hash = target(e.target.dataset.go); });
-document.addEventListener('pointerover', e => {
-  const mark = e.target.closest?.('[data-tip]'); if (!mark) { tip.hidden = true; return; }
-  tip.textContent = mark.dataset.tip; tip.hidden = false;
-  const box = mark.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+const showTip = (words, box) => {
+  tip.textContent = words; tip.hidden = false; const w = tip.offsetWidth, h = tip.offsetHeight;
   tip.style.left = `${Math.max(8, Math.min(innerWidth - w - 8, box.left + box.width / 2 - w / 2))}px`;
   tip.style.top = `${box.top - h - 8 > 4 ? box.top - h - 8 : box.bottom + 8}px`;
+};
+const hover = e => { const mark = e.target.closest?.('[data-tip]'); mark ? showTip(mark.dataset.tip, mark.getBoundingClientRect()) : tip.hidden = true; };
+document.addEventListener('pointerover', e => { if (!e.isTrusted || !onKeys()) hover(e); });
+
+/* Charts without a mouse. A chart whose marks say something is one stop for the keyboard: the arrow keys go to the next mark on that side, and Enter opens the page that belongs to it. What the mouse would show there is shown, and read out.
+   Only a chart that the keyboard has come to takes the keys. After a click or a tap on a chart they move the page, as ever. */
+const MARKS = '[data-tip]:not([tabindex]), i[data-p]', HOW = 'The arrow keys move through this chart. Enter opens what has a page of its own.';
+let steered = null, walked = null, stood = null;   // the chart that has the keys, the mark that they are at, and where both are on the page
+let hushed = false, touched = -1e9, strayed = 0;   // whether Escape was pressed or the mouse has taken over, when a finger or a button of the mouse last went down or up, until the next key, and how far the mouse has moved since the last key
+const onKeys = () => steered && !hushed && document.activeElement === steered ? steered : null;   // while the keys are on a chart, a mouse that lies still says nothing when the page moves under it
+document.body.append(make('p', { id: 'how-to-walk', hidden: true }, HOW));
+function walkways() {
+  for (const box of main.querySelectorAll('svg:not([data-walk]), .sorted:not([data-walk]), .kins:not([data-walk])')) {
+    if (box.closest('a, button') || !box.querySelector(MARKS)) continue; const wide = box.closest('.scroll[tabindex]'); if (wide) for (const a of ['tabindex', 'role', 'aria-label']) wide.removeAttribute(a);   // the marks move a wide chart sideways
+    box.dataset.walk = ''; box.setAttribute('tabindex', '0'); box.setAttribute('aria-describedby', 'how-to-walk');
+    if (box.getAttribute('role') === 'img') { box.setAttribute('role', 'application'); box.setAttribute('aria-roledescription', 'chart'); for (const words of box.querySelectorAll('text:not([tabindex])')) words.setAttribute('aria-hidden', 'true'); }
+  }
+  if (steered && !steered.isConnected) { const was = stood; letGo(); if (document.activeElement === document.body) keysTo(was); }   // drawn anew, as when the window gets wider
+}
+/* The marks of a chart: its rows, the columns in each row, and the marks in each column from the top down. Dots stacked on each other are in one row, and bars only when they stand side by side. A mark that is drawn in two parts counts once. */
+function rowsIn(box) {
+  const once = new Map(), rows = [];
+  for (const el of box.querySelectorAll(MARKS)) {
+    const r = el.getBoundingClientRect(), y = r.top + r.height / 2, h = Math.max(r.height, 6); if (!r.width && !r.height) continue;
+    once.set(el.dataset.p ? el : `${el.dataset.go} ${el.dataset.tip} ${Math.round(y)}`, { el, x: r.left + r.width / 2, w: r.width, y, h, dot: el.tagName === 'circle' || el.tagName === 'I', top: y - h / 2, end: y + h / 2 });
+  }
+  for (const m of [...once.values()].sort((a, b) => a.y - b.y)) {
+    const row = rows.at(-1), beside = row && (m.dot && row.dot ? m.y - row.y < 1.5 * m.h : Math.min(m.end, row.end) - Math.max(m.top, row.top) > Math.min(m.h, row.end - row.top) / 2);
+    if (beside) { row.marks.push(m); row.y = m.y; row.top = Math.min(row.top, m.top); row.end = Math.max(row.end, m.end); } else rows.push({ marks: [m], dot: m.dot, y: m.y, top: m.top, end: m.end });
+  }
+  return rows.map(row => { const columns = []; for (const m of row.marks.sort((a, b) => a.x - b.x)) { const last = columns.at(-1); last && m.x - last[0].x < Math.min(m.w, last[0].w) / 2 ? last.push(m) : columns.push([m]); } return columns.map(c => c.sort((a, b) => a.y - b.y)); });
+}
+/* The mark to go to from here with this key, or nothing at the end. rows: as rowsIn() gives them. */
+function stepIn(rows, from, key) {
+  const at = rows.findIndex(row => row.flat().some(m => m.el === from)), down = key === 'ArrowDown' ? 1 : -1; if (at < 0) return rows[0]?.at(key === 'End' ? -1 : 0).at(-1).el;
+  const row = rows[at], n = row.findIndex(c => c.some(m => m.el === from)), k = row[n].findIndex(m => m.el === from), here = row[n][k], near = (some, axis) => some?.reduce((best, m) => Math.abs(m[axis] - here[axis]) < Math.abs(best[axis] - here[axis]) ? m : best);
+  const side = { ArrowLeft: n - 1, ArrowRight: n + 1, Home: 0, End: row.length - 1 }[key]; if (side !== undefined) return near(row[side], 'y')?.el;
+  return (row[n][k + down] || near(rows[at + down]?.map(c => c.at(down > 0 ? 0 : -1)), 'x'))?.el;
+}
+/* The words that belong to where the keys are: what the mark says, or at the top of a chart how to go through it. */
+function keyWords() {
+  if (onKeys() && walked?.isConnected) { showTip(walked.dataset.tip, walked.getBoundingClientRect()); return; }
+  const r = onKeys()?.getBoundingClientRect(); r && r.bottom > 80 && r.top < innerHeight - 40 ? showTip(HOW, { left: r.left, width: r.width, top: Math.max(r.top, 70), bottom: r.top }) : tip.hidden = true;
+}
+/* Takes the light and the words off the mark. The keys go on from there. */
+function rest() { walked?.classList.remove('walked'); tip.hidden = true; walked?.closest('[data-walk]')?.dispatchEvent(new PointerEvent('pointerover', { bubbles: true })); }
+function letGo() { if (!steered) return; rest(); steered.dataset.walk = ''; steered = walked = stood = null; hushed = false; }
+function walkTo(to) {
+  rest(); walked = to; hushed = false; stood = keysNow(); to.classList.add('walked'); to.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+  const r = to.getBoundingClientRect(), more = Math.min(0, r.top - 90) + Math.max(0, r.bottom + 60 - innerHeight); if (more) scrollBy({ top: more, behavior: 'instant' });   // with room for the words
+  to.dispatchEvent(new PointerEvent('pointerover', { bubbles: true })); say(tip.textContent);
+}
+/* Where the keyboard is on the page: which of the things that it can reach, and which mark of a chart. With that it finds its place again on the way back to a page, and when a chart is drawn anew. */
+const stops = () => [...main.querySelectorAll('a[href], button, summary, select, input, textarea, [tabindex="0"]')], nameOfStop = el => (el.getAttribute('href') || el.getAttribute('aria-label') || el.textContent).slice(0, 90), leadOf = mark => mark.dataset.p ?? mark.dataset.go;
+const keysNow = () => { const el = document.activeElement, n = stops().indexOf(el); return n < 0 ? null : { n, name: nameOfStop(el), ...(el === steered && walked ? { mark: [...steered.querySelectorAll(MARKS)].indexOf(walked), lead: leadOf(walked) } : {}) }; };
+function keysTo(was) {
+  walkways(); const el = was && stops()[was.n]; if (!el || nameOfStop(el) !== was.name) return false; touched = -1e9; el.focus({ preventScroll: true }); if (document.activeElement !== el) return false;
+  if (el === steered && was.mark >= 0) { const marks = [...steered.querySelectorAll(MARKS)], same = m => m && leadOf(m) === was.lead, to = same(marks[was.mark]) ? marks[was.mark] : marks.find(same); if (to) walkTo(to); } return true;
+}
+document.addEventListener('keydown', () => { touched = -1e9; }, true);
+document.addEventListener('pointerdown', e => { touched = performance.now(); if (steered) { letGo(); hover(e); } }, true);
+document.addEventListener('pointerup', () => { touched = performance.now(); }, true);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && onKeys()) { rest(); hushed = true; } if (!steered || e.target !== steered || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return; strayed = 0;
+  if (e.key === 'Enter' && walked && !hushed) { getSelection().removeAllRanges(); walked.dispatchEvent(new MouseEvent('click', { bubbles: true })); return; }   // a click does nothing while words are marked
+  if (!/^(Arrow(Left|Right|Up|Down)|Home|End)$/.test(e.key)) return; const to = stepIn(rowsIn(steered), walked, e.key); if (!to) return;   // at the end the key moves the page, as ever
+  e.preventDefault(); if (to !== walked || hushed) walkTo(to);
 });
-let stopped; addEventListener('scroll', () => { tip.hidden = true; clearTimeout(stopped); stopped = setTimeout(() => { PLACE = placeNow(); }, 150); }, { passive: true });
+document.addEventListener('focusin', e => {
+  const box = e.target; if (box.dataset?.walk === undefined || performance.now() - touched < 700) return;   // a click or a tap
+  if (steered !== box) { letGo(); steered = box; stood = keysNow(); } box.dataset.walk = 'on'; hushed = false; keyWords();
+});
+document.addEventListener('focusout', e => { if (e.target === steered) setTimeout(() => { if (steered?.isConnected && document.activeElement !== steered) letGo(); }); });   // another window and back: the place is kept
+document.addEventListener('pointermove', e => { if (!onKeys() || (strayed += Math.hypot(e.movementX, e.movementY)) < 12) return; rest(); hushed = true; hover(e); });   // the mouse takes over, and not when the table was only bumped
+addEventListener('scroll', keyWords, { capture: true, passive: true });   // of the page, or of a wide chart
+new MutationObserver(walkways).observe(main, { childList: true, subtree: true });
+
+let stopped; addEventListener('scroll', () => { clearTimeout(stopped); stopped = setTimeout(() => { PLACE = placeNow(); }, 150); }, { passive: true });
 matchMedia(NARROW).addEventListener('change', () => {   // a phone turned sideways gets the wide charts, at the same part of the page. Paper is narrow too, and there everything stays as it was on the screen
   if (matchMedia('print').matches || document.querySelector('.checklist')) return; clearTimeout(stopped);
   const place = PLACE, asked = () => main.querySelector('.asking textarea'), typed = asked()?.value, parts = () => { const n = new Map(); return [...main.querySelectorAll('details:not(.contents details)')].map(d => { const words = d.querySelector('summary')?.firstChild?.textContent; n.set(words, (n.get(words) || 0) + 1); return [`${words} ${n.get(words)}`, d]; }); }, open = parts().filter(([, d]) => d.open).map(([name]) => name);

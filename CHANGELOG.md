@@ -1,5 +1,21 @@
 # Changes
 
+## 0.36.0 (2027-01-02)
+
+**Charts that work without a mouse, and the page tried in the engines of Safari and Firefox**
+
+- The charts now work from the keyboard. Press Tab to come to a chart. The arrow keys then go from one dot or bar to the next and say what it is, also to a screen reader, and Enter opens what has a page of its own.
+  Whoever goes there by key finds the same dot or link again on the way back.
+- The web page and [the page for people who know CMT](https://jberon.github.io/cmt2e-evidence/review.html) had been tested in Chrome's engine only. Every kind of page was now opened in the engines of Safari and Firefox as well, at the widths of a
+  phone, a tablet and a laptop. The pictures to save, the Back button and the answers that the browser keeps work there too. One weak spot came to light: Safari allows only 100 changes of the address in ten seconds, so a page could stop
+  following somebody who chooses very fast. That is put right.
+- An automatic check for screen readers and low vision (axe-core, for WCAG 2.2 level AA) went over 37 views at two widths. It found two small things, which are put right. Nobody who uses a screen reader has tried the page yet.
+- [How many people on record would fit a study?](https://jberon.github.io/cmt2e-evidence/#/fit) has a picture to save for slides or a paper. It says who was counted, how many of them have a value, which papers the values rest on, and what the number cannot tell.
+- On the chart page, the Back button brings back the last question with its answer.
+- The search finds laboratory papers by what was used in them. “Mouse” leads to 15 papers, where it had led to 8.
+- On a phone, small buttons and links have more room for a finger. On a small laptop, the menu stays in one row.
+- Two notes in the data say more. A person with N98S in a paper of 2022 is the same one as in a paper of 2025, and the note now says so. Another note says why “over 30” is the age when one person was tested. No value changed.
+
 ## 0.35.0 (2027-01-02)
 
 **A check for people who know CMT: one person per screen, every line beside the words of its paper**
