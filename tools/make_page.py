@@ -350,8 +350,24 @@ def filled(page, **parts):
     return page
 
 
-def no_twins(app):
-    named = re.findall(r'^(?:async )?(?:function|const|let|class) (\w+)', app, re.M)
+QUIET = re.compile(r"""//[^\n]*|/\*.*?\*/|'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`(?:\\.|[^`\\])*`|(?<=[(,=:\[!&|?{};]) ?/(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\\n\[])+/""", re.S)   # comments, strings and patterns
+
+
+def declared(app):
+    """Every name that the top of a script declares. One const or let can hold several: const a = 1, b = [2, 3]."""
+    bare = QUIET.sub("''", app); names = re.findall(r'^(?:async )?(?:function|class) (\w+)', bare, re.M)
+    for start in re.finditer(r'^(?:const|let)(?= )', bare, re.M):
+        deep, rest = 0, bare[start.end():]
+        for m in re.finditer(r'[(\[{]|[)\]}]|;|(?:^|,)\s*(\w+)(?= *(?:=(?!=)|[,;]))', rest):
+            if m[0] in '([{': deep += 1
+            elif m[0] in ')]}': deep -= 1
+            elif deep == 0 and m[0] == ';': break
+            elif deep == 0 and m[1]: names.append(m[1])
+    return names
+
+
+def no_twins(app, beside=''):
+    named = declared(app + beside)
     if twice := {name for name in named if named.count(name) > 1}: raise SystemExit(f'make_page.py: the scripts of the page share their names, and {" and ".join(sorted(twice))} stands there twice, so one would take the place of the other or the page would not start. Rename one.')
     return app
 
@@ -362,7 +378,7 @@ def build():
     figures = ''.join(f'<template id="figure-{name}">{draw(page=True)}</template>\n' for name, draw in (FIGURES | TREES | both_ways).items()) + ''.join(f'<template id="figure-{name}-narrow">{draw(page=True, narrow=True)}</template>\n' for name, draw in (NARROW | both_ways).items())
     style = look() + STYLE.replace('system-ui,', 'inherit,system-ui,')
     app = part('app.js').replace('/*BASICS*/', part('basics.js')).replace('/*CHECK*/', part('marks.js') + part('check.js') + part('list.js')).replace('/*ANSWERS*/', part('answers.js')).replace('/*CHART*/', part('chart.js') + part('ask.js')).replace('/*EXPLORE*/', part('explore.js') + part('fit.js'))
-    return filled(part('page.html'), STYLE=style, WARNING=WARNING, VIEWS=views, FIGURES=figures, DATASET=script(described()), DATA=script(everything()), COUNT=part('count.js'), APP=no_twins(app))
+    return filled(part('page.html'), STYLE=style, WARNING=WARNING, VIEWS=views, FIGURES=figures, DATASET=script(described()), DATA=script(everything()), COUNT=part('count.js'), APP=no_twins(app, part('count.js')))
 
 
 def to_review():

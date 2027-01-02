@@ -39,7 +39,7 @@ This page is written by `tools/make_datapackage.py` from `tools/tables.py`. `dat
 | [`screening/second-screen.csv`](#screeningsecond-screencsv) | one of the 62 papers of the first search that were screened a second time, without sight of the first decision | 62 | a record of the work |
 | [`accuracy/third-reading.csv`](#accuracythird-readingcsv) | one kind of difference that the third reading found, or the second reading of the pictures, and what was done | 19 | a record of the work |
 | [`accuracy/list-n98s.csv`](#accuracylist-n98scsv) | one line of the checking list for N98S: what is recorded on a person with this change, beside the words of the paper | 240 | worked out by script |
-| [`accuracy/list-everyone.csv`](#accuracylist-everyonecsv) | one line of the page that shows one person at a time: what is recorded on a person, beside the words of the paper | 1,854 | worked out by script |
+| [`accuracy/list-everyone.csv`](#accuracylist-everyonecsv) | one line of the page that shows one person at a time: what is recorded on a person, beside the words of the paper | 1,881 | worked out by script |
 | [`accuracy/adjudication-log.csv`](#accuracyadjudication-logcsv) | one difference between the first two readings, and how it was settled | 745 | a record of the work |
 
 ## `data/analysis.csv`
@@ -101,7 +101,7 @@ One row is one person, with values grouped so that papers can be compared. Start
 | `walking_age_years` | whole numbers | Age at which that was so |
 | `distal_arm_weakness` | words | Weakness in the hands: none, grade 4, below grade 4, or reaches the upper arm or thigh. The weakest muscle of the hand decides, and the last step holds where the paper finds weakness in the upper arm too. From strength.csv, and so only where the paper grades the muscles. hand_weakness also has what it says in words |
 | `distal_leg_weakness` | words | Weakness at the ankles and in the feet, in the same steps, with the thigh for the last one. foot_weakness also has what the paper says in words |
-| `muscle_mri` | words | yes where imaging.csv has results for the person |
+| `muscle_mri` | words | yes where imaging.csv has results for the person, in words where the paper only says what a scan of the muscles showed, as the notes in individuals.csv tell |
 | `biopsy` | words | yes where biopsies.csv has a result for the person |
 | `hearing_loss` | words | Hearing loss: yes, no, conflicting, or NR where the paper does not say |
 | `pes_cavus` | words | High-arched feet: yes, no, conflicting, or NR where the paper does not say |
@@ -844,7 +844,7 @@ One row is one line of the checking list for N98S: what is recorded on a person 
 
 ## `accuracy/list-everyone.csv`
 
-One row is one line of the page that shows one person at a time: what is recorded on a person, beside the words of the paper. Worked out by script. 1,854 rows.
+One row is one line of the page that shows one person at a time: what is recorded on a person, beside the words of the paper. Worked out by script. 1,881 rows.
 
 | Column | Holds | Meaning |
 |---|---|---|

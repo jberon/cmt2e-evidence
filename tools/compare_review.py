@@ -12,7 +12,7 @@ from common import data, read
 
 AGE, CHANGE = r'(?:age \d+|(?:\d+ years?)?(?: ?\d+ months?)?)', r'[A-Z]\d+(?:[A-Z]|\*|_?[A-Z]?\d*(?:fs|del|dup|ins)[\w*]*)'
 LEFT = {'the age when examined': ['age_at_exam_years'], 'whether one or both copies are changed': ['zygosity'], 'whether others in the family have it': ['inheritance_group'], 'the age when the disease began': ['onset_known_as'],
-        'the age when the nerve disease began': [], 'whether with an aid': [], 'vibration sense': ['vibration_sense_reduced'], 'whether feeling is lost': ['sensory_loss'], 'the ankles': ['ankle_reflexes'], 'the type of nerve disease': ['neuropathy_group'],
+        'the age when the nerve disease began': [], 'whether with an aid': [], 'vibration sense': ['vibration_sense_reduced'], 'whether feeling is lost': ['sensory_loss'], 'the ankles': ['ankle_reflexes'], 'the reflexes': ['knee_reflexes', 'ankle_reflexes'], 'whether this person inherited it': ['inheritance_group', 'family_de_novo'], 'the type of nerve disease': ['neuropathy_group'],
         'whether this person is ill': ['affected'], 'the numbers of the nerve tests': ['median_motor_velocity_m_s', 'median_cmap_mv', 'ulnar_motor_velocity_m_s', 'ulnar_cmap_mv'], 'the ulnar nerve, motor': ['ulnar_motor_velocity_m_s', 'ulnar_cmap_mv'],
         'the median nerve, motor': ['median_motor_velocity_m_s', 'median_cmap_mv'], 'the peroneal nerve, motor': ['peroneal_cmap_mv'], 'the sural nerve': ['sural_snap_uv'], 'the strength of the hands': ['hand_weakness', 'distal_arm_weakness'],
         'the strength of the feet': ['foot_weakness', 'distal_leg_weakness'], 'the strength of the hands and feet': ['hand_weakness', 'distal_arm_weakness', 'foot_weakness', 'distal_leg_weakness'],
@@ -56,6 +56,7 @@ def understood(ours):
         elif m := re.fullmatch(rf'({CHANGE})(?:, in (one of the two|both) copies of the gene)?', s): put('protein_change', m[1]); put('zygosity', {'one of the two': 'heterozygous', 'both': 'homozygous'}.get(m[2]))
         elif m := re.fullmatch(r'In (one of the two|both) copies of the gene', s): put('zygosity', {'one of the two': 'heterozygous', 'both': 'homozygous'}[m[1]])
         elif m := re.fullmatch(r'A second change in the same gene: (\S+)', s): put('second_variant_id', m[1])
+        elif m := re.fullmatch(r'A relative who is ill (has the change too|does not have the change)', s): put('an ill relative', m[1])
         elif m := re.fullmatch(r'(Male|Female)(?:, examined at age ([\d.]+))?', s): put('sex', m[1].lower()); put('age_at_exam_years', m[2])
         elif m := re.fullmatch(r'Examined at age ([\d.]+)', s): put('age_at_exam_years', m[1])
         elif (t := s.replace('Inheritance in the family:', 'Inheritance:')) in FAMILY: put('inheritance_group', FAMILY[t][0]); put('family_de_novo', FAMILY[t][1]); put('only in the family', 'yes' if t != s else 'no' if s.startswith('Inheritance') else None)
@@ -106,6 +107,12 @@ def printed(a, column, said):
     return bool(values) and all(x in values for x in said.split(' and '))
 
 
+def relative(person):
+    """What individuals.csv and families.csv hold on a relative who is ill, where it is open whether this person inherited the change. Otherwise None."""
+    p = next(p for p in data('individuals') if p['record_id'] == person); tested = next((f['affected_relatives_without_it'] for f in data('families') if f['family_key'] == p['family_key']), 'NR')
+    return 'does not have the change' if tested not in ('NR', '0') else 'has the change too' if 'may be new in this person' in p['inheritance_reported'] else None
+
+
 def compared(a, lines, called=lambda person: person):
     """What the lines of one person say that the table does not, and the other way round. called gives the name of a person on the page."""
     said, wrong = {}, []
@@ -119,7 +126,7 @@ def compared(a, lines, called=lambda person: person):
         if what == 'no response': said.update({c: a[c] for c in columns if c})
         if what == 'mean' and abs(sum(map(float, columns)) / len(columns) - float(a[nerve])) > .0051: wrong.append(f'{nerve}: {a[nerve]} is not the mean of {columns}')
     for c, v in said.items():
-        if isinstance(c, tuple) or c in ('twice', 'again', 'only in the family'): continue
+        if isinstance(c, tuple) or c in ('twice', 'again', 'only in the family', 'an ill relative'): continue
         t = a[c]
         if c in ('hand_weakness', 'foot_weakness') and t == 'NR' and v != 'NR': t = {'none': 'no', 'NR': 'NR'}.get(a[LIMB['Hands' if c[0] == 'h' else 'Feet'][1]], 'yes')
         if c == 'second_variant_id': t = t.split(':')[-1]
@@ -141,6 +148,7 @@ def compared(a, lines, called=lambda person: person):
         wrong.append(f"{said['again']} is not the paper where this person counts")
     if (a['count_this_person'] == 'no' and a['affected'] == 'yes') != ('count_this_person' in said): wrong.append('the line on a person who is not counted again')
     if (a['affected'] != 'yes' or a['only_in_family_tree'] == 'yes') and 'affected' not in said: wrong.append('no line says whether this person is ill')
+    if said.get('an ill relative') != relative(a['record_id']): wrong.append(f"a relative who is ill: the page says {said.get('an ill relative')}, and the tables {relative(a['record_id'])}")
     if said.get('only in the family') == ('no' if a['affected'] == 'no' else 'yes'): wrong.append('inheritance: in the family or of this person')
     shows = [c for c, v in said.items() if not isinstance(c, tuple) and v != 'NR' and (c in ('onset_known_as', 'neuropathy_group', 'affected', 'fds', 'cmtns', 'other_scores') or v == 'yes' and c in {*SIGNS.values(), 'romberg_sign', 'motor_delay', 'sensory_loss', 'hand_weakness', 'foot_weakness', 'loss_of_ambulation'} or c == 'walking' and 'with ' in v)]
     if not shows and 'affected' not in said: wrong.append('no line tells of an illness, or that there is none')

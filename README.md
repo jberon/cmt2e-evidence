@@ -190,7 +190,7 @@ genetic counsellor. Please do not post anything about your own health here: ever
 **In your browser, for anyone.** [The quick check](https://jberon.github.io/cmt2e-evidence/#/check) shows one fact at a time beside the words of the paper, and you say whether the two match.
 
 **In your browser, if you know CMT.** [This page](https://jberon.github.io/cmt2e-evidence/review.html) shows one person at a time: what our main table holds on them, line by line, beside the sentence or the cells of a table that it comes from. You say right,
-wrong or can’t tell, and what it should say instead. A link opens the paper, in 1,371 of the 1,854 lines at the exact words. It starts with the 20 reports of people with N98S, 240 lines for one sitting. You can also choose another gene
+wrong or can’t tell, and what it should say instead. A link opens the paper, in 1,390 of the 1,881 lines at the exact words. It starts with the 20 reports of people with N98S, 240 lines for one sitting. You can also choose another gene
 change, one paper, or everyone in an order that chance made. Each choice has a link of its own, so you can hand it to somebody else. Your answers stay in your browser until you save them as a file.
 
 The same lines are here as tables, [for everyone](accuracy/list-everyone.csv) and [for N98S](accuracy/list-n98s.csv). [The list for N98S on one page](https://jberon.github.io/cmt2e-evidence/#/check?list=N98S) can be printed, and it shows at the end what a mistake would change.

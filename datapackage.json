@@ -41,8 +41,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 110659,
-   "hash": "sha256:d07e913385954d0e912d99310f65b4659710648167c146b6d7cb1fa13f714142",
+   "bytes": 110665,
+   "hash": "sha256:7a04e2037a82e1336fd2a437d65462e357ee1cf3cf21103bb5c66e52b55ac372",
    "rowCount": 183,
    "schema": {
     "fields": [
@@ -314,7 +314,7 @@
      {
       "name": "muscle_mri",
       "type": "string",
-      "description": "yes where imaging.csv has results for the person"
+      "description": "yes where imaging.csv has results for the person, in words where the paper only says what a scan of the muscles showed, as the notes in individuals.csv tell"
      },
      {
       "name": "biopsy",
@@ -1837,8 +1837,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 6791,
-   "hash": "sha256:5d83d645311a00f72bc2b6fb1e1de2f53d021f0a199ac90fcf7c2e30c93daba6",
+   "bytes": 6823,
+   "hash": "sha256:b6483b955523a41e49b7a17b84b28e807986c0414c940cfc53440ee657171cbb",
    "rowCount": 19,
    "schema": {
     "fields": [
@@ -3818,8 +3818,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 84253,
-   "hash": "sha256:5863d893a5898b93b32e51d78047fe5f09b2d6185721d45863cd275460604108",
+   "bytes": 84888,
+   "hash": "sha256:f7558066ad334df29c60a86d045dc311b65081b7cb5c4fc285669c25e26f52a9",
    "rowCount": 240,
    "schema": {
     "fields": [
@@ -3904,9 +3904,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 670045,
-   "hash": "sha256:052f1779ececa5aefb7f3c14e6705bc81933f1b37ea830a3c9c06fb6fb4535b4",
-   "rowCount": 1854,
+   "bytes": 691386,
+   "hash": "sha256:e4d8379706ee0dba709ea6808f1bb33c1cffdefd9af0056502585a1f269a51a7",
+   "rowCount": 1881,
    "schema": {
     "fields": [
      {

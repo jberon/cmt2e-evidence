@@ -53,7 +53,18 @@ def person(a, on):
     return a['sex'].capitalize() + (', ' if exam.startswith('exam') else '. ' if exam else '') + exam
 
 
+def relatives():
+    """What the papers say of a relative who is ill, for the people of whom they do not say whether they inherited the change."""
+    without = {f['family_key'] for f in data('families') if not silent(f['affected_relatives_without_it']) and int(f['affected_relatives_without_it'])}
+    return {p['record_id']: f"A relative who is ill {'does not have the change' if p['family_key'] in without else 'has the change too'}. Left open: whether this person inherited it" for p in data('individuals')
+            if p['family_key'] in without or p['inheritance_reported'].startswith('an affected relative carries the change too, but it may be new')}
+
+
+RELATIVE = relatives()
+
+
 def family(a, on):
+    if silent(a['inheritance_group']) and a['record_id'] in RELATIVE: return RELATIVE[a['record_id']]
     if a['inheritance_group'] == 'de novo': return {'yes': 'New in this person: neither parent has the change', 'assumed': 'Taken to be new in this person'}[a['family_de_novo']]
     said = {'isolated case': 'Nobody else in the family is known to have the disease', 'dominant': 'Inheritance: dominant', 'recessive': 'Inheritance: recessive', 'inherited, mode not stated': 'Others in the family carry the change too', 'NR': 'Left open: whether others in the family have it',
             'from a mosaic parent': 'From a parent who has the change in only some of the cells (mosaic)', 'mosaic': 'The change is in only some of this person’s cells (mosaic)'}[a['inheritance_group']]
@@ -102,6 +113,7 @@ def feeling(a, on):
 
 def reflexes(a, on):
     knee, ankle = a['knee_reflexes'], a['ankle_reflexes']
+    if silent(knee) and silent(ankle): return 'Left open: the reflexes'
     if silent(knee): return f'Reflexes of the ankles {ankle}'
     return f'Reflexes of the knees and ankles {knee}' if knee == ankle else f'Reflexes of the knees {knee}. Left open: the ankles' if silent(ankle) else f'Reflexes of the knees {knee}, of the ankles {ankle}'
 

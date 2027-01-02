@@ -9,11 +9,13 @@
 - It starts with the 20 reports of people with N98S, 240 lines for one sitting. You can choose any other gene change, one paper, one person, or everyone. Each choice has a link of its own, to hand it to somebody else.
   It can also show only the lines where we had to judge.
 - It is one file of its own, works without a connection, and sends and counts nothing.
-- The words behind the lines were copied from the papers for all 183 records. That makes 1,854 lines, and 658 of them say what we had to judge. [`accuracy/list-everyone.csv`](accuracy/list-everyone.csv) has them as a table, and
+- The words behind the lines were copied from the papers for all 183 records. That makes 1,881 lines, and 727 of them say what we had to judge. [`accuracy/list-everyone.csv`](accuracy/list-everyone.csv) has them as a table, and
   [this is how they were made](accuracy/README.md#every-line-beside-its-words).
-- `tools/compare_review.py` reads the page as it stands, turns every line back into values, and compares them with the main table in both directions. They agree for all 1,854 lines.
+- `tools/compare_review.py` reads the page as it stands, turns every line back into values, and compares them with the main table in both directions. They agree for all 1,881 lines.
+- Three AI readers who had not written the lines compared them with the papers, for everybody in the dataset. [What they found](accuracy/README.md#every-line-beside-its-words) is corrected. No person has done that yet.
 - The checking page is shorter, and every gene change and every person has a button that opens the new page at the right place.
-- No data changed.
+- One value in the data changed. A paper tells of a scan of the lower leg of one person with N98S, in two words. `muscle_mri` said no for this person and now says `in words`, and [the page on a baseline for a trial](summaries/BASELINE.md) tells
+  of this scan too.
 
 ## 0.34.0 (2027-01-02)
 

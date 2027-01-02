@@ -317,7 +317,7 @@ def list_places():
             if any(rows_of(p, heading.split(' ; '), cells) for _, rows, heads in grids for p in parts_about(person, label, '', rows, heads)):
                 return next((r['place'].removesuffix(', ' + table), r['link']) for r in by_hand if r['source_id'] == source_id and r['place'].endswith(table or 'Table 1'))
         elif table:
-            for name, t in more.items():
+            for name, t in sorted(more.items(), key=lambda f: bare(table) not in f[1]):   # first the file that has the table
                 for marks in (cells, words.split()):   # a PDF breaks a cell into lines, with the lines of the next cells between them
                     top = COLUMN.get((person, table.lower()))
                     if any(in_order(t, m.start(), marks) and (bare(top) in t if top else label == 'NR' or bare(label) in t[max(0, m.start() - REACH):m.start() + REACH]) for m in re.finditer(re.escape(bare(marks[0])), t)):

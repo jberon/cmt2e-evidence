@@ -24,13 +24,13 @@ const shown = (list, judged) => list.people.map(p => ({ ...p, lines: judged ? p.
 const named = (p, list) => [p.name, p.change && !CHANGES.has(list.name) && make('small', {}, ' ', p.change)];
 
 // ---- what goes back: everything that was answered on a list in this browser, whichever list it was
-const given = () => everyAnswer().filter(x => x.order === 'list').map(x => { const line = LINES.get(x.card + '\n' + x.fact); return { ...x, line, kind: line ? `line ${line.n} of ${line.person}${restOf(x.kind)}` : x.kind }; }).sort((x, y) => !x.line - !y.line || (x.line ? PLACE.get(x.card) - PLACE.get(y.card) || x.line.n - y.line.n : 0));
+const given = () => everyAnswer().filter(x => x.order === 'list').map(x => { const line = LINES.get(x.card + '\n' + x.fact); return { ...x, line, kind: line ? `line ${line.n} of ${line.person}${markedWith(x.kind)}` : x.kind }; }).sort((x, y) => !x.line - !y.line || (x.line ? PLACE.get(x.card) - PLACE.get(y.card) || x.line.n - y.line.n : 0));
 const PLACE = new Map(PEOPLE.map((p, k) => [p.id, k])), nameOf = id => BY_ID.get(id)?.name || id;
 const answerRows = () => asRows(given(), typedOn('who', 'missing'));
 const inWords = x => `${nameOf(x.card)}, ${x.line ? `line ${x.line.n}` : `a line that has changed since version ${x.version}`}: ${x.fact}. ${ANSWERS[x.value]}.${x.note ? ` ${x.note}` : ''}`;
 function asText() {
   const all = given(), n = tally(all), off = all.filter(x => x.value !== 'right');
-  return [`CMT2E evidence ${D.version}, checked against the papers on ${today()}`, ...uniq(typedOn('who').map(name => `Checked by: ${typedIn(name, 'who')}`)), `${n.right} right, ${n.wrong} wrong, ${n.unsure} can’t tell`, together(all) ? `${together(all)} of the right ones were marked together, with the button for the rest of a person` : null, off.length ? '' : null, ...off.map(inWords),
+  return [`CMT2E evidence ${D.version}, checked against the papers on ${today()}`, ...uniq(typedOn('who').map(name => `Checked by: ${typedIn(name, 'who')}`)), `${n.right} right, ${n.wrong} wrong, ${n.unsure} can’t tell`, inOneGo(all) ? `${inOneGo(all)} of the right ones were marked together, with the button for the rest of a person` : null, off.length ? '' : null, ...off.map(inWords),
     ...typedOn('missing').map(name => `Left out: ${nameOf(name)}: ${typedIn(name, 'missing')}`), '', inCsv(answerRows()), ''].filter(x => x !== null).join('\n');
 }
 
@@ -116,7 +116,7 @@ function endScreen(list, judged, people) {
   way.replaceChildren(...[several && link(address(list, 'people', judged), 'All people'), link(address(list, '', judged), 'Start page')].filter(Boolean));
   const open = next && link(address(list, next.id, judged), n.right + n.wrong + n.unsure ? 'Go on' : 'Start'); if (open) open.className = mine.length ? 'button' : 'button main';
   const here = new Set(people.map(p => p.id)), screenOf = id => here.has(id) ? address(list, id, judged) : address(listOf(id), id);   // a person of this list stays in it
-  const at = x => x.line ? link(judged && !x.line.why ? address(listOf(x.card), x.card) : screenOf(x.card), nameOf(x.card)) : nameOf(x.card), rest = together(all.filter(answered).map(l => ({ value: saidOf(l)[0], kind: saidOf(l)[2] })));
+  const at = x => x.line ? link(judged && !x.line.why ? address(listOf(x.card), x.card) : screenOf(x.card), nameOf(x.card)) : nameOf(x.card), rest = inOneGo(all.filter(answered).map(l => ({ value: saidOf(l)[0], kind: saidOf(l)[2] })));
   return [make('h1', {}, !mine.length ? 'You have not answered anything yet' : next ? 'Your answers so far' : 'That was the last one. Thank you'),
     mine.length > 0 && make('p', { cls: 'lead' }, `You have finished ${several ? `${ready} of ${people.length} people ${list.among}` : list.who}: ${many(n.right, 'line')} right${rest ? ` (${rest.toLocaleString('en')} of them with the button for the rest)` : ''}, ${n.wrong} wrong, and ${n.unsure} where you could not tell.`, more > 0 && ` There ${more === 1 ? 'is 1 more answer' : `are ${more.toLocaleString('en')} more answers`} from ${judged ? 'the other lines or other lists' : 'other lists'}, and your file has ${more === 1 ? 'it' : 'them'} too.`),
     open && make('div', { cls: 'actions' }, open, mine.length > 0 && make('span', { cls: 'soft' }, several ? `${many(people.length - ready, 'person', 'people')} still open. You can also hand back what you have.` : 'Some lines are still open.')),

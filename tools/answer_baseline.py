@@ -108,12 +108,12 @@ def nearest():
     fat = collections.defaultdict(set); before = {r['record_id'] for r in data('walking') if r['fact'] == 'an aid since' and r['age_years'] != 'NR'} & set(P) - few('loss')   # help that a child needed before it walked alone
     for r in data('imaging'):
         if 'Goutallier' in r['measure'] and r['record_id'] in P: fat[r['record_id']].add(float(r['age_at_scan_years']))
-    who = {'fat': fat, 'steps': {r['record_id'] for r in data('strength') if r['scale'] != 'MRC, 0 to 5'} & set(P), 'nerves': {r['record_id'] for r in data('electrophysiology') if r['measure'] in ('CMAP', 'SNAP')} & set(P) - few('nerves'), 'romberg': {i for i, p in P.items() if p['romberg_sign'] == 'yes'},
+    who = {'fat': fat, 'scan in words': {i for i, p in P.items() if p['muscle_mri'] == 'in words'}, 'steps': {r['record_id'] for r in data('strength') if r['scale'] != 'MRC, 0 to 5'} & set(P), 'nerves': {r['record_id'] for r in data('electrophysiology') if r['measure'] in ('CMAP', 'SNAP')} & set(P) - few('nerves'), 'romberg': {i for i, p in P.items() if p['romberg_sign'] == 'yes'},
            'walks': {i for i, p in P.items() if p['walking'] not in ('NR', '')}, 'loss': {r['record_id'] for r in data('walking') if r['fact'] in ('an aid since', 'a wheelchair since')} & set(P) - few('loss') - before, 'before': before, 'milestones': {r['record_id'] for r in data('walking') if r['fact'] == 'first steps'} & set(P) - few('milestones')}
     n = {k: len(x) for k, x in who.items()}
     return {'fom': f"Nothing. {W(len(talk('fom')))} papers mention it and give no result", 'inf': 'Nothing', 'peds': 'Nothing', 'strength': 'No force measured with a device, outside the CMTPedS', 'balance': f"{n['romberg']} people swayed or fell with their eyes closed (Romberg sign)", 'mobility': f"How {n['walks']} people walk, in words or on the FDS",
             'nerves': f"{n['nerves']} more people, only in words", 'hi': f"Nothing. {names[talk('hi')[0]]} writes that future studies should use it", 'daily': f"Nothing. {W(len(talk('daily')))} papers mention quality of life or daily activities, and give no score", 'loss': f"{n['loss']} more people, only in words. {W(n['before'])} child needed help before it walked alone", 'milestones': f"{n['milestones']} more people, only in words",
-            'nfl': '9 people, as a group', 'fat': f"{n['fat']} people with fat graded by eye from 0 to 4, {word(sum(len(a) > 1 for a in fat.values()))} of them twice", 'sensors': 'Nothing'}, who
+            'nfl': '9 people, as a group', 'fat': f"{n['fat']} people with fat graded by eye from 0 to 4, {word(sum(len(a) > 1 for a in fat.values()))} of them twice. {W(n['scan in words'])} more {'person' if n['scan in words'] == 1 else 'people'}, only in words", 'sensors': 'Nothing'}, who
 
 
 def grouped_rows():

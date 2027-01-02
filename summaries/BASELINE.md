@@ -122,7 +122,7 @@ The recommendations set no list of required measures. The 16 are the ones that t
 | **Age when an ability was lost.** Here it is the age when someone first needed an aid or a wheelchair | An age in years. Words such as “from mid-50s” are not counted, nor is help that a child needed before it walked alone | 5 more people, only in words. One child needed help before it walked alone |
 | **Age at a milestone in childhood.** Here it is the age at the first steps | An age in months or years. “Delayed” alone is not counted | 8 more people, only in words |
 | **Neurofilament light in the blood (NfL).** A protein of the nerve fibers that gets into the blood when they are damaged | A number for one person | 9 people, as a group |
-| **Fat in the muscles on MRI, in percent.** How much of a muscle has turned into fat, measured by a computer | A percentage. Fat that a doctor graded by eye is not counted | 9 people with fat graded by eye from 0 to 4, two of them twice |
+| **Fat in the muscles on MRI, in percent.** How much of a muscle has turned into fat, measured by a computer | A percentage. Fat that a doctor graded by eye is not counted | 9 people with fat graded by eye from 0 to 4, two of them twice. One more person, only in words |
 | **Sensors worn in daily life.** Steps, walking and balance recorded at home | Any number | Nothing |
 | **CMT neuropathy score (CMTNS).** Signs, symptoms and nerve tests in one score from 0 to 36. There are two versions | The score, in either version | – |
 | **CMT examination score (CMTES).** The same score without the nerve tests, from 0 to 28 | The score, in either version | – |

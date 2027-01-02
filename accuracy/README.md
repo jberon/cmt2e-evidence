@@ -234,14 +234,23 @@ So the values in the main table hold up. This does not rule out a mistake that a
 
 ## Every line beside its words
 
-For version 0.35.0, Claude Opus copied the words of the papers behind what `analysis.csv` has on the other 163 records, as it had done before for the 20 with N98S. Only the few columns that the page names are left out. That makes 1,854 lines. [One page](https://jberon.github.io/cmt2e-evidence/review.html) shows them,
+For version 0.35.0, Claude Opus copied the words of the papers behind what `analysis.csv` has on the other 163 records, as it had done before for the 20 with N98S. Only the few columns that the page names are left out. That makes 1,881 lines. [One page](https://jberon.github.io/cmt2e-evidence/review.html) shows them,
 one person at a time, and [`list-everyone.csv`](list-everyone.csv) is the same as a table.
 
-- **1,834 lines** quote the paper: a sentence, or the cells of a table with their headings. A script stops when these words do not stand in the paper.
-- **20 lines** have no words, because the paper does not say it and we worked it out. 17 of them are about people who stand in the dataset twice, or may do so, and three give the sex of a child, which only a later paper prints.
-- **658 lines** needed a judgment, and say which. For example, a paper marks high arches and clawed toes together, and the line says that we took the mark for the arches.
+- **1,860 lines** quote the paper: a sentence, or the cells of a table with their headings. A script stops when these words do not stand in the paper.
+- **21 lines** have no words, because this paper does not say it. 17 of them are about people who stand in the dataset twice, or may do so, three give the sex of a child, which only a later paper prints, and one is about a relative, whom only a later paper names.
+- **727 lines** needed a judgment, and say which. For example, a paper marks high arches and clawed toes together, and the line says that we took the mark for the arches.
 
-Every value had its words or its reason, so no value was changed. But the one who copied the words is the same model that had read the papers before. Whether it understood them is for a person to say. No person has done that yet.
+A script can find these words in the paper. It cannot tell whose sentence it is, where a paper describes several people, or whether a reason is true. So three readers, all of them AI, compared the lines with the papers:
+
+- **The first took 30 people.** It found one sentence that belongs to another patient of the same paper, and about 20 places where a line said too much or too little, or did not give its reason. All were corrected.
+- **The other two then took everybody else:** 93 people line by line, and the tables of the two papers with the most people, [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/) and [Mul 2020](https://pubmed.ncbi.nlm.nih.gov/32979786/), cell by cell. They found
+  no sentence about the wrong person and no wrong number. But they named 28 places where a reason was not quite true, where a word was too strong, or where no line told something that the paper says. Each was looked up in the paper, and where they were right the lines
+  now say so.
+
+One value in the data changed. The paper on one person with N98S tells of a scan of the lower leg, in two words, and `muscle_mri` said no. It now says `in words`.
+
+All these readers are models of the same company as the one that had read the papers before. Whether they understood them is for a person to say. No person has done that yet.
 
 ## Checked by a person
 

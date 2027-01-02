@@ -202,7 +202,7 @@ def build():
             'cmtns': severity, 'cmtns_version': {'CMTNS': 'not named'}.get(version, version), 'fds': score(i, 'FDS')[0], 'other_scores': '; '.join(others) or 'NR',
             'walking': walks.get(i, {}).get('value', 'NR'), 'walking_age_years': walks.get(i, {}).get('age_years', 'NR'),
             **{c: weakness(i, *where) for c, where in STRENGTH.items()},
-            'muscle_mri': 'yes' if i in scanned else 'no', 'biopsy': 'yes' if i in biopsied else 'no',
+            'muscle_mri': 'yes' if i in scanned else 'in words' if re.search(r'(?i)\b(leg|thigh|calf|muscle) MRI\b', p['features'] + ' ' + p['notes']) else 'no', 'biopsy': 'yes' if i in biopsied else 'no',
         }
         ruled_out = lambda groups: any(all('absent' in signs[i, t] for t in group) for group in groups)
         for sign, terms in SIGNS.items():

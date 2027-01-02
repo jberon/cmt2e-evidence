@@ -330,6 +330,8 @@ for name, lines in make_list.lists().items():   # it stops when a value on one o
     check(f'the checking list for {name} is what make_list.py builds: {len(lines)} lines, one or more for everything that analysis.csv has on these people', [] if read('accuracy', f'list-{name.lower()}.csv') == [{k: str(v) for k, v in l.items()} for l in lines] else ['run tools/make_list.py'])
     studied = collections.Counter(short for short, _ in {(v['protein_short'], m['pmid']) for m in models for v in variants if v['variant_id'] == m['variant_id']})
     check(f'more laboratory papers look at {name} than at any other change, as the page says', [(c, n) for c, n in studied.items() if c != name and n >= studied[name]])
+    aged = [a for a in read('data', 'analysis.csv') if a['protein_change'] == name and a['onset_max_years'] != 'NR' and a['onset_known_as'] in ('one age', 'range')]
+    check(f'{name} began by age two in everyone whose paper gives an age, as the page says: {len(aged)} people', [(a['record_id'], a['onset_max_years']) for a in aged if float(a['onset_max_years']) > 2] + ([] if aged else ['nobody has an age']))
 lines = make_list.everyone()
 check(f'the checking list for everyone is what make_list.py builds: {len(lines):,} lines, one or more for everything that analysis.csv has on the {len({l["record_id"] for l in lines})} people', [] if read('accuracy', 'list-everyone.csv') == [{k: str(v) for k, v in l.items()} for l in lines] else ['run tools/make_list.py'])
 check('review.js takes a line apart in the order in which make_list.py gives it', [] if re.findall(r"'(\w+)'", re.search(r'const LINE = \[(.*?)\]', kept('tools/page/review.js'))[1]) == [*make_list.FOR_REVIEW, 'marks'] else ['LINE is not FOR_REVIEW'])

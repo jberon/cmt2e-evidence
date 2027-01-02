@@ -29,7 +29,7 @@ async function everyScreen(browser, width) {
 async function visit(browser) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, permissions: ['clipboard-read', 'clipboard-write'], acceptDownloads: true }), page = await context.newPage(), errors = []; context.setDefaultTimeout(5000); page.on('pageerror', e => errors.push(e.message)); await context.route(/^https?:/, r => r.abort());
   const button = words => page.locator('main button:visible, main .actions a:visible', { hasText: words }).first(), told = () => page.textContent('#way .soft'), at = () => page.evaluate(() => location.hash), pause = () => page.waitForTimeout(430);
-  const answers = () => page.evaluate(() => given().map(x => [x.card, x.line.n, x.value, x.note, !!restOf(x.kind)])), names = () => page.evaluate(() => shown(listOf('N98S')).map(p => [p.id, p.lines.length]));
+  const answers = () => page.evaluate(() => given().map(x => [x.card, x.line.n, x.value, x.note, !!markedWith(x.kind)])), names = () => page.evaluate(() => shown(listOf('N98S')).map(p => [p.id, p.lines.length]));
   await page.goto(file); const people = await names(), [one, two, three] = people; await page.click('.which .main'); must(await at() === `#N98S/${one[0]}`, 'the first button leads to', await at()); must(await page.evaluate(() => document.activeElement.tagName) === 'H1', 'the name of the person does not have the focus');
   must(!await page.isVisible('main button:has-text("Take that back")'), 'there is something to take back before anything was answered');
   // by hand: right, wrong with words, can't tell, and one that is taken back

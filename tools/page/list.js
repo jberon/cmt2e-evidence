@@ -41,12 +41,12 @@ function listPage(name, judged) {
 
   // What was answered: on the lines as they are, and on lines that have changed since
   const kind = l => `line ${l.n} of the ${name} list`, now = new Set(all.map(l => l.person + '\n' + l.recorded));
-  const mine = () => all.filter(l => saidOf(l)[0]).map(l => { const [value, note, , , version = ''] = saidOf(l); return { card: l.person, order: 'list', kind: kind(l) + restOf(saidOf(l)[2]), fact: l.recorded, value, note, version, line: l }; });
+  const mine = () => all.filter(l => saidOf(l)[0]).map(l => { const [value, note, , , version = ''] = saidOf(l); return { card: l.person, order: 'list', kind: kind(l) + markedWith(saidOf(l)[2]), fact: l.recorded, value, note, version, line: l }; });
   const earlier = () => everyAnswer().filter(x => x.order === 'list' && x.kind.replace(REST, '').endsWith(` of the ${name} list`) && !now.has(x.card + '\n' + x.fact));
   const inWords = x => `${cap(x.kind.replace(REST, '').replace(` of the ${name} list`, ''))}${x.line ? '' : x.version ? ` of version ${x.version}` : ' of an earlier version'} (${every.find(p => p.id === x.card)?.name || x.card}): ${x.fact}. ${ANSWERS[x.value]}.${x.note ? ` ${x.note}` : ''}`;
   const rows = () => asRows([...mine(), ...earlier()], [name]);
   const text = () => { const n = tally(mine()), who = typedIn(name, 'who'), missing = typedIn(name, 'missing'), gone = earlier();
-    return [`The checking list of ${name}, CMT2E evidence ${D.version}, ${today()}`, who ? `Checked by: ${who}` : null, `${n.right + n.wrong + n.unsure} of ${all.length} lines checked: ${n.right} right, ${n.wrong} wrong, ${n.unsure} can’t tell`, together(mine()) ? `${together(mine())} of the right ones were marked together, with the button for the rest of a person` : null, '',
+    return [`The checking list of ${name}, CMT2E evidence ${D.version}, ${today()}`, who ? `Checked by: ${who}` : null, `${n.right + n.wrong + n.unsure} of ${all.length} lines checked: ${n.right} right, ${n.wrong} wrong, ${n.unsure} can’t tell`, inOneGo(mine()) ? `${inOneGo(mine())} of the right ones were marked together, with the button for the rest of a person` : null, '',
       ...mine().filter(x => x.value !== 'right').map(inWords), missing ? `\nLeft out: ${missing}` : null, gone.length ? `\nOn lines that have changed since:\n${gone.map(inWords).join('\n')}` : null].filter(x => x !== null).join('\n'); };
 
   const refresh = () => {

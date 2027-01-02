@@ -72,7 +72,7 @@ addEventListener('resize', () => document.querySelectorAll('textarea').forEach(b
 const unbroken = text => text.split(/(\S*\d[-–−]\d\S*)/).map((part, j) => j % 2 ? make('span', { cls: 'whole' }, part) : part);
 
 const saidOf = l => (answers()[l.person] || {})[l.recorded] || [];
-const REST = ', with the rest', restOf = kind => kind && kind.endsWith(REST) ? REST : '', together = list => list.filter(x => x.value === 'right' && restOf(x.kind)).length;   // REST stands after the name of a line in the saved answers when it was called right with the button for all that was still open on a person, and not by itself
+const REST = ', with the rest', markedWith = kind => kind && kind.endsWith(REST) ? REST : '', inOneGo = list => list.filter(x => x.value === 'right' && markedWith(x.kind)).length;   // REST stands after the name of a line in the saved answers when it was called right with the button for all that was still open on a person, and not by itself
 /* How long some lines take: ten seconds for a plain one, and twenty where we had to judge, because the reason has to be read too. */
 const takes = lines => { const minutes = lines.reduce((n, l) => n + (l.why ? 20 : 10), 0) / 60; return minutes < 1.5 ? 'about a minute' : minutes < 55 ? `about ${minutes < 12 ? Math.round(minutes) : Math.round(minutes / 5) * 5} minutes` : `about ${Math.round(minutes / 30) / 2} hour${minutes < 75 ? '' : 's'}`; };
 /* The words of the paper as they stand there: a sentence in quotation marks, or the cells of a table below each other, each after its heading. l.marks says which words of a long sentence to mark. */
