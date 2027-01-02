@@ -14,17 +14,17 @@ Each of these comes from one chart. Open it to see the people behind the answer,
 
 | Question | Answer | Everyone in the chart (95% range) | Only inside single papers | People |
 |---|---|---|---|---|
-| [Does it begin earlier with N98S?](https://jberon.github.io/cmt2e-evidence/#/chart?show=onset&by=protein_change&pick=N98S) | Yes | 95 (80 to 99) | 93 (62 to 99) | 115 |
-| [Does it begin earlier with a nonsense change?](https://jberon.github.io/cmt2e-evidence/#/chart?show=onset&by=consequence&pick=nonsense) | Yes, but it is not confirmed inside single papers or among people described mainly with a nerve disease | 82 (58 to 93) | too few to compare | 115 |
-| [Does it begin earlier when both copies are changed?](https://jberon.github.io/cmt2e-evidence/#/chart?show=onset&by=zygosity&pick=homozygous) | Not sure | 74 (47 to 89) | too few to compare | 73 |
-| [Does it begin earlier in women than in men?](https://jberon.github.io/cmt2e-evidence/#/chart?show=onset&by=sex&pick=female) | No sign of it | 50 (38 to 63) | 39 (24 to 58) | 111 |
-| [Does the demyelinating type begin earlier?](https://jberon.github.io/cmt2e-evidence/#/chart?show=onset&by=neuropathy_group&pick=demyelinating) | Not sure: it is not seen among people with the same gene change | 79 (66 to 88) | 63 (38 to 82) | 92 |
+| [Does it begin earlier with N98S?](https://jberon.github.io/cmt2e-evidence/#/chart?show=onset&by=protein_change&pick=N98S) | Yes | 95 (79 to 99) | 92 (58 to 99) | 112 |
+| [Does it begin earlier with a nonsense change?](https://jberon.github.io/cmt2e-evidence/#/chart?show=onset&by=consequence&pick=nonsense) | Yes, but it is not confirmed inside single papers or among people described mainly with a nerve disease | 83 (59 to 94) | too few to compare | 112 |
+| [Does it begin earlier when both copies are changed?](https://jberon.github.io/cmt2e-evidence/#/chart?show=onset&by=zygosity&pick=homozygous) | Not sure | 75 (49 to 90) | too few to compare | 70 |
+| [Does it begin earlier in women than in men?](https://jberon.github.io/cmt2e-evidence/#/chart?show=onset&by=sex&pick=female) | No sign of it | 50 (37 to 63) | 39 (24 to 58) | 111 |
+| [Does the demyelinating type begin earlier?](https://jberon.github.io/cmt2e-evidence/#/chart?show=onset&by=neuropathy_group&pick=demyelinating) | Not sure: it is not seen among people with the same gene change | 79 (65 to 88) | 63 (38 to 82) | 89 |
 | [Is the response of the ulnar nerve smaller with a change in the head of the protein?](https://jberon.github.io/cmt2e-evidence/#/chart?show=ulnar_cmap_mv&by=protein_region&pick=head) | Yes | 82 (60 to 93) | 82 (51 to 95) | 60 |
 | [Does a smaller response of the ulnar nerve come with more disability?](https://jberon.github.io/cmt2e-evidence/#/chart?show=fds&by=ulnar_cmap_mv) | Not sure | 66 (48 to 79) | 66 (48 to 80) | 28 |
-| [Is hearing loss more common with N98S?](https://jberon.github.io/cmt2e-evidence/#/chart?show=hearing_loss&by=protein_change&pick=N98S) | Not sure | 12 of 14, and 25 of 32 others: 8 more in 100 people (23 fewer to 34 more) | 0 more in 100 people (61 fewer to 61 more) | 46 |
+| [Is hearing loss more common with N98S?](https://jberon.github.io/cmt2e-evidence/#/chart?show=hearing_loss&by=protein_change&pick=N98S) | Not sure | 11 of 13, and 23 of 30 others: 8 more in 100 people (24 fewer to 36 more) | 0 more in 100 people (65 fewer to 65 more) | 43 |
 
-- **Nonsense changes: one family decides.** Four relatives with R421\* were weak from birth and first taken to have a muscle disease, though [Agrawal 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC4227917/) concludes that the weakness comes from the nerves. So they are not among the people described mainly with a nerve disease, and there it is 73 (46 to 89). With them it would be 77 (53 to 91), which leaves out “no difference”.
-- **Hearing loss: silence decides.** If the papers that say nothing about hearing meant “no”, it would be 46 more in 100 people (20 more to 65 more), which is clear. But they may say nothing because nobody tested it.
+- **Nonsense changes: one family decides.** Four relatives with R421\* were weak from birth and first taken to have a muscle disease, though [Agrawal 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC4227917/) concludes that the weakness comes from the nerves. So they are not among the people described mainly with a nerve disease, and there it is 74 (47 to 89). With them it would be 78 (54 to 91), which leaves out “no difference”.
+- **Hearing loss: silence decides.** If the papers that say nothing about hearing meant “no”, it would be 44 more in 100 people (18 more to 65 more), which is clear. But they may say nothing because nobody tested it.
 - **All of them** describe the people in the papers. Papers often tell of the more severe or unusual cases, and what goes together need not be cause and effect.
 
 ## How a question is read
@@ -48,10 +48,10 @@ Each of these comes from one chart. Open it to see the people behind the answer,
 
 - **Inside single papers.** Only people from the same paper are compared. They were chosen and tested more alike than people of different papers. Some papers looked for people with one sign, such as hearing loss or spastic paraplegia, so that sign is bound to be common there. A clear result is confirmed when it is clear there too.
 - **As many years with the disease.** Only people who have had it about as long are compared, five years apart at most.
-- **Mainly a nerve disease.** In 27 of the 172 people the change shows itself mainly in another way, such as spastic paraplegia, and their age when it began is when that began. So a result is worked out once more with only the people described mainly with a nerve disease. Here too, a clear result is confirmed when it is clear there.
+- **Mainly a nerve disease.** In 27 of the 167 people the change shows itself mainly in another way, such as spastic paraplegia, and their age when it began is when that began. So a result is worked out once more with only the people described mainly with a nerve disease. Here too, a clear result is confirmed when it is clear there.
 - **The same gene change.** Only people with the same gene change are compared. When two results are set against each other, their relatives are in this check too.
 - **Silence taken as “no”.** Papers mostly name a sign when it is there. So a comparison by a sign is made once more as if silence meant that the sign was not there. People who are only drawn in a family tree are left out of this check, because the papers say nothing else of them.
-- **One ancestor.** In [Mul 2020](https://pubmed.ncbi.nlm.nih.gov/32979786/), 13 families with T88P probably have an ancestor in common. In the main result they count as separate families, and in this check as one.
+- **Related families.** In [Mul 2020](https://pubmed.ncbi.nlm.nih.gov/32979786/), ten of the 13 families with T88P are related, and its authors suggest that the change goes back to one founder. It does not say which ten. In the main result the 13 count as separate families, and in this check as one.
 - **Without one paper.** A clear result is worked out again without each paper in turn. The page names the paper on which most of the result hangs, and says when too few people are left without it to tell. For the parts of the protein, the kinds of gene change and the classes in ClinVar, it does the same with each gene change.
 - **When a difference is not seen.** The page says so when the number of a check comes within 5 of 50, or falls on the other side, and the range of the check rules out the first number. For signs it is within 10 of 0. When the check has too few people to tell, the page says that instead.
 
@@ -59,7 +59,7 @@ Each of these comes from one chart. Open it to see the people behind the answer,
 
 - **On made-up results.** For 300 of these comparisons, drawn at random in version 0.31.0, the results were dealt out again among the families, once so that nothing is going on and once so that a difference stays. On average the 95% range held the right answer in 97 of 100 tries, and in the worst of them in 81.
 - **With a second program.** [`examples/any-chart.py`](../examples/any-chart.py) takes the link of a chart and works out its numbers from the public file, with other tools than the page. In version 0.31.0 both gave the same numbers for all 6,212 charts that can be made with everyone in them, and for 45,862 with only some people or without one paper ([`tools/compare_charts.py`](../tools/compare_charts.py)).
-- **What stays open.** A range can be too narrow when there are only four or five families on one side and they are very unlike each other. Up to 12 people may be in the data twice, because two papers may describe the same person. The page says so where it matters.
+- **What stays open.** A range can be too narrow when there are only four or five families on one side and they are very unlike each other. Up to seven people may be in the data twice, because two papers may describe the same person. The page says so where it matters.
 
 The code is in [`tools/page/chart.js`](../tools/page/chart.js), [`tools/answer_chart.py`](../tools/answer_chart.py) and [`tools/answering.py`](../tools/answering.py).
 

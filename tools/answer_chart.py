@@ -12,7 +12,7 @@ from answering import LEAST, NEWCOMBE, ORANGE, Z, holds, homes_of, made, pairs_o
 from common import data, link, number, short
 from make_analysis import WEAKER
 from make_figures import BLUE, Drawing
-from make_summaries import PAGE, REPO_ONLY, SIGNS, WARNING, people_here, table, word
+from make_summaries import PAGE, REPO_ONLY, SIGNS, WARNING, one_origin, people_here, table, word
 
 FEWEST = 10   # a sign is offered when the papers say for at least so many people whether they have it
 WITHIN = 5    # two people have had the disease "about as long" when the years they have had it differ by no more than this
@@ -338,7 +338,7 @@ def own_chart_page():
             f'- **Mainly a nerve disease.** In {sum(1 for v in next(v for v in page["variables"] if v["key"] == "illness")["values"] if v)} of the {len(page["ids"])} people the change shows itself mainly in another way, such as spastic paraplegia, and their age when it began is when that began. So a result is worked out once more with only the people described mainly with a nerve disease. Here too, a clear result is confirmed when it is clear there.',
             '- **The same gene change.** Only people with the same gene change are compared. When two results are set against each other, their relatives are in this check too.',
             '- **Silence taken as “no”.** Papers mostly name a sign when it is there. So a comparison by a sign is made once more as if silence meant that the sign was not there. People who are only drawn in a family tree are left out of this check, because the papers say nothing else of them.',
-            f'- **One ancestor.** In {link(vague, paper)}, {word(kin)} families with T88P probably have an ancestor in common. In the main result they count as separate families, and in this check as one.',
+            f'- **Related families.** In {link(vague, paper)}, {word(one_origin()["related"])} of the {kin} families with T88P are related, and its authors suggest that the change goes back to one founder. It does not say which {word(one_origin()["related"])}. In the main result the {kin} count as separate families, and in this check as one.',
             '- **Without one paper.** A clear result is worked out again without each paper in turn. The page names the paper on which most of the result hangs, and says when too few people are left without it to tell. For the parts of the protein, the kinds of gene change and the classes in ClinVar, it does the same with each gene change.',
             f'- **When a difference is not seen.** The page says so when the number of a check comes within {NEAR} of 50, or falls on the other side, and the range of the check rules out the first number. For signs it is within {2 * NEAR} of 0. When the check has too few people to tell, the page says that instead.', '',
             '## How the numbers were tested', '',

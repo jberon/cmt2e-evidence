@@ -93,6 +93,7 @@
 "NEFL:c.1039_1040del","8-24955475-CAT-C","no","0","NR","0","NR","NR"
 "NEFL:c.1044+2T>G","8-24955470-A-C","yes","83","1308652","2","133284","gnomAD marks this place as hard to read (AS_VQSR), so the number may be wrong"
 "NEFL:c.1099C>T","8-24954251-G-A","yes","19","1461506","2","151804","NR"
+"NEFL:c.1117C>T","8-24954233-G-A","no","0","NR","0","NR","Looked up on 1 January 2027"
 "NEFL:c.1150A>T","8-24954200-T-A","no","0","NR","0","NR","NR"
 "NEFL:c.1153G>C","8-24954197-C-G","no","0","NR","0","NR","NR"
 "NEFL:c.1157T>G","8-24954193-A-C","no","0","NR","0","NR","NR"

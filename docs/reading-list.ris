@@ -3409,6 +3409,29 @@ N1  - Laboratory study in the CMT2E evidence dataset. Studied in: zebrafish with
 ER  - 
 
 TY  - JOUR
+AU  - Wang, S.
+AU  - Ji, D.
+AU  - Yang, Q.
+AU  - Li, M.
+AU  - Ma, Z.
+AU  - Zhang, S.
+AU  - Li, H.
+TI  - NEFLb impairs early nervous system development via regulation of neuron apoptosis in zebrafish
+PY  - 2019
+T2  - Journal of cellular physiology
+J2  - J Cell Physiol
+VL  - 234
+IS  - 7
+SP  - 11208
+EP  - 11218
+DO  - 10.1002/jcp.27771
+AN  - 30569449
+UR  - https://pubmed.ncbi.nlm.nih.gov/30569449/
+KW  - NEFL: laboratory study
+N1  - Laboratory study in the CMT2E evidence dataset. Studied in: zebrafish with reduced nefla or neflb
+ER  - 
+
+TY  - JOUR
 AU  - Maciel, R.
 AU  - Correa, R.
 AU  - Bosso Taniguchi, J.
@@ -3879,6 +3902,30 @@ N1  - Laboratory study in the CMT2E evidence dataset. Studied in: altered protei
 ER  - 
 
 TY  - JOUR
+AU  - Miao, L.
+AU  - Teng, J.
+AU  - Lin, J.
+AU  - Liao, X.
+AU  - Chen, J.
+TI  - 14-3-3 proteins interact with neurofilament protein-L and regulate dynamic assembly of neurofilaments
+PY  - 2013
+T2  - Journal of cell science
+J2  - J Cell Sci
+VL  - 126
+IS  - 2
+SP  - 427
+EP  - 436
+DO  - 10.1242/jcs.105817
+AN  - 23230147
+UR  - https://pubmed.ncbi.nlm.nih.gov/23230147/
+KW  - NEFL: laboratory study
+KW  - NEFL P8L
+KW  - NEFL P22S
+KW  - NEFL P22T
+N1  - Laboratory study in the CMT2E evidence dataset. Studied in: altered protein made in cultured cells
+ER  - 
+
+TY  - JOUR
 AU  - Stone, E. J.
 AU  - Uchida, A.
 AU  - Brown, A.
@@ -4153,6 +4200,7 @@ UR  - https://pubmed.ncbi.nlm.nih.gov/17052987/
 KW  - NEFL: not used here
 KW  - NEFL L268P
 KW  - NEFL C322_N326del
+KW  - NEFL E396K
 N1  - Belongs in the CMT2E evidence dataset but could not be used. Free to read, but without permission for this use.
 ER  - 
 
@@ -4256,6 +4304,7 @@ KW  - NEFL E90K
 KW  - NEFL N98S
 KW  - NEFL E140*
 KW  - NEFL E396K
+KW  - NEFL A498T
 N1  - Belongs in the CMT2E evidence dataset but could not be used. Free to read, but without permission for this use.
 ER  - 
 
@@ -4636,6 +4685,9 @@ AN  - 12566280
 UR  - https://pubmed.ncbi.nlm.nih.gov/12566280/
 KW  - NEFL: not used here
 KW  - NEFL P8L
+KW  - NEFL P8R
+KW  - NEFL E90K
+KW  - NEFL N98S
 N1  - Belongs in the CMT2E evidence dataset but could not be used. Free to read, but without permission for this use.
 ER  - 
 
@@ -5212,6 +5264,7 @@ DO  - 10.1111/cge.13657
 AN  - 31628766
 UR  - https://pubmed.ncbi.nlm.nih.gov/31628766/
 KW  - NEFL: not used here
+KW  - NEFL Q113P
 N1  - Belongs in the CMT2E evidence dataset but could not be used. Behind a subscription, and no free copy found.
 ER  - 
 
@@ -5264,6 +5317,11 @@ DO  - 10.1136/jmedgenet-2019-106641
 AN  - 32376792
 UR  - https://pubmed.ncbi.nlm.nih.gov/32376792/
 KW  - NEFL: not used here
+KW  - NEFL N98S
+KW  - NEFL A102S
+KW  - NEFL R421*
+KW  - NEFL G426S
+KW  - NEFL Q537R
 N1  - Belongs in the CMT2E evidence dataset but could not be used. Behind a subscription, and no free copy found.
 ER  - 
 
@@ -5368,6 +5426,7 @@ DO  - 10.1016/j.parkreldis.2022.07.003
 AN  - 35872528
 UR  - https://pubmed.ncbi.nlm.nih.gov/35872528/
 KW  - NEFL: not used here
+KW  - NEFL N98S
 N1  - Belongs in the CMT2E evidence dataset but could not be used. Behind a subscription, and no free copy found.
 ER  - 
 
@@ -5446,6 +5505,7 @@ DO  - 10.1212/wnl.0000000000008672
 AN  - 31827005
 UR  - https://pubmed.ncbi.nlm.nih.gov/31827005/
 KW  - NEFL: not used here
+KW  - NEFL P22L
 N1  - Belongs in the CMT2E evidence dataset but could not be used. The NEFL results are in a file that could not be reached.
 ER  - 
 
@@ -5833,4 +5893,214 @@ AN  - 16787513
 UR  - https://pubmed.ncbi.nlm.nih.gov/16787513/
 KW  - NEFL: not used here
 N1  - Belongs in the CMT2E evidence dataset but could not be used. Free to read, but without permission for this use.
+ER  - 
+
+TY  - JOUR
+AU  - Vogt, B.
+AU  - Chahin, N.
+AU  - Wiszniewski, W.
+AU  - Ragole, T.
+AU  - Karam, C.
+TI  - Screening for genetic mutations in patients with neuropathy without definite etiology is useful
+PY  - 2020
+T2  - Journal of neurology
+J2  - J Neurol
+VL  - 267
+IS  - 9
+SP  - 2648
+EP  - 2654
+DO  - 10.1007/s00415-020-09899-w
+AN  - 32399692
+UR  - https://pubmed.ncbi.nlm.nih.gov/32399692/
+KW  - NEFL: not used here
+KW  - NEFL N98S
+N1  - Belongs in the CMT2E evidence dataset but could not be used. Behind a subscription, and no free copy found.
+ER  - 
+
+TY  - JOUR
+AU  - Klee, E. W.
+AU  - Cousin, M. A.
+AU  - Pinto E Vairo, F.
+AU  - Morales-Rosado, J. A.
+AU  - Macke, E. L.
+AU  - Jenkinson, W. G.
+AU  - Ferrer, A.
+AU  - Schultz-Rogers, L. E.
+AU  - Olson, R. J.
+AU  - Oliver, G. R.
+AU  - Sigafoos, A. N.
+AU  - Schwab, T. L.
+AU  - Zimmermann, M. T.
+AU  - Urrutia, R. A.
+AU  - Kaiwar, C.
+AU  - Gupta, A.
+AU  - Blackburn, P. R.
+AU  - Boczek, N. J.
+AU  - Prochnow, C. A.
+AU  - Lowy, R. J.
+AU  - Mulvihill, L. A.
+AU  - McAllister, T. M.
+AU  - Aoudia, S. L.
+AU  - Kruisselbrink, T. M.
+AU  - Gunderson, L. B.
+AU  - Kemppainen, J. L.
+AU  - Fisher, L. J.
+AU  - Tarnowski, J. M.
+AU  - Hager, M. M.
+AU  - Kroc, S. A.
+AU  - Bertsch, N. L.
+AU  - Agre, K. E.
+AU  - Jackson, J. L.
+AU  - Macklin-Mantia, S. K.
+AU  - Murphree, M. I.
+AU  - Rust, L. M.
+AU  - Summer Bolster, J. M.
+AU  - Beck, S. A.
+AU  - Atwal, P. S.
+AU  - Ellingson, M. S.
+AU  - Barnett, S. S.
+AU  - Rasmussen, K. J.
+AU  - Lahner, C. A.
+AU  - Niu, Z.
+AU  - Hasadsri, L.
+AU  - Ferber, M. J.
+AU  - Marcou, C. A.
+AU  - Clark, K. J.
+AU  - Pichurin, P. N.
+AU  - Deyle, D. R.
+AU  - Morava-Kozicz, E.
+AU  - Gavrilova, R. H.
+AU  - Dhamija, R.
+AU  - Wierenga, K. J.
+AU  - Lanpher, B. C.
+AU  - Babovic-Vuksanovic, D.
+AU  - Farrugia, G.
+AU  - Schimmenti, L. A.
+AU  - Stewart, A. K.
+AU  - Lazaridis, K. N.
+TI  - Impact of integrated translational research on clinical exome sequencing
+PY  - 2021
+T2  - Genetics in medicine : official journal of the American College of Medical Genetics
+J2  - Genet Med
+VL  - 23
+IS  - 3
+SP  - 498
+EP  - 507
+DO  - 10.1038/s41436-020-01005-9
+AN  - 33144682
+UR  - https://pubmed.ncbi.nlm.nih.gov/33144682/
+KW  - NEFL: not used here
+KW  - NEFL N98S
+N1  - Belongs in the CMT2E evidence dataset but could not be used. Behind a subscription, and no free copy found.
+ER  - 
+
+TY  - JOUR
+AU  - Gorukmez, O.
+AU  - Gorukmez, O.
+AU  - Topak, A.
+TI  - Clinical exome sequencing findings in 1589 patients
+PY  - 2023
+T2  - American journal of medical genetics. Part A
+J2  - Am J Med Genet A
+VL  - 191
+IS  - 6
+SP  - 1557
+EP  - 1564
+DO  - 10.1002/ajmg.a.63190
+AN  - 36964972
+UR  - https://pubmed.ncbi.nlm.nih.gov/36964972/
+KW  - NEFL: not used here
+KW  - NEFL E396K
+N1  - Belongs in the CMT2E evidence dataset but could not be used. Behind a subscription, and no free copy found.
+ER  - 
+
+TY  - JOUR
+AU  - Geroldi, A.
+AU  - Mammi, A.
+AU  - Gaudio, A.
+AU  - Patrone, S.
+AU  - La Barbera, A.
+AU  - Origone, P.
+AU  - Ponti, C.
+AU  - Sanguineri, F.
+AU  - Massucco, S.
+AU  - Marinelli, L.
+AU  - Grandis, M.
+AU  - Schenone, A.
+AU  - Mandich, P.
+AU  - Bellone, E.
+AU  - Gotta, F.
+TI  - Next-generation sequencing in Charcot-Marie-Tooth: a proposal for improvement of ACMG guidelines for variant evaluation
+PY  - 2024
+T2  - Journal of medical genetics
+J2  - J Med Genet
+VL  - 61
+IS  - 9
+SP  - 847
+EP  - 852
+DO  - 10.1136/jmg-2024-110019
+AN  - 38871447
+UR  - https://pubmed.ncbi.nlm.nih.gov/38871447/
+KW  - NEFL: not used here
+KW  - NEFL P440L
+N1  - Belongs in the CMT2E evidence dataset but could not be used. Behind a subscription, and no free copy found.
+ER  - 
+
+TY  - JOUR
+AU  - Ganapathy, A.
+AU  - Mishra, A.
+AU  - Soni, M. R.
+AU  - Kumar, P.
+AU  - Sadagopan, M.
+AU  - Kanthi, A. V.
+AU  - Patric, I. R. P.
+AU  - George, S.
+AU  - Sridharan, A.
+AU  - Thyagarajan, T. C.
+AU  - Aswathy, S. L.
+AU  - Vidya, H. K.
+AU  - Chinnappa, S. M.
+AU  - Nayanala, S.
+AU  - Prakash, M. B.
+AU  - Raghavendrachar, V. G.
+AU  - Parulekar, M.
+AU  - Gowda, V. K.
+AU  - Nampoothiri, S.
+AU  - Menon, R. N.
+AU  - Pachat, D.
+AU  - Udani, V.
+AU  - Naik, N.
+AU  - Kamate, M.
+AU  - Devi, A. R. R.
+AU  - Mohammed Kunju, P. A.
+AU  - Nair, M.
+AU  - Hegde, A. U.
+AU  - Kumar, M. P.
+AU  - Sundaram, S.
+AU  - Tilak, P.
+AU  - Puri, R. D.
+AU  - Shah, K.
+AU  - Sheth, J.
+AU  - Hasan, Q.
+AU  - Sheth, F.
+AU  - Agrawal, P.
+AU  - Katragadda, S.
+AU  - Veeramachaneni, V.
+AU  - Chandru, V.
+AU  - Hariharan, R.
+AU  - Mannan, A. U.
+TI  - Multi-gene testing in neurological disorders showed an improved diagnostic yield: data from over 1000 Indian patients
+PY  - 2019
+T2  - Journal of neurology
+J2  - J Neurol
+VL  - 266
+IS  - 8
+SP  - 1919
+EP  - 1926
+DO  - 10.1007/s00415-019-09358-1
+AN  - 31069529
+UR  - https://pubmed.ncbi.nlm.nih.gov/31069529/
+KW  - NEFL: not used here
+KW  - NEFL R421*
+N1  - Belongs in the CMT2E evidence dataset but could not be used. Behind a subscription, and no free copy found.
 ER  - 

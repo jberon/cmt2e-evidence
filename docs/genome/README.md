@@ -1,6 +1,6 @@
 # Files for genome browsers and pedigree programs
 
-121 NEFL changes: every one in [`variants.csv`](../../data/variants.csv) that has a place on the genome. The one without a place is c.54G>C, which a paper prints but which is not possible.
+122 NEFL changes: every one in [`variants.csv`](../../data/variants.csv) that has a place on the genome. The one without a place is c.54G>C, which a paper prints but which is not possible.
 
 | | GRCh38 (hg38) | GRCh37 (hg19) |
 |---|---|---|
@@ -29,7 +29,7 @@ A blue mark is a change that people here carry (42 changes). A grey one is only 
 - **7 families will fail a check of inheritance**, because the change is new in the child: `PMC9480926-F1`, `PMC5580821-F1`, `PMC5580821-F2`, `PMC5580821-F3`, `PMC8830812-F11`, `PMC8830812-F15`, `PMC8830812-F16`. The 14 parents stand as `1 1` because the papers call the change new.
 - The one marker stands for 16 different changes, one in each family. Do not read it as one variant that all families share.
 - In 1 family (`PMC4439312-F1`) it takes two changed copies to fall ill, and in the others one.
-- The 13 families with T88P in the same paper as `32979786-F1` are partly related. Families that share ancestors do not count as separate ones.
+- Of the 13 families with T88P in the paper of `32979786-F1`, 10 are related, and the paper does not say which. So do not count them as separate ones.
 
 **How the drawings became lines:**
 

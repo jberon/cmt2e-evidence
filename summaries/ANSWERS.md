@@ -16,6 +16,14 @@ It differs a lot between people. In the largest study, most people walked for de
 
 About one person in a million, as far as can be told. CMT is a group of inherited nerve diseases, and CMT2E is the kind that comes from a change in the NEFL gene. No count of people with CMT2E was found for any country, and [Orphanet](https://www.orpha.net/en/disease/detail/99939), the European database of rare diseases, lists the number as unknown. But two other things have been counted: how many people have CMT of any kind, and how many of those tested have an NEFL change. Multiplied, they give roughly 390 people in the United States and 510 in the European Union. Less than half as many, or nearly three times as many, would fit these counts too.
 
+## [Does one cut-short copy of NEFL cause CMT2E?](ONE_COPY.md)
+
+Mostly not, as far as can be told. Everyone has two copies of the NEFL gene, and some changes (nonsense, frameshift and splice-site changes) cut a copy short, so that it gives a shortened protein or none. All 20 people on record with both copies cut short are ill, and it began before the age of ten in everyone whose age is told. About one person in 6,700 has only one such copy, and probably no more than about two in a hundred of them have CMT2E that doctors recognise. The ten parents whose health is told are well. But six people with only one such copy are ill, four of them in one family, and nobody knows yet why.
+
+## [Does a search for CMT2E find the people who have it?](NAMES.md)
+
+It misses most of them. Papers describe people with NEFL changes under 17 names, and CMT2E is the name for only 14 of the 167 who are ill. In PubMed, “CMT2E” finds four of the 49 papers that describe them, with 44 of the people. The name of the gene, NEFL, finds 29. In Europe PMC, which also searches full texts, it finds 42.
+
 ## [Ask a question, get a chart](OWN_CHART.md)
 
 Type a question about the people in these papers, or build a chart step by step. You also see how sure the answer is. The pictures, the numbers and the links are free to use, with credit.

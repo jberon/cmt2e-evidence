@@ -3,15 +3,16 @@ import collections, csv, datetime, functools, os, re, statistics
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-# The ways the papers print a nerve response that was looked for and not found.
+# The ways the papers print a nerve response that was looked for and not found. "- (diminished)" stands in one paper for a speed or a latency that could not
+# be measured: its text says that no response was recorded there.
 ABSENT = {'a', 'nr (no response)', 'nr (non-reactive)', 'no response', 'absent', '- (absent)', 'nonresponsive', 'unexcitable',
           'no excitability', 'not recordable', 'not measurable', 'no recordable responses', 'did not show sensory responses',
-          'no conduction', 'not reproducible', '0'}
+          'no conduction', 'not reproducible', '- (diminished)', '0'}
 
 
 # The exons of NM_006158.5 on chromosome 8, build GRCh38: the last coding base of each, and what to take a coding position from to get
 # the place on the chromosome. The gene runs backwards, so the chromosome has the paired letter.
-EXONS, PAIR = ((1044, 24956516), (1170, 24955350), (1489, 24954965), (1632, 24954442)), dict(zip('ACGT', 'TGCA'))
+EXONS, PAIR = ((1044, 24956516), (1169, 24955350), (1489, 24954965), (1632, 24954442)), dict(zip('ACGT', 'TGCA'))
 
 
 CODE = dict(zip((a + b + c for a in 'TCAG' for b in 'TCAG' for c in 'TCAG'), 'FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG'))
@@ -62,6 +63,7 @@ def by_people():
 # The two checks for which mistakes had been hidden among the facts: how many facts there were besides those, how many mistakes, and how many of them the checkers found.
 # accuracy/README.md tells how each was done, and guides.py holds it to these numbers.
 SENTENCES, VALUES = (4110, 175, 167), (1575, 85, 84)
+AGAIN = 74, 27, 23   # what the re-reading of every record for version 0.32.0 listed: mismatches, how many of them were larger, and points that it could not settle. METHODS.md (11) says what became of them
 UNDONE, FURTHER = 3, 24   # scores that a paper marks as not done and that had been stored as scores; values about people that went further than their paper, 2 with N98S and 22 of everyone else
 
 
@@ -74,7 +76,7 @@ def well_read():
     missed = {field: len({d['record_id'] for d in log if d['field'] == field and 'NR' in (d['pass_a'], d['pass_b'])}) for field in ('sex', 'age_at_onset_years', 'age_at_exam_years')}
     if (missed['sex'], missed['age_at_onset_years']) != (1, 2): raise SystemExit('well_read(): another sex or age at onset was left out by one reading, so the sentence about the first two readings needs a new look')
     wrong = [r for r in read('accuracy', 'statement-check.csv') if r['judged'] == 'wrong']
-    return {'examined': missed['age_at_exam_years'], 'sentences': SENTENCES, 'wrong': len(wrong), 'silent': sum(r['sentence'].startswith('The paper does not give') for r in wrong), 'values': VALUES, 'undone': word(UNDONE), 'further': FURTHER}
+    return {'examined': missed['age_at_exam_years'], 'sentences': SENTENCES, 'wrong': len(wrong), 'silent': sum(r['sentence'].startswith('The paper does not give') for r in wrong), 'values': VALUES, 'undone': word(UNDONE), 'further': FURTHER, 'again': AGAIN[0]}
 
 
 @functools.cache

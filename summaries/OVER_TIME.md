@@ -25,7 +25,7 @@ AI read the papers, and the maker of this dataset has checked 60 facts so far. O
 - **The CMT neuropathy score is not confirmed outside it.** In 17 people from other papers the score was, if anything, lower in those who had had the disease longer: 25 (10 to 51) of 100 pairs. For 11 of them the paper does not name the version, so people are only compared within a version.
 - **Age may be part of it.** People who have had the disease for longer are also older, and these numbers cannot tell the two apart.
 - **A nerve without a response has no speed.** That is 3 people for the median nerve. If the worst nerves drop out, some slowing stays hidden.
-- **Many people are missing.** Of the 172 people here with signs, 68 have a result and both ages. Papers also describe the people who came to a clinic, and mild cases are published less often.
+- **Many people are missing.** Of the 167 people here with signs, 68 have a result and both ages. Papers also describe the people who came to a clinic, and mild cases are published less often.
 - **The question was chosen after the data had been read.** Take the answer as a lead that a study could test, not as proof.
 
 ## The numbers

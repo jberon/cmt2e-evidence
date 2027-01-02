@@ -398,8 +398,8 @@
       "progressStatus": "SOLVED",
       "diagnosis": {
         "disease": {
-          "id": "MONDO:0020127",
-          "label": "hereditary peripheral neuropathy"
+          "id": "MONDO:0015626",
+          "label": "Charcot-Marie-Tooth disease"
         },
         "genomicInterpretations": [
           {
@@ -450,20 +450,20 @@
           }
         ]
       },
-      "summary": "The paper calls the illness: polyneuropathy and cerebellar atrophy."
+      "summary": "The paper calls the illness: polyneuropathy and cerebellar atrophy; CMT."
     }
   ],
   "diseases": [
     {
       "term": {
-        "id": "MONDO:0020127",
-        "label": "hereditary peripheral neuropathy"
+        "id": "MONDO:0015626",
+        "label": "Charcot-Marie-Tooth disease"
       }
     }
   ],
   "metaData": {
     "created": "2027-01-01T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.31.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC4877039-1 (read by AI; no person has checked the whole record)",
+    "createdBy": "CMT2E evidence 0.32.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC4877039-1 (read by AI; no person has checked the whole record)",
     "resources": [
       {
         "id": "hp",

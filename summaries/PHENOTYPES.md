@@ -1,6 +1,6 @@
 # What each change looks like
 
-What papers say about the 178 people here, by gene change. Numbers are medians, with the lowest and highest in brackets, and `n` is how many people are behind them.
+What papers say about the 175 people here, by gene change. Numbers are medians, with the lowest and highest in brackets, and `n` is how many people are behind them.
 
 AI read the papers, and the maker of this dataset has checked 60 facts so far. Open the paper before you rely on a value.
 
@@ -15,20 +15,20 @@ To compare the people with one change with everyone else, by any test or sign, [
 | Change | People | Families | Papers | Age when it began, years | Age when examined | Type the papers give | CMTNS |
 |---|---:|---:|---:|---|---|---|---|
 | [T88P](https://jberon.github.io/cmt2e-evidence/#/change/T88P) | 23 † | 14 | 2 | 50 (20 to 70, n=21); not given in 2 | 63 (34 to 77, n=23) | 9 axonal | — |
-| [N98S](https://jberon.github.io/cmt2e-evidence/#/change/N98S) | 19 † | 18 | 16 | 1.6 (1 to 2, n=6); a range in 4; only a word in 1; not given in 8 | 17 (4 to 49, n=12) | 9 demyelinating, 1 intermediate, 1 axonal | version not named: 7 and 31 (n=2) |
 | [E396K](https://jberon.github.io/cmt2e-evidence/#/change/E396K) | 19 | 14 | 7 | 8 (2 to 40, n=15); a range in 1; not given in 3 | 36 (5 to 60, n=16) | 8 intermediate, 4 axonal, 3 demyelinating | 24 (7 to 29, n=9); version not named: 10, 11 and 16 (n=3) |
+| [N98S](https://jberon.github.io/cmt2e-evidence/#/change/N98S) | 18 † | 17 | 15 | 2 (1 to 2, n=5); a range in 4; only a word in 1; not given in 8 | 17 (4 to 49, n=12) | 8 demyelinating, 1 intermediate, 1 axonal | version not named: 7 and 31 (n=2) |
 | [I384F](https://jberon.github.io/cmt2e-evidence/#/change/I384F) | 12 | 2 | 1 | 13.5 (8 to 35, n=12) | 41 (19 to 67, n=12) | 12 intermediate | 19 (7 to 34, n=11) |
 | [P440L](https://jberon.github.io/cmt2e-evidence/#/change/P440L) | 10 † | 6 | 6 | 35 and 60 (n=2); not given in 7 | 39 (37 to 63, n=3) | 6 axonal, 2 demyelinating | 3 (n=1) |
-| [P8R](https://jberon.github.io/cmt2e-evidence/#/change/P8R) | 8 † | 8 | 5 | 10 (n=2); a range in 1; only a word in 1; not given in 4 | 47 (26 to 53, n=3) | 3 axonal, 2 demyelinating, 1 mixed | version not named: 13 and 16 (n=2) |
+| [P8R](https://jberon.github.io/cmt2e-evidence/#/change/P8R) | 8 † | 8 | 5 | 10 (n=2); a range in 1; only a word in 1; not given in 2 | 47 (26 to 53, n=3) | 3 axonal, 2 demyelinating, 1 mixed | version not named: 13 and 16 (n=2) |
 | [L312P](https://jberon.github.io/cmt2e-evidence/#/change/L312P) | 7 † | 3 | 2 | 12.5 (5 to 22, n=4); not given in 3 | 30 (6 to 47, n=4) | 6 intermediate | 10.5 (5 to 15, n=4) |
 | [Y18\*](https://jberon.github.io/cmt2e-evidence/#/change/Y18%2A) | 6 † | 3 | 3 | 7 (2 to 8, n=5); not given in 1 | 33 (19 to 44, n=5) | 5 demyelinating | 22.5 (21 to 25, n=4) |
 | [E210\*](https://jberon.github.io/cmt2e-evidence/#/change/E210%2A) | 6 | 1 | 1 | 1.5 (1.5 to 1.5, n=4) | 16.5 (13 to 23, n=4) | 4 axonal | version not named: 16, 19, 26 and 27 (n=4) |
 | [Y265C](https://jberon.github.io/cmt2e-evidence/#/change/Y265C) | 6 | 2 | 2 | 33 and 42 (n=2); not given in 4 | 46 and 66 (n=2) | 6 axonal | — |
 | [L268R](https://jberon.github.io/cmt2e-evidence/#/change/L268R) | 6 | 3 | 3 | only a word in 1; not given in 5 | — | 6 axonal | — |
-| [L94F](https://jberon.github.io/cmt2e-evidence/#/change/L94F) | 5 † | 5 | 3 | 2 (2 to 12, n=4); not given in 1 | 6 and 21 (n=2) | 5 demyelinating | — |
 | [P22R](https://jberon.github.io/cmt2e-evidence/#/change/P22R) | 4 | 1 | 1 | 10.5 (3 to 15, n=4) | 44.5 (20 to 55, n=4) | 4 demyelinating | 27.5 (24 to 32, n=4) |
 | [R367\*](https://jberon.github.io/cmt2e-evidence/#/change/R367%2A) | 4 | 1 | 1 | only a word in 2 | — | 2 demyelinating | — |
 | [R421\*](https://jberon.github.io/cmt2e-evidence/#/change/R421%2A) | 4 | 1 | 1 | 0 (0 to 0, n=4) | — | — | — |
+| [L94F](https://jberon.github.io/cmt2e-evidence/#/change/L94F) | 3 † | 3 | 2 | 2 (n=2); not given in 1 | 12 (6 to 21, n=3) | 3 demyelinating | — |
 | [L97I](https://jberon.github.io/cmt2e-evidence/#/change/L97I) | 3 | 2 | 1 | 32 (n=1); only a word in 2 | 40 (5 to 50, n=3) | 2 mixed, 1 demyelinating | version not named: 0, 14 and 22 (n=3) |
 | [D99A](https://jberon.github.io/cmt2e-evidence/#/change/D99A) | 3 | 1 | 1 | 46 (35 to 49, n=3) | 51 (49 to 69, n=3) | 1 axonal | — |
 
@@ -38,69 +38,47 @@ The other 24 altered proteins have one or two people each. [VARIANTS.md](VARIANT
 
 ## When it began, and how much is known about it
 
-An age at the beginning is only as good as what the paper gives. Of the 172 people with signs, 108 have one age, 8 a range such as "second decade", and 9 only a word such as "infancy". For 47 the papers say nothing, or nothing that fits an age.
+An age at the beginning is only as good as what the paper gives. Of the 167 people with signs, 105 have one age, 8 a range such as "second decade", and 9 only a word such as "infancy". For 45 the papers say nothing, or nothing that fits an age.
 
 | Change | People with signs | One age given | Only a range | Only a word | Not given | Median, lowest and highest of the single ages | What began then, where it was not simply a neuropathy | Most people from one paper |
 |---|---:|---:|---:|---:|---:|---|---|---|
 | [T88P](https://jberon.github.io/cmt2e-evidence/#/change/T88P) | 23 | 21 | — | — | 2 | 50 (20 to 70, n=21) | spastic paraplegia with a neuropathy 14, spastic paraplegia 4, primary lateral sclerosis 1 | 22 of 23, [Mul 2020](https://pubmed.ncbi.nlm.nih.gov/32979786/) |
-| [N98S](https://jberon.github.io/cmt2e-evidence/#/change/N98S) | 19 | 6 | 4 | 1 | 8 | 1.6 (1 to 2, n=6) | a suspected mitochondrial disease 1 | 3 of 19, [Horga 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5580821/) |
 | [E396K](https://jberon.github.io/cmt2e-evidence/#/change/E396K) | 19 | 15 | 1 | — | 3 | 8 (2 to 40, n=15) | — | 11 of 19, [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/) |
+| [N98S](https://jberon.github.io/cmt2e-evidence/#/change/N98S) | 18 | 5 | 4 | 1 | 8 | 2 (1 to 2, n=5) | a suspected mitochondrial disease 1 | 3 of 18, [Horga 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5580821/) |
 | [I384F](https://jberon.github.io/cmt2e-evidence/#/change/I384F) | 12 | 12 | — | — | — | 13.5 (8 to 35, n=12) | — | 12 of 12, [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/) |
 | [P440L](https://jberon.github.io/cmt2e-evidence/#/change/P440L) | 9 | 2 | — | — | 7 | 35 and 60 (n=2) | — | 4 of 10, [Drew 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4367087/) |
-| [P8R](https://jberon.github.io/cmt2e-evidence/#/change/P8R) | 8 | 2 | 1 | 1 | 4 | 10 (n=2) | — | 2 of 8, [Antoniadi 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4578331/) |
+| [P8R](https://jberon.github.io/cmt2e-evidence/#/change/P8R) | 6 | 2 | 1 | 1 | 2 | 10 (n=2) | — | 2 of 8, [Antoniadi 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4578331/) |
 | [L312P](https://jberon.github.io/cmt2e-evidence/#/change/L312P) | 7 | 4 | — | — | 3 | 12.5 (5 to 22, n=4) | — | 6 of 7, [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/) |
 | [Y18\*](https://jberon.github.io/cmt2e-evidence/#/change/Y18%2A) | 6 | 5 | — | — | 1 | 7 (2 to 8, n=5) | — | 4 of 6, [da Silva Gomes 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13033916/) |
 | [E210\*](https://jberon.github.io/cmt2e-evidence/#/change/E210%2A) | 4 | 4 | — | — | — | 1.5 (1.5 to 1.5, n=4) | — | 6 of 6, [Yum 2009](https://pmc.ncbi.nlm.nih.gov/articles/PMC4439312/) |
 | [Y265C](https://jberon.github.io/cmt2e-evidence/#/change/Y265C) | 6 | 2 | — | — | 4 | 33 and 42 (n=2) | — | 4 of 6, [Drew 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4367087/) |
 | [L268R](https://jberon.github.io/cmt2e-evidence/#/change/L268R) | 6 | — | — | 1 | 5 | — | — | 4 of 6, [Drew 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4367087/) |
-| [L94F](https://jberon.github.io/cmt2e-evidence/#/change/L94F) | 5 | 4 | — | — | 1 | 2 (2 to 12, n=4) | — | 2 of 5, [Kulsirichawaroj 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10789325/) |
 | [P22R](https://jberon.github.io/cmt2e-evidence/#/change/P22R) | 4 | 4 | — | — | — | 10.5 (3 to 15, n=4) | — | 4 of 4, [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/) |
 | [R367\*](https://jberon.github.io/cmt2e-evidence/#/change/R367%2A) | 2 | — | — | 2 | — | — | — | 4 of 4, [Sainio 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5991776/) |
 | [R421\*](https://jberon.github.io/cmt2e-evidence/#/change/R421%2A) | 4 | 4 | — | — | — | 0 (0 to 0, n=4) | a disease of muscle and nerve 4 | 4 of 4, [Agrawal 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC4227917/) |
+| [L94F](https://jberon.github.io/cmt2e-evidence/#/change/L94F) | 3 | 2 | — | — | 1 | 2 (n=2) | — | 2 of 3, [Kulsirichawaroj 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10789325/) |
 | [L97I](https://jberon.github.io/cmt2e-evidence/#/change/L97I) | 3 | 1 | — | 2 | — | 32 (n=1) | — | 3 of 3, [Oeztuerk 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13100818/) |
 | [D99A](https://jberon.github.io/cmt2e-evidence/#/change/D99A) | 3 | 3 | — | — | — | 46 (35 to 49, n=3) | spastic paraplegia with a neuropathy 2, spastic paraplegia, perhaps with a neuropathy 1 | 3 of 3, [Mul 2020](https://pubmed.ncbi.nlm.nih.gov/32979786/) |
-| Everyone here | 172 | 108 | 8 | 9 | 47 | 12 (0 to 70, n=108) | spastic paraplegia with a neuropathy 16, a disease of muscle and nerve 4, spastic paraplegia 4, primary lateral sclerosis 1, a suspected mitochondrial disease 1, spastic paraplegia, perhaps with a neuropathy 1 | — |
+| Everyone here | 167 | 105 | 8 | 9 | 45 | 12 (0 to 70, n=105) | spastic paraplegia with a neuropathy 16, a disease of muscle and nerve 4, spastic paraplegia 4, primary lateral sclerosis 1, a suspected mitochondrial disease 1, spastic paraplegia, perhaps with a neuropathy 1 | — |
 
-**Without the doubtful ones.** 12 of the people may be the same as someone else here, and one was not tested for the change. Without them, the median for everyone is still 12 (0 to 70, n=103). For N98S it is 2 (1 to 2, n=5), and for T88P still 50 (20 to 70, n=19).
+**Without the doubtful ones.** Nine of the people may be the same as someone else here, and one was not tested for the change. Without them, the median for everyone is still 12 (0 to 70, n=103). For N98S it is still 2 (1 to 2, n=5), and for T88P still 50 (20 to 70, n=19).
 
 The two changes that differ most show why this matters.
 
-- **N98S.** For 6 of the 19 people, the papers give one age for when the disease began: from 1 to 2 years, with a median of 1.6. For 4 more they give a range that ends by age 2, and for 1 only a word for an age under 2. For the other 8 they do not say, or say only “early-onset”. The illness that began then was a suspected mitochondrial disease in 1 of these 11. For that person the paper does not say when a nerve disease began. 4 of the 19 people come from papers that took in only children, or only disease that began in childhood. A late beginning could not show there. A review of everything published up to July 2016, Horga 2017, counted 12 people with this change, some of them also here. The disease began by age 3 in 11 of them, and in the second decade of life at the latest.
+- **N98S.** For 5 of the 18 people, the papers give one age for when the disease began: from 1 to 2 years, with a median of 2. For 4 more they give a range that ends by age 2, and for 1 only a word for an age under 2. For the other 8 they do not say, or say only “early-onset”. The illness that began then was a suspected mitochondrial disease in 1 of these 10. For that person the paper does not say when a nerve disease began. 3 of the 18 people come from papers that took in only children, or only disease that began in childhood. A late beginning could not show there. A review of everything published up to July 2016, Horga 2017, counted 12 people with this change, some of them also here. The disease began by age 3 in 11 of them, and in the second decade of life at the latest.
 - **T88P.** For 21 of the 23 people, the papers give one age for when the disease began: from 20 to 70 years, with a median of 50. For the other 2 they do not say. The illness that began then was spastic paraplegia with a neuropathy in 14 of these 21, spastic paraplegia in 4 and primary lateral sclerosis in 1. For those 19 the papers do not say when a nerve disease began. 22 of the 23 people come from one paper, Mul 2020, which looked at families sent for testing for hereditary spastic paraplegia. Most of its families are related to each other.
 
-Ten of the 13 T88P families in the Dutch paper share ancestors, and all but one come from the same region, which suggests that the change has one origin there.
+In the Dutch paper, ten of the 13 families with T88P are related, with shared ancestors three to six generations back, and all but one come from the same region. Its authors suggest that the change goes back to one founder, although they found no ancestor common to all.
 
 ## What the papers call the disease
 
-The disease from NEFL changes goes by many names. Of the 172 people with signs, the standard name closest to the paper's words is CMT type 2E for 16, type 1F for 18 and dominant intermediate G for 27, the three names that OMIM has for this disease. It is hereditary spastic paraplegia for 22, and only CMT, without any type, for 27.
+The disease from NEFL changes goes by many names. Of the 167 people with signs, the standard name closest to the paper's words is CMT type 2E for 14, type 1F for 15 and dominant intermediate G for 27, the three names that OMIM has for it. For four with two changed copies it is type 2B5, a fourth name for the same. It is hereditary spastic paraplegia for 22, and only CMT, without any type, for 28.
 
-**These people are hard to find by name.** They come from 47 papers. On 23 December 2026, a search of PubMed for "CMT2E" found 3 of the 47, and one for "NEFL" found 28.
-
-| Name | People | Families | Mostly in people with |
-|---|---:|---:|---|
-| Charcot-Marie-Tooth disease | 27 | 24 | N98S 9, L97I 3, L94F 3, P8Q 2, D343del 2, P8R 1 |
-| Charcot-Marie-Tooth disease, dominant intermediate G | 27 | 9 | I384F 12, E396K 8, L312P 6, N98S 1 |
-| hereditary spastic paraplegia | 22 | 15 | T88P 19, D99A 3 |
-| Charcot-Marie-Tooth disease type 2 | 20 | 12 | L268R 6, Y265C 4, P440L 3, P8R 2, R23G 1, L333P 1 |
-| Charcot-Marie-Tooth disease, demyelinating, type 1F | 18 | 13 | P22R 4, E396K 3, P22T 2, R367\* 2, L94F 2, N98S 2 |
-| Charcot-Marie-Tooth disease, axonal, type 2E | 16 | 14 | P440L 3, E396K 3, P8R 3, Y265C 2, N98S 2, L333P 1 |
-| hereditary peripheral neuropathy | 7 | 6 | N98S 3, E90G 2, F104V 1, E396K 1 |
-| Charcot-Marie-Tooth disease type 1 | 6 | 6 | P440L 2, N98S 2, P8R 2 |
-| Charcot-Marie-Tooth disease type 4 | 6 | 3 | Y18\* 5, E266\* 1 |
-| peripheral neuropathy | 5 | 4 | P8S 2, E396K 2, F104V 1 |
-| Charcot-Marie-Tooth disease type 2B5 | 4 | 1 | E210\* 4 |
-| neuromuscular disease | 4 | 1 | R421\* 4 |
-| polyneuropathy | 4 | 2 | T88P 4 |
-| auditory neuropathy | 2 | 2 | P440L 1, L254Ffs\*34 1 |
-| distal hereditary motor neuropathy | 2 | 2 | E396K 1, M193I 1 |
-| hereditary sensory and autonomic neuropathy | 1 | 1 | Q332del 1 |
-| infantile spasms | 1 | 1 | A102S 1 |
-
-[`tools/maps/disease_map.csv`](../tools/maps/disease_map.csv) shows the words of each paper and the name chosen for them.
+**These people are hard to find by name.** 49 papers describe them. On 1 January 2027, a search of PubMed for "CMT2E" found 4 of those, and one for "NEFL" found 29. [All 17 names, and which search finds what](NAMES.md).
 
 ## Nerve tests, by gene change
 
-All results of one person come from one examination. 78 of the 178 people have at least one of these six results.
+All results of one person come from one examination. 78 of the 175 people have at least one of these six results.
 
 ![Motor speed in the median nerve, by gene change](figures/nerve-speed.svg)
 
@@ -150,12 +128,12 @@ These changes have at least three people with a number for that nerve, one or mo
 
 ## Two ways to have NEFL disease
 
-Most people here have one changed copy of the gene that makes an altered protein. A smaller group has both copies changed so that little or no protein is made.
+Most people here have one changed copy of the gene that makes an altered protein. A smaller group has both copies changed so that little or no protein is made. [Does one cut-short copy cause the disease?](ONE_COPY.md)
 
 | Group | People | Families | Changes | With signs | Age when it began, years | Age when examined | Type the papers give | Median nerve, motor speed, m/s | Sural response absent | Peroneal response absent | CMTNS |
 |---|---:|---:|---:|---:|---|---|---|---|---|---|---|
-| Altered protein, one copy changed | 86 | 61 | 25 | 85 | 27.5 (1 to 70, n=52); a range in 6; only a word in 2; not given in 25 | 49 (4 to 77, n=55) | 34 axonal, 15 demyelinating, 7 intermediate, 3 mixed | 38.2 (26.1 to 58, n=20; no test age for 12); in words in 2 | 9 of 16 | 4 of 12 | 10.5 (5 to 24, n=6); version not named: 7 and 14 (n=2) |
-| Altered protein, the paper does not say how many copies | 68 | 46 | 24 | 67 | 11.5 (2 to 51, n=40); a range in 2; only a word in 5; not given in 20 | 40.5 (5 to 67, n=48) | 20 intermediate, 18 demyelinating, 12 axonal, 1 mixed | 37.3 (15.9 to 49, n=36; no test age for 2); no response in 3; in words in 1 | 29 of 41 | 22 of 40 | 23 (3 to 34, n=29); version not named: 0 to 31 (n=9) |
+| Altered protein, one copy changed | 83 | 58 | 25 | 82 | 30 (1 to 70, n=49); a range in 6; only a word in 2; not given in 25 | 49 (4 to 77, n=55) | 34 axonal, 12 demyelinating, 7 intermediate, 3 mixed | 38.2 (26.1 to 58, n=20; no test age for 12); in words in 2 | 9 of 16 | 4 of 12 | 10.5 (5 to 24, n=6); version not named: 7 and 14 (n=2) |
+| Altered protein, the paper does not say how many copies | 68 | 46 | 24 | 65 | 11.5 (2 to 51, n=40); a range in 2; only a word in 5; not given in 18 | 40 (5 to 67, n=49) | 20 intermediate, 18 demyelinating, 12 axonal, 1 mixed | 37.3 (15.9 to 49, n=36; no test age for 2); no response in 3; in words in 1 | 29 of 41 | 22 of 40 | 23 (3 to 34, n=29); version not named: 0 to 31 (n=9) |
 | Protein cut short, both copies changed | 14 | 7 | 6 | 14 | 2 (1 to 8, n=11); only a word in 2; not given in 1 | 23 (10 to 44, n=11) | 9 demyelinating, 4 axonal | 20.5 (18 to 27.4, n=6; no test age for 1) | 4 of 4 | 4 of 4 | 24 (21 to 26, n=5); version not named: 16, 19, 26 and 27 (n=4) |
 | Protein cut short, one copy changed | 8 | 3 | 3 | 4 | 0 (0 to 0, n=4) | — | — | — | 0 of 2 | — | — |
 | Not known: the change, or how many copies of a cut-short protein | 2 | 2 | 1 | 2 | 0.8 (n=1); not given in 1 | 13 (n=1) | — | — | — | — | — |
@@ -168,28 +146,28 @@ One changed copy that cuts the protein short, by family. In two of them the carr
 
 ## Signs
 
-How many of the 178 people have each sign, how many are said not to, and for how many the paper is silent. **Silence is not a no.** Papers mostly name a sign when it is there, so these numbers do not show how common a sign is. 25 of these 178 people come from a paper on spastic paraplegia, 6 from papers on hearing loss, 1 from a paper on primary lateral sclerosis and 1 from a paper on delayed development or intellectual disability, where such signs are bound to turn up. For one of the people with hearing loss, the paper puts it down to another gene, GJB2.
+How many of the 175 people have each sign, how many are said not to, and for how many the paper is silent. **Silence is not a no.** Papers mostly name a sign when it is there, so these numbers do not show how common a sign is. 25 of these 175 people come from a paper on spastic paraplegia, 6 from papers on hearing loss, 1 from a paper on primary lateral sclerosis and 1 from a paper on delayed development or intellectual disability, where such signs are bound to turn up.
 
 | Sign | Has it | Said not to | Paper silent | Mostly in people with |
 |---|---:|---:|---:|---|
-| Loss of feeling | [93](https://jberon.github.io/cmt2e-evidence/#/people?sign=sensory_loss) | [12](https://jberon.github.io/cmt2e-evidence/#/people?not=sensory_loss) | 73 | T88P 21, I384F 12, E396K 11, N98S 7 |
-| Weak feet or ankles | [88](https://jberon.github.io/cmt2e-evidence/#/people?sign=foot_weakness) | [22](https://jberon.github.io/cmt2e-evidence/#/people?not=foot_weakness) | 68 | I384F 12, E396K 11, N98S 9, T88P 9 |
-| Reduced sense of vibration | [85](https://jberon.github.io/cmt2e-evidence/#/people?sign=vibration_sense_reduced) | [4](https://jberon.github.io/cmt2e-evidence/#/people?not=vibration_sense_reduced) | 89 | T88P 21, I384F 12, E396K 11, N98S 6 |
-| High arches | [78](https://jberon.github.io/cmt2e-evidence/#/people?sign=pes_cavus) | [22](https://jberon.github.io/cmt2e-evidence/#/people?not=pes_cavus) | 78 | I384F 12, E396K 11, T88P 10, N98S 8 |
-| Weak hands | [68](https://jberon.github.io/cmt2e-evidence/#/people?sign=hand_weakness) | [13](https://jberon.github.io/cmt2e-evidence/#/people?not=hand_weakness) | 97 | I384F 12, E396K 10, N98S 8, L94F 5 |
-| Ataxia of any kind | [44](https://jberon.github.io/cmt2e-evidence/#/people?sign=ataxia) | [21](https://jberon.github.io/cmt2e-evidence/#/people?not=ataxia) | 113 | E396K 10, T88P 9, I384F 7, N98S 4 |
-| Hearing loss | [37](https://jberon.github.io/cmt2e-evidence/#/people?sign=hearing_loss) | [9](https://jberon.github.io/cmt2e-evidence/#/people?not=hearing_loss) | 132 | N98S 12, E396K 7, L94F 4, P22R 3 |
-| Late motor milestones | [26](https://jberon.github.io/cmt2e-evidence/#/people?sign=motor_delay) | [39](https://jberon.github.io/cmt2e-evidence/#/people?not=motor_delay) | 113 | N98S 9, R421\* 4, E210\* 4, E396K 3 |
-| Tremor | [25](https://jberon.github.io/cmt2e-evidence/#/people?sign=tremor) | [5](https://jberon.github.io/cmt2e-evidence/#/people?not=tremor) | 148 | N98S 4, P22R 4, Y18\* 3, E396K 3 |
-| Pyramidal signs | [25](https://jberon.github.io/cmt2e-evidence/#/people?sign=pyramidal_signs) | [19](https://jberon.github.io/cmt2e-evidence/#/people?not=pyramidal_signs) | 134 | T88P 21, D99A 3, Y265C 1 |
-| Scoliosis | [16](https://jberon.github.io/cmt2e-evidence/#/people?sign=scoliosis) | [6](https://jberon.github.io/cmt2e-evidence/#/people?not=scoliosis) | 156 | R421\* 4, E396K 3, I384F 2, N98S 2 |
-| Can no longer walk, or never could | [14](https://jberon.github.io/cmt2e-evidence/#/people?sign=loss_of_ambulation) | [73](https://jberon.github.io/cmt2e-evidence/#/people?not=loss_of_ambulation) | 91 | R421\* 4, P22R 3, E396K 2, N98S 2 |
-| Facial weakness | [10](https://jberon.github.io/cmt2e-evidence/#/people?sign=facial_weakness) | [13](https://jberon.github.io/cmt2e-evidence/#/people?not=facial_weakness) | 155 | Y18\* 4, R421\* 4, E266\* 1, Y265C 1 |
-| Cognitive or learning problem | [9](https://jberon.github.io/cmt2e-evidence/#/people?sign=cognitive_or_learning_problem) | [41](https://jberon.github.io/cmt2e-evidence/#/people?not=cognitive_or_learning_problem) | 128 | R367\* 2, E266\* 1, P22R 1, E396K 1 |
-| Positive Romberg test | [7](https://jberon.github.io/cmt2e-evidence/#/people?sign=romberg_sign) | 0 | 171 | N98S 3, L97I 1, Y265C 1, P8R 1 |
-| Cerebellar atrophy on MRI | [5](https://jberon.github.io/cmt2e-evidence/#/people?sign=cerebellar_atrophy) | [21](https://jberon.github.io/cmt2e-evidence/#/people?not=cerebellar_atrophy) | 152 | N98S 2, T88P 2, L312P 1 |
-| Sensory ataxia | [4](https://jberon.github.io/cmt2e-evidence/#/people?sign=sensory_ataxia) | [24](https://jberon.github.io/cmt2e-evidence/#/people?not=sensory_ataxia) | 150 | L97I 1, Y265C 1, P8S 1, T88P 1 |
-| Cerebellar signs | [4](https://jberon.github.io/cmt2e-evidence/#/people?sign=cerebellar_signs) | [23](https://jberon.github.io/cmt2e-evidence/#/people?not=cerebellar_signs) | 151 | N98S 3, P440L 1 |
+| Loss of feeling | [93](https://jberon.github.io/cmt2e-evidence/#/people?sign=sensory_loss) | [12](https://jberon.github.io/cmt2e-evidence/#/people?not=sensory_loss) | 70 | T88P 21, I384F 12, E396K 11, N98S 7 |
+| Reduced sense of vibration | [85](https://jberon.github.io/cmt2e-evidence/#/people?sign=vibration_sense_reduced) | [4](https://jberon.github.io/cmt2e-evidence/#/people?not=vibration_sense_reduced) | 86 | T88P 21, I384F 12, E396K 11, N98S 6 |
+| Weak feet or ankles | [85](https://jberon.github.io/cmt2e-evidence/#/people?sign=foot_weakness) | [22](https://jberon.github.io/cmt2e-evidence/#/people?not=foot_weakness) | 68 | I384F 12, E396K 11, T88P 9, N98S 8 |
+| High arches | [76](https://jberon.github.io/cmt2e-evidence/#/people?sign=pes_cavus) | [22](https://jberon.github.io/cmt2e-evidence/#/people?not=pes_cavus) | 77 | I384F 12, E396K 11, T88P 10, N98S 7 |
+| Weak hands | [65](https://jberon.github.io/cmt2e-evidence/#/people?sign=hand_weakness) | [13](https://jberon.github.io/cmt2e-evidence/#/people?not=hand_weakness) | 97 | I384F 12, E396K 10, N98S 7, Y18\* 4 |
+| Ataxia of any kind | [44](https://jberon.github.io/cmt2e-evidence/#/people?sign=ataxia) | [21](https://jberon.github.io/cmt2e-evidence/#/people?not=ataxia) | 110 | E396K 10, T88P 9, I384F 7, N98S 4 |
+| Hearing loss | [34](https://jberon.github.io/cmt2e-evidence/#/people?sign=hearing_loss) | [9](https://jberon.github.io/cmt2e-evidence/#/people?not=hearing_loss) | 132 | N98S 11, E396K 7, P22R 3, I384F 2 |
+| Late motor milestones | [26](https://jberon.github.io/cmt2e-evidence/#/people?sign=motor_delay) | [39](https://jberon.github.io/cmt2e-evidence/#/people?not=motor_delay) | 110 | N98S 9, R421\* 4, E210\* 4, E396K 3 |
+| Tremor | [25](https://jberon.github.io/cmt2e-evidence/#/people?sign=tremor) | [5](https://jberon.github.io/cmt2e-evidence/#/people?not=tremor) | 145 | N98S 4, P22R 4, Y18\* 3, E396K 3 |
+| Pyramidal signs | [25](https://jberon.github.io/cmt2e-evidence/#/people?sign=pyramidal_signs) | [19](https://jberon.github.io/cmt2e-evidence/#/people?not=pyramidal_signs) | 131 | T88P 21, D99A 3, Y265C 1 |
+| Scoliosis | [16](https://jberon.github.io/cmt2e-evidence/#/people?sign=scoliosis) | [6](https://jberon.github.io/cmt2e-evidence/#/people?not=scoliosis) | 153 | R421\* 4, E396K 3, I384F 2, N98S 2 |
+| Can no longer walk, or never could | [14](https://jberon.github.io/cmt2e-evidence/#/people?sign=loss_of_ambulation) | [70](https://jberon.github.io/cmt2e-evidence/#/people?not=loss_of_ambulation) | 91 | R421\* 4, P22R 3, E396K 2, N98S 2 |
+| Facial weakness | [10](https://jberon.github.io/cmt2e-evidence/#/people?sign=facial_weakness) | [13](https://jberon.github.io/cmt2e-evidence/#/people?not=facial_weakness) | 152 | Y18\* 4, R421\* 4, E266\* 1, Y265C 1 |
+| Cognitive or learning problem | [9](https://jberon.github.io/cmt2e-evidence/#/people?sign=cognitive_or_learning_problem) | [41](https://jberon.github.io/cmt2e-evidence/#/people?not=cognitive_or_learning_problem) | 125 | R367\* 2, E266\* 1, P22R 1, E396K 1 |
+| Positive Romberg test | [7](https://jberon.github.io/cmt2e-evidence/#/people?sign=romberg_sign) | 0 | 168 | N98S 3, L97I 1, Y265C 1, P8R 1 |
+| Cerebellar atrophy on MRI | [5](https://jberon.github.io/cmt2e-evidence/#/people?sign=cerebellar_atrophy) | [21](https://jberon.github.io/cmt2e-evidence/#/people?not=cerebellar_atrophy) | 149 | N98S 2, T88P 2, L312P 1 |
+| Sensory ataxia | [4](https://jberon.github.io/cmt2e-evidence/#/people?sign=sensory_ataxia) | [24](https://jberon.github.io/cmt2e-evidence/#/people?not=sensory_ataxia) | 147 | L97I 1, Y265C 1, P8S 1, T88P 1 |
+| Cerebellar signs | [4](https://jberon.github.io/cmt2e-evidence/#/people?sign=cerebellar_signs) | [23](https://jberon.github.io/cmt2e-evidence/#/people?not=cerebellar_signs) | 148 | N98S 3, P440L 1 |
 
 **Ataxia means different things in different papers.** Unsteadiness can come from lost feeling in the feet or from the cerebellum. Of the 44 people with ataxia, 4 are said to have the sensory kind and 3 to have cerebellar signs. For 37 the paper does not say which it is, or says it without saying of whom.
 

@@ -1,17 +1,27 @@
 # For classifying variants: the published evidence
 
-24 of the 43 changes carried by people here are uncertain, disputed or missing in ClinVar (read 23 December 2026). Together 82 people here carry them. The first tables gather what is published on each. After them come two parts on every change, also on those that ClinVar has settled: how each runs in families, and what prediction programs say.
+24 of the 43 changes carried by people here are uncertain, disputed or missing in ClinVar (read 1 January 2027). Together 80 people here carry them. This page gathers what is published on each. The parts on families and on prediction programs also cover the changes that ClinVar has settled.
 
 **This page does not classify anything.** It gathers what papers report. It does not say that any of these changes causes disease.
 
 AI read the papers, and the maker of this dataset has checked 60 facts so far. Open the paper before you rely on a value.
+
+## What stands out
+
+- **For 9 of the 17 that laboratories have rated, no entry in ClinVar cites a paper that describes the people here.** For four of them, T88P, L94F, L312P and D343del, such a paper was already out when an entry was last looked at. ClinVar may know some of the cases all the same: for L97I, L336P and S438C an entry comes from the laboratory of the paper's own authors, and for L94F and A102S an entry cites a paper on other people with the change. [All 17](#what-clinvars-entries-cite).
+- **Two entries say that nobody had been reported, when papers had described people.** They say that the change “has not been reported in the literature in individuals affected with NEFL-related conditions”. One is on [T88P](https://jberon.github.io/cmt2e-evidence/#/change/T88P), from August 2021, when one paper had described 22 people with it ([Mul 2020](https://pubmed.ncbi.nlm.nih.gov/32979786/)). The other is on [L312P](https://jberon.github.io/cmt2e-evidence/#/change/L312P), from October 2022, when two papers had described six or seven people with it ([Hwang 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8584387/), [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/)).
+- **L312P, L94F and L333P may be worth a look first.** Each was new in at least one family where both parents were tested, is carried in more than one family, has no confirmed copy in gnomAD, and has at least one prediction program on its side. No laboratory study of any of them was found. [L312P](https://jberon.github.io/cmt2e-evidence/#/change/L312P) is carried by six or seven people in two or three families: it was new in one of them, and in two it goes with the disease. [L94F](https://jberon.github.io/cmt2e-evidence/#/change/L94F) is carried by two or three people in two or three families: it was new in two of them. [L333P](https://jberon.github.io/cmt2e-evidence/#/change/L333P) is carried by two people in two families: it was new in one of them. “Or” stands where one person may be in two papers. This says what to read first, and is not a class.
+- **T88P has fewer separate families than it seems.** 23 people in 14 families carry it. But in [Mul 2020](https://pubmed.ncbi.nlm.nih.gov/32979786/) 10 of the 13 families are related to each other, and it does not say which. Its authors suggest that the change goes back to one founder.
+- **M193I, Y443N, R23G, A102S and P440L are seen in the general population more often than a cause of CMT2E should be, if at least half of its carriers become ill.** This is evidence and not a verdict. Only M193I and Y443N stay above the limit if ten people in a million have CMT2E, so the point is weakest for R23G, A102S and P440L. [By how much](HOW_MANY.md#how-common-a-single-gene-change-can-be). In one family an ill parent does not carry M193I, and in another a mother without signs carries R23G.
+- **A change that cuts the protein short is a case of its own.** What counts there is whether one copy of the gene was changed or both, and ClinVar seldom says it. [Does one cut-short copy cause the disease?](ONE_COPY.md)
+- **A frameshift at codon 472 may be no change at all.** The older reference genome, GRCh37, has one letter too many there. Three entries in ClinVar probably show that and no frameshift in a patient. [Codon 472](#codon-472-in-the-older-reference-genome).
 
 ## Uncertain significance
 
 | Change | People | Families | Carriers without signs | New in the family (de novo) | Goes with the disease (segregation) | In gnomAD | Laboratory studies | AlphaMissense | ESM1b | The papers' own class, by person | Papers |
 |---|---:|---:|---:|---|---|---|---:|---|---|---|---|
 | [L312P](https://jberon.github.io/cmt2e-evidence/#/change/L312P) c.935T>C | 7 † | 3 | 0 | 1 | 2 | not seen | 0 | 0.999 (PP3 strong) | −17.3 (PP3 three points) | likely pathogenic 6 | [Hwang 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8584387/), [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/) |
-| [L94F](https://jberon.github.io/cmt2e-evidence/#/change/L94F) c.280C>T | 5 † | 5 | 0 | 4, maybe only 2 | — | not seen | 0 | 0.993 (PP3 strong) | −10.2 (counts neither way) | likely pathogenic 4 | [Inmongkol 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13227709/), [Kulsirichawaroj 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10789325/), [Kulsirichawaroj 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12811135/) |
+| [L94F](https://jberon.github.io/cmt2e-evidence/#/change/L94F) c.280C>T | 3 † | 3 | 0 | 2 | — | not seen | 0 | 0.993 (PP3 strong) | −10.2 (counts neither way) | likely pathogenic 2 | [Inmongkol 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13227709/), [Kulsirichawaroj 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10789325/) |
 | [L97I](https://jberon.github.io/cmt2e-evidence/#/change/L97I) c.289C>A | 3 | 2 | 0 | — | 1 | not seen | 1 | 0.983 (PP3 three points) | −10.2 (counts neither way) | uncertain significance 3 | [Oeztuerk 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13100818/) |
 | [P8S](https://jberon.github.io/cmt2e-evidence/#/change/P8S) c.22C>T | 2 | 1 | 0 | 1 from a parent with it in some cells only | — | not seen | 0 | 0.198 (counts neither way) | −4.0 (BP4 supporting) | likely pathogenic 2 | [Della Marina 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11091643/) |
 | [R23G](https://jberon.github.io/cmt2e-evidence/#/change/R23G) c.67C>G | 2 | 1 | 1 | — | 1 against | about 1 in 180,000 (seen 9 times) | 0 | 0.491 (counts neither way) | −2.7 (BP4 moderate) | uncertain significance 2 | [Bacquet 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6224714/) |
@@ -39,7 +49,7 @@ AI read the papers, and the maker of this dataset has checked 60 facts so far. O
 |---|---:|---:|---:|---|---|---|---:|---|---|---|---|
 | [P22R](https://jberon.github.io/cmt2e-evidence/#/change/P22R) c.65C>G | 4 | 1 | 0 | — | 1 | not seen | 3 | 0.681 (counts neither way) | −10.0 (counts neither way) | — | [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/) |
 | [D99A](https://jberon.github.io/cmt2e-evidence/#/change/D99A) c.296A>C | 3 | 1 | 0 | — | 1 | not seen | 0 | 0.993 (PP3 strong) | −10.6 (counts neither way) | uncertain significance 3 | [Mul 2020](https://pubmed.ncbi.nlm.nih.gov/32979786/) |
-| [P22T](https://jberon.github.io/cmt2e-evidence/#/change/P22T) c.64C>A | 2 | 2 | 0 | 1 | — | not seen | 3 | 0.245 (counts neither way) | −9.9 (counts neither way) | pathogenic 1 | [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/), [Nguyen-Le 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9480926/) |
+| [P22T](https://jberon.github.io/cmt2e-evidence/#/change/P22T) c.64C>A | 2 | 2 | 0 | 1 | — | not seen | 4 | 0.245 (counts neither way) | −9.9 (counts neither way) | pathogenic 1 | [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/), [Nguyen-Le 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9480926/) |
 | [F104V](https://jberon.github.io/cmt2e-evidence/#/change/F104V) c.310T>G | 2 | 2 | 0 | 1 | — | not seen | 1 | 0.995 (PP3 strong) | −13.0 (PP3 moderate) | likely pathogenic 1, pathogenic 1 | [Della Marina 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11091643/), [Laššuthová 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4994270/) |
 | [Q332del](https://jberon.github.io/cmt2e-evidence/#/change/Q332del) c.995_997del | 1 | 1 | 0 | — | — | not seen | 0 | — | — | pathogenic 1 | [Bacquet 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6224714/) |
 | [K467N](https://jberon.github.io/cmt2e-evidence/#/change/K467N) c.1401G>C | 1 | 1 | 0 | 1 | — | about 1 in 1,600,000 (seen 1 time) | 1 | 0.315 (counts neither way) | −7.4 (counts neither way) | likely pathogenic 1 | [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/) |
@@ -50,13 +60,54 @@ AI read the papers, and the maker of this dataset has checked 60 facts so far. O
 |---|---:|---:|---:|---|---|---|---:|---|---|---|---|
 | [Y18\*](https://jberon.github.io/cmt2e-evidence/#/change/Y18%2A) (DNA change not certain) | 4 | 1 | 0 | — | 1 | — | 0 | — | — | pathogenic 4 | [da Silva Gomes 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13033916/) |
 
+## What ClinVar's entries cite
+
+Laboratories have rated 17 of the 24 open changes in ClinVar. Two more, P22R and P22T, are listed there without a class, four are not in ClinVar, and one cannot be looked up. This table has the 17, with the papers that describe the people here. The years are those in which a laboratory last looked at its entry.
+
+The last column counts these papers. An earlier report of the same people counts too: an entry on L333P cites [Choi 2004](https://pubmed.ncbi.nlm.nih.gov/15241803/), most likely the first report of a family in [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/). A laboratory may know a paper that it does not name. One entry on T88P counts affected relatives as strong evidence (code PP1) and names no paper. All entries, with the papers that they cite, are in [`tools/maps/clinvar_open.csv`](../tools/maps/clinvar_open.csv).
+
+| Change | What the entries say, and when | People here | Papers that describe them | Cited in ClinVar |
+|---|---|---:|---|---|
+| [T88P](https://jberon.github.io/cmt2e-evidence/#/change/T88P) c.262A>C | pathogenic: 2021; uncertain significance: 2021 | 23 | [Mul 2020](https://pubmed.ncbi.nlm.nih.gov/32979786/), [de Boer 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10345048/) | none |
+| [L312P](https://jberon.github.io/cmt2e-evidence/#/change/L312P) c.935T>C | uncertain significance: 2018, 2022 | 7 | [Hwang 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8584387/), [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/) | none |
+| [L94F](https://jberon.github.io/cmt2e-evidence/#/change/L94F) c.280C>T | uncertain significance: 2019, 2024 | 3 | [Inmongkol 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13227709/), [Kulsirichawaroj 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10789325/) | none; one entry cites [Sun 2017](https://pubmed.ncbi.nlm.nih.gov/27862672/), on other people |
+| [L97I](https://jberon.github.io/cmt2e-evidence/#/change/L97I) c.289C>A | uncertain significance: 2018, no date | 3 | [Oeztuerk 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13100818/) | none; one entry is from the laboratory of the authors of [Oeztuerk 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13100818/) |
+| [P8S](https://jberon.github.io/cmt2e-evidence/#/change/P8S) c.22C>T | uncertain significance: 2020, 2020, 2022 | 2 | [Della Marina 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11091643/) | none |
+| [D343del](https://jberon.github.io/cmt2e-evidence/#/change/D343del) c.1027_1029del | uncertain significance: 2019 | 2 | [Østern 2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC3849068/), [Østern 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC3900263/) | none |
+| [A102S](https://jberon.github.io/cmt2e-evidence/#/change/A102S) c.304G>T | uncertain significance: 2023, no date | 1 | [Cheng 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13580031/) | none; one entry cites [Volodarsky 2021](https://pubmed.ncbi.nlm.nih.gov/32376792/), on other people |
+| [L336P](https://jberon.github.io/cmt2e-evidence/#/change/L336P) c.1007T>C | likely pathogenic: no date; uncertain significance: no date | 1 | [Drew 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4367087/) | none; one entry is from the laboratory of the authors of [Drew 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4367087/) |
+| [S438C](https://jberon.github.io/cmt2e-evidence/#/change/S438C) c.1313C>G | uncertain significance: 2024 | 1 | [Molaei 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12663307/) | none; one entry is from the laboratory of the authors of [Molaei 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12663307/) |
+| [P440L](https://jberon.github.io/cmt2e-evidence/#/change/P440L) c.1319C>T | likely pathogenic: 2026, no date; pathogenic: 2024, 2024; uncertain significance: 2020, no date | 10 | [Antoniadi 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4578331/), [Bacquet 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6224714/), [Choi 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8926773/), [Drew 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4367087/), [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/), [Wang 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11043192/) | 5 of 6 |
+| [R23G](https://jberon.github.io/cmt2e-evidence/#/change/R23G) c.67C>G | uncertain significance: 2020, 2025 | 2 | [Bacquet 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6224714/) | 1 of 1 |
+| [E90G](https://jberon.github.io/cmt2e-evidence/#/change/E90G) c.269A>G | uncertain significance: 2025 | 2 | [Lerat 2019b](https://pmc.ncbi.nlm.nih.gov/articles/PMC6732311/) | 1 of 1 |
+| [L333P](https://jberon.github.io/cmt2e-evidence/#/change/L333P) c.998T>C | uncertain significance: 2022 | 2 | [Bacquet 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6224714/), [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/) | 1 of 2 |
+| [R100P](https://jberon.github.io/cmt2e-evidence/#/change/R100P) c.299G>C | uncertain significance: 2021, 2023 | 1 | [Antoniadi 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4578331/) | 1 of 1 |
+| [M193I](https://jberon.github.io/cmt2e-evidence/#/change/M193I) c.579G>A | uncertain significance: 2021, 2022, 2022, 2025, 2025 | 1 | [Antoniadi 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4578331/) | 1 of 1 |
+| [L311P](https://jberon.github.io/cmt2e-evidence/#/change/L311P) c.932T>C | uncertain significance: 2023 | 1 | [Horga 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5580821/) | 1 of 1 |
+| [Y443N](https://jberon.github.io/cmt2e-evidence/#/change/Y443N) c.1327T>A | uncertain significance: 2024, 2024 | 1 | [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/) | 1 of 1 |
+
+## Codon 472 in the older reference genome
+
+The older human reference genome, GRCh37 (also called hg19), has one letter too many in NEFL, just before codon 472. It has seven equal letters in a row where the newer genome, GRCh38, and the transcript have six (c.1408 to c.1413). Read against GRCh37, almost everyone seems to lack one letter: 279,884 of 279,886 copies of the gene in gnomAD 2.1.1, which was read that way. So a test that is read against GRCh37 can report a frameshift in someone who has none.
+
+Three entries in ClinVar probably show that difference, and no frameshift in a patient. All three came from the Genesis Genome Database, each from someone who was ill.
+
+| In ClinVar | Its class there | What it probably is |
+|---|---|---|
+| [c.1413del](https://www.ncbi.nlm.nih.gov/clinvar/variation/694999/) (one entry) | Uncertain significance | No change at all. Three laboratories list the same deletion as benign or likely benign ([VCV001284880](https://www.ncbi.nlm.nih.gov/clinvar/variation/1284880/)). |
+| [c.1414del](https://www.ncbi.nlm.nih.gov/clinvar/variation/694998/) (two entries) | Uncertain significance | p.Ser472Pro, one building block of the protein for another. The rest of the protein stays as it is. |
+
+A real extra letter at this place is another matter. Labcorp Genetics lists one as pathogenic (c.1413dup, p.Ser472Leufs\*2). ClinVar files that entry under [c.1414=](https://www.ncbi.nlm.nih.gov/clinvar/variation/1984363/), which looks like no change.
+
+So if a report names a frameshift at codon 472, ask against which reference genome it was read. What this rests on is in [`tools/maps/codon_472.csv`](../tools/maps/codon_472.csv), and the entries are in [`tools/maps/clinvar_cut_short.csv`](../tools/maps/clinvar_cut_short.csv).
+
 ## How each change runs in families
 
-31 of the 113 families tell something about whether the change goes with the disease. They are of all changes, not only of those that ClinVar leaves open. This page gives the numbers and no points, because the weight depends on how the disease behaves and on the rest of the evidence.
+30 of the 110 families tell something about whether the change goes with the disease. They are of all changes, not only of those that ClinVar leaves open. This page gives the numbers and no points, because the weight depends on how the disease behaves and on the rest of the evidence.
 
 - [The guidance that ClinGen published in 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10806742/) counts affected relatives who carry the change (code PP1), and not the first person of the family. Where some carriers stay well, it counts affected people only. Families in which two changed copies are needed are counted in another way.
 - [An older method, from 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4908147/), counts how often the change was passed on from parent to child between affected people (meioses).
-- **Families that share ancestors do not count as separate families.** In [Mul 2020](https://pubmed.ncbi.nlm.nih.gov/32979786/), 10 of the 13 families with T88P are related, with shared ancestors three to six generations back, and the paper does not say which. 12 of the 13 come from one region. So they cannot be counted as 13 separate families. The three families with E396K in [Lin 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3242783/) are not related, because the DNA around the gene differs.
+- **Families that share ancestors do not count as separate families.** In [Mul 2020](https://pubmed.ncbi.nlm.nih.gov/32979786/), 10 of the 13 families with T88P are related, with shared ancestors three to six generations back, and the paper does not say which. 12 of the 13 come from one region, and its authors suggest one founder, although they found no ancestor common to all. So they cannot be counted as 13 separate families. The three families with E396K in [Lin 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3242783/) are not related, because the DNA around the gene differs.
 - No paper here gives the age of a carrier without signs. The disease can begin late in life, so nobody can tell whether these people would have fallen ill later.
 - Papers mostly describe families in which the change goes with the disease. Evidence against a change is printed less often.
 
@@ -76,7 +127,6 @@ AI read the papers, and the maker of this dataset has checked 60 facts so far. O
 | N98S | [Antoniadi 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4578331/) | — | — | 0 | — | 0 | the paper says that it goes with the disease, and gives no number |
 | N98S | [Yang 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4877039/) | 1 | 1 | 0 | — | 0 | — |
 | D99A | [Mul 2020](https://pubmed.ncbi.nlm.nih.gov/32979786/), 3 | 2 | — | 0 | — | 0 | — |
-| A102S | [Cheng 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13580031/) | 0 | 0 | — | — | 0 | 1 carrier whose health is not known |
 | M193I | [Antoniadi 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4578331/) | 0 | 0 | 1 | — | 0 | the change does not go with the disease here |
 | E210\* | [Yum 2009](https://pmc.ncbi.nlm.nih.gov/articles/PMC4439312/) | 3 | — | 0 | 1 | 2 | recessive: affected people have two changed copies |
 | Y265C | [Drew 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4367087/), N | 3 | 3 | 0 | 1 | 0 | — |
@@ -84,7 +134,7 @@ AI read the papers, and the maker of this dataset has checked 60 facts so far. O
 | L268R | [Drew 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4367087/), M | 3 | 3 | 0 | 1 | 0 | — |
 | L312P | [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/), FC804 | 2 | 3 | 0 | — | 0 | at least one more person must carry it, see [the tree](TREES.md) |
 | L312P | [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/), FC838 | 2 | 2 | 0 | — | 0 | new in the first person, and then passed on |
-| D343del | [Østern 2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC3849068/) | 1 | — | — | — | 0 | — |
+| D343del | [Østern 2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC3849068/) | 1 | — | 0 | — | 0 | — |
 | R367\* | [Sainio 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5991776/) | 1 | — | 0 | — | 2 | recessive: affected people have two changed copies |
 | I384F | [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/), FC1037 | 3 | — | — | — | 0 | — |
 | I384F | [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/), FC221 | 7 | — | — | — | 0 | — |
@@ -100,16 +150,16 @@ Papers also say of changes that nobody here is listed with that they did **not**
 
 ### New in the child (de novo)
 
-The rules give more weight to a new change when tests confirm that the father and the mother are the parents (code PS2) than when they do not (code PM6). Only 2 of these 23 families have a paper that says so. Reading the genes of parents and child together (trio sequencing) usually shows it as well.
+The rules give more weight to a new change when tests confirm that the father and the mother are the parents (code PS2) than when they do not (code PM6). Only 3 of these 20 families have a paper that says so. Reading the genes of parents and child together (trio sequencing) usually shows it as well.
 
 | Change | Families | How it was shown | Parents confirmed by tests | Papers |
 |---|---:|---|---|---|
 | P8L | 1 | both parents tested | not said | [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/) |
 | P22T | 1 | relatives tested | not said | [Nguyen-Le 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9480926/) |
-| L94F | 4 † | both parents tested (4) | not said (4) | [Kulsirichawaroj 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10789325/), [Kulsirichawaroj 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12811135/) |
-| N98S | 8 † | both parents tested (2), trio sequencing (2), relatives tested (3), assumed by the authors (1) | yes (2), no (2), not said (4) | [Kim 2023a](https://pmc.ncbi.nlm.nih.gov/articles/PMC10174204/), [Kulsirichawaroj 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10789325/), [Zech 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12316014/), [Kulsirichawaroj 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12811135/), [Horga 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5580821/), [Seo 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8962085/) |
+| L94F | 2 | both parents tested (2) | not said (2) | [Kulsirichawaroj 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10789325/) |
+| N98S | 7 | both parents tested (2), trio sequencing (2), relatives tested (3) | yes (2), no (2), not said (3) | [Kim 2023a](https://pmc.ncbi.nlm.nih.gov/articles/PMC10174204/), [Kulsirichawaroj 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10789325/), [Zech 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12316014/), [Horga 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5580821/), [Seo 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8962085/) |
 | F104V | 1 | relatives tested | no | [Della Marina 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11091643/) |
-| L268P | 1 | the paper only says so | not said | [Molaei 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12663307/) |
+| L268P | 1 | both parents tested | yes | [Molaei 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12663307/) |
 | L312P | 1 | both parents tested | not said | [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/) |
 | L333P | 1 | both parents tested | not said | [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/) |
 | E396K | 2 | both parents tested (2) | not said (2) | [Kim 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8830812/) |
@@ -119,9 +169,7 @@ The rules give more weight to a new change when tests confirm that the father an
 
 "Relatives tested" means that the paper does not say which relatives.
 
-In all, both parents were tested in 14 of the 23 families, and in 2 more the genes of parents and child were read together. In these families the change was new in 24 people: in [23](https://jberon.github.io/cmt2e-evidence/#/people?denovo=yes) as the paper says it, and in one whose authors only assume it. Two of the 24 are in one family and probably one person. One more family is not in the table, because the change there, P8S, came from a parent who has it in only part of the cells.
-
-† Some of these are probably the same person in two papers. So to be careful, count only 2 for L94F and 7 for N98S. [`data/duplicates.csv`](../data/duplicates.csv) says why.
+In all, both parents were tested in 13 of the 20 families, and in 2 more the genes of parents and child were read together. In these families the change was new in 21 people: in [20](https://jberon.github.io/cmt2e-evidence/#/people?denovo=yes) as the paper says it, and in one whose authors only assume it. Two of the 21 are in one family and probably one person. One more family is not in the table, because the change there, P8S, came from a parent who has it in only part of the cells.
 
 ## What prediction programs say
 

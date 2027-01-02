@@ -168,7 +168,7 @@ def build():
     for p in people:
         i, v, family, source = p['record_id'], variants.get(p['variant_id'], {}), families[p['family_key']], sources[p['source_id']]
         onset, exam = number(p['age_at_onset_years']), number(p['age_at_exam_years'])
-        words = groups['onset_text', p['onset_text']]
+        words = groups['onset_text', p['onset_text']]; began = onset if onset is not None else number(words['onset_min_years']) if words['onset_min_years'] == words['onset_max_years'] else None   # words such as "2-year ago" can give one age too
         first, last = (plain(onset),) * 2 if onset is not None else (words['onset_min_years'], words['onset_max_years'])
         band = onset_group(onset) if onset is not None else words['group']; as_ = known_as(band, first, last)
         severity, version = score(i, 'CMTNSv2', 'CMTNS')
@@ -194,7 +194,7 @@ def build():
             'onset_group': band, 'onset_min_years': first, 'onset_max_years': last, 'onset_known_as': as_,
             'onset_is_of': called[i]['onset_is_of'] if as_ != 'NR' and p['affected'] == 'yes' else 'NR',
             'age_at_exam_years': p['age_at_exam_years'],
-            'years_from_onset_to_exam': plain(exam - onset) if onset is not None and exam is not None else 'NR',
+            'years_from_onset_to_exam': plain(exam - began) if began is not None and exam is not None else 'NR',
             **{c: called[i][k] if p['affected'] == 'yes' else 'NR' for c, k in (('disease', 'disease_label'), ('disease_id', 'disease_id'))},
             'neuropathy_group': groups['neuropathy_type_reported', p['neuropathy_type_reported']]['group'],
             'nerve_studies': str(len({e['study_number'] for e in nerves[i]})), 'nerve_study_used': used, 'age_at_nerve_study_years': age_at_study,

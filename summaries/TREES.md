@@ -12,9 +12,9 @@ AI read the papers, and the maker of this dataset has checked 60 facts so far. O
 
 | People in the trees | Carry the change | Tested, do not carry it | Tested, result not printed | Not tested | Paper does not say | All |
 |---|---:|---:|---:|---:|---:|---:|
-| Affected | 50 | 0 | 2 | 8 | 7 | 67 |
+| Affected | 50 | 0 | 2 | 10 | 5 | 67 |
 | Not affected: both parents of someone in whom the change is new * | 0 | 14 | 0 | 0 | 0 | 14 |
-| Not affected: everyone else | 2 | 8 | 2 | 32 | 71 | 115 |
+| Not affected: everyone else | 2 | 8 | 2 | 48 | 55 | 115 |
 | Suspected of being affected, or not known | 1 | 0 | 0 | 2 | 7 | 10 |
 
 \* The papers call the change of these seven people new (de novo), and print no result for the parents. So the 14 parents are taken as tested and without it.

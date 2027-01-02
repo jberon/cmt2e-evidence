@@ -1,7 +1,7 @@
 # How this was made
 
 Most of it was done on 22 and 23 December 2026 with AI models from Anthropic. Corrections followed on 25 and 26 December, after an AI of
-another company had audited it ([section 10](#10-an-audit-from-outside)), and more groups of patients on 29 December ([section 2](#2-the-second-and-the-third-search)). Claude Sonnet 5.6 made the first two readings.
+another company had audited it ([section 10](#10-an-audit-from-outside)), and more groups of patients on 29 December ([section 2](#2-the-second-and-the-third-search)). On 1 January 2027 ClinVar was read again. Claude Sonnet 5.6 made the first two readings.
 Claude Opus, mostly version 5.6, wrote the rules and the scripts and settled the differences. Claude Fable 5.2 made the third
 reading, the second reading of the pictures, and the check of every sentence. The maker of this dataset, who is not a clinician, has compared 60 facts with the words of the papers so far, and all of them matched.
 
@@ -48,13 +48,18 @@ it: 24 are used, 12 belong here but could not be used, 1 gave a frequency, and 1
 nothing could be missed, and then the share of patients with an NEFL change looks higher than it is. So a script went through the full text of 286 of the excluded
 papers for groups that were tested, and another through the abstracts of 778 papers about groups of patients with inherited neuropathies. Eight more papers belong here
 after all, which makes 124 that went forward. One of the eight, PMC8329958, has a table of 23 earlier studies, nearly all from Europe, with the number of people with an NEFL change
-in each. Nine of the 23 had been read for this dataset, and the table agrees with all nine. So it gave the number for eight other groups, whose own papers do not say it
+in each. Ten of the 23 have been read for this dataset, and the table agrees with all ten. So it gave the number for seven other groups, whose own papers do not say it
 where it can be read. Five papers in that table were on no list here before. Two shorter tables of the same kind gave the number for three more groups, one in PMC9312503 and two in the supplement of
 PMC4516002. One of these two is a French paper that had been excluded, the last of the eight. The tables, the references and the search below led to four more papers that were on no list. One is used (PMC4870185), and three belong here but could not be used.
 
 **On the same day, a search for another number** was for papers that count how many people in a place have CMT of any type. That is one half of
 [the estimate of how many people may have CMT2E](summaries/HOW_MANY.md). 17 questions to Europe PMC turned up 977 papers, and [`data/cmt_counts.csv`](data/cmt_counts.csv) has the 33 counts that were found
 ([the questions](protocol/SCREENING.md#the-search-for-counts-of-cmt)).
+
+**On 1 January 2027, every entry on NEFL in ClinVar was read again,** this time with the papers that laboratories name in their remarks. Seven of these papers belong here and were on
+no list. Five tested patients, but are behind a subscription, and their abstracts do not name NEFL. Two are laboratory studies ([section 6](#6-the-other-tables)). Europe PMC was then
+asked for papers with neurofilaments and CMT in the title or abstract. It gave 259, and 98 of them were on no list here. By their titles and abstracts, none of the 98 studies a change in NEFL
+([the question](protocol/SCREENING.md#the-search-of-1-january-2027)).
 
 **What may still be missing:** people who are named only in the supplement of a paper whose open copy lacks it, or only inside a figure of a paper that is not
 used here; papers not in English; conference abstracts; and papers behind a subscription whose abstract does not mention NEFL.
@@ -63,7 +68,7 @@ used here; papers not in English; conference abstracts; and papers behind a subs
 on a list here already, and looks for NEFL changes in whatever is open of the others: the title and abstract, the full text and the supplementary files. Tried on the 50 papers
 here that describe people one by one, it finds a change in 49. The other one, PMC12735297, does not say which change the child has.
 
-It is run about once a month. The last search was on 23 December 2026. Europe PMC had added 7 papers since 22 December that could be about NEFL. One is here already, and the other six, read in
+It is run about once a month. The last search for new papers was on 23 December 2026. Europe PMC had added 7 papers since 22 December that could be about NEFL. One is here already, and the other six, read in
 full, name no NEFL change.
 
 ## 3. What happened to the papers
@@ -73,8 +78,8 @@ full, name no NEFL change.
 | **Used** | **95** |
 | with people described one by one | 50 |
 | with numbers only, or with NEFL changes only named | 45 |
-| **Belong here but could not be used** | **73** |
-| behind a subscription | 44 |
+| **Belong here but could not be used** | **78** |
+| behind a subscription | 49 |
 | left out for rights reasons | 24 |
 | a preprint of a paper that is used (2), or a thesis (1) | 3 |
 | the supplement that holds the person could not be reached | 1 |
@@ -86,7 +91,7 @@ they were found:
 | | Used | Belong here but could not be used |
 |---|---:|---:|
 | Went forward from the first search (124) | 73 | 51 |
-| Found only by the second or the third search | 22 | 20 |
+| Found only by a later search | 22 | 25 |
 | Set aside at first for their language | 0 | 2 |
 
 Seven of the 73 had first been set aside. The second search brought back three of them, and the third search four. They were read with the papers of those
@@ -159,8 +164,8 @@ paper. Harder cases were judged by Claude Opus against the paper. The settled di
 [`accuracy/adjudication-log.csv`](accuracy/adjudication-log.csv), except those of the pilot and choices of quote. The nine people of the
 second search were settled the same way, and the `adjudication` column of `data/individuals.csv` says how.
 
-Of the 1,158 nerve results, 1,078 were recorded by both of the first two readings and 7 by one of them. Another 48 come from the third
-reading, and 25 from the comparison of the gaps for version 0.28.0. Each of these was checked against the paper. The `agreement` column says which is which.
+Of the 1,162 nerve results, 1,078 were recorded by both of the first two readings and 7 by one of them. Another 48 come from the third
+reading, 25 from the comparison of the gaps for version 0.28.0, and 4 from [the re-reading for version 0.32.0](#11-a-re-reading-of-every-record). Each of these was checked against the paper. The `agreement` column says which is which.
 
 **The gaps.** Where the readings had left something open, Claude Opus went through the papers again for versions 0.27.0 and 0.28.0, more than once, and looked for it. It covered 37 columns of `analysis.csv`.
 [accuracy/README.md](accuracy/README.md#everyone-else-gap-by-gap) names what it found, what it took back, and the rules by which a gap was filled.
@@ -175,7 +180,7 @@ them with the papers. They caught 84 of the 85, and none of the other 1,575 turn
 | `cohorts` | Two separate readings, settled against the paper. Then 64 of the 100 groups were read a third time, blind. The 21 groups added on 29 December were read once, by Claude Opus |
 | `cmt_counts` | Read once by Claude Opus, 24 of the 33 counts from the free abstract. A script compares every quote with the abstract or the paper |
 | `version_evidence` and `where_printed` in `scores` | Read once by Claude Opus. A script then looked up every score in the table, row and column named, or in the sentence quoted |
-| `models_and_therapies` | Two separate readings, settled against the abstract or the paper. The four papers added on 26 December were read once, by Claude Opus |
+| `models_and_therapies` | Two separate readings, settled against the abstract or the paper. The four papers added on 26 December and the two added on 1 January were read once, by Claude Opus |
 | `strength`, `biopsies`, `blood_tests`, `group_results` | Read once by Claude Opus, then read again, blind, by Claude Fable. Nine group results were read only once |
 | `family_trees` | Read from the pictures by Claude Opus, then read again, blind, by Claude Fable. A script compared them with what the papers say in words. The drawings are made by script from this table |
 | `pictures` | Listed by Claude Opus, then listed again, blind, by Claude Fable |
@@ -198,26 +203,35 @@ They are `no` if the paper rules the weakness out or gives full strength. For fe
 Neither `phenotypes.csv` nor `analysis.csv` adds a reading of a paper. They only put into other words what the tables above have.
 The files in [`phenopackets/`](phenopackets/README.md) are made from the same tables.
 
-**How the laboratory papers were found.** 40 of the 51 came up in the first search, which had set most of them aside because they describe no patients. The others came mostly from the papers
+**How the laboratory papers were found.** 40 of the 53 came up in the first search, which had set most of them aside because they describe no patients. The others came mostly from the papers
 that cite the papers here or are cited by them. A laboratory paper is easily missed if its abstract does not name the change, and four had been: 32913194 and 42479886, which the audit named
 (section 10), and 33593918 and 35771920. So on 26 December the full texts in Europe PMC were searched for the gene together with each of the 122 changes, in short and long form, and also one
 position up and down, because papers count differently. It returned 754 records, and 658 of them were on no list here of papers used, papers that could not be used, or reviews. A script could
 read 522 of those. In eight, an NEFL change stands near the name of the gene, and only one of the eight is a laboratory study of NEFL changes: 35771920. Another, PMC12013449, uses cells with
-P8R, but only to find which doses do harm, in a study of two other genes.
+P8R, but only to find which doses do harm, in a study of two other genes. The last two came from ClinVar on 1 January 2027. The abstract of 23230147 writes NF-L and not NEFL, and that of 30569449
+does not speak of CMT, so the searches had missed them.
 
-On 23 December 2026, PubMed was searched for "CMT2E" and for "NEFL" to see how many of the 47 papers with affected people each word finds: 3 and 28.
+**How well a search finds the people.** On 1 January 2027, [`tools/try_searches.py`](tools/try_searches.py) put ten searches to PubMed and Europe PMC, and looked how many of the 49 papers with affected people
+each one finds. In PubMed, "CMT2E" finds 4 of them and "NEFL" 29. It did the same for the papers that could not be used. [The page on the names of the disease](summaries/NAMES.md) has all ten.
 
 ## 7. The NEFL changes
 
 - **Names.** Each printed change was checked letter by letter against the transcript NM_006158.5. Where a paper prints only the protein
   change, the DNA change was filled in only if exactly one single-letter change can produce it. `normalisation_note` explains each case.
-- **ClinVar.** The changes were matched to the 829 NEFL records in ClinVar on 23 December 2026. Changes that ClinVar lists as disease-causing are
-  in the table even where no paper here names them.
+- **ClinVar.** The changes were matched to the 829 NEFL records in ClinVar on 23 December 2026, and again on 1 January 2027. No change had another class the second time. Changes that ClinVar
+  lists as disease-causing are in the table even where no paper here names them. One of these, Q373\*, had been missed the first time. For the 19 open changes that ClinVar has an entry on,
+  [`tools/maps/clinvar_open.csv`](tools/maps/clinvar_open.csv) lists the 42 entries and the papers that each one cites. A script compared these with the papers that describe the people here. By hand, the list also marks the entries that come from the laboratory of a
+  paper's own authors, and the one that cites what is most likely an earlier report of the same family. Entries whose remarks say that a change was seen in people also pointed to papers that cannot be read here. They are in
+  [`screening/variant_mentions.csv`](screening/variant_mentions.csv) for that change, with "ClinVar cites it for this change".
+- **Codon 472.** GRCh37 has one letter more there than GRCh38 and the transcript. The letters were read from the genome files of NCBI, and the counts from gnomAD. [`tools/maps/codon_472.csv`](tools/maps/codon_472.csv)
+  says where each stands, and [this part of the page for classifying](summaries/CURATION.md#codon-472-in-the-older-reference-genome) what follows from it.
+- **Changes that cut the protein short.** For [the page on one cut-short copy](summaries/ONE_COPY.md), gnomAD, ClinVar and the results of UK Biobank in Genebass were read on 1 January 2027.
+  [The end of that page](summaries/ONE_COPY.md#where-the-numbers-come-from) says what was counted, and how.
 - **Positions on the genome** were worked out from the exons of the transcript, for both builds. The 89 single-letter changes for which ClinVar gives a
   position all agree with it. The files in [`docs/genome/`](docs/genome/README.md) were compared with the reference sequence of both builds (NC_000008.11 and
-  NC_000008.10): each of the 121 changes in them gives the same altered sequence as its name does.
-- **Frequencies** were read from gnomAD itself, version 4.1.2, on 29 December 2026. It holds 807,162 people who were not chosen for having this
-  disease. Of the 121 changes with a place on the genome, 74 have no confirmed copy. `tools/maps/gnomad.csv` has the counts, and says
+  NC_000008.10): each of the 122 changes in them gives the same altered sequence as its name does.
+- **Frequencies** were read from gnomAD itself, version 4.1.2, on 29 December 2026, and for Q373\* on 1 January 2027. It holds 807,162 people who were not chosen for having this
+  disease. Of the 122 changes with a place on the genome, 75 have no confirmed copy. `tools/maps/gnomad.csv` has the counts, and says
   where a change of several letters had to be looked up in parts. The numbers under `other_frequencies` come from dbSNP.
 - **Prediction programs.** The scores of AlphaMissense and ESM1b for the 80 changes of one building block into another were read from ProtVar,
   of the European Bioinformatics Institute, on 23 December 2026. ProtVar uses UniProt P07196, which is letter for letter the same as NP_006149.2.
@@ -228,10 +242,10 @@ On 23 December 2026, PubMed was searched for "CMT2E" and for "NEFL" to see how m
 
 ## 8. People reported twice
 
-Papers with the same change and an overlapping group or country were compared, and the 18 judgements are in
-[`data/duplicates.csv`](data/duplicates.csv). Five rows are confirmed repeats of a person in another paper, so 183 rows are 178 people.
-Twelve of the 178 may be repeats too, which cannot be settled from what is printed. [LIMITATIONS.md](LIMITATIONS.md) (5) has the count by every rule. The first seven judgements were
-made twice, separately, with the same result. The rest were made once.
+Papers with the same change and an overlapping group or country were compared, and the 20 judgements are in
+[`data/duplicates.csv`](data/duplicates.csv). Eight rows are confirmed repeats of a person in another paper, so 183 rows are 175 people.
+Nine of the 175 may be repeats too, which cannot be settled from what is printed. [LIMITATIONS.md](LIMITATIONS.md) (5) has the count by every rule. The first seven judgements were
+made twice, separately, with the same result. The rest were made once. Two people whom a printed fact tells apart at once, such as a man and a girl, have no row.
 
 ## 9. Checks
 
@@ -247,7 +261,7 @@ twice? They also look up all 124 scores in the tables of the papers, and see tha
 time, such as a lost zero or a person who may be in twice and is no longer marked. Each of the 26 was caught.
 
 [`tools/make_places.py`](tools/make_places.py) works out where in its paper each quote stands. It makes a link to those words, tries the link on the paper as a browser would, and
-adds the words before or after them where the same words also stand elsewhere. 670 of the 777 different quotes have such a link. The others are in supplementary files or in papers
+adds the words before or after them where the same words also stand elsewhere. 677 of the 780 different quotes have such a link. The others are in supplementary files or in papers
 outside PubMed Central, and their links lead to the file or the publisher's page. 621 of the links were opened in Chromium, on pages rebuilt from PubMed Central's files in the way
 PubMed Central lays them out, and every one led to the right words. On PubMed Central's own pages, 132 of 132 links to two papers did so too. If a browser shows no highlight, it still opens the
 right table or section.
@@ -274,7 +288,7 @@ copied the words of the paper, and wrote down the reason where the value had nee
 where they do. [`tools/make_list.py`](tools/make_list.py) writes what we recorded from `analysis.csv` itself, and stops when a value there has no line, when a line does not speak of its value, or when something is left open without a reason. So the list cannot say anything else than the tables, and it leaves no value out except in
 the few columns that the page names. [`tools/add_answers.py`](tools/add_answers.py) takes in what people answer. A fact that two people checked counts once, as wrong if one of them says so.
 
-[`tools/fetch_papers.py`](tools/fetch_papers.py) lets anyone repeat this. With papers freshly downloaded by it, all 2,278 quotes from papers in PubMed Central
+[`tools/fetch_papers.py`](tools/fetch_papers.py) lets anyone repeat this. With papers freshly downloaded by it, all 2,289 quotes from papers in PubMed Central or from free abstracts
 matched. The other 67 come from the four papers that are not there, and matched the copies of the publisher or the university library.
 
 ## 10. An audit from outside
@@ -286,8 +300,8 @@ The audit compared 15 people with the 11 papers that describe them, and the valu
 
 | What the audit said | What was so | What was done |
 |---|---|---|
-| The medians for when the disease began rest on only some of the people | Yes. For N98S, 6 of 19 people have a single age. For T88P, 19 of the 21 ages are of spastic paraplegia or primary lateral sclerosis, and the papers do not date the nerve disease | Beside each median stands how many people have only a range, only a word, or no age. The page of a change says which illness began, when most of its people come from one paper, and what a review of 2017 says of papers that could not be read here. The phenopackets say which illness too |
-| "178 people" and "78 laboratory studies" can be taken for more than they are | Yes. 12 of the people may be in twice, and one was not tested for the change. The 78 were entries, from 47 papers | [LIMITATIONS.md](LIMITATIONS.md) (5) and the web page give the count by each rule. In every list of people, a remark names who else someone may be |
+| The medians for when the disease began rest on only some of the people | Yes. For N98S, 5 of 18 people have a single age. For T88P, 19 of the 21 ages are of spastic paraplegia or primary lateral sclerosis, and the papers do not date the nerve disease | Beside each median stands how many people have only a range, only a word, or no age. The page of a change says which illness began, when most of its people come from one paper, and what a review of 2017 says of papers that could not be read here. The phenopackets say which illness too |
+| "178 people" and "78 laboratory studies" can be taken for more than they are | Yes. 9 of the people may be in twice, and one was not tested for the change. The 78 were entries, from 47 papers | [LIMITATIONS.md](LIMITATIONS.md) (5) and the web page give the count by each rule. In every list of people, a remark names who else someone may be |
 | Scores were put with the first version of their scale although the paper names no version | Yes, for 15 scores in five papers. For the scale, three of the papers cite its first version, one cites the second, and one cites nothing | They stand apart as "version not named", and no median mixes versions |
 | The words quoted for eight scores do not show the score | Yes, and it was 15 | New quotes, and for each score the table, row and column where it stands |
 | "Children under 5 are left out" of the nerve speeds hides that the age at the test is often missing | Yes, for 15 of 62 people | The number stands beside each speed, and so does the median of the tests that have an age |
@@ -296,5 +310,27 @@ The audit compared 15 people with the 11 papers that describe them, and the valu
 
 In one place the data say something else than the audit. It counts 38 records from PMC8830812, and there are 40, because two people are known only from its family trees.
 
-**What stays open.** Nobody can tell from what is printed whether FC930-1 and FC930-3 in PMC8830812 are one woman, which children the three papers from Thailand have in common, or which version of the
+**What stays open.** Nobody can tell from what is printed whether FC930-1 and FC930-3 in PMC8830812 are one woman, whether the one child with L94F in the newest paper from Bangkok is also in the two older ones, or which version of the
 scale the 15 scores used. These stay as they are, and are marked.
+
+## 11. A re-reading of every record
+
+On 1 January 2027, Claude compared all 183 records of version 0.30.0, and the tables around them, with the papers once more, in a separate chat. This is one more reading by AI, with a model of the same
+company, and no record counts as checked by a person because of it.
+
+It found no gene change, sex, age, score or nerve result that had been copied wrongly. But it listed 74 other mismatches, 27 of them larger, and 23 points that it could not settle. Before anything was changed,
+Claude Opus looked up all of them in the papers. The 74 held. Of the 23, three led to a change and thirteen to a note, because the paper is unclear or contradicts itself. Seven stayed as they were.
+This is what changed in version 0.32.0:
+
+| What was so | What was done |
+|---|---|
+| Three patients of one hospital in Bangkok were counted twice, because two papers have them | They count once ([section 8](#8-people-reported-twice)). So there are 18 people with N98S instead of 19, and three with L94F instead of five |
+| Two people with P8R were counted as ill. Their paper, on tests of embryos, calls them patients but does not say how they are. One of its other patients has no symptoms | Their health counts as not known |
+| PMC8830812 gives weakness in steps, and the notes under its table say which muscles each step means. The names of the signs here did not follow those notes | 37 people have more exact signs now, such as a weak hand, a foot that is hard to lift, or weakness of the thigh |
+| Some signs that other papers give were missing, or had no standard name | They are in, for 12 people |
+| Four nerve results, four blood tests and two results for groups were missing | They are in |
+| Two papers say that both parents were tested, or point to a paper that does, and the table did not | It says so now |
+| One laboratory study of P8R stood with the wrong one of the two DNA changes that lead to it | It stands with c.22_23delinsAG |
+| c.1272del was named as a frameshift. It makes a stop at codon 424 | Its name is Y424\* now, and the old one still finds it |
+| The review of 2017 names three changes that it does not count, and it counts the two DNA changes of P8R as one. Here they had 0 people, or all of them | The notes in `published_counts.csv` say so, and the three have `NR` |
+| Notes on groups of patients, family trees and papers were incomplete or not exact | They follow the papers |

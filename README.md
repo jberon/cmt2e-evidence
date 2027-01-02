@@ -23,7 +23,7 @@ left out. [Where the papers came from](#where-the-papers-came-from)
 
 New to this? **[Watch the one-minute video](https://jberon.github.io/cmt2e-evidence/video/cmt2e-evidence.mp4)**. Its numbers are those of version 0.22.0.
 
-> **Status: version 0.31.0, a pre-release.** AI read the papers. The maker of this dataset, who is not a clinician, has compared 60 facts with the words of the papers so far, and all of them matched.
+> **Status: version 0.32.0, a pre-release.** AI read the papers. The maker of this dataset, who is not a clinician, has compared 60 facts with the words of the papers so far, and all of them matched.
 > **Whole records have not been checked by a person yet**, and no clinician or geneticist has reviewed the data.
 > Scripts check that every quote stands in its paper, which does not show that a value was read correctly. Open the paper before you rely on one. Corrections are very welcome: [how to report one](CONTRIBUTING.md).
 >
@@ -46,29 +46,29 @@ This is an independent project. Questions or corrections? [Email me](mailto:josh
 
 ![Every published person here, by gene change and the age when it began](summaries/figures/people-by-change.svg)
 
-183 records from 50 papers. Five of them repeat someone from another paper, which leaves 178 people with 43 different NEFL changes: 172 with
-signs of the disease, 5 without, and one whose health the paper does not know. Twelve of the 178 may be repeats too. The count is 166 if all of
+183 records from 50 papers. Eight of them repeat someone from another paper, which leaves 175 people with 43 different NEFL changes: 167 with
+signs of the disease, 5 without, and three whose health the paper does not know. Nine of the 175 may be repeats too. The count is 166 if all of
 them are, and [LIMITATIONS.md](LIMITATIONS.md) (5) has it by every rule. Where the papers say so, you will find:
 
 - the age when it began, the family, and whether the change was new (de novo) or inherited
-- how 87 of them walk, and at what age: without an aid, with braces, with an aid, or in a wheelchair
-- 1,158 nerve test results, 124 severity scores, 225 muscle strength grades and 1,110 MRI measurements of muscles and nerves
+- how 84 of them walk, and at what age: without an aid, with braces, with an aid, or in a wheelchair
+- 1,162 nerve test results, 124 severity scores, 225 muscle strength grades and 1,110 MRI measurements of muscles and nerves
 - signs and symptoms, biopsies and blood tests
 
 Around those people:
 
 - 24 family trees with 206 people in them: who is affected, who was tested, and who carries the change. All are drawn again in one style
-- 122 NEFL changes: 98 that papers name, and 24 that only ClinVar lists as disease-causing. Each has ClinVar's class, how
+- 123 NEFL changes: 98 that papers name, and 25 that only ClinVar lists as disease-causing. Each has ClinVar's class, how
   rare it is, its place on both versions of the human genome map, and its older names. The 80 that swap one building block of
   the protein for another also have the scores of two prediction programs
 - 100 groups of patients who were tested, and how many of them had an NEFL change
 - 33 published counts of how many people in one place have CMT of any type
-- 94 laboratory entries from 51 papers, one for each change and kind of model in a paper: mice, patient cells, and tests of the altered protein
+- 98 laboratory entries from 53 papers, one for each change and kind of model in a paper: mice, patient cells, and tests of the altered protein
 - links to 22 figures and one video in the papers that show scans, nerve tests, tissue or photographs of people with NEFL changes
 
 ## What it shows so far
 
-- **One gene, but it begins at very different ages.** Of the 19 people with the change N98S, 10 have an age or a range that puts the beginning by age
+- **One gene, but it begins at very different ages.** Of the 18 people with the change N98S, 9 have an age or a range that puts the beginning by age
   two, and one more began in infancy. For the other 8 the papers do not say. A review of 2017 counted 12 people with N98S, some of them the same, and
   the disease began by age 3 in 11. With T88P, the largest group here, the first signs came at about 50, in the 21 of 23 people whose age is given. But
   22 of the 23 come from one paper on hereditary spastic paraplegia, and only 2 of the 21 ages are given for a nerve disease alone. The papers do not
@@ -84,13 +84,16 @@ Around those people:
 - **About one person in a million may have CMT2E.** No count of them was found for any country. How many people have CMT, times the share of patients with a change in NEFL, gives roughly
   390 people in the United States and 510 in the European Union. Less than half as many, or nearly three times as many, would fit these counts too. In South Korea it gives 62, and 42 are already known from
   these papers, so the real number there is probably higher. [How it was worked out, how sure it is, and other places](summaries/HOW_MANY.md).
-- **A search for "CMT2E" finds hardly any of these papers.** The 172 affected people come from 47 papers. A search of
-  PubMed for "CMT2E" finds 3 of the 47, and one for "NEFL" finds 28. The disease also goes by many names. The standard name closest to
-  the paper's words is type 2E for 16 people, type 1F for 18, dominant intermediate G for 27 and hereditary spastic paraplegia for 22.
-- **For half of the changes, no laboratory study was found.** That is 21 of the 43, carried by 69 people. Of the 51
+- **One cut-short copy of the gene mostly does not cause CMT2E, as far as can be told.** Everyone has two copies. All 20 people on record with both cut short are ill.
+  About one person in 6,700 has only one such copy, and probably no more than about two in a hundred of them have CMT2E that doctors recognise. But six people with only one
+  are ill, four of them in one family, and nobody knows yet why. [Both sides, and what would settle it](summaries/ONE_COPY.md).
+- **A search for "CMT2E" finds hardly any of these papers.** 49 papers describe the 167 affected people. A search of
+  PubMed for "CMT2E" finds four of them, and one for "NEFL" finds 29. In full texts "NEFL" finds 42, and six of the other seven name the gene only in an extra file. The people go by 17 names: the standard name closest to
+  the paper's words is type 2E for 14 people, type 1F for 15, dominant intermediate G for 27 and hereditary spastic paraplegia for 22. [All the names, and what each search finds](summaries/NAMES.md).
+- **For half of the changes, no laboratory study was found.** That is 21 of the 43, carried by 67 people. Of the 53
   laboratory papers, 32 look at N98S, E396K or P8R.
 - **More than half are uncertain, disputed or missing in ClinVar**, the public record of what gene changes do. That is 24 of
-  the 43, carried by 82 people.
+  the 43, carried by 80 people. For 9 of the 17 that laboratories have rated, no entry there cites a paper that describes the people here. [What stands out](summaries/CURATION.md#what-stands-out).
 - **In the family trees, all 26 affected relatives with a known result carry the change.** But papers mostly print the trees of families
   in which the change and the disease go together, and of the 129 people drawn as well, only 24 have a known result. One paper calls it unclear for its family with P440L, and in two families
   without a tree the change does not go with the disease. [Every family, with the numbers that count](summaries/CURATION.md#how-each-change-runs-in-families).
@@ -112,10 +115,10 @@ Around those people:
 | develop or test a treatment | [models and laboratory studies](summaries/MODELS.md) |
 | are choosing what to study next | [what is still missing](summaries/GAPS.md) |
 | are writing up a new patient | [a form in Excel](https://jberon.github.io/cmt2e-evidence/new-patient.xlsx) that asks for the same facts as this dataset, and [what papers leave out about a person](summaries/GAPS.md#what-papers-leave-out-about-a-person) |
-| classify gene changes | [the published evidence](summaries/CURATION.md): what there is on each change that ClinVar leaves open, how every change runs in families, and what prediction programs say. There is also [how often a change can be seen in the general population and still fit](summaries/HOW_MANY.md#how-common-a-single-gene-change-can-be) |
+| classify gene changes | [the published evidence](summaries/CURATION.md): what stands out, what there is on each change that ClinVar leaves open, which papers the entries in ClinVar cite, how every change runs in families, and what prediction programs say. There is also [whether one cut-short copy is enough](summaries/ONE_COPY.md), and [how often a change can be seen in the general population and still fit](summaries/HOW_MANY.md#how-common-a-single-gene-change-can-be) |
 | ask how a change runs in families | [the numbers for each family](summaries/CURATION.md#how-each-change-runs-in-families), and [the family trees](summaries/TREES.md) |
 | look for a change under an old name | [every change on record](summaries/VARIANTS.md) |
-| want a reading list | [the papers](summaries/LITERATURE.md), used and not used, or [all 206 as one file](docs/reading-list.ris) for Zotero or EndNote |
+| want a reading list | [the papers](summaries/LITERATURE.md), used and not used, or [all 213 as one file](docs/reading-list.ris) for Zotero or EndNote. If you search for yourself, see [what each search finds](summaries/NAMES.md) |
 | have a question that needs all the people together | [answers from the data](summaries/ANSWERS.md), each with how sure it is |
 | want to ask something of your own, such as “Is hearing loss more common with N98S?” | [ask it in plain English](https://jberon.github.io/cmt2e-evidence/#/chart), or build the chart step by step. The page says how it read you, how sure a difference is and what else could be behind it, and gives you the picture for your slides. There are [short answers to eight common questions](summaries/OWN_CHART.md) |
 | want to run your own analysis | [`data/analysis.csv`](data/analysis.csv), one row per person, after [how to read the data](data/README.md). There are [short scripts in R and Python](examples/README.md) to start from |
@@ -129,16 +132,16 @@ Around those people:
 
 | Question | Answer |
 |---|---|
-| Who read the papers? | AI models. Every paper with people in it was read twice, separately. Then 93 of the 178 people were read a third time by a stronger model that was not shown the results, and 75 were compared with a separate reading or with a copy of the printed tables made by script. The other 10 are only in family trees, which two models read separately |
+| Who read the papers? | AI models. Every paper with people in it was read twice, separately. Then 90 of the 175 people were read a third time by a stronger model that was not shown the results, and 75 were compared with a separate reading or with a copy of the printed tables made by script. The other 10 are only in family trees, which two models read separately |
 | Did the readings agree? | They found the same people and the same changes, and no number differed where both had one. They missed some results and gave some the wrong label. Those that were found are fixed, and [listed](accuracy/README.md) |
-| Was the dataset then compared with the papers? | Yes, by AI. Before the family trees, charts and pictures were added, a stronger model compared 4,110 sentences made from it with the papers. It called 22 wrong, and they are corrected. None of those gave a person a wrong gene change, sex, age, sign or test result, but seven said that a paper does not give something about a person although it does. To test it, 175 mistakes had been hidden in the list. It caught 167. Later the main table was compared as well. That filled 232 gaps and took back 24 values that said more than their paper. Of the last 1,575 values none was wrong. [The details](accuracy/README.md) |
+| Was the dataset then compared with the papers? | Yes, by AI. Before the family trees, charts and pictures were added, a stronger model compared 4,110 sentences made from it with the papers. It called 22 wrong, and they are corrected. None of those gave a person a wrong gene change, sex, age, sign or test result, but seven said that a paper does not give something about a person although it does. To test it, 175 mistakes had been hidden in the list. It caught 167. Later the main table was compared as well. That filled 232 gaps and took back 24 values that said more than their paper. Of the last 1,575 values none was wrong. [The details](accuracy/README.md). On 1 January 2027 every record was compared with its paper once more. Again no gene change, sex, age, score or nerve result had been copied wrongly, but 74 other things did not match, such as three patients who were counted twice. All are corrected, and [this is what they were](METHODS.md#11-a-re-reading-of-every-record) |
 | Is that the same as being right? | No. All the readers are models from one company, so they can share a mistake |
 | Has anyone else looked at it? | An AI of another company, ChatGPT, audited version 0.21.0 on 25 December 2026. It compared 15 people with their papers and found no wrong value, but several numbers that were easy to misread. Each point was tested against the papers, and [this is what was done](METHODS.md#10-an-audit-from-outside) |
 | Has a person checked it? | A first, small part. The maker of this dataset, who is not a clinician, has compared 60 facts with the words of the papers so far, and all of them matched. No whole row has been checked, and no clinician or geneticist has reviewed any of it |
 | Can I check it myself? | Yes. [The quick check](https://jberon.github.io/cmt2e-evidence/#/check) needs no medical knowledge: it shows one fact at a time beside the words of the paper, and you say whether the two match. People who know the field can go through [every case with N98S](https://jberon.github.io/cmt2e-evidence/#/check?list=N98S) in one sitting, or check whole cards. There is also [a check by script](#check-it-yourself) |
-| Is it complete? | No. A 2017 review counted 320 people published up to July 2016. This dataset has only 51 of the people published in those years, from the review itself or from papers that may be reused, and 127 from later papers. [The 73 papers that belong here but could not be used](screening/not-included.csv) are listed with the reason |
-| How current is it? | [A script](tools/new_papers.py) looks for new papers about once a month. The last search was on 23 December 2026. [CHANGELOG.md](CHANGELOG.md) says what each version added |
-| How long did it take? | Two days for the first version, 22 and 23 December 2026, and four more since then, for corrections and for what was added. That is fast for so many papers, and one more reason to check a value before you use it |
+| Is it complete? | No. A 2017 review counted 320 people published up to July 2016. This dataset has only 51 of the people published in those years, from the review itself or from papers that may be reused, and 124 from later papers. [The 78 papers that belong here but could not be used](screening/not-included.csv) are listed with the reason |
+| How current is it? | [A script](tools/new_papers.py) looks for new papers about once a month. The last search for new papers was on 23 December 2026. [CHANGELOG.md](CHANGELOG.md) says what each version added |
+| How long did it take? | Two days for the first version, 22 and 23 December 2026, and six more since then, for corrections and for what was added. That is fast for so many papers, and one more reason to check a value before you use it |
 
 Read [LIMITATIONS.md](LIMITATIONS.md) before you rely on any number, and [METHODS.md](METHODS.md) for how it was made.
 
@@ -180,7 +183,7 @@ genetic counsellor. Please do not post anything about your own health here: ever
 **In your browser.** [The checking page](https://jberon.github.io/cmt2e-evidence/#/check) has a quick check for anyone, a list of every case with N98S for someone who knows CMT, and whole cards for people who know the field.
 The quick check shows one fact at a time beside the words of the paper, and you say whether the two match. [The list](https://jberon.github.io/cmt2e-evidence/#/check?list=N98S) has what our main
 table holds on the 20 reports of people with N98S, 240 lines for one sitting. At the end it shows what a mistake would change. It is also here [as a table](accuracy/list-n98s.csv). A card is one person, patient group, laboratory study or family tree, with short
-sentences that are right or wrong. A button opens the paper, in most cases at the exact words. The 367 cards come in a random order that nobody chose, so
+sentences that are right or wrong. A button opens the paper, in most cases at the exact words. The 369 cards come in a random order that nobody chose, so
 the answers give a fair estimate of how often the dataset is wrong. They stay in your browser until you copy or send them. If you wrote one of the papers, you can
 check just that one.
 
@@ -192,7 +195,7 @@ python3 tools/check.py
 ```
 
 The first command downloads the papers from the open data of PubMed Central into a folder called `papers/`. It takes a few minutes. The
-second compares 2,278 of the 2,345 quotes with them, letter by letter, and runs every other check. The other 67 quotes come from four papers that
+second compares 2,289 of the 2,356 quotes with them, letter by letter, and runs every other check. The other 67 quotes come from four papers that
 are not in PubMed Central. They are skipped, and the script says where to find those papers.
 
 `sh tools/build.sh` rebuilds every file that is worked out from the others and then runs the same checks. You need Python 3.12 or newer, the package
@@ -209,7 +212,7 @@ cite the original papers too, because they are the evidence.
 The licence covers this dataset, its guides and its scripts, © 2026 Joshua Beron. It does not cover:
 
 - the short quotes from papers. They stay under the terms of each paper, which are in [`data/sources.csv`](data/sources.csv)
-- the titles of papers, and what comes from ClinVar, dbSNP, gnomAD, UniProt, AlphaMissense, ESM1b and the Human Phenotype Ontology.
+- the titles of papers, and what comes from ClinVar, dbSNP, gnomAD, Genebass, UniProt, AlphaMissense, ESM1b and the Human Phenotype Ontology.
   Each has its own terms
 - the typeface of the web page, which is under the [SIL Open Font License](tools/page/fonts/OFL.txt)
 
@@ -217,4 +220,5 @@ Made by [Joshua Beron](https://github.com/jberon) with Claude, an AI model from 
 [Human Phenotype Ontology](https://hpo.jax.org), release 2026-12-09. Classes come from
 [ClinVar](https://www.ncbi.nlm.nih.gov/clinvar/), and frequencies from [gnomAD](https://gnomad.broadinstitute.org) and
 [dbSNP](https://www.ncbi.nlm.nih.gov/snp/). The scores are those of [AlphaMissense](https://doi.org/10.1126/science.adg7492) and [ESM1b](https://doi.org/10.1038/s41588-023-01465-0), by way of
-[ProtVar](https://www.ebi.ac.uk/ProtVar/). All were read on 23 December 2026, and gnomAD on 29 December.
+[ProtVar](https://www.ebi.ac.uk/ProtVar/). All were read on 23 December 2026, gnomAD on 29 December, and ClinVar again on 1 January 2027.
+The results of the UK Biobank on people with one cut-short copy are those of [Genebass](https://app.genebass.org), read on 1 January 2027.

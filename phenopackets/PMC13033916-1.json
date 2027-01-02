@@ -188,7 +188,7 @@
           },
           "reference": {
             "id": "PMID:41906391",
-            "description": "muscle atrophy below the knees and in proximal and distal upper limb muscles"
+            "description": "muscle atrophy below the knees and in proximal and distal upper limb muscles, including the triceps, biceps, deltoid, and intrinsic hand muscles"
           }
         }
       ]
@@ -206,15 +206,15 @@
           },
           "reference": {
             "id": "PMID:41906391",
-            "description": "muscle atrophy below the knees and in proximal and distal upper limb muscles"
+            "description": "muscle atrophy below the knees and in proximal and distal upper limb muscles, including the triceps, biceps, deltoid, and intrinsic hand muscles"
           }
         }
       ]
     },
     {
       "type": {
-        "id": "HP:0007149",
-        "label": "Distal upper limb amyotrophy"
+        "id": "HP:0008954",
+        "label": "Intrinsic hand muscle atrophy"
       },
       "evidence": [
         {
@@ -224,7 +224,7 @@
           },
           "reference": {
             "id": "PMID:41906391",
-            "description": "muscle atrophy below the knees and in proximal and distal upper limb muscles"
+            "description": "muscle atrophy below the knees and in proximal and distal upper limb muscles, including the triceps, biceps, deltoid, and intrinsic hand muscles"
           }
         }
       ]
@@ -491,7 +491,7 @@
   ],
   "metaData": {
     "created": "2027-01-01T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.31.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC13033916-1 (read by AI; no person has checked the whole record)",
+    "createdBy": "CMT2E evidence 0.32.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC13033916-1 (read by AI; no person has checked the whole record)",
     "resources": [
       {
         "id": "hp",

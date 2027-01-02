@@ -6,7 +6,7 @@ AI read the papers, and the maker of this dataset has checked 60 facts so far. O
 
 ![Number of people here with each kind of information](figures/what-was-measured.svg)
 
-**The largest gap is change over time.** Results from more than one examination were found for 8 of 178 people. No published study was found that follows a group of people with NEFL changes and reports them separately.
+**The largest gap is change over time.** Results from more than one examination were found for 8 of 175 people. No published study was found that follows a group of people with NEFL changes and reports them separately.
 
 To set two results against each other, or one result against the gene change or the years someone has had the disease, [make your own chart](https://jberon.github.io/cmt2e-evidence/#/chart).
 
@@ -35,7 +35,7 @@ Higher is worse on every scale. Values are in [`data/scores.csv`](../data/scores
 
 ![How people walk, by age](figures/walking.svg)
 
-How a person walks was found for 87 people. For 38 of them it comes from the functional disability scale (FDS), and for the others from the words of the paper.
+How a person walks was found for 84 people. For 38 of them it comes from the functional disability scale (FDS), and for the others from the words of the paper.
 
 | Age | People | Without an aid | With braces | With an aid | Aid not stated | Wheelchair or bed |
 |---|---:|---:|---:|---:|---:|---:|
@@ -43,7 +43,7 @@ How a person walks was found for 87 people. For 38 of them it comes from the fun
 | 10 to 19 | 14 | 2 | 4 | 3 | 5 | 0 |
 | 20 to 39 | 22 | 10 | 1 | 5 | 4 | 2 |
 | 40 or over | 39 | 10 | 0 | 5 | 12 | 12 |
-| not given | 6 | 0 | 1 | 0 | 5 | 0 |
+| not given | 3 | 0 | 1 | 0 | 2 | 0 |
 
 An aid is a cane, crutches, a walker, or the arm of another person. The FDS does not record braces, so some people in the first group may wear them. Where the aid is not stated, the paper says only that the person walks, or describes the gait.
 
@@ -144,7 +144,7 @@ Neurofilament light is the usual blood marker of nerve damage, and it is the pro
 
 Neither can stand for everyone with NEFL disease. The first does not say which changes its nine people carry. The three people in the second are from two families with one change, L97I, which ClinVar calls uncertain. The two also used different tests, one on plasma and one on serum, so their numbers cannot be compared. The authors of the first give two possible reasons for the low values: less of the protein in the nerve fibres, or a changed protein that the antibodies in the test no longer recognise.
 
-Other blood tests of single people are in [`data/blood_tests.csv`](../data/blood_tests.csv): creatine kinase (12), GDF15 (3), FGF21 (3), periaxin (3), NCAM1 (3).
+Other blood tests of single people are in [`data/blood_tests.csv`](../data/blood_tests.csv): creatine kinase (12), GDF15 (3), FGF21 (3), periaxin (3), NCAM1 (3), gamma fraction of the serum proteins (1), kappa light chains (1), lambda light chains (1), vitamin B12 (1).
 
 ## Biopsies
 
@@ -212,17 +212,17 @@ These papers report NEFL as a group, so the people cannot be told apart. A few o
 | two of them who also had the full score | 2 | CMTNS (CMT neuropathy score): 9.5 ± 3.5 (7 to 12) points | [Pisciotta 2023](https://pubmed.ncbi.nlm.nih.gov/37170966/) | — |
 | CMT1F (NEFL) in the supplement | 7 | CMTNS (CMT neuropathy score): 16 (first and third quartile 11 and 21.5) (5 to 29) points (median) | [Fridman 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4516002/) (Supplementary Table 1) | [Wang 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC6952315/) and [Rossor 2022](https://pubmed.ncbi.nlm.nih.gov/34851050/): possibly some of the same people. All three include patients from Iowa |
 | children with NEFL changes | 5 | age at diagnosis: 7 (probably first and third quartile 6 and 8) years (median); people with a foot deformity: 5 of 5; people with an ankle contracture: 4 of 5; people with hammertoes: 2 of 5; people with a dislocated hip: 1 of 5; people with scoliosis: 0 of 5; people with a demyelinating nerve study: 4 of 5; people with onset from age 0 to 3: 3 of 5; people with onset from age 4 to 10: 2 of 5 | [Alawneh 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC12735297/) (Figure 1) | — |
-| the two with NEFL changes (P440L; L254Ffs\*34) | 2 | hearing threshold, left ear: 250 Hz 87.5 ± 10.61, 500 Hz 85 ± 21.21, 1 kHz 90 ± 14.14, 2 kHz 75 ± 21.21, 4 kHz 65 ± 21.21; hearing threshold, right ear: 250 Hz 80 ± 14.14, 500 Hz 77.5 ± 10.61, 1 kHz 92.5 ± 17.68, 2 kHz 80 ± 28.28, 4 kHz 65 ± 63.64; people with auditory brainstem response present: left ear 1 of 2, right ear 1 of 2; people with cochlear microphonic present: left ear 1 of 2, right ear 1 of 2 | [Wang 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11043192/) (Supplementary Data 5) | — |
+| the two with NEFL changes (P440L; L254Ffs\*34) | 2 | hearing threshold, left ear: 250 Hz 87.5 ± 10.61, 500 Hz 85 ± 21.21, 1 kHz 90 ± 14.14, 2 kHz 75 ± 21.21, 4 kHz 65 ± 21.21; hearing threshold, right ear: 250 Hz 80 ± 14.14, 500 Hz 77.5 ± 10.61, 1 kHz 92.5 ± 17.68, 2 kHz 80 ± 28.28, 4 kHz 65 ± 63.64; people with auditory brainstem response present: left ear 1 of 2, right ear 1 of 2; people with cochlear microphonic present: left ear 1 of 2, right ear 1 of 2; people with onset from age 0 to 3: 1 of 2; people with onset after age 3: 1 of 2 | [Wang 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11043192/) (Supplementary Data 5, Table 3) | — |
 | one of the two with NEFL changes (P440L; L254Ffs\*34) | 1 | hearing threshold, left ear: 8 kHz 85; hearing threshold, right ear: 8 kHz 15; hearing threshold by steady-state response (ASSR), left ear: 500 Hz 64, 1 kHz 79, 2 kHz 67, 4 kHz 71; hearing threshold by steady-state response (ASSR), right ear: 500 Hz 64, 1 kHz 79, 2 kHz 77, 4 kHz 71 | [Wang 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11043192/) (Supplementary Data 5) | — |
 | one Karachay family (P22H) | 13 | age at onset: 13 to 18 years; median nerve conduction velocity: 30 to 42 m/s | [Zinchenko 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC6981994/) | — |
 | everyone examined in the Karachay-Cherkess Republic, Russia (P22H) | 410,367 | people with CMT2E in the population: 1:31,567 | [Zinchenko 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC6981994/) | — |
-| the Karachays among them (P22H) | — | people with CMT2E in the population: 1:12,496 | [Zinchenko 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC6981994/) | — |
+| the Karachays among them (P22H) | 162,444 | people with CMT2E in the population: 1:12,496 | [Zinchenko 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC6981994/) | — |
 | patients 1 to 3 (N98S) | 3 | arm motor conduction velocity: 23 to 35 m/s | [Horga 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5580821/) | — |
 | CMT2E | 9 | age: 46.9 ± 5.0 (standard error) years; blood TMPRSS5: 3.44 ± 0.14 (standard error) NPX (log2 scale) (median) | [Wang 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC6952315/) | [Rossor 2022](https://pubmed.ncbi.nlm.nih.gov/34851050/): probably the same nine people. [Fridman 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4516002/): possibly some of them |
 | CMT2E | 9 | age: 46.9 (95% interval 35.9 to 57.8) years; blood neurofilament light: 5.58 (3.84 to 17.6) pg/mL (median); blood neurofilament light: 3.8, 4.6, 5.0, 5.2, 5.6, 6.8, 7.7, 7.7, 17.6 pg/mL (each person) | [Rossor 2022](https://pubmed.ncbi.nlm.nih.gov/34851050/) (Figure 1) | [Wang 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC6952315/): probably the same nine people. [Fridman 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4516002/): possibly some of them |
-| everyone published up to July 2016, pooled (30 changes) | — | nerve biopsies with loss of large nerve fibres: 21 of 21; nerve biopsies with onion bulbs, or thin or irregularly folded myelin: 14 of 21; nerve biopsies with giant axons: 6 of 21; people with onset by age 3: 25 | [Horga 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5580821/) | every paper published up to July 2016: its people are in these counts |
-| everyone published up to July 2016 who had been examined, pooled (30 changes) | 173 | people with ataxia: 22 of 173; people with pyramidal signs: 13 of 173; people with raised creatine kinase: 14 of 173 | [Horga 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5580821/) | every paper published up to July 2016: its people are in these counts |
-| everyone published up to July 2016 whose arm nerves had been tested, pooled (30 changes) | 115 | people whose arm motor conduction velocity was 38 m/s or more in every nerve: 44 of 115; people with arm motor conduction velocities on both sides of 38 m/s: 24 of 115; people whose arm motor conduction velocity was below 38 m/s in every nerve: 47 of 115 | [Horga 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5580821/) | every paper published up to July 2016: its people are in these counts |
+| everyone published up to July 2016, pooled (up to 27 changes) | — | nerve biopsies with loss of large nerve fibres: 21 of 21; nerve biopsies with onion bulbs, or thin or irregularly folded myelin: 14 of 21; nerve biopsies with giant axons: 6 of 21; people with onset by age 3: 25 | [Horga 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5580821/) | every paper published up to July 2016: its people are in these counts |
+| everyone published up to July 2016 who had been examined, pooled (up to 27 changes) | 173 | people with ataxia: 22 of 173; people with pyramidal signs: 13 of 173; people with raised creatine kinase: 14 of 173 | [Horga 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5580821/) | every paper published up to July 2016: its people are in these counts |
+| everyone published up to July 2016 whose arm nerves had been tested, pooled (up to 27 changes) | 115 | people whose arm motor conduction velocity was 38 m/s or more in every nerve: 44 of 115; people with arm motor conduction velocities on both sides of 38 m/s: 24 of 115; people whose arm motor conduction velocity was below 38 m/s in every nerve: 47 of 115 | [Horga 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5580821/) | every paper published up to July 2016: its people are in these counts |
 | NEFL | 4 | nerve size on ultrasound: not enlarged at the median and great auricular nerves, unlike in CMT1A | [Noto 2015](https://pubmed.ncbi.nlm.nih.gov/25091364/) (abstract) | — |
 | CMT2E/CMT1F | — | nerve size on ultrasound: the title says that it confirms an axonal disease | [Luigetti 2016](https://pubmed.ncbi.nlm.nih.gov/27458838/) (abstract) | — |
 | CMT2E, counted with CMT2A as axonal CMT | — | brain diffusion MRI: abnormal white matter, in step with disability | [Lee 2017](https://pubmed.ncbi.nlm.nih.gov/27863451/) (abstract) | — |
@@ -241,8 +241,8 @@ Quotes and notes are in [`data/group_results.csv`](../data/group_results.csv).
 
 ## What each measure covers
 
-- **Nerve tests**: 1,158 results from 87 people, each with nerve, side, place and age where given: [`data/electrophysiology.csv`](../data/electrophysiology.csv).
-- **MRI**: 1,110 readings from 9 people in one Korean paper: fat in 23 muscles of the thigh and calf, and the size of the sciatic nerve or its branches.
+- **Nerve tests**: 1,162 results from 87 people, each with nerve, side, place and age where given: [`data/electrophysiology.csv`](../data/electrophysiology.csv).
+- **MRI**: 1,110 readings from 9 people in one Korean paper: fat in 23 muscles of the thigh and calf, and the size of the sciatic nerve.
 - **Not found for single people with NEFL changes**: walking distance or speed, grip measured with a device, quality of life, and data from wearable sensors. One child has a walking test and grip as parts of the children's score. This is what these papers print, not proof that nobody has measured more.
 
 Written by `tools/make_summaries.py` from the files in `data/`. Do not edit by hand. <!-- not on the web page -->

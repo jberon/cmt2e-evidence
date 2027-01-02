@@ -428,7 +428,7 @@ function answerOf(w, turned) {
 }
 /* How many people carry each of some gene changes, or come from a country. Everyone with the change counts, whether ill or not, unless people were chosen. */
 function carriersOf(w, changes) {
-  const some = [onlyOf(w), w.state.except.length && `without people ${exceptOf(w)}`].filter(Boolean).join(', '), told = mine => { const homes = uniq(mine.map(p => p.analysis.family_key)), kin = Object.values(CHART.shared).map(some => some.filter(f => homes.includes(f)).length).find(n => n > 2); return `from ${many(homes.length, 'family', 'families')}.${kin ? ` ${kin} of these families probably have an ancestor in common.` : ''}`; }, chosen = w.chosen.map(i => PERSON(CHART.ids[i]));
+  const some = [onlyOf(w), w.state.except.length && `without people ${exceptOf(w)}`].filter(Boolean).join(', '), told = mine => { const homes = uniq(mine.map(p => p.analysis.family_key)), kin = Object.values(CHART.shared).map(some => some.filter(f => homes.includes(f)).length).find(n => n > 2); return `from ${many(homes.length, 'family', 'families')}.${kin ? ` ${kin} of these families carry a change that probably goes back to one founder.` : ''}`; }, chosen = w.chosen.map(i => PERSON(CHART.ids[i]));
   return !changes.length ? `${many(chosen.length, 'person', 'people')} ${some}, ${told(chosen)}` : changes.map(c => { const mine = (some ? chosen : COUNTED).filter(p => p.change === c); return some ? mine.length ? `${many(mine.length, 'person', 'people')} with ${c} ${some}, ${told(mine)}` : `Nobody with ${c} is among the people ${some}.` : `${many(mine.length, 'person here carries', 'people here carry')} ${c}, ${told(mine)}`; }).join(' ');
 }
 /* How many people are in the picked group, where they are too few for any comparison. */

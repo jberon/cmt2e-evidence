@@ -33,6 +33,24 @@
     },
     {
       "type": {
+        "id": "HP:0009027",
+        "label": "Foot dorsiflexor weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:35044100",
+            "description": "distal weakness of leg +"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0011808",
         "label": "Decreased patellar reflex"
       },
@@ -276,7 +294,7 @@
   ],
   "metaData": {
     "created": "2027-01-01T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.31.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC8830812-37 (read by AI; no person has checked the whole record)",
+    "createdBy": "CMT2E evidence 0.32.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC8830812-37 (read by AI; no person has checked the whole record)",
     "resources": [
       {
         "id": "hp",

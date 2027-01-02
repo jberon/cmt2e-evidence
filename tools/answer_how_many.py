@@ -183,7 +183,7 @@ def found():
 
 
 def reviewed(): return sum(people_in(r) for r in data('published_counts'))   # people whom the review of 2017 counted
-def people_in(r): return int(r['people_in_families']) + int(r['people_without_affected_relatives'])
+def people_in(r): return sum(int(number(r[c]) or 0) for c in ('people_in_families', 'people_without_affected_relatives'))   # three changes are named there without a count
 
 
 def at_least(place):
@@ -207,7 +207,7 @@ def carried():
     for p in people_here():
         if p['protein_change'] == 'NR': continue
         s = out[p['protein_change']]; s[0].add(p['family_key']); s[1] += p['affected'] == 'yes'; s[2].add(home(p))
-    rows = {c: Carried(len(out[c][0]) if c in out else 0, out[c][1] if c in out else 0, int(there[c]['families']) if c in there else 0, people_in(there[c]) if c in there else 0, sorted(out[c][2]) if c in out else []) for c in {*out, *there}}
+    rows = {c: Carried(len(out[c][0]) if c in out else 0, out[c][1] if c in out else 0, int(number(there[c]['families']) or 0) if c in there else 0, people_in(there[c]) if c in there else 0, sorted(out[c][2]) if c in out else []) for c in {*out, *there}}
     return dict(sorted(rows.items(), key=lambda x: (-x[1].families, -x[1].reviewed_families, x[0])))
 
 

@@ -8,6 +8,8 @@ from common import DOI, GNOMAD, JULIA, QUOTES, ROOT, SEARCHED_ON, arm_speed, by_
 from make_questions import asked
 from answer_chart import for_page as own_chart
 from answer_how_many import for_page as how_many
+from answer_names import names_chart
+from answer_one_copy import on_its_page, one_copy_chart
 from answer_over_time import over_time
 from answer_walking import for_page as help_walking
 from make_answers import PAGES as ANSWERS
@@ -21,7 +23,7 @@ REPO = 'https://github.com/jberon/cmt2e-evidence'
 ROUTES = {'VARIANTS.md': ('changes', 'Every change'), 'PHENOTYPES.md': ('phenotypes', 'What each change looks like'), 'OUTCOMES.md': ('measures', 'What has been measured'), 'COHORTS.md': ('groups', 'Where people were tested'),
           'TREES.md': ('trees', 'Family trees'), 'MODELS.md': ('models', 'Laboratory studies'), 'CURATION.md': ('curators', 'For classifying variants'), 'LITERATURE.md': ('papers', 'The papers'), 'GAPS.md': ('gaps', 'What is still missing'),
           'ANSWERS.md': ('answers', 'Answers from the data'), 'OVER_TIME.md': ('over-time', 'Which test results are worse in people who have had it longer?'), 'HELP_WALKING.md': ('help-walking', 'When do people start to need help walking?'),
-          'HOW_MANY.md': ('how-many', 'How many people may have CMT2E?'), 'OWN_CHART.md': ('chart', 'Ask a question, get a chart')}
+          'HOW_MANY.md': ('how-many', 'How many people may have CMT2E?'), 'ONE_COPY.md': ('one-copy', 'Does one cut-short copy of NEFL cause CMT2E?'), 'NAMES.md': ('names', 'Does a search for CMT2E find the people who have it?'), 'OWN_CHART.md': ('chart', 'Ask a question, get a chart')}
 THREE = dict(zip('ARNDCQEGHILKMFPSTWYV', 'Ala Arg Asn Asp Cys Gln Glu Gly His Ile Leu Lys Met Phe Pro Ser Thr Trp Tyr Val'.split()))
 
 
@@ -113,9 +115,9 @@ def changes():
     for v in data('variants'):
         s, key = S[v['variant_id']], v['protein_short'] if v['protein_short'] != 'NR' else v['cdna_normalised']
         c = out.setdefault(key, {'name': key, 'protein': v['protein_normalised'], 'kind': v['consequence'], 'region': v['domain'], 'codon': int(v['codon']), 'predicted': [f'{name} {predicted(v, p)}' for p, (name, _) in PROGRAMS.items() if v[p] != 'NR'], 'early': int(v['codon']) < start, 'find': [], 'dna': [], 'nerves': profile(by[key]) if key in by else [],
-                                'copies': both_copies(by.get(key, []), key), 'began': ways(by.get(key, [])), 'when': when(by.get(key, [])), 'behind': behind(by.get(key, [])), 'reviewed': reviewed_onset(key, by.get(key, [])), 'sought': found_by_sign(by.get(key, [])), 'from': [[i, n, whom.replace('NR', '')] for i, _, n, whom in came_from(by.get(key, []))], 'first': [[i, n] for i, _, n in read_first(by.get(key, []))], 'grouped': only_together(key)})
+                                'copies': both_copies(by.get(key, [])), 'cut': [[text, to.removeprefix(PAGE)] for text, to in on_its_page(key, by.get(key, []))], 'began': ways(by.get(key, [])), 'when': when(by.get(key, [])), 'behind': behind(by.get(key, [])), 'reviewed': reviewed_onset(key, by.get(key, [])), 'sought': found_by_sign(by.get(key, [])), 'from': [[i, n, whom.replace('NR', '')] for i, _, n, whom in came_from(by.get(key, []))], 'first': [[i, n] for i, _, n in read_first(by.get(key, []))], 'grouped': only_together(key)})
         c['find'] += [n for n in names(v) if n not in c['find']]
-        words = re.match(r'\[(.*?)\]', clinvar(v)); n = lambda column: int(s[column]); g = G.get(v['variant_id'], {'listed': 'no', 'notes': 'NR'})
+        words = re.match(r'\[(.*?)\]', clinvar(v)); n = lambda column: 0 if s[column] == 'NR' else int(s[column]); g = G.get(v['variant_id'], {'listed': 'no', 'notes': 'NR'})
         frequencies = [[name, v[f'{column}_af'], v[f'{column}_alleles']] for column, name in (('gnomad_exomes', 'gnomAD exomes'), ('gnomad_genomes', 'gnomAD genomes')) if v[f'{column}_af'] not in ('NR', '')]
         c['dna'].append(kept({
             'id': v['variant_id'], 'dna': v['cdna_normalised'], 'printed': v['cdna_as_printed'] if v['cdna_normalised'] == 'NR' else 'NR', 'g38': v['genomic_grch38'], 'g37': v['genomic_grch37'], 'spdi': v['spdi'], 'rs': v['dbsnp'],
@@ -325,7 +327,8 @@ def build():
     part = lambda name, mode='r': open(os.path.join(ROOT, 'tools', 'page', name), mode, **({} if 'b' in mode else {'encoding': 'utf-8'})).read()
     font = lambda name: base64.b64encode(part('fonts/' + name, 'rb')).decode()
     views = ''.join(f'<template id="view-{route}">\n{to_html((PAGES | ANSWERS)[name]())}\n</template>\n' for name, (route, _) in ROUTES.items())
-    figures = ''.join(f'<template id="figure-{name}">{draw(page=True)}</template>\n' for name, draw in (FIGURES | TREES).items()) + ''.join(f'<template id="figure-{name}-narrow">{draw(page=True, narrow=True)}</template>\n' for name, draw in NARROW.items())
+    both_ways = {'one-copy': one_copy_chart, 'names': names_chart}   # drawn in two widths by one function each
+    figures = ''.join(f'<template id="figure-{name}">{draw(page=True)}</template>\n' for name, draw in (FIGURES | TREES | both_ways).items()) + ''.join(f'<template id="figure-{name}-narrow">{draw(page=True, narrow=True)}</template>\n' for name, draw in (NARROW | both_ways).items())
     style = part('style.css').replace('__LATIN__', font('atkinson-latin.woff2')).replace('__LATIN_EXT__', font('atkinson-latin-ext.woff2')) + STYLE.replace('system-ui,', 'inherit,system-ui,')
     script = lambda what: json.dumps(what, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     app = part('app.js').replace('/*CHECK*/', part('check.js') + part('list.js')).replace('/*ANSWERS*/', part('answers.js')).replace('/*CHART*/', part('chart.js') + part('ask.js'))

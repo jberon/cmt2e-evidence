@@ -1,8 +1,8 @@
 # What the checks found
 
-Two readings that agree are not proof that they are right. So all but ten of the 178 people have had one more check, by AI or by script:
+Two readings that agree are not proof that they are right. So all but ten of the 175 people have had one more check, by AI or by script:
 
-- **93 people** were read a third time by a stronger model that was not shown the dataset.
+- **90 people** were read a third time by a stronger model that was not shown the dataset.
 - **75 people, from 5 papers**, were compared with a separate reference made from the paper.
 - **10 people** are only in family trees. Two different models read those trees separately, and nothing differed.
 
@@ -18,8 +18,11 @@ those gave a person a wrong gene change, sex, age, sign or test result, but seve
 **The pictures came next.** All figures of the papers were looked at, and what they show about people with NEFL changes was read twice, by two different models.
 [What this found](#the-pictures) is below.
 
-**The main table came last.** For versions 0.27.0 and 0.28.0, its gaps were compared with the papers, which filled 232 of them, and so were its values. 24 values said more than their paper, and they were taken back. Of the last 1,575 values none was wrong, and the readers
+**Then came the main table.** For versions 0.27.0 and 0.28.0, its gaps were compared with the papers, which filled 232 of them, and so were its values. 24 values said more than their paper, and they were taken back. Of the last 1,575 values none was wrong, and the readers
 caught 84 of 85 mistakes that had been hidden among them. [How that was done](#everyone-else-value-by-value)
+
+**In January 2027, every record was compared with its paper once more**, by Claude in a separate chat. Again no gene change, sex, age, score or nerve result had been copied wrongly. But 74 other things did not match, 27 of them
+larger, such as three patients who were counted twice and two people who were counted as ill although their paper does not say how they are. Each was looked up in the papers and corrected. [What they were](../METHODS.md#11-a-re-reading-of-every-record).
 
 ## How the first two readings compared
 

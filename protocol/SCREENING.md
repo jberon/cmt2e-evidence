@@ -104,6 +104,19 @@ Not every group says how common an NEFL change is among people with CMT. [`tools
 which ones count for [the answer on how many people may have CMT2E](../summaries/HOW_MANY.md#how-it-was-worked-out), and gives the reason for every one that does not. The rule was made after the groups had
 been read.
 
+## The search of 1 January 2027
+
+Every entry on NEFL in ClinVar was read once more. Together they cite 172 papers, in their lists or in the remarks of the laboratories. 99 of these were on a list here. Of the others, seven belong here
+([`screening/second-search.csv`](../screening/second-search.csv) has them). The rest are reviews, rules for classifying, papers on other genes, earlier versions of papers that are on a list here, and the
+like.
+
+Two of the seven are laboratory studies, and one of them writes NF-L, not NEFL. So Europe PMC was asked for more papers of that kind. AI read the titles and abstracts of the 98 that were on no list here.
+None of them studies a change in NEFL.
+
+```
+(TITLE_ABS:"NF-L" OR TITLE_ABS:"NFL" OR TITLE_ABS:"NEFL" OR TITLE_ABS:"neurofilament" OR TITLE_ABS:"neurofilaments" OR TITLE_ABS:"intermediate filament") AND (TITLE_ABS:"Charcot-Marie-Tooth" OR TITLE_ABS:"CMT" OR TITLE_ABS:"CMT2" OR TITLE_ABS:"CMT2E" OR TITLE_ABS:"hereditary motor and sensory neuropathy" OR TITLE_ABS:"inherited neuropathy" OR TITLE_ABS:"inherited peripheral neuropathy") AND SRC:MED
+```
+
 ## The search for counts of CMT
 
 This search, also on 29 December 2026, was for the other half of [the answer on how many people may have CMT2E](../summaries/HOW_MANY.md): papers that count how many people in a

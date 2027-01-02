@@ -9,14 +9,15 @@ Read this before you use any number in it.
 2. **Readings that agree can still be wrong.** They all come from models of one company, so a mistake that one tends to make,
    another may make too. The later checks found mistakes that two readings had shared: nerve results left out, "no response" stored
    as if nothing was reported, results for all nerves stored as results for the legs, and a wrong detail in 20 of 64 patient
-   groups. A later check, of 4,110 sentences, found 22 wrong, most of them about groups or in notes. The newest one, of 1,575 values in the main
-   table, found none that was wrong. A person would probably still find some.
+   groups. A later check, of 4,110 sentences, found 22 wrong, most of them about groups or in notes. Another one, of 1,575 values in the main
+   table, found none that was wrong. Then every record was compared with its paper once more, and 74 things came to light that did not match, 27 of them larger: three patients had been counted twice, two
+   people had been counted as ill although their paper does not say how they are, and signs of weakness did not follow the notes under a table ([METHODS.md](METHODS.md#11-a-re-reading-of-every-record)). A person would probably still find more.
    [accuracy/README.md](accuracy/README.md) says what was found.
 
 3. **It is only part of what has been published, and thin on the older papers.** A 2017 review counted 320 people published up
    to July 2016, in 67 families if each person without affected relatives counts as one. This dataset has 51 people of those
-   years, from the review itself or from papers that may be reused, and 127 from later papers. 73 papers that belong here could
-   not be used: 44 are behind a subscription and 24 were left out for rights reasons (see 13). Seven of the 73 only tell of groups in which
+   years, from the review itself or from papers that may be reused, and 124 from later papers. 78 papers that belong here could
+   not be used: 49 are behind a subscription and 24 were left out for rights reasons (see 13). Seven of the 78 only tell of groups in which
    nobody had a change. [Each is listed](screening/not-included.csv). There are surely others that the searches missed.
 
 4. **The number of people with a change does not show how common it is.** It depends on which papers may be reused. P22S has 72
@@ -28,33 +29,33 @@ Read this before you use any number in it.
    | Counted | Number |
    |---|---:|
    | records, one for each person in each paper | 183 |
-   | people, without the 5 records that repeat someone from another paper | 178 |
-   | of these, people with signs of the disease | 172 |
-   | people, if PMC8830812-37 and PMC8830812-38 are one person | 177 |
-   | people, without 32979786-3, whom the paper counts but did not test | 177 |
-   | people, if all 12 possible repeats are repeats | 166 |
+   | people, without the 8 records that repeat someone from another paper | 175 |
+   | of these, people with signs of the disease | 167 |
+   | people, if PMC8830812-37 and PMC8830812-38 are one person | 174 |
+   | people, without 32979786-3, whom the paper counts but did not test | 174 |
+   | people, if all 9 possible repeats are repeats | 166 |
 
-   166 to 178 shows what the rule does to the count. It is not a margin of error, and the true number can lie outside it: repeats that the
+   166 to 175 shows what the rule does to the count. It is not a margin of error, and the true number can lie outside it: repeats that the
    papers give no sign of would not have been caught. `possible_repeat_of` in `analysis.csv` says whom someone may repeat, and
    [`data/duplicates.csv`](data/duplicates.csv) says why.
 
 6. **`NR` means that the paper does not say.** An empty hearing field does not mean normal hearing. How often each field is filled,
-   for the 178 people:
+   for the 175 people:
 
    | Field | Filled |
    |---|---:|
-   | sex | 84% |
-   | whether the change is new, or how it is passed on | 70% |
-   | age when examined | 65% |
+   | sex | 87% |
    | type of neuropathy | 69% |
-   | one or two copies changed | 61% |
+   | whether the change is new, or how it is passed on | 69% |
+   | age when examined | 66% |
+   | one or two copies changed | 60% |
    | age when it began, as a number | 58% |
-   | walking | 49% |
+   | walking | 48% |
    | brain or spinal cord | 37% |
-   | hearing | 26% |
+   | hearing | 25% |
    | ancestry | 16% |
 
-   So do not calculate a rate from these columns. "Hearing loss in x% of carriers" cannot be worked out from this dataset. 30 people are
+   So do not calculate a rate from these columns. "Hearing loss in x% of carriers" cannot be worked out from this dataset. 29 people are
    known by little more than their change: no age, no nerve test and no sign. 10 of them are only in a family tree, where a filled
    symbol is all that says that they are ill. `only_in_family_tree` in `analysis.csv` marks them.
 
@@ -63,7 +64,7 @@ Read this before you use any number in it.
    that are left will be ours too.
 
 7. **Published people are not typical people.** The unusual and the severe are more likely to be written up. Two papers supply 65
-   of the 178 people, and many of the others are relatives of each other.
+   of the 175 people, and many of the others are relatives of each other.
 
 8. **For nearly everyone there are results from one examination only.** 8 people were examined more than once with results. A
    difference between younger and older people here does not show how one person changes.
@@ -88,9 +89,10 @@ Read this before you use any number in it.
       type of change.
     - The father in PMC11949311 is included, although the paper never says outright that he carries the change.
     - One child in PMC12735297 is included although the paper does not name the change.
+    - Two people in PMC6627755, a paper on tests of embryos, are called patients, but it does not say whether they are ill, or which of the two parents carries the change. Their health is `NR`.
 
-12. **Classes, frequencies and predictions are copies.** They were read from ClinVar, dbSNP and the European Bioinformatics Institute on
-    23 December 2026, and from gnomAD on 29 December, and they change. gnomAD left out groups of patients with a disease of childhood, so a
+12. **Classes, frequencies and predictions are copies.** They were read from dbSNP and the European Bioinformatics Institute on
+    23 December 2026, from gnomAD on 29 December, and from ClinVar on 1 January 2027, and they change. gnomAD left out groups of patients with a disease of childhood, so a
     change that it lists nobody with can still be carried by people with CMT2E. No class in any table is this dataset's own opinion. A score from a prediction program is a computer's estimate and not a finding in people. Near
     the start of the protein, such scores give no evidence even for changes that are known to cause disease.
 
@@ -101,7 +103,7 @@ Read this before you use any number in it.
     from their full texts was then removed, except how many people each one describes.
 
 14. **`analysis.csv` and `phenotypes.csv` involve choices.** They group the papers' wording and give signs standard names, so some
-    detail is lost. An AI made the choices, and they can be corrected in [`tools/maps/`](tools/maps/). 198 of the 822 wordings have
+    detail is lost. An AI made the choices, and they can be corrected in [`tools/maps/`](tools/maps/). 200 of the 828 wordings have
     no standard name, because they are normal results, details of a test, or too vague. A sign with no row was not reported, which is
     not the same as absent.
 
@@ -109,11 +111,11 @@ Read this before you use any number in it.
     ruled out first, and some include the same people. A share can be worked out only where `kind_of_count` starts with `screened`,
     both numbers are given, and both count the same thing, for example families. Where commoner causes were ruled out first, the share is
     higher than among everyone with CMT. A study that found nobody with an NEFL change often does not name the gene in its abstract, so such groups are
-    easier to miss, and that too makes the share look higher. For eleven groups the number comes from a table in another paper, and not from their own.
+    easier to miss, and that too makes the share look higher. For ten groups the number comes from a table in another paper, and not from their own.
     The counts of how many people have CMT differ even more, because each looked for people in its own way. For most of them only the free abstract was read.
 
-16. **The list of laboratory work is a list, not a judgement.** It has 94 entries from 51 papers, one for each change and kind of model in a paper, so
-    entries are not studies. 61 of them were read from the abstract alone. Several papers can use
+16. **The list of laboratory work is a list, not a judgement.** It has 98 entries from 53 papers, one for each change and kind of model in a paper, so
+    entries are not studies. 65 of them were read from the abstract alone. Several papers can use
     cells from the same person, and the notes say where that is known. Only published work
     is there. A programme that has been announced or funded, but not published, is not in it, and that says nothing about whether
     the work continues.

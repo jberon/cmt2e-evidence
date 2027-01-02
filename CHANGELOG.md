@@ -1,5 +1,34 @@
 # Changes
 
+## 0.32.0 (2027-01-01)
+
+**175 people instead of 178, and three new pages**
+
+Corrected:
+
+- Every record was compared with its paper once more. No gene change, sex, age, score or nerve result had been copied wrongly, but 74 other things did not match. Each was looked up in the papers and corrected.
+  [What they were](METHODS.md#11-a-re-reading-of-every-record).
+- **There are 175 people now, and 167 of them have signs.** Three patients of one hospital in Bangkok were counted twice, because two papers have them. Two people with P8R were counted as ill, although their paper does
+  not say how they are.
+- So there are 18 people with N98S instead of 19, and three with L94F instead of five. L94F was new in two families, and not in four.
+- 37 people of the largest study have more exact signs, such as a weak hand, a foot that is hard to lift, or weakness of the thigh. The notes under its table say which muscles each step means.
+- The change c.1272del makes a stop at codon 424. It is called Y424\* now, and the old name still finds it.
+
+New:
+
+- [Does one cut-short copy of NEFL cause CMT2E?](summaries/ONE_COPY.md) Mostly not, as far as can be told. All 20 people on record with both copies cut short are ill. With only one there are ten parents who
+  are well, six people who are ill, 121 people in gnomAD, about 60 of them volunteers of UK Biobank. The page gives both sides, what a study can take from it, and 15 entries in ClinVar that could settle what is open.
+  The page of each change that cuts the protein short says who else is known with it.
+- [Does a search for CMT2E find the people who have it?](summaries/NAMES.md) It misses most of them. The papers describe these people under 17 names, and the page shows what each of ten searches finds.
+  `python3 tools/try_searches.py` runs them again.
+- [The page for classifying variants](summaries/CURATION.md) now begins with what stands out. For 9 of the 17 open changes that laboratories have rated, no entry in ClinVar cites a paper that describes the people
+  here. A new table shows what the entries say, when they were last looked at, and which papers they cite.
+- It also warns of codon 472, where the older reference genome, GRCh37, has one letter too many. Three entries in ClinVar probably show that, and no change in a patient.
+- ClinVar was read again on 1 January 2027. No change here has another class than before. One that it lists as disease-causing had been missed, Q373\*, so there are now 123 changes.
+- In ClinVar, laboratories name seven papers that were on no list here. Two are laboratory studies, and they were added. Five tested patients but are behind a subscription, so they are now on the list of papers that
+  could not be used. For papers that nobody here can read, the entries also say which changes they saw in people, and that is noted for 13 more.
+- `node tools/page/open_pages.js` now follows every mark of a chart that leads somewhere.
+
 ## 0.31.0 (2027-01-01)
 
 **Ask a question in plain English, and get a chart**

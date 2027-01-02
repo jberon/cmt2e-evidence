@@ -97,13 +97,15 @@ def abstracts(pmids):
 if __name__ == '__main__':
     studies, counts = data('models_and_therapies'), data('cmt_counts')
     wanted = {s['source_id']: [] for s in data('sources')} | {i: [] for m in studies for i in re.findall(r'^PMC\d+|(?<=\()PMC\d+', m['evidence_source'] + '\n' + m['variant_named_in'], re.M)}
+    wanted |= {r['source_id']: [] for r in data('cohorts') if r['read_from'] == 'full text' and r['source_id'].startswith('PMC') and r['source_id'] not in wanted}
     wanted |= {i: [] for r in counts if r['read_from'].startswith('full text') for i in re.findall(r'PMC\d+', r['read_from']) or [r['pmcid']] if i not in wanted}
     for r in read('tools', 'maps', 'supplementary_files.csv'): wanted[r['source_id']].append(r['file'])
     elsewhere = [s for s in data('sources') if not s['source_id'].startswith('PMC')]
     papers = sorted(i for i in wanted if i.startswith('PMC'))
     print(f'Downloading {len(papers)} papers to papers/ ...')
     with ThreadPoolExecutor(4) as pool: failed = [f for some in pool.map(lambda i: paper(i, wanted[i]), papers) for f in some]
-    abstracts(sorted({r['pmid'] for r in studies if r['evidence_source'] == 'abstract'} | {r['pmid'] for r in counts if r['read_from'] == 'abstract'}))
+    abstracts(sorted({r['pmid'] for r in studies if r['evidence_source'] == 'abstract'} | {r['pmid'] for r in counts if r['read_from'] == 'abstract'} 
+              | {r['source'] for r in read('tools', 'maps', 'cut_short.csv') if r['known_from'].startswith('abstract')}))
     for f in failed: print('Not saved:', f)
     print(f'{len(elsewhere)} papers are not in PubMed Central. To check their quotes too, save the text of each as papers/<ID>.txt:')
     for s in elsewhere: print(f"  {s['source_id']}  {s['first_author']} {s['year']}  https://doi.org/{s['doi']}")

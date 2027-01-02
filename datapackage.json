@@ -2,8 +2,8 @@
  "profile": "tabular-data-package",
  "name": "cmt2e-evidence",
  "title": "CMT2E evidence: published people with NEFL changes",
- "description": "178 published people with a change in the gene NEFL (Charcot-Marie-Tooth disease type 2E, also reported as type 1F and as dominant intermediate G), from 50 papers, with the families, nerve results, strength, scores, scans and signs that the papers give for them, and what is published on each change. Read by AI at least twice, with the words behind each person. The maker of this dataset, who is not a clinician, has compared 60 facts with the papers, and all of them matched. Whole records have not been checked by a person yet. Not a registry and not medical advice.",
- "version": "0.31.0",
+ "description": "175 published people with a change in the gene NEFL (Charcot-Marie-Tooth disease type 2E, also reported as type 1F and as dominant intermediate G), from 50 papers, with the families, nerve results, strength, scores, scans and signs that the papers give for them, and what is published on each change. Read by AI at least twice, with the words behind each person. The maker of this dataset, who is not a clinician, has compared 60 facts with the papers, and all of them matched. Whole records have not been checked by a person yet. Not a registry and not medical advice.",
+ "version": "0.32.0",
  "created": "2027-01-01T00:00:00Z",
  "homepage": "https://jberon.github.io/cmt2e-evidence/",
  "repository": "https://github.com/jberon/cmt2e-evidence",
@@ -41,8 +41,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 110968,
-   "hash": "sha256:490ab50923624243ed469d1d0e1b8055e44f5270aca2ecb3ee62107df3405844",
+   "bytes": 110659,
+   "hash": "sha256:d07e913385954d0e912d99310f65b4659710648167c146b6d7cb1fa13f714142",
    "rowCount": 183,
    "schema": {
     "fields": [
@@ -129,7 +129,7 @@
      {
       "name": "clinvar_class",
       "type": "string",
-      "description": "ClinVar's class for the change, read on 2026-12-23. NR for one change that could not be looked up, because the paper prints a DNA change that is not possible"
+      "description": "ClinVar's class for the change, read on 2027-01-01. NR for one change that could not be looked up, because the paper prints a DNA change that is not possible"
      },
      {
       "name": "change_assumed",
@@ -480,8 +480,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 283537,
-   "hash": "sha256:aacf657f7f90e26c360053500a77032281b37a2e7aa34ff3a70b160cc01670d2",
+   "bytes": 290168,
+   "hash": "sha256:181e9fb1c6d3fee9b9ddba71941dbc3551ef57ec3f16f379ac81f713bb3c5608",
    "rowCount": 183,
    "schema": {
     "fields": [
@@ -722,9 +722,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 33713,
-   "hash": "sha256:30b5a1b752d4c42787d41c2e78e58904b584f52dab015cf484ddcdcca25869a4",
-   "rowCount": 113,
+   "bytes": 33231,
+   "hash": "sha256:9f9cc2f7e4048c843c88c9fe074d6fe2fab32d500f7b265afc5ffa537ca5b68e",
+   "rowCount": 110,
    "schema": {
     "fields": [
      {
@@ -760,7 +760,7 @@
      {
       "name": "affected_carriers",
       "type": "integer",
-      "description": "Of those, how many are affected and not known to be without the change. One of them was never tested, as the notes of that family say"
+      "description": "Of those, how many are affected and carry the change. One affected person who was never tested is left out, as the notes of that family say"
      },
      {
       "name": "unaffected_carriers",
@@ -805,7 +805,7 @@
      {
       "name": "de_novo_basis",
       "type": "string",
-      "description": "How the paper shows that the change is new: trio sequencing (parents and child read together), both parents tested, relatives tested (it does not say which), the paper only says so, or assumed by the authors"
+      "description": "How the paper shows that the change is new: trio sequencing (parents and child read together), both parents tested, relatives tested (it does not say which), or the paper only says so"
      },
      {
       "name": "parents_confirmed",
@@ -835,7 +835,7 @@
      {
       "name": "shared_ancestor",
       "type": "string",
-      "description": "Whether the families with this change in the paper have it from one shared ancestor: likely (the authors think so for most of these families), no (the DNA around the gene differs between them), or NR"
+      "description": "Whether the families with this change in the paper have it from one shared ancestor: likely (one paper, on T88P: it shows that 10 of its 13 families are related, does not say which, found no ancestor common to all, and suggests one founder), no (the DNA around the gene differs between them), or NR"
      },
      {
       "name": "shared_ancestor_quote",
@@ -886,7 +886,7 @@
    "mediatype": "text/csv",
    "encoding": "utf-8",
    "bytes": 56152,
-   "hash": "sha256:307bb283bafba3ec8a7d96cc47b31b2da4c48b97692136fc07e4becdf6248fd8",
+   "hash": "sha256:1a5b06d6f36429ffa14df288aa5a49401bcf52537771c54e222581c459b62dbc",
    "rowCount": 201,
    "schema": {
     "fields": [
@@ -1064,9 +1064,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 206790,
-   "hash": "sha256:3810b5d1d2a784764e65cc62274af1321dae5de22c0bb55b00df02ada9bbbcbb",
-   "rowCount": 1860,
+   "bytes": 216777,
+   "hash": "sha256:07a708bbe027d53bf14cecc493163a71278c0fd3739356e8e073fe2518aafdb8",
+   "rowCount": 1946,
    "schema": {
     "fields": [
      {
@@ -1303,9 +1303,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 250642,
-   "hash": "sha256:9f8d6d8aaff666aba41da7b181693ec7ed0d54d784cd321105c3335ff456aff8",
-   "rowCount": 1158,
+   "bytes": 251539,
+   "hash": "sha256:1585fed5ce1e04c57de2d46706dd548799c2539ac7cc1524afbbf42cb556dc54",
+   "rowCount": 1162,
    "schema": {
     "fields": [
      {
@@ -1376,7 +1376,7 @@
      {
       "name": "agreement",
       "type": "string",
-      "description": "Whether both of the first two readings recorded it, or it came from the third, or from the later comparison of every gap with its paper"
+      "description": "Whether both of the first two readings recorded it, or it came from the third, from the later comparison of every gap with its paper, or from the corrections of January 2027"
      }
     ],
     "missingValues": [
@@ -1580,8 +1580,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 4036,
-   "hash": "sha256:651ff289e9d1424e64617bbf4c2c0dc23fb8ae35dde8c9af61addc603b43d767",
+   "bytes": 4296,
+   "hash": "sha256:5446c0bf434e9dfbd99c2b0711062985f95d27eacb39ecd86025bc1bf4d09ffa",
    "rowCount": 11,
    "schema": {
     "fields": [
@@ -1750,9 +1750,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 5314,
-   "hash": "sha256:46d580eda8a36655ea1cbec386d93e1bf5cd85de57b58a9b6e84318d25c41e21",
-   "rowCount": 27,
+   "bytes": 6080,
+   "hash": "sha256:f080545515e718c7de8b2e5044e58e339888b6ab1f98b6c9c4d536ad3bff6c03",
+   "rowCount": 31,
    "schema": {
     "fields": [
      {
@@ -1837,9 +1837,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 67481,
-   "hash": "sha256:4fce498e2f7cfa655b74c938bf6eb8bba3cdf9f096d451eac4089ef978b3c53c",
-   "rowCount": 117,
+   "bytes": 69560,
+   "hash": "sha256:62ebe49dcd133e4cdfd365c7f862f35d6c105f6654a4db90434cf870bb8a7fd7",
+   "rowCount": 119,
    "schema": {
     "fields": [
      {
@@ -1959,9 +1959,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 57125,
-   "hash": "sha256:5191037ed6878c8d9373fa4fc22bf396aedeffb058ec052278d4d6006f1e66e4",
-   "rowCount": 122,
+   "bytes": 57661,
+   "hash": "sha256:d5b57d9fae9744a1344ed0bbac56c7b71072aa04efeb06c76c5e9d0f2f1f2e71",
+   "rowCount": 123,
    "schema": {
     "fields": [
      {
@@ -2052,7 +2052,7 @@
      {
       "name": "clinvar_class",
       "type": "string",
-      "description": "ClinVar's class for the change, read on 2026-12-23. NR for one change that could not be looked up, because the paper prints a DNA change that is not possible"
+      "description": "ClinVar's class for the change, read on 2027-01-01. NR for one change that could not be looked up, because the paper prints a DNA change that is not possible"
      },
      {
       "name": "clinvar_review_status",
@@ -2131,9 +2131,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 28243,
-   "hash": "sha256:556fe053ec385285ae91f79fb4b27735502aedacf42ddd8cc220301082dd92ff",
-   "rowCount": 122,
+   "bytes": 28526,
+   "hash": "sha256:76c976590ff84a9a893d4041e0450b9991781de182dcd61293ed929ac48249dc",
+   "rowCount": 123,
    "schema": {
     "fields": [
      {
@@ -2229,7 +2229,7 @@
      {
       "name": "review_families_to_2016",
       "type": "integer",
-      "description": "Families in all papers up to July 2016, as counted by Horga and colleagues in 2017"
+      "description": "Families in all papers up to July 2016, as counted by Horga and colleagues in 2017. NR: that review names the change without counting anyone, or counts it together with another change of the DNA that alters the protein in the same way"
      },
      {
       "name": "review_people_to_2016",
@@ -2239,7 +2239,7 @@
      {
       "name": "clinvar_class",
       "type": "string",
-      "description": "ClinVar's class for the change, read on 2026-12-23. NR for one change that could not be looked up, because the paper prints a DNA change that is not possible"
+      "description": "ClinVar's class for the change, read on 2027-01-01. NR for one change that could not be looked up, because the paper prints a DNA change that is not possible"
      },
      {
       "name": "clinvar_review_status",
@@ -2297,9 +2297,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 56127,
-   "hash": "sha256:38fd058024895df919af35606dc0b7c7a8fd54c363ed13afb6a07bb60f8724de",
-   "rowCount": 309,
+   "bytes": 63179,
+   "hash": "sha256:ca0137c4d430eded1321a70a3bb63d5b30c8ba435ede1035691fbbd21cddf4e0",
+   "rowCount": 330,
    "schema": {
     "fields": [
      {
@@ -2387,8 +2387,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 6959,
-   "hash": "sha256:5b8fb30b587f7d41702df47def0131ee49f9ca584b3133f3d6f71967cf22b23d",
+   "bytes": 7570,
+   "hash": "sha256:a0c5b0105919e2f51b7a2cb944e272a1b4e9cdfb693c09eee5181b73635d1ac9",
    "rowCount": 30,
    "schema": {
     "fields": [
@@ -2461,6 +2461,11 @@
       "name": "quote",
       "type": "string",
       "description": "Words copied from the paper, so that the passage can be found. Cells of a table in the paper are joined with semicolons"
+     },
+     {
+      "name": "notes",
+      "type": "string",
+      "description": "Why a change has no numbers, and what was counted together"
      }
     ],
     "missingValues": [
@@ -2495,9 +2500,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 59452,
-   "hash": "sha256:13226dbc0d000ab60f0016a5d411d6ff7087ef69e557c8bd40c6775a01c99016",
-   "rowCount": 94,
+   "bytes": 62113,
+   "hash": "sha256:6ee3a4ad91ea0a0b2760a484051701d84202388051b5a93a838712db06a585d6",
+   "rowCount": 98,
    "schema": {
     "fields": [
      {
@@ -2621,8 +2626,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 57553,
-   "hash": "sha256:ff5a293d324fbc115d27b927e792f8631f808b5456ce41067cd6d95d89303546",
+   "bytes": 59718,
+   "hash": "sha256:0d0f44f59a8904f2c65219880f09cf4b07a8d8aa6f3365f603ab5d172b3b42c1",
    "rowCount": 100,
    "schema": {
     "fields": [
@@ -2639,7 +2644,7 @@
      {
       "name": "read_from",
       "type": "string",
-      "description": "full text, or abstract only where the paper could not be used. For eleven groups the number with an NEFL change comes from a table of earlier studies in another open paper, PMC8329958 (eight groups), PMC4516002 (two) or PMC9312503 (one), as in: abstract, and a table in PMC8329958"
+      "description": "full text, or abstract only where the paper could not be used. For ten groups the number with an NEFL change comes from a table of earlier studies in another open paper, PMC8329958 (seven groups), PMC4516002 (two) or PMC9312503 (one), as in: abstract, and a table in PMC8329958"
      },
      {
       "name": "country",
@@ -2739,7 +2744,7 @@
      {
       "name": "quote_nefl",
       "type": "string",
-      "description": "The words behind the number with an NEFL change. NR where only the abstract was read"
+      "description": "The words behind the number with an NEFL change. NR where only the abstract was read, or no words give it. The notes then say where the number stands"
      },
      {
       "name": "notes",
@@ -2880,8 +2885,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 84254,
-   "hash": "sha256:19d2eee40c732eba7ccc619060deda573605d92af201b969372791dcaae46242",
+   "bytes": 84841,
+   "hash": "sha256:b7044a7a8e8f31a323f8b44b87f5ff80821909bcada9e419d8da3059e06d2b71",
    "rowCount": 95,
    "schema": {
     "fields": [
@@ -3017,9 +3022,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 8776,
-   "hash": "sha256:a84a1d97a18a44390661f06c72a3b754c9935e84530ab2453c5d90cf1954918a",
-   "rowCount": 18,
+   "bytes": 10841,
+   "hash": "sha256:5ebfe7a795917abb8204b3e1b2af1ab12571b9b658d7011815aab6b346b76292",
+   "rowCount": 20,
    "schema": {
     "fields": [
      {
@@ -3089,9 +3094,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 201625,
-   "hash": "sha256:1f8ad9b79d5d3a6aa4a402cce646ccf600126150afc27c512f2de5ba41773cf8",
-   "rowCount": 777,
+   "bytes": 202941,
+   "hash": "sha256:cdbbd84c0afc449c01a59c04fbd556ef8d4017a8d410e6944d0a710addc1e405",
+   "rowCount": 780,
    "schema": {
     "fields": [
      {
@@ -3130,9 +3135,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 31051,
-   "hash": "sha256:1040052fbb3e2f2f9a4f0ffa4051d199649aa3142ab46cdf1a716bfbd73cefb9",
-   "rowCount": 73,
+   "bytes": 34326,
+   "hash": "sha256:8b098b74c701733c0d17b6b5eb0496dcdcc584f312f7056b24cda492267326e1",
+   "rowCount": 78,
    "schema": {
     "fields": [
      {
@@ -3222,14 +3227,14 @@
    "profile": "tabular-data-resource",
    "name": "second-search",
    "path": "screening/second-search.csv",
-   "title": "One row is one paper that the second or the third search turned up, and what became of it",
+   "title": "One row is one paper that a later search turned up, and what became of it",
    "description": "A record of the work.",
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 16978,
-   "hash": "sha256:2b1951e5d05a5c5a8aaabae6f6b92a05b37a0645cdc5d0020db793356d7f4f41",
-   "rowCount": 63,
+   "bytes": 18681,
+   "hash": "sha256:f06b3b9a641477c0ca034f21460064a9c9d907e2e42bec97b09a47dedad1418e",
+   "rowCount": 70,
    "schema": {
     "fields": [
      {
@@ -3270,7 +3275,7 @@
      {
       "name": "result",
       "type": "string",
-      "description": "people added, counts added, change listed, frequency added, cannot be used, or not used"
+      "description": "people added, counts added, change listed, frequency added, laboratory entry added, cannot be used, or not used"
      },
      {
       "name": "reason",
@@ -3294,9 +3299,9 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 21594,
-   "hash": "sha256:59dc45fb58b923be87f87696de6973097e85e202bb76be9b5e6e9bed1dd48154",
-   "rowCount": 97,
+   "bytes": 26743,
+   "hash": "sha256:090cb7b07bbface7e213abac264247c76a8c3d661465981a63ce1bd9a1271076",
+   "rowCount": 115,
    "schema": {
     "fields": [
      {
@@ -3569,8 +3574,8 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "bytes": 84237,
-   "hash": "sha256:f911c01a8bc1d276b00fc02837c777cb5478cfb813cb593872cbf01e56a113bb",
+   "bytes": 84011,
+   "hash": "sha256:2a43fd590de43072677882e6123d50991a1b071c11f28e5d1284b2ea2142ea45",
    "rowCount": 240,
    "schema": {
     "fields": [

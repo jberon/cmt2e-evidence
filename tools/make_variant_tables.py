@@ -41,9 +41,9 @@ def literature():
         note = ' '.join(x for x in (WHY.get(outside.get(m['source_id'], {}).get('status'), 'NR'), READ_IN.get(m['known_from'], m['known_from']), m['note']) if x != 'NR')
         add(m['variant_id'], m['source_id'], kind, {**about, 'pmid': m['pmid'], 'doi': m['doi'], 'year': m['year'], 'first_author': m['first_author']}, m['people'], m['families'], m['variant_as_printed'], note or 'NR')
     for c in data('published_counts'):
-        add(c['variant_id'], c['source_id'], 'counted in a review', sources[c['source_id']],
-            int(c['people_in_families']) + int(c['people_without_affected_relatives']) if c['people_in_families'].isdigit() and c['people_without_affected_relatives'].isdigit() else 'NR',
-            c['families'], c['variant_as_printed'], 'all families and people published up to July 2016')
+        people = int(c['people_in_families']) + int(c['people_without_affected_relatives']) if c['people_in_families'].isdigit() and c['people_without_affected_relatives'].isdigit() else 'NR'
+        add(c['variant_id'], c['source_id'], 'counted or named only' if people == 'NR' else 'counted in a review', sources[c['source_id']], people, c['families'], c['variant_as_printed'],
+            '. '.join(x for x in ('all families and people published up to July 2016' if people != 'NR' else 'NR', c['notes']) if x != 'NR'))
     studies = collections.defaultdict(list)
     for m in data('models_and_therapies'):
         if m['variant_id'] != 'NR': studies[m['variant_id'], m['pmid']].append(m)
@@ -57,6 +57,7 @@ def literature():
 def summary():
     books, people, families = literature(), data('individuals'), data('families')
     counts = {c['variant_id']: c for c in data('published_counts')}
+    beside = {v['variant_id'] for v in data('variants') for c in counts.values() if v['protein_short'] == c['protein_short'] and v['variant_id'] not in counts and v['cdna_normalised'] in c['notes']}   # the review counts these together with another change of the DNA
     lab = collections.defaultdict(list)
     for m in data('models_and_therapies'): lab[m['variant_id']].append(m)
     rows = []
@@ -79,7 +80,7 @@ def summary():
             'people_with_it_as_second_change': str(len(second)),
             'families_de_novo': str(sum(f['de_novo'] in ('yes', 'assumed') for f in kin)), 'families_segregation_shown': str(sum(f['segregation'] == 'yes' for f in kin)),
             'papers_here': str(papers('people here')), 'papers_not_readable_here': str(papers('people, paper not readable here')), 'papers_that_only_count_or_name_it': str(papers('counted or named only')),
-            'review_families_to_2016': c.get('families', '0'), 'review_people_to_2016': next((b['people'] for b in named if b['kind'] == 'counted in a review'), '0'),
+            'review_families_to_2016': 'NR' if vid in beside else c.get('families', '0'), 'review_people_to_2016': 'NR' if vid in beside or c.get('families') == 'NR' else next((b['people'] for b in named if b['kind'] == 'counted in a review'), '0'),
             'clinvar_class': v['clinvar_class'], 'clinvar_review_status': v['clinvar_review_status'],
             'mouse_studies': str(kinds('mouse model')), 'patient_cell_studies': str(kinds('patient cells')), 'patient_tissue_studies': str(kinds('patient tissue')), 'cell_and_protein_studies': str(kinds('cell assay', 'protein assay')),
             'interventions_tested': '; '.join(tested) or 'none found',

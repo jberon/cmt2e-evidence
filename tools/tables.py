@@ -17,7 +17,7 @@ COMMON = {
     'second_variant_id': 'A second NEFL change in the same person',
     'other_genetic_findings': 'Reported changes in other genes that the paper treats as relevant for this person',
     'age_at_exam_years': 'Age when examined',
-    'clinvar_class': "ClinVar's class for the change, read on 2026-12-23. NR for one change that could not be looked up, because the paper prints a DNA change that is not possible",
+    'clinvar_class': "ClinVar's class for the change, read on 2027-01-01. NR for one change that could not be looked up, because the paper prints a DNA change that is not possible",
     'clinvar_review_status': 'How well supported that class is, in ClinVar\'s words. "Criteria provided, multiple submitters, no conflicts" is two stars',
     'codon': 'Position in the protein, 1 to 543',
     'consequence': 'missense, nonsense (a stop), frameshift, in-frame deletion or splice site',
@@ -101,7 +101,7 @@ TABLES = {
 'data/families.csv': ('one family. A person whose relatives are not described is a family of one', READ, {
     'family_key': "The family: the paper's ID plus F and a number", 'source_id': 'The paper. Links to sources.csv', 'also_reported_in': 'Other papers with people of this family',
     'family_label': "The paper's own label for the family", 'people': 'How many of its members have a row in individuals.csv',
-    'affected_carriers': 'Of those, how many are affected and not known to be without the change. One of them was never tested, as the notes of that family say', 'unaffected_carriers': 'Of those, how many carry the change without signs',
+    'affected_carriers': 'Of those, how many are affected and carry the change. One affected person who was never tested is left out, as the notes of that family say', 'unaffected_carriers': 'Of those, how many carry the change without signs',
     'carriers_health_unknown': 'How many people carry the change, but the paper does not say whether they are ill',
     'carriers_without_result': 'Who in the family tree must carry the change although no result is printed, worked out from the lines of the tree, with the numbers of family_trees.csv. none where there is no such person, NR where there is no family tree',
     'affected_relatives_with_it': 'How many affected relatives carry the change, besides the person through whom the family was found. 0 where the paper describes none. NR where the paper says that the change goes with the disease and gives no number',
@@ -109,12 +109,12 @@ TABLES = {
     'affected_relatives_without_it': 'How many affected relatives were tested and do not carry the change. 0 where the paper or its family tree shows that there is none, NR where nothing is said',
     'unaffected_relatives_without_variant': 'How many blood relatives without signs were tested and do not carry the change, where the paper says so or its family tree shows it. Husbands and wives are not counted, nor are the parents of a person in whom the change is new',
     'de_novo': 'Whether the change is new in the family: yes (the paper says so), assumed, from a mosaic parent, or NR',
-    'de_novo_basis': 'How the paper shows that the change is new: trio sequencing (parents and child read together), both parents tested, relatives tested (it does not say which), the paper only says so, or assumed by the authors',
+    'de_novo_basis': 'How the paper shows that the change is new: trio sequencing (parents and child read together), both parents tested, relatives tested (it does not say which), or the paper only says so',
     'parents_confirmed': 'Whether the paper says that tests confirmed the father and the mother as the parents: yes, no (the paper says that they were not confirmed, or classifies the change as if they were not), or NR',
     'de_novo_quote': "The paper's words for that", 'de_novo_basis_quote': 'The words that show how, where they are not the same',
     'segregation': 'Whether the change goes with the disease in the family: yes (the paper says so), affected relatives carry it, no, unclear, not tested, or NR',
     'segregation_quote': "The paper's words for that",
-    'shared_ancestor': 'Whether the families with this change in the paper have it from one shared ancestor: likely (the authors think so for most of these families), no (the DNA around the gene differs between them), or NR',
+    'shared_ancestor': 'Whether the families with this change in the paper have it from one shared ancestor: likely (one paper, on T88P: it shows that 10 of its 13 families are related, does not say which, found no ancestor common to all, and suggests one founder), no (the DNA around the gene differs between them), or NR',
     'shared_ancestor_quote': "The paper's words for that", 'family_tree': 'The figure with the family tree, where the paper prints one. family_trees.csv has everyone in it'}),
 'data/family_trees.csv': ('one symbol in a family tree that a paper prints. It stands for one person, or for several where people says so', READ, {
     'family_key': 'The family. Links to families.csv', 'figure': 'The figure in the paper', 'figure_link': 'The page where that picture can be seen', 'person': 'A number given here: from the top row down, and from left to right. father, mother and twin_of use it',
@@ -147,7 +147,7 @@ TABLES = {
     'value_number': 'The value as a number. NR where the paper prints a word or a range', 'no_response': 'yes where the nerve was tested and gave no response',
     'unit': 'm/s, mV, µV or ms', 'age_at_study_years': 'Age at this nerve study. Where the paper gives only the years between two studies, the second age is worked out from them',
     'study_number': '1 for the first study of the person, 2 for the next, and so on. PMC8830812-24 and PMC8830812-29 have a second set of numbers at the same age with no label in the paper. It is 2 here, and may be the other side of the body',
-    'agreement': 'Whether both of the first two readings recorded it, or it came from the third, or from the later comparison of every gap with its paper'}),
+    'agreement': 'Whether both of the first two readings recorded it, or it came from the third, from the later comparison of every gap with its paper, or from the corrections of January 2027'}),
 'data/scores.csv': ('one severity score of one person', READ, {
     'scale': 'Short name of the scale. CMTNS alone means that the paper does not name the version. "CMTPedS part" is one of the tests that make up the CMT Pediatric Scale', 'visit': 'Which visit, where the paper gives more than one',
     'value': 'The score. Higher is worse on every scale here. A 0 is a score and not a gap', 'scale_as_printed': "The paper's own name for the scale",
@@ -202,7 +202,7 @@ TABLES = {
     'families_de_novo': 'Families where the change is new, or assumed to be', 'families_segregation_shown': 'Families where the paper says that it goes with the disease',
     'papers_here': 'Papers with those people', 'papers_not_readable_here': 'Papers with people who carry it that could not be used',
     'papers_that_only_count_or_name_it': 'Papers that count or list it without describing anyone',
-    'review_families_to_2016': 'Families in all papers up to July 2016, as counted by Horga and colleagues in 2017', 'review_people_to_2016': 'People in the same count',
+    'review_families_to_2016': 'Families in all papers up to July 2016, as counted by Horga and colleagues in 2017. NR: that review names the change without counting anyone, or counts it together with another change of the DNA that alters the protein in the same way', 'review_people_to_2016': 'People in the same count',
     'mouse_studies': 'Papers with a mouse that has the change', 'patient_cell_studies': 'Papers with living cells from a patient', 'patient_tissue_studies': 'Papers that studied tissue from a biopsy of a patient',
     'cell_and_protein_studies': 'Papers that made the altered protein in cells or in a tube', 'interventions_tested': 'What those studies tested to undo its effect'}),
 'data/variant_literature.csv': ('one NEFL change in one publication', WORKED_OUT, {
@@ -214,21 +214,21 @@ TABLES = {
     'protein_short': 'Short name of the protein change', 'variant_as_printed': 'The change as the review prints it', 'families': 'Families with more than one affected member, and people without affected relatives, together',
     'people_in_families': 'Affected people in families', 'people_without_affected_relatives': 'People with no affected relative', 'new_changes': 'How many of those were shown to be new (de novo)',
     'onset_first_decade': 'The decade of life in which the disease began in the youngest: 1 is before age 10', 'onset_last_decade': 'The same for the oldest', 'onset_by_age_3': 'In how many people it began by age 3',
-    'counted_by': 'Who counted', 'counted_from': 'What they counted'}),
+    'counted_by': 'Who counted', 'counted_from': 'What they counted', 'notes': 'Why a change has no numbers, and what was counted together'}),
 'data/models_and_therapies.csv': ('one NEFL change studied in one kind of model in one paper, so a paper can have several rows', READ, {
     'study_row_id': 'The row: PubMed ID, change and a word for the model', 'variant_id': 'The NEFL change, or NR where the study is not about one change', 'protein': 'Protein change on NP_006149.2',
     'variant_as_printed': 'The change as the paper prints it. Mouse and rat proteins count one higher from about position 268', 'study_kind': 'mouse model, zebrafish model, patient cells, patient tissue, cell assay or protein assay',
     'model': 'What was studied', 'intervention_tested': 'What was tested to undo the effect of the change, or none', 'evidence_source': 'full text with its ID, or abstract where only that was read', 'license': 'The licence or the text-mining notice that the paper is under. Where none was found, only its abstract was used',
     'variant_named_in': 'same: the text that was read names it. Otherwise the review or the full paper that names it, with its words'}),
 'data/cohorts.csv': ('one group of people who were tested, and how many of them had an NEFL change', READ, {
-    'source_id': 'The paper. Links to sources.csv, or to screening/not-included.csv where only the abstract was read', 'cohort_id': "The group: the paper's ID plus C and a number", 'read_from': 'full text, or abstract only where the paper could not be used. For eleven groups the number with an NEFL change comes from a table of earlier studies in another open paper, PMC8329958 (eight groups), PMC4516002 (two) or PMC9312503 (one), as in: abstract, and a table in PMC8329958', 'country': 'Where the people come from',
+    'source_id': 'The paper. Links to sources.csv, or to screening/not-included.csv where only the abstract was read', 'cohort_id': "The group: the paper's ID plus C and a number", 'read_from': 'full text, or abstract only where the paper could not be used. For ten groups the number with an NEFL change comes from a table of earlier studies in another open paper, PMC8329958 (seven groups), PMC4516002 (two) or PMC9312503 (one), as in: abstract, and a table in PMC8329958', 'country': 'Where the people come from',
     'country_from': "Where that is known from: the paper, its abstract, or the authors' addresses", 'centre': 'Hospital or laboratory', 'period': 'When they were seen or tested',
     'condition': 'What they were tested for', 'who_was_tested': 'Who they were', 'ruled_out_first': 'What had been ruled out before this test, so that people with it are not in the group. A share is higher than it would be among everyone with the condition where a common cause was ruled out', 'age_group': 'children, adults, all ages or NR', 'method': 'How they were tested',
     'kind_of_count': 'screened: everyone counted was tested for NEFL, in some groups after commoner causes had been ruled out (see ruled_out_first), so a share can be worked out. screened unless solved: everyone was tested for NEFL except people in whom another cause was found first, and those people are in the count, so a share can be worked out here too. partly screened: some were not tested for it, or it is not clear. solved only: only people with a known genetic cause are counted. chosen for NEFL: picked because they have a change. not given: the paper does not say how many',
     'n_tested': 'How many were tested or counted', 'n_tested_unit': 'people, index patients or families', 'n_solved': 'How many got a genetic diagnosis of any kind',
     'n_nefl': 'How many had an NEFL change that the authors hold responsible', 'n_nefl_unit': 'people, index patients or families', 'n_nefl_uncertain': 'How many more had an NEFL change of uncertain meaning',
     'nefl_variants': 'The changes found', 'overlaps_with': 'Other papers, or the same paper with another group, that may include some of the same people. Do not add these groups together',
-    'quote_tested': 'The words behind the number tested. NR where only the abstract was read, or no number is given', 'quote_nefl': 'The words behind the number with an NEFL change. NR where only the abstract was read'}),
+    'quote_tested': 'The words behind the number tested. NR where only the abstract was read, or no number is given', 'quote_nefl': 'The words behind the number with an NEFL change. NR where only the abstract was read, or no words give it. The notes then say where the number stands'}),
 'data/cmt_counts.csv': ('one count of how many people in one place have CMT of any type', READ, {
     'pmid': 'The paper that made the count: its PubMed ID', 'pmcid': 'Its PubMed Central ID. NR where it has none',
     'place': 'Where people were counted', 'country': 'The country that the place is in', 'region': 'Europe, East Asia or elsewhere', 'counted_in': 'The year, or the years, for which people were counted. NR where the text that was read does not say',
@@ -256,8 +256,8 @@ TABLES = {
     'centre': 'Hospital or institute, city and country: the address of the first author, from PubMed or the journal. NR where none was found', 'centre_from': "author's address, or NR",
     'id': 'The paper: its PubMed Central ID, its PubMed ID or another key. The pmid column links it to screened.csv, which uses the PubMed ID for some of them', 'status': 'subscription only, excluded on rights grounds, supplement not reached, preprint or thesis, or not online',
     'nefl_people': 'What its abstract or another paper says about the people in it. none: a group was tested for NEFL, and nobody had a change', 'nefl_changes': 'The NEFL changes in it, where known', 'changes_named_in': 'Where that is known from', 'note': 'Anything else'}),
-'screening/second-search.csv': ('one paper that the second or the third search turned up, and what became of it', LOG, {
-    'id': 'The paper: its PubMed Central ID or its PubMed ID', 'found_by': 'How it was found', 'result': 'people added, counts added, change listed, frequency added, cannot be used, or not used', 'reason': 'Why'}),
+'screening/second-search.csv': ('one paper that a later search turned up, and what became of it', LOG, {
+    'id': 'The paper: its PubMed Central ID or its PubMed ID', 'found_by': 'How it was found', 'result': 'people added, counts added, change listed, frequency added, laboratory entry added, cannot be used, or not used', 'reason': 'Why'}),
 'screening/variant_mentions.csv': ('one NEFL change that one paper reports or lists, where its people have no rows here', READ, {
     'source_id': 'The paper', 'kind': 'people not readable here (the paper describes people but could not be used), or counted or named only', 'variant_as_printed': 'The change as printed',
     'people': 'How many people, where it says', 'families': 'How many families, where it says', 'known_from': 'full text, abstract, title, supplementary data, or another source', 'note': 'Anything else'}),

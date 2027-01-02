@@ -400,6 +400,25 @@
     },
     {
       "type": {
+        "id": "HP:0010830",
+        "label": "Impaired tactile sensation"
+      },
+      "excluded": true,
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:20039262",
+            "description": "pain/touch normal"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0001328",
         "label": "Specific learning disability"
       },
@@ -536,7 +555,7 @@
   ],
   "metaData": {
     "created": "2027-01-01T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.31.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC4439312-3 (read by AI; no person has checked the whole record)",
+    "createdBy": "CMT2E evidence 0.32.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC4439312-3 (read by AI; no person has checked the whole record)",
     "resources": [
       {
         "id": "hp",

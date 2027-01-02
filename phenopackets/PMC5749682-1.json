@@ -10,8 +10,8 @@
   "phenotypicFeatures": [
     {
       "type": {
-        "id": "HP:0000407",
-        "label": "Sensorineural hearing impairment"
+        "id": "HP:0008619",
+        "label": "Bilateral sensorineural hearing impairment"
       },
       "evidence": [
         {
@@ -21,7 +21,7 @@
           },
           "reference": {
             "id": "PMID:29293505",
-            "description": "Mild SNHL between 0 . 125 kHz and 4 KHz , moderate HL between 4 KHz and 8 KHz"
+            "description": "Mild to moderate bilateral SNHL"
           }
         }
       ]
@@ -193,7 +193,7 @@
   ],
   "metaData": {
     "created": "2027-01-01T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.31.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC5749682-1 (read by AI; no person has checked the whole record)",
+    "createdBy": "CMT2E evidence 0.32.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC5749682-1 (read by AI; no person has checked the whole record)",
     "resources": [
       {
         "id": "hp",

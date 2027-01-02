@@ -64,6 +64,9 @@ quotes('strength.csv', ((r['source_id'], r['record_id'], r['quote']) for r in st
 quotes('walking.csv', ((r['source_id'], r['record_id'], r['quote']) for r in walking))
 quotes('pictures.csv', ((r['source_id'], r['picture_id'], r['quote']) for r in pictures))
 quotes('published_counts.csv', ((r['source_id'], r['variant_id'], r['quote']) for r in counts))
+# Who else is known with a cut-short copy. The words of ClinVar's entries cannot be compared here. What another paper tells of someone stands in that paper, which the note names.
+cut_short = read('tools', 'maps', 'cut_short.csv')
+quotes('tools/maps/cut_short.csv', ((re.search(r'words are those of .*?\((PMC\d+)\)', r['notes'])[1] if r['known_from'] == 'another paper' else r['source'], r['protein_short'], r['said']) for r in cut_short if r['known_from'] != 'ClinVar'))
 # How common CMT is, where someone counted. The number stands in the paper itself, in its abstract, or in another paper that cites it.
 quotes('cmt_counts.csv', (((re.search(r'PMC\d+', r['read_from']) or [r['pmcid'] if r['read_from'] == 'full text' else r['pmid']])[0], r['pmid'], r['quote']) for r in cmt))
 quotes('models_and_therapies.csv', ((re.search(r'PMC\d+', r['evidence_source'])[0] if 'PMC' in r['evidence_source'] else r['pmid'], r['study_row_id'], r['quote']) for r in models))
@@ -89,6 +92,7 @@ else: print('SKIP  the places of the quotes and the words of the checking lists 
 # ---- 2. rows point at rows that exist
 ids, vids, sids = {r['record_id'] for r in people}, {v['variant_id'] for v in variants}, {s['source_id'] for s in sources}
 closed = {r['id'] for r in read('screening', 'not-included.csv')} | {r['pmid'] for r in read('screening', 'not-included.csv')}
+half_read = {r['id'] for r in read('screening', 'not-included.csv') if r['status'] == 'supplement not reached'}   # the paper itself is open and its counts are used, but the person with the change stands in a file that could not be reached
 in_table = lambda r: (re.search(r'a table in (PMC\d+)$', r.get('read_from', '')) or ['', ''])[1]   # the paper whose table of earlier studies gives the number, where the group's own paper does not
 earlier = {i: r for r in read('screening', 'not-included.csv') for i in (r['id'], r['pmid'])}
 
@@ -128,9 +132,15 @@ for name, rows in (('electrophysiology', nerves), ('scores', scores), ('imaging'
 check('every variant named in a table is in variants.csv',
       sorted({(n, r[c]) for n, rows, c in (('individuals', people, 'variant_id'), ('individuals', people, 'second_variant_id'), ('families', families, 'variant_id'), ('models_and_therapies', models, 'variant_id'),
               ('published_counts', counts, 'variant_id'), ('variant_mentions', read('screening', 'variant_mentions.csv'), 'variant_id')) for r in rows if r[c] not in vids | {'NR'}}))
-check('every paper named in a table is in sources.csv, or in screening/not-included.csv for an abstract',
+entries, shorter, tried = read('tools', 'maps', 'clinvar_open.csv'), read('tools', 'maps', 'clinvar_cut_short.csv'), read('tools', 'maps', 'searches.csv'); listed_ = lambda words: [] if words in ('none', 'NR', '') else words.split('; ')
+check('the lists behind the answers name changes, papers and entries that exist, each entry once',
+      [(r['name'], r['variant_id']) for r in entries if not any(v['variant_id'] == r['variant_id'] and v['protein_short'] == r['name'] for v in variants)] + [(r['protein_short'], r['variant_id']) for r in cut_short if r['variant_id'] not in vids | {'NR'}]
+      + [(r['entry'], i) for r in entries for c in ('papers_out_before', 'sent_by_authors_of', 'cites_first_report_for') for i in listed_(r[c]) if i not in sids] + [(r['search_for'], i) for r in tried for i in listed_(r['papers_found']) if i not in sids]
+      + [(r['search_for'], i) for r in tried for i in listed_(r['unused_found']) if i not in closed] + [r['source'] for r in cut_short if r['source'].startswith('SCV') and r['source'] not in {e['entry'] for e in shorter}]
+      + [e for rows in (entries, shorter) for e, n in collections.Counter(r['entry'] for r in rows).items() if n > 1 or not re.fullmatch(r'SCV\d{9}', e)])
+check('every paper named in a table is in sources.csv, or in screening/not-included.csv where only its abstract or its counts are used',
       sorted({(n, r['source_id']) for n, rows in (('individuals', people), ('families', families), ('cohorts', cohorts), ('group_results', groups), ('published_counts', counts), ('imaging', images), ('biopsies', biopsies), ('blood_tests', blood), ('strength', strength), ('walking', walking), ('family_trees', data('family_trees')), ('pictures', pictures))
-              for r in rows if r['source_id'] not in (sids | closed if r.get('read_from') == 'abstract only' or in_table(r) else sids)}))
+              for r in rows if r['source_id'] not in (sids | closed if r.get('read_from') == 'abstract only' or in_table(r) else sids | half_read if rows is cohorts else sids)}))
 for paper, compare, place in (('PMC8329958', from_table, 'supplementary/PMC8329958__*.txt'), ('PMC9312503', from_shares, 'full/PMC9312503.txt'), ('PMC4516002', from_series, 'supplementary/PMC4516002__*.txt')):
     there = [r for r in cohorts if in_table(r) == paper]
     if table := glob.glob(f'{PAPERS}/{place}'): check(f'the NEFL counts taken from a table in {paper} are what it says ({len(there)} compared)', compare(table[0], there))
@@ -331,7 +341,7 @@ files = make_genome_files.build(); there_ = {os.path.basename(p) for p in glob.g
 check('docs/genome/ is what make_genome_files.py builds', sorted(there_ ^ set(files)) + [n for n, body in files.items() if n in there_ and kept(f'{make_genome_files.FOLDER}/{n}') != body])
 known = {('change', n) for n in make_page.changes()} | {('person', p['record_id']) for p in people} | {(f'contribute?about={n}',) for n in (*make_page.changes(), *re.findall(r"const ANY = '([\w-]+)'", page))}   # the last ones report a mistake
 check('every link in docs/change/ leads to a page that exists', [(n, to) for n, body in changes.items() if n.endswith('.html') for to in map(html.unescape, re.findall(r'href="([^"]*)"', body))
-      if not (to.startswith(('https://', 'data:', '#main')) or to in ('../', './', '../#/about', '../#/trees?at=how-to-read-the-drawings') or to in there or tuple(urllib.parse.unquote(to).removeprefix('../#/').split('/', 1)) in known)])
+      if not (to.startswith(('https://', 'data:', '#main')) or to in ('../', './', '../#/about', '../#/one-copy', '../#/trees?at=how-to-read-the-drawings') or to in there or tuple(urllib.parse.unquote(to).removeprefix('../#/').split('/', 1)) in known)])
 with open(os.path.join(ROOT, 'docs', 'reading-list.ris'), encoding='utf-8', newline='') as f: check('docs/reading-list.ris is what make_reading_list.py builds', [] if f.read() == make_reading_list.build() else ['run tools/make_reading_list.py'])
 listed, bare = {b['id']: b['authors'] for b in read('tools', 'maps', 'bibliography.csv')}, lambda name: re.sub(r'\W', '', unicodedata.normalize('NFKD', name)).lower()
 check('the first author of every paper is the first one in the reading list', [(r['first_author'], names) for table in (data('sources'), data('models_and_therapies'), read('screening', 'not-included.csv')) for r in table
@@ -354,7 +364,7 @@ UPPER = {'arm abduction', 'arm flexion', 'proximal muscles', 'hip flexion', 'kne
 label = {r['hpo_id']: r['hpo_label'] for r in read('tools', 'maps', 'hpo_broader.csv')}
 has = {who: {label.get(b, b) for i in s['present'] for b in (i, *broader[i])} for who, s in signs.items()}
 def weak(s):
-    ends = ('Distal', 'Proximal') if s['grade'] == '+++' else ('Proximal',) if s['part'] in UPPER else ('Distal',)
+    ends = ('Proximal',) if s['grade'] == '+++' or s['part'] in UPPER else ('Distal',)
     return {f'{end} {limb}muscle weakness' for end in ends for limb in (f"{WEAK[s['limb']]} limb ", '')} | ({'Shoulder girdle muscle weakness'} if 'Proximal' in ends and s['limb'] == 'arm' else set())
 check('a muscle grade below full strength comes with the sign for weakness of that part', [(s['record_id'], s['limb'], s['part'], s['grade']) for s in strength if s['grade'] not in ('5', '-') and s['part'] != 'all other muscles' and not weak(s) & has.get(s['record_id'], set())])
 packets, zipped = make_phenopackets.build(), zipfile.ZipFile(os.path.join(ROOT, 'docs', 'phenopackets.zip'))

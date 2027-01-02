@@ -159,8 +159,8 @@
     },
     {
       "type": {
-        "id": "HP:0003701",
-        "label": "Proximal muscle weakness"
+        "id": "HP:0008997",
+        "label": "Proximal upper limb muscle weakness"
       },
       "evidence": [
         {
@@ -170,7 +170,25 @@
           },
           "reference": {
             "id": "PMID:29888333",
-            "description": "proximal weakness 3-4/5 MRC"
+            "description": "proximal weakness 3-4/5 MRC in the upper and lower limbs"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
+        "id": "HP:0008994",
+        "label": "Proximal lower limb muscle weakness"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:29888333",
+            "description": "proximal weakness 3-4/5 MRC in the upper and lower limbs"
           }
         }
       ]
@@ -479,7 +497,7 @@
   ],
   "metaData": {
     "created": "2027-01-01T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.31.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC5991776-2 (read by AI; no person has checked the whole record)",
+    "createdBy": "CMT2E evidence 0.32.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC5991776-2 (read by AI; no person has checked the whole record)",
     "resources": [
       {
         "id": "hp",

@@ -10,7 +10,7 @@
         "iso8601duration": "P21Y"
       }
     },
-    "sex": "UNKNOWN_SEX"
+    "sex": "MALE"
   },
   "phenotypicFeatures": [
     {
@@ -314,7 +314,7 @@
           }
         ]
       },
-      "summary": "The paper calls the illness: CMT and deafness. It calls the change: Likely pathogenic."
+      "summary": "The paper calls the illness: CMT and deafness. It calls the change: Likely pathogenic. The same person is also PMC12811135-1 in the dataset."
     }
   ],
   "diseases": [
@@ -332,7 +332,7 @@
   ],
   "metaData": {
     "created": "2027-01-01T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.31.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC10789325-3 (read by AI; no person has checked the whole record)",
+    "createdBy": "CMT2E evidence 0.32.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC10789325-3 (read by AI; no person has checked the whole record)",
     "resources": [
       {
         "id": "hp",

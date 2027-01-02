@@ -177,6 +177,24 @@
     },
     {
       "type": {
+        "id": "HP:0003393",
+        "label": "Thenar muscle atrophy"
+      },
+      "evidence": [
+        {
+          "evidenceCode": {
+            "id": "ECO:0007539",
+            "label": "author statement supported from referenced clinical study used in automatic assertion"
+          },
+          "reference": {
+            "id": "PMID:42017539",
+            "description": "distal atrophy of hands and feet, particularly the interosseous, hypothenar, and thenar muscles, as well as the intrinsic foot muscles"
+          }
+        }
+      ]
+    },
+    {
+      "type": {
         "id": "HP:0001761",
         "label": "Pes cavus"
       },
@@ -589,7 +607,7 @@
   ],
   "metaData": {
     "created": "2027-01-01T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.31.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC13100818-2 (read by AI; no person has checked the whole record)",
+    "createdBy": "CMT2E evidence 0.32.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC13100818-2 (read by AI; no person has checked the whole record)",
     "resources": [
       {
         "id": "hp",

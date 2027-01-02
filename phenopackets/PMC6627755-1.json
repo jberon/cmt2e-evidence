@@ -10,7 +10,7 @@
   "interpretations": [
     {
       "id": "PMC6627755-1",
-      "progressStatus": "SOLVED",
+      "progressStatus": "UNKNOWN_PROGRESS",
       "diagnosis": {
         "disease": {
           "id": "OMIM:607684",
@@ -19,7 +19,7 @@
         "genomicInterpretations": [
           {
             "subjectOrBiosampleId": "PMC6627755-1",
-            "interpretationStatus": "CAUSATIVE",
+            "interpretationStatus": "UNKNOWN_STATUS",
             "variantInterpretation": {
               "acmgPathogenicityClassification": "NOT_PROVIDED",
               "therapeuticActionability": "UNKNOWN_ACTIONABILITY",
@@ -65,20 +65,12 @@
           }
         ]
       },
-      "summary": "The paper calls the illness: Charcot–Marie–Tooth 2E. This may be the same person as someone else in the dataset; see data/duplicates.csv."
-    }
-  ],
-  "diseases": [
-    {
-      "term": {
-        "id": "OMIM:607684",
-        "label": "Charcot-Marie-Tooth disease, axonal, type 2E"
-      }
+      "summary": "The paper calls the illness: Charcot–Marie–Tooth 2E. The paper does not say whether this person is ill. This may be the same person as someone else in the dataset; see data/duplicates.csv."
     }
   ],
   "metaData": {
     "created": "2027-01-01T00:00:00Z",
-    "createdBy": "CMT2E evidence 0.31.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC6627755-1 (read by AI; no person has checked the whole record)",
+    "createdBy": "CMT2E evidence 0.32.0, https://jberon.github.io/cmt2e-evidence/#/person/PMC6627755-1 (read by AI; no person has checked the whole record)",
     "resources": [
       {
         "id": "omim",

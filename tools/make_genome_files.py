@@ -18,7 +18,7 @@ BLUE, GREY = '29,95,180', '107,119,133'
 KNOWN = ('NR', 'not in ClinVar')
 INFO = (('NAME', '1', 'String', 'Short name of the change'), ('HGVSC', '1', 'String', 'Change in the DNA, on NM_006158.5'), ('HGVSP', '1', 'String', 'Change in the protein, on NP_006149.2'),
         ('PEOPLE', '1', 'Integer', 'Published people here who carry it as their main NEFL change, each counted once. It does not show how common the change is'), ('FAMILIES', '1', 'Integer', 'Families of those people'),
-        ('LABPAPERS', '1', 'Integer', 'Papers here with a laboratory study of it'), ('CLINVAR', '1', 'String', 'Class in ClinVar, read on 23 December 2026'), ('CLINVARID', '1', 'String', 'Number in ClinVar'), ('PAGE', '1', 'String', 'Its page in this dataset'))
+        ('LABPAPERS', '1', 'Integer', 'Papers here with a laboratory study of it'), ('CLINVAR', '1', 'String', 'Class in ClinVar, read on 1 January 2027'), ('CLINVARID', '1', 'String', 'Number in ClinVar'), ('PAGE', '1', 'String', 'Its page in this dataset'))
 
 
 def on_37(place):
@@ -126,7 +126,7 @@ def about_ped():
             f'- **{len(new)} families will fail a check of inheritance**, because the change is new in the child: {", ".join(f"`{key}`" for key in new)}. The {2 * len(new)} parents stand as `1 1` because the papers call the change new.',
             f'- The one marker stands for {len({F[key]["variant_id"] for key in T})} different changes, one in each family. Do not read it as one variant that all families share.',
             f'- In {len(two)} family (`{two[0]}`) it takes two changed copies to fall ill, and in the others one.',
-            '- The 13 families with T88P in the same paper as `32979786-F1` are partly related. Families that share ancestors do not count as separate ones.', '',
+            '- Of the 13 families with T88P in the paper of `32979786-F1`, 10 are related, and the paper does not say which. So do not count them as separate ones.', '',
             '**How the drawings became lines:**', '',
             f"- A symbol that stands for several people has a line for each of them, with a, b and c after its number ({', '.join(map(name_, several))}).",
             f"- Such files need both parents or none. Where the picture has only one, the other is added with nothing known ({', '.join(map(name_, alone))}).",
