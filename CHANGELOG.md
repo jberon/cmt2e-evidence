@@ -12,6 +12,7 @@
   words of the paper, and which changes nothing was tried for.
 - The page of a gene change and the list of the people now lead to the same people on the new page.
 - `tools/compare_explorer.py` counts what the new page shows once more, with code of its own. It gave the same numbers for all 3,000 views that were drawn at random.
+- The citation on the page now gives the year in which the version came out.
 - No data changed.
 
 ## 0.32.0 (2027-01-01)

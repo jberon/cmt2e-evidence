@@ -1437,7 +1437,7 @@ function searchPage(_, ask) {
     all.length > 0 && !all.some(e => ['Sign', 'Change', 'Person'].includes(e.kind)) && standsIn(text)];
 }
 
-const CITE = () => `Beron J. CMT2E evidence: published people with NEFL changes (version ${D.version}) [data set]. Zenodo. 2026. https://doi.org/${D.doi}`;
+const CITE = () => `Beron J. CMT2E evidence: published people with NEFL changes (version ${D.version}) [data set]. Zenodo. ${D.year}. https://doi.org/${D.doi}`;
 // Where the papers came from, and on what terms. The numbers come from sources.csv and not-included.csv.
 function permission() {
   const all = Object.values(D.papers), used = all.filter(p => p.licence), open = used.filter(p => p.licence.startsWith('CC')).length, left = all.filter(p => p.closed === 'excluded on rights grounds').length;

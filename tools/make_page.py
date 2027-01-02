@@ -289,9 +289,9 @@ def answered():
 def everything():
     literature = [kept(r, 'variant_id', 'pmid', 'doi', 'first_author', 'year') | {'name': short(r), 'url': url(r['source_id']) or url(r['pmid'])} for r in data('variant_literature') if r['kind'] != 'people here']
     dna = {v['variant_id']: v['protein_short'] if v['protein_short'] != 'NR' else v['cdna_normalised'] for v in data('variants')}
-    again = {key for fs in cells(data('families'), 'variant_id').values() for key in new_again(fs)}; terms = read('tools', 'maps', 'hpo_broader.csv'); called_ = {t['hpo_id']: t['hpo_label'] for t in terms}
+    package = json.load(open(os.path.join(ROOT, 'datapackage.json'), encoding='utf-8')); again = {key for fs in cells(data('families'), 'variant_id').values() for key in new_again(fs)}; terms = read('tools', 'maps', 'hpo_broader.csv'); called_ = {t['hpo_id']: t['hpo_label'] for t in terms}
     return {
-        'version': json.load(open(os.path.join(ROOT, 'datapackage.json'), encoding='utf-8'))['version'], 'repo': REPO, 'doi': DOI, 'julia': JULIA, 'human': by_people(), 'checked': checked_by_people(), 'read': well_read(), 'meanings': meanings(), 'site': PAGE, 'clinvarRead': CLINVAR_READ, 'gnomad': GNOMAD, 'searched': SEARCHED_ON, 'pubmed': PUBMED, 'review': dict(zip(('people', 'families', 'here'), review())),
+        'version': package['version'], 'year': package['created'][:4], 'repo': REPO, 'doi': DOI, 'julia': JULIA, 'human': by_people(), 'checked': checked_by_people(), 'read': well_read(), 'meanings': meanings(), 'site': PAGE, 'clinvarRead': CLINVAR_READ, 'gnomad': GNOMAD, 'searched': SEARCHED_ON, 'pubmed': PUBMED, 'review': dict(zip(('people', 'families', 'here'), review())),
         'changes': changes(), 'people': people(), 'papers': papers(),
         'nerves': by_person('electrophysiology', ('study_number', 'age_at_study_years', 'nerve', 'side', 'measure', 'stimulation_site', 'segment', 'value', 'unit')),
         'scores': by_person('scores', ('scale', 'value', 'visit', 'where_printed', 'version_evidence')), 'walking': walking(), 'strength': by_person('strength', ('limb', 'part', 'side', 'grade', 'scale', 'weakness', 'notes')),
